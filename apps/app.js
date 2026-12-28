@@ -1,4 +1,11 @@
-import { generate, signature, toIdea } from "./engine.js";
+import {
+  explore,
+  inspect,
+  review,
+  average,
+  signature,
+  toIdea,
+} from "./engine.js";
 const $ = (s) => document.querySelector(s);
 const esc = (s) =>
   String(s).replace(
@@ -82,18 +89,62 @@ function download(name, data) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+const metrics = [
+  "趣味性",
+  "创新性",
+  "融合度",
+  "可行性",
+  "传播潜力",
+  "扩展潜力",
+];
+const defaults = [25, 25, 20, 15, 10, 5];
+$("#weights").innerHTML = metrics
+  .map(
+    (m, i) =>
+      `<label>${m} <input type="number" min="0" max="100" step="any" value="${defaults[i]}"></label>`,
+  )
+  .join("");
+const weights = () =>
+  Array.from(
+    document.querySelectorAll("#weights input"),
+    (x) => x.valueAsNumber,
+  );
+const all = () => [...saved, ...examples];
+const lookup = (id) => all().find((i) => i.id === id);
+let parents = [],
+  batchParents = [];
 let values = Object.fromEntries(dims.map((d) => [d.id, pools[d.id][0]])),
   locks = [],
   history = [],
   batch = [];
-function update(next, newLocks = locks) {
-  history.push({ values, locks });
+function update(next, newLocks = locks, nextParents = parents) {
+  history.push({ values, locks, parents });
+  parents = nextParents;
   if (history.length > 80) history.shift();
   values = next;
   locks = newLocks;
   render();
 }
 function render() {
+  $("#lineage").textContent = parents.length
+    ? "来自 " + parents.map((id) => lookup(id).title).join(" × ")
+    : "独立草案 · 从档案恢复后可创建分支";
+  const old = $("#partner").value;
+  $("#partner").innerHTML =
+    '<option value="">选择杂交来源</option>' +
+    all()
+      .filter((x) => !parents.includes(x.id))
+      .map((i) => `<option value="${esc(i.id)}">${esc(i.title)}</option>`)
+      .join("");
+  $("#partner").value = old;
+  $("#rules").innerHTML =
+    inspect(values, index)
+      .map(
+        (r) =>
+          `<p>${r.type === "fits" ? "适配" : "潜在冲突"} · ${esc(label(r.from))} × ${esc(label(r.target_id))} — ${esc(r.evidence)}</p>`,
+      )
+      .join("") || "暂无已知关系，仍需检查自定义项和未覆盖的冲突。";
+
   $("#summary").textContent = describe(values) || "请至少启用一个维度";
   $("#undo").disabled = !history.length;
   $("#board").innerHTML = [...new Set(dims.map((d) => d.layer))]
@@ -125,7 +176,35 @@ function render() {
 }
 function roll(count, only) {
   const seed = $("#seed").value || String(Math.random());
-  const results = generate({ values, locks, pools, seed, count, only });
+  const mode = $("#mode").value;
+  const other = lookup($("#partner").value);
+  let results;
+  try {
+    if (
+      mode === "hybrid" &&
+      !only &&
+      (parents.length !== 1 ||
+        signature(restore(lookup(parents[0]))) !== signature(values))
+    )
+      throw Error("请先从档案恢复未修改的第一份创意");
+    results = explore({
+      mode,
+      values,
+      locks,
+      pools,
+      seed,
+      count,
+      only,
+      index,
+      max: +$("#max").value,
+      strict: $("#strict").checked,
+      partner: other && restore(other),
+    });
+  } catch (e) {
+    return say(e.message);
+  }
+  batchParents =
+    mode === "hybrid" && !only && other ? [...parents, other.id] : parents;
   if (!results.length) return say("没有可用组合，请调整条件");
   batch = count > 1 ? results : [];
   $("#results").innerHTML = batch
@@ -134,7 +213,7 @@ function roll(count, only) {
         `<article><button data-batch="${i}">采用 #${i + 1}</button> ${esc(describe(v))}</article>`,
     )
     .join("");
-  update(results[0]);
+  update(results[0], locks, batchParents);
   if (batch.length) {
     $("#results").scrollIntoView();
     say("已生成 " + batch.length + " 个不重复组合");
@@ -175,7 +254,7 @@ $("#board").onclick = (e) => {
 };
 $("#results").onclick = (e) => {
   if (e.target.dataset.batch !== undefined) {
-    update(batch[e.target.dataset.batch]);
+    update(batch[e.target.dataset.batch], [], batchParents);
     scrollTo(0, 0);
   }
 };
@@ -183,7 +262,7 @@ $("#roll").onclick = () => roll(1);
 $("#batch").onclick = () =>
   $("#count").reportValidity() && roll(Number($("#count").value) || 1);
 $("#undo").onclick = () => {
-  ({ values, locks } = history.pop());
+  ({ values, locks, parents } = history.pop());
   render();
 };
 $("#copy").onclick = async () => {
@@ -203,30 +282,84 @@ $("#save").onclick = () => {
     $("#title").value.trim() || describe(values).slice(0, 26),
     "idea.local-" + Date.now(),
   );
+  item.parent_ids = parents;
   if (persist([item, ...saved])) {
+    parents = [item.id];
+    render();
     say("已收藏");
     $("#title").value = "";
     archive();
   }
 };
+function evaluation(i) {
+  const ev = i.evaluation;
+  let current = "权重无效";
+  if (ev)
+    try {
+      current = average(ev.scores, weights());
+    } catch {}
+  const template = {
+    author: "human",
+    scores: Array(6).fill(null),
+    reasons: Array(6).fill(""),
+    evidence: i.gene_refs.slice(0, 1),
+  };
+  return ev
+    ? `<details><summary>${ev.author === "ai" ? "AI 预测" : "人工预评"} · 原始 ${ev.total} / 当前 ${current}</summary>
+  ${metrics.map((m, k) => `<p>${m} ${ev.scores[k]} · ${esc(ev.reasons[k])}</p>`).join("")}
+  <p>依据 · ${esc(ev.evidence.join(", "))}</p></details>`
+    : `<details><summary>录入评估</summary><p>${esc(i.gene_refs.join(" "))}</p>
+  <textarea rows="6" aria-label="评估 JSON">${esc(JSON.stringify(template))}</textarea>
+  <button data-review="${i.id}">验证并保存评估</button></details>`;
+}
 function archive() {
   const q = $("#query").value.toLowerCase();
   $("#saved").innerHTML =
-    [...saved, ...examples]
-      .filter((i) => (i.title + describe(restore(i))).toLowerCase().includes(q))
-      .map(
-        (i) =>
-          `<article><div class="row"><strong>${esc(i.title)}</strong><button data-open="${esc(i.id)}">恢复</button></div><p>${esc(describe(restore(i)))}</p></article>`,
+    all()
+      .filter((i) =>
+        (i.id + i.title + describe(restore(i))).toLowerCase().includes(q),
       )
+      .map((i) => {
+        const current = restore(i);
+        const edges = i.parent_ids
+          .map((id) => {
+            const parent = lookup(id),
+              before = restore(parent);
+            const diff = dims
+              .filter((d) => before[d.id] !== current[d.id])
+              .map((d) => d.title)
+              .join("、");
+            return `<p><button data-open="${id}">${esc(parent.title)}</button> → ${esc(i.title)} · 改动 ${diff}</p>`;
+          })
+          .join("");
+        return `<article><div class="row"><strong>${esc(i.title)}</strong><button data-open="${i.id}">恢复</button></div>
+    <p>${i.id} · ${esc(describe(current))}</p>${edges}${evaluation(i)}</article>`;
+      })
       .join("") || "<p>暂无匹配创意</p>";
 }
+$("#weights").onchange = archive;
 $("#saved").onclick = (e) => {
-  const item = [...saved, ...examples].find(
-    (i) => i.id === e.target.dataset.open,
-  );
+  const item = lookup(e.target.dataset.open);
   if (item) {
-    update(restore(item), []);
+    update(restore(item), [], [item.id]);
     location.hash = "mix";
+  }
+  const target = lookup(e.target.dataset.review);
+  if (target) {
+    try {
+      const raw = JSON.parse(e.target.previousElementSibling.value);
+      const evaluation = review(raw, weights(), index, restore(target));
+      if (
+        persist(
+          saved.map((i) =>
+            i === target ? { ...i, evaluation, version: i.version + 1 } : i,
+          ),
+        )
+      )
+        archive();
+    } catch (err) {
+      say(err.message);
+    }
   }
 };
 $("#query").oninput = archive;

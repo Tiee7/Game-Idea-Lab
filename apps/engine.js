@@ -62,3 +62,145 @@ export function toIdea(values, title, id) {
     evaluation: null,
   };
 }
+
+export function inspect(values, index) {
+  const ids = new Set(Object.values(values));
+  return [...ids].flatMap((id) =>
+    (index[id]?.relations ?? [])
+      .filter((r) => ids.has(r.target_id))
+      .map((r) => ({ ...r, from: id })),
+  );
+}
+
+export function explore({
+  mode,
+  values,
+  pools,
+  locks,
+  seed,
+  count = 1,
+  index,
+  max = 3,
+  strict = false,
+  partner,
+  only,
+}) {
+  const eligible = Object.keys(values).filter((k) => !locks.includes(k));
+  const pick = (list) => list[Math.floor(random(seed)() * list.length)];
+  const accept = (v) =>
+    Object.values(v).every((id) => (index[id]?.difficulty ?? 0) <= max) &&
+    (!strict || !inspect(v, index).some((r) => r.type === "conflicts"));
+  const options = { ...pools };
+  const force = (k, id) => {
+    if (!eligible.includes(k)) throw Error("需要启用并解锁 " + k);
+    options[k] = [id];
+  };
+  if (!only) {
+    switch (mode) {
+      case "direct":
+        if (!locks.length) throw Error("请锁定至少一个定向维度");
+        break;
+      case "mutate":
+        only = pick(
+          eligible.filter((k) =>
+            options[k].some(
+              (x) => x !== values[k] && index[x].difficulty <= max,
+            ),
+          ),
+        );
+        if (!only) throw Error("没有可变异维度");
+        break;
+      case "hybrid": {
+        if (!partner) throw Error("恢复父级后请选择另一份档案");
+        const keys = eligible.filter(
+          (k) => partner[k] && partner[k] !== values[k],
+        );
+        if (keys.length < 2) throw Error("杂交至少需要两个不同的可用维度");
+        const offset = Math.floor(random(seed)() * keys.length);
+        const v = { ...values };
+        keys.forEach((k, i) => {
+          if ((i + offset) % 2 === 0) v[k] = partner[k];
+        });
+        return accept(v) ? [v] : [];
+      }
+      case "limit":
+        force("constraint", "gene.budget");
+        force("duration", "gene.short");
+        force("failure", "gene.exhausted");
+        break;
+      case "reverse":
+        if (!values.goal || values.goal.startsWith("+"))
+          throw Error("请选择一个库内目标");
+        force("goal", "+阻止对手达成「" + index[values.goal].title + "」");
+        for (const k of eligible) if (k !== "goal") options[k] = [values[k]];
+        break;
+      case "mix": {
+        const origins = Object.values(index).filter((x) => x.kind === "case");
+        const casesFor = (g) => origins.filter((c) => c.gene_refs.includes(g));
+        const genre = pick(
+          pools.genre.filter((g) => index[g].difficulty <= max),
+        );
+        const role = pick(
+          pools.role.filter(
+            (g) =>
+              index[g].difficulty <= max &&
+              casesFor(g).every((c) => !c.gene_refs.includes(genre)),
+          ),
+        );
+        if (!genre || !role) throw Error("没有满足难度的异源组合");
+        force("genre", genre);
+        force("role", role);
+      }
+    }
+  }
+  for (const k of eligible)
+    options[k] = options[k].filter((id) => (index[id]?.difficulty ?? 0) <= max);
+  return generate({ values, pools: options, locks, seed, count, only, accept });
+}
+
+export function average(scores, weights) {
+  if (
+    ![scores, weights].every(
+      (a) =>
+        Array.isArray(a) &&
+        a.length === 6 &&
+        a.every((n) => Number.isFinite(n) && n >= 0 && n <= 100),
+    ) ||
+    !weights.some(Boolean)
+  )
+    throw Error("需要六项 0–100 分值及非全零权重");
+  return (
+    Math.round(
+      (10 * scores.reduce((s, x, i) => s + x * weights[i], 0)) /
+        weights.reduce((s, x) => s + x, 0),
+    ) / 10
+  );
+}
+export function review(raw, weights, index, values) {
+  const { scores, reasons, evidence, author } = raw;
+  const total = average(scores, weights);
+  if (
+    !["ai", "human"].includes(author) ||
+    !Array.isArray(reasons) ||
+    reasons.length !== 6 ||
+    reasons.some((t) => typeof t !== "string" || !t.trim()) ||
+    !Array.isArray(evidence) ||
+    !evidence.length ||
+    evidence.some(
+      (id) =>
+        !["case", "gene"].includes(index[id]?.kind) ||
+        !Object.values(values).some(
+          (g) => g === id || index[id].gene_refs?.includes(g),
+        ),
+    )
+  )
+    throw Error("请提供评估者、六条理由和与组合相关的案例或基因 ID");
+  return {
+    scores,
+    reasons,
+    evidence: [...new Set(evidence)],
+    author,
+    weights,
+    total,
+  };
+}

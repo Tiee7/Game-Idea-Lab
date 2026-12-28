@@ -17,8 +17,27 @@
     <section id="mix">
       <small>01 / COMPOSE</small>
       <h1>游戏创意组合台</h1>
+      <div class="row">
+        <select id="mode" aria-label="生成模式">
+          <option value="random">完全随机</option>
+          <option value="direct">定向生成 · 锁定维度</option>
+          <option value="mix">跨界混搭 · 异源身份</option>
+          <option value="limit">极限约束 · 限步短局</option>
+          <option value="reverse">逆向创新 · 阻止目标</option>
+          <option value="mutate">基因变异 · 单维</option>
+          <option value="hybrid">基因杂交 · 双亲</option>
+        </select>
+        <select id="partner" aria-label="合并来源"></select>
+        <select id="max" aria-label="最高难度">
+          <option value="3">不限难度</option>
+          <option value="2">难度 ≤ 2</option>
+          <option value="1">难度 ≤ 1</option>
+        </select>
+        <label><input type="checkbox" id="strict" />过滤冲突</label>
+      </div>
+      <p id="lineage"></p>
       <div id="controls" class="row">
-        <button id="roll" class="primary">随机组合</button>
+        <button id="roll" class="primary">生成组合</button>
         <input
           id="seed"
           aria-label="种子"
@@ -47,6 +66,7 @@
           /><button id="save">☆ 收藏</button>
         </div>
       </div>
+      <div id="rules"></div>
       <div id="board"></div>
       <div id="results"></div>
     </section>
@@ -74,6 +94,15 @@
         <button id="export">导出档案 JSON</button>
       </div>
       <p>保存在此浏览器及当前站点，清除站点数据前请导出。</p>
+      <details open>
+        <summary>评估权重 · 归一化比较</summary>
+        <div id="weights" class="row"></div>
+        <p>
+          顺序与评分数组一致。预测需试玩验证，调整只影响对比列。通过
+          skills/evaluate-idea 导入 AI 意见或手动填入人工评估。
+        </p>
+      </details>
+      <h2>演化图谱与对比</h2>
       <div id="saved"></div>
     </section>
     <output role="status"></output>

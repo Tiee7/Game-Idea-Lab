@@ -202,3 +202,12 @@ footer {
     gap: 0;
   }
 }
+textarea {
+  width: 100%;
+}
+#weights input {
+  width: 76px;
+}
+#controls {
+  margin-top: 12px;
+}

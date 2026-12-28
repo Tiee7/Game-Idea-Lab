@@ -380,10 +380,78 @@
             "pattern": "^idea\\.[a-z][a-z0-9-]*$"
           },
           "minItems": 0,
-          "uniqueItems": true
+          "uniqueItems": true,
+          "maxItems": 2
         },
         "evaluation": {
-          "type": "null"
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "scores": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "weights": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "total": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "author": {
+                  "enum": [
+                    "ai",
+                    "human"
+                  ]
+                },
+                "reasons": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^(gene|case)\\.[a-z][a-z0-9-]*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "scores",
+                "weights",
+                "total",
+                "author",
+                "reasons",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          ]
         },
         "custom": {
           "type": "object",

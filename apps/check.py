@@ -44,6 +44,14 @@ def check(data, dimensions):
         for ref in refs:
             require(ref != key and ref in index, f'{key} -> {ref}')
         if row['kind'] == 'idea':
+            ev = row['evaluation']
+            if ev:
+                require(sum(ev['weights']) > 0, key)
+                total = sum(a*b for a, b in zip(ev['weights'], ev['scores'])) / sum(ev['weights'])
+                require(abs(total - ev['total']) <= 0.050001, key)
+                for evidence in ev['evidence']:
+                    require(evidence in index and (evidence in row['gene_refs'] or
+                            set(index[evidence].get('gene_refs', [])) & set(row['gene_refs'])), evidence)
             used = [index[g]['dimension'] for g in row['gene_refs']] + list(row['custom'])
             require(used and len(used) == len(set(used)) and set(used) <= dims, key)
     done = set()

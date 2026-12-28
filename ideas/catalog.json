@@ -1,1 +1,68 @@
-[]
+[
+  {
+    "id": "idea.tide",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "潮汐邮路",
+    "description": "在交替变向的潮汐中设置邮站，有限航次内让所有岛收到信件。",
+    "status": "active",
+    "sources": [
+      "source.bridges",
+      "source.flood"
+    ],
+    "relations": [],
+    "license": "reserved",
+    "custom": {
+      "role": "海上邮差"
+    },
+    "gene_refs": [
+      "gene.puzzle",
+      "gene.group",
+      "gene.place",
+      "gene.solo",
+      "gene.budget",
+      "gene.cover",
+      "gene.expand",
+      "gene.exhausted",
+      "gene.islands",
+      "gene.diagram",
+      "gene.deliberate",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": {
+      "author": "ai",
+      "scores": [
+        74,
+        62,
+        84,
+        90,
+        61,
+        76
+      ],
+      "weights": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "reasons": [
+        "每次选择需在眼前覆盖与下轮可达之间取舍，仍需验证是否有明显最优解。",
+        "群岛连接与限步扩张都有先例，轮换潮位可能改变选择顺序。",
+        "相邻岛屿直接表现扩张与剩余目标。",
+        "有限节点和整数步数可用本地状态表示。",
+        "一图能看出剩余暗岛，但潮位变化需要解释。",
+        "可替换水道和潮位顺序来产生关卡。"
+      ],
+      "evidence": [
+        "case.bridges",
+        "case.flood",
+        "gene.expand"
+      ],
+      "total": 74.2
+    }
+  }
+]
