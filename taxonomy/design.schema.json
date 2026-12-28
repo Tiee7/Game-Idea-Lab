@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^gdd\\.[a-z][a-z0-9-]*$"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "idea_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "idea_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "core": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "loop": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "rules": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "resources": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "outcome": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "input": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "risks": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "prototype": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/index[.]html$"
+        }
+      ]
+    },
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "version",
+    "idea_id",
+    "idea_version",
+    "title",
+    "core",
+    "loop",
+    "rules",
+    "resources",
+    "outcome",
+    "input",
+    "scope",
+    "risks",
+    "prototype",
+    "acceptance"
+  ],
+  "additionalProperties": false
+}

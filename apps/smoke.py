@@ -6,7 +6,7 @@ from threading import Thread
 from functools import partial
 
 from playwright.sync_api import sync_playwright
-from check import ROOT, check, load, read
+from check import ROOT, check, load, read, check_design
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -82,6 +82,28 @@ def smoke(p):
     assert p.locator('details[open] a').first.get_attribute('href').endswith('/net.html')
     p.set_viewport_size({'width': 375, 'height': 820})
     p.click('a[href="#mix"]')
+    assert p.evaluate('document.body.scrollWidth <= innerWidth')
+    p.click('a[href="#archive"]')
+    p.fill('#query', '北极星')
+    p.click('.gdd summary')
+    p.fill('[data-field=core]', '本地交接测试')
+    with p.expect_download() as handoff:
+        p.click('[data-gdd]')
+    package = json.loads(handoff.value.path().read_text())
+    check_design(package['design'], package['idea'])
+    assert package['design']['core'] == '本地交接测试'
+    p.fill('#query', 'idea.tide')
+    p.click('a.play')
+    for k in [1, 3, 5]:
+        p.click(f'[data-island="{k}"]')
+    assert '航次用尽' in p.inner_text('#voyage')
+    p.click('#back')
+    assert '剩余 1 航' in p.inner_text('#voyage')
+    p.click('#restart')
+    for k in [1, 7, 3]:
+        p.click(f'[data-island="{k}"]')
+    assert '全岛送达' in p.inner_text('#voyage')
+    assert p.locator('#sea button:enabled').count() == 0
     assert p.evaluate('document.body.scrollWidth <= innerWidth')
     assert not errors, errors
     print('Browser OK: mix, batch, undo, custom, archive, export, evidence, mobile')

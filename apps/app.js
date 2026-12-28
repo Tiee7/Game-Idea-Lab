@@ -1,3 +1,4 @@
+import { draft, sections } from "./design.js";
 import {
   explore,
   inspect,
@@ -27,8 +28,9 @@ const paths = [
   "cases/catalog",
   "cases/sources",
   "ideas/catalog",
+  "ideas/designs",
 ];
-const [dims, genes, cases, sources, examples] = await Promise.all(
+const [dims, genes, cases, sources, examples, designs] = await Promise.all(
   paths.map(async (p) => {
     const r = await fetch("../" + p + ".json");
     if (!r.ok) throw Error(p);
@@ -312,6 +314,22 @@ function evaluation(i) {
   <textarea rows="6" aria-label="评估 JSON">${esc(JSON.stringify(template))}</textarea>
   <button data-review="${i.id}">验证并保存评估</button></details>`;
 }
+function designPanel(i) {
+  const published = designs.find(
+    (d) => d.idea_id === i.id && d.idea_version === i.version,
+  );
+  const doc = published ?? draft(i, restore(i), label, index);
+  return `<details class="gdd"><summary>策划文档 · ${published ? "v" + doc.version : "可编辑草案"}</summary>
+ ${Object.entries(sections)
+   .map(
+     ([k, title]) =>
+       `<label>${title}<textarea data-field="${k}" rows="2" required ${published ? "readonly" : ""}>${esc(doc[k])}</textarea></label>`,
+   )
+   .join("")}
+ <p>验收 · ${esc(doc.acceptance.join(" / "))}</p>
+ <button data-gdd="${i.id}">导出策划与开发交接包</button> ${published ? "" : "编辑仅本次有效，请先导出再离开。"}</details>
+ ${published?.prototype ? `<p><a class="play" href="${esc(doc.prototype)}">试玩《${esc(doc.title)}》 v${doc.version} →</a></p>` : ""}`;
+}
 function archive() {
   const q = $("#query").value.toLowerCase();
   $("#saved").innerHTML =
@@ -333,12 +351,30 @@ function archive() {
           })
           .join("");
         return `<article><div class="row"><strong>${esc(i.title)}</strong><button data-open="${i.id}">恢复</button></div>
-    <p>${i.id} · ${esc(describe(current))}</p>${edges}${evaluation(i)}</article>`;
+    <p>${i.id} · ${esc(describe(current))}</p>${edges}${evaluation(i)}${designPanel(i)}</article>`;
       })
       .join("") || "<p>暂无匹配创意</p>";
 }
 $("#weights").onchange = archive;
 $("#saved").onclick = (e) => {
+  const selected = lookup(e.target.dataset.gdd);
+  if (selected) {
+    const doc = {
+      ...(designs.find((d) => d.idea_id === selected.id) ??
+        draft(selected, restore(selected), label, index)),
+    };
+    for (const field of e.target
+      .closest("details")
+      .querySelectorAll("textarea")) {
+      if (!field.value.trim()) return say("请补齐策划字段");
+      doc[field.dataset.field] = field.value.trim();
+    }
+    return download(doc.id + ".json", {
+      idea: selected,
+      design: doc,
+      skill: "skills/write-gdd/SKILL.md",
+    });
+  }
   const item = lookup(e.target.dataset.open);
   if (item) {
     update(restore(item), [], [item.id]);

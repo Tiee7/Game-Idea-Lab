@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>潮汐邮路 · 群岛邮政</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="tide.css" />
+  <main>
+    <a href="../#archive">← 创意档案</a>
+    <div class="voyage">
+      <div>
+        <small>ISLAND MAIL / 01</small>
+        <h1>潮汐邮路</h1>
+        <p>三次出航，把信送到九座岛。</p>
+        <p>
+          从 A
+          岛出发。选择与已收信岛屿相邻的白色岛屿设站，邮船会沿<strong>本轮实线</strong>向相邻岛屿再送一程。每航次结束，实线与虚线互换。
+        </p>
+        <div class="summary" role="status" id="voyage"></div>
+        <div class="row">
+          <button id="back">退回一航</button
+          ><button id="restart">重新启航</button>
+        </div>
+        <p id="log"></p>
+      </div>
+      <div>
+        <div id="sea"></div>
+        <p>✓ 已收信　白色可设站　灰色暂不可达</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

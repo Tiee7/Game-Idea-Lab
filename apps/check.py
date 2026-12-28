@@ -69,7 +69,19 @@ def check(data, dimensions):
     for gene in data['gene']:
         require(any(gene['id'] in c['gene_refs'] and set(gene['sources']) & set(c['sources'])
                     for c in data['case']), 'no case: ' + gene['id'])
+    designs = read('ideas/designs')
+    require(len({d['id'] for d in designs}) == len(designs), 'duplicate GDD')
+    for design in designs:
+        check_design(design, index[design['idea_id']])
     return {k: len(v) for k, v in data.items()}
+
+
+def check_design(design, idea):
+    schema('design').validate(design)
+    require(idea['kind'] == 'idea' and design['idea_id'] == idea['id']
+            and design['idea_version'] == idea['version'], 'GDD target')
+    if design['prototype']:
+        require((ROOT / 'apps' / design['prototype']).is_file(), 'missing prototype')
 
 
 def load():
