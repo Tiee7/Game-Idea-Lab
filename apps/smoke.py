@@ -18,7 +18,11 @@ def smoke(p):
     errors = []
     p.on("pageerror", lambda err: errors.append(str(err)))
     p.set_default_timeout(4000)
-    p.goto(f'http://127.0.0.1:{server.server_port}/apps/')
+    root = f'http://127.0.0.1:{server.server_port}/'
+    p.goto(root + '#library')
+    p.wait_for_selector('#catalog summary')
+    assert p.url == root + 'apps/#library'
+    p.goto(root)
     p.wait_for_selector('#board article')
     assert p.locator('#board article').count() == 16
     p.check('[data-id=genre] [data-op=lock]')
