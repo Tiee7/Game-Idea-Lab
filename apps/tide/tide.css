@@ -1,6 +1,23 @@
 body {
   --accent: #70e7ff;
 }
+.revision {
+  max-width: 26rem;
+}
+.revision label {
+  flex: 1 1 7.25rem;
+  min-width: 0;
+  color: var(--dim);
+  font-size: 14px;
+}
+.revision select {
+  display: block;
+  margin-top: 4px;
+  width: 100%;
+  color: var(--text);
+  font-size: 16px;
+  border-color: #596380;
+}
 #sea {
   background: linear-gradient(165deg, #085499, #076fb1 45%, #063675 93%);
   box-shadow:

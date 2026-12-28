@@ -2,10 +2,19 @@ import { replay } from "./game.js";
 import { metrics, record, compare, weightKey } from "../feedback.js";
 const $ = (s) => document.querySelector(s);
 export async function feedback() {
-  const [ideas, designs] = await Promise.all(
-    ["catalog", "designs"].map(async (p) =>
-      (await fetch("../../ideas/" + p + ".json")).json(),
-    ),
+  async function load(path) {
+    const response = await fetch("../../" + path + ".json");
+    if (!response.ok) throw Error(path);
+    return response.json();
+  }
+  const [ideas, designs, genes, cases] = await Promise.all([
+    load("ideas/catalog"),
+    load("ideas/designs"),
+    load("genes/catalog").catch(() => []),
+    load("cases/catalog").catch(() => []),
+  ]);
+  const titles = new Map(
+    [...genes, ...cases].map(({ id, title }) => [id, title]),
   );
   const design = designs.find((x) => x.prototype === "tide/index.html");
   const idea = ideas.find((x) => x.id === design.idea_id);
@@ -44,11 +53,12 @@ export async function feedback() {
     )
     .join("");
   function targets() {
-    const cases = $("#kind").value === "case";
-    const ids = cases
+    const ids = $("#kind").value === "case"
       ? idea.evaluation.evidence.filter((id) => id.startsWith("case."))
       : idea.gene_refs;
-    $("#target").replaceChildren(...ids.map((id) => new Option(id, id)));
+    $("#target").replaceChildren(
+      ...ids.map((id) => new Option(titles.get(id) ?? id, id)),
+    );
   }
   $("#kind").onchange = targets;
   targets();

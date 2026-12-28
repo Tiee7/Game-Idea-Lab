@@ -112,6 +112,19 @@ def smoke(p):
         p.click(f'[data-island="{k}"]')
     assert '全岛送达' in p.inner_text('#voyage')
     assert p.locator('#sea button:enabled').count() == 0
+    p.select_option('#kind', 'case')
+    p.select_option('#target', label='Bridges')
+    assert p.input_value('#target') == 'case.bridges'
+    p.select_option('#kind', 'rule')
+    p.select_option('#target', label='推理解谜')
+    assert p.input_value('#target') == 'gene.puzzle'
+    for selector in ('#kind', '#target'):
+        assert p.eval_on_selector(selector, """el => {
+            const css = getComputedStyle(el);
+            return css.appearance === 'none' && css.backgroundImage !== 'none'
+                && css.backgroundPositionX.includes('12px') && css.backgroundPositionY === '50%'
+                && parseFloat(css.paddingInlineEnd) >= 36;
+        }"""), selector
     assert p.evaluate('document.body.scrollWidth <= innerWidth')
     assert not p.evaluate("Object.keys(localStorage).some(k=>k.startsWith('gil-feedback-'))")
     for i in range(6):
@@ -128,6 +141,7 @@ def smoke(p):
     records = json.loads(exported.value.path().read_text())
     check_feedback(records)
     assert records[0]['path'] == [1, 7, 3]
+    assert records[0]['proposal']['target'] == 'gene.puzzle'
     p.click('#apply')
     p.click('#report a')
     p.wait_for_selector('#weights input')

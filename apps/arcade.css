@@ -57,6 +57,28 @@ select,
 summary {
   cursor: pointer;
 }
+select:not([multiple], [size]) {
+  min-block-size: 44px;
+  text-overflow: ellipsis;
+}
+/* Keep the native picker and give its closed arrow a consistent inset. */
+@media not (forced-colors: active) {
+  select:not([multiple], [size]) {
+    appearance: none;
+    padding-inline: 12px 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 5.5 5 5 5-5' fill='none' stroke='%23c6cde1' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px 16px;
+  }
+  select:dir(rtl) {
+    background-position: left 12px center;
+  }
+}
+select:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
 button {
   border: 0;
   background: none;
