@@ -70,6 +70,7 @@ def arcade(p, root):
     p.click('a[href="../../#games"]')
     p.click('a[href="apps/orbit/"].game')
     p.click('#launch')
+    p.wait_for_selector('#launch', state='hidden')
     p.click('#switch')
     p.wait_for_function("document.querySelector('#voyage').textContent.includes('10 分')")
     p.keyboard.press('p')

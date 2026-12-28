@@ -38,7 +38,7 @@
       </aside>
       <div class="deck">
         <div class="hud">
-          <span role="status" id="voyage">等待发射</span
+          <span role="status" id="voyage">星图加载中…</span
           ><button class="hot chip" id="next" hidden>下一关 ▶</button>
         </div>
         <div class="stage" id="space">
@@ -47,12 +47,12 @@
             height="310"
             aria-label="两条轨道上的飞船、能源和陨石"
           ></canvas
-          ><button id="launch" class="chip hot">▶ 开始飞行</button>
+          ><button id="launch" hidden class="chip hot">▶ 开始飞行</button>
         </div>
         <div class="controls">
-          <button id="switch" class="chip hot">切轨</button
-          ><button class="chip" id="pulse">脉冲 0/3</button
-          ><button class="chip" id="pause">暂停</button
+          <button id="switch" disabled class="chip hot">切轨</button
+          ><button class="chip" id="pulse" disabled>脉冲 0/3</button
+          ><button class="chip" id="pause" disabled>暂停</button
           ><span class="note">空格 切轨 · X 脉冲 · P 暂停</span>
         </div>
       </div>

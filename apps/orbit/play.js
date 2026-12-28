@@ -168,7 +168,7 @@ function hud() {
 function loop(time) {
   if (s.status !== "running") return;
   const n = s.passed;
-  tick(s, Math.min(0.05, (time - last) / 1000));
+  tick(s, Math.max(0, Math.min(0.05, (time - last) / 1000)));
   last = time;
   draw();
   if (s.passed !== n) hud();
@@ -199,6 +199,7 @@ $("#pulse").onclick = () => {
 $("#mode").onchange = (e) => {
   pause();
   s = flight(e.target.value === "fast");
+  e.target.blur();
   hud();
   draw();
 };
@@ -219,5 +220,6 @@ document.onkeydown = (e) => {
     }
   }
 };
-hud();
+s = flight($("#mode").value === "fast");
 draw();
+hud();
