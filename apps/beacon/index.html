@@ -20,8 +20,8 @@
         <div class="eyebrow">04 / PRISM PORT</div>
         <h1>棱港突袭</h1>
         <div class="gates" role="group" aria-label="选择入口并重新部署">
-          <button id="south" aria-pressed="true">南港货道</button>
-          <button id="east" aria-pressed="false">东侧栈桥</button>
+          <button id="south" aria-pressed="true" disabled>南港货道</button>
+          <button id="east" aria-pressed="false" disabled>东侧栈桥</button>
         </div>
         <p class="lead">清除三波巡逻机，守住港口。</p>
         <div class="how">
@@ -36,20 +36,20 @@
           <span id="ammo">弹药 8 / 8</span>
           <button id="pause" class="chip" disabled>暂停</button>
         </div>
-        <div class="stage" data-status="ready">
+        <div class="stage" data-status="loading">
           <canvas id="port" aria-label="第一人称港区。拖动画面水平瞄准，雷达的红点标示敌机方向。"></canvas>
           <div id="banner">
             <div id="result" role="status"></div>
-            <button class="chip hot" id="start">开始突袭 ▶</button>
+            <button class="chip hot" id="start" disabled>加载中…</button>
           </div>
         </div>
         <div class="controls">
           <div id="joystick" aria-label="移动摇杆"><i></i></div>
-          <button class="chip" id="restart">重置</button>
-          <button class="chip" id="reload">换弹</button>
-          <button class="chip hot" id="fire">开火</button>
+          <button class="chip" id="restart" disabled>重置</button>
+          <button class="chip" id="reload" disabled>换弹</button>
+          <button class="chip hot" id="fire" disabled>开火</button>
         </div>
-        <p id="log" role="status">准备就绪 · 选择入口开始行动</p>
+        <p id="log" role="status">正在加载港区…</p>
       </div>
     </div>
   </main>

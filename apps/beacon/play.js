@@ -217,3 +217,4 @@ function release(e) {
 }
 for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) addEventListener(name, release);
 update();
+for (const id of ["south", "east", "start", "restart"]) $(id).disabled = false;

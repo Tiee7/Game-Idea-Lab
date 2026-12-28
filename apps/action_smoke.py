@@ -9,6 +9,22 @@ from arcade_smoke import Project
 from check import read
 
 
+def check_loading(page, root):
+    """Hold each module until the game has actually displayed its initial controls."""
+    for slug, start in [('beacon', '#start'), ('blade', '#launch'), ('ember', '#start')]:
+        pending = []
+        page.route('**/play.js', lambda route: pending.append(route), times=1)
+        page.goto(root + 'apps/' + slug + '/', wait_until='commit')
+        button = page.locator(start)
+        button.wait_for(state='attached')
+        assert button.is_hidden() or button.is_disabled(), slug
+        assert pending, slug
+        pending[0].continue_()
+        page.wait_for_load_state()
+        assert button.is_visible() and button.is_enabled(), slug
+    print('PASS startup with delayed game modules', flush=True)
+
+
 def firefight(p):
     p.click('#start')
     p.wait_for_selector('.stage[data-status="running"]')
@@ -126,6 +142,8 @@ if __name__ == '__main__':
         try:
             public = 'https://tiee7.github.io/Game-Idea-Lab/'
             local = f'http://127.0.0.1:{server.server_port}/Game-Idea-Lab/'
+            if '--public' not in sys.argv:
+                check_loading(browser.new_page(), local)
             verify(browser.new_page(has_touch=True), public if '--public' in sys.argv else local)
         finally:
             browser.close()
