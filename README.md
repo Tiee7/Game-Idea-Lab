@@ -12,7 +12,7 @@
 |[棱港突袭](https://tiee7.github.io/Game-Idea-Lab/apps/beacon/)|第一人称射击，借掩体摆脱锁定，探身射击|3 波巡逻机|
 |[风痕剑庭](https://tiee7.github.io/Game-Idea-Lab/apps/blade/)|第三人称剑斗，闪避或弹反后追击|3 名守卫|
 |[烬火回廊](https://tiee7.github.io/Game-Idea-Lab/apps/ember/)|肉鸽动作，闪身穿敌，清场后选符印|3 间地宫，含首领战|
-|[深海晶格](apps/reef/)|逐小格移动、八种长条、等面积异形|60 列微格消除，无尽挑战|
+|[白俄罗斯方块](apps/reef/)|逐小格移动、八种长条、等面积异形|60 列微格消除，无尽挑战|
 
 ## 架构
 - docs/：设计思想、方法论、路线图

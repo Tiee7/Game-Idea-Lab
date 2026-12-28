@@ -15,16 +15,18 @@ const cell = 10;
 function paint(ctx, grid, kind, ghost = false) {
   grid.forEach((row, j) => row.forEach((tile, i) => {
     if (tile == null) return;
-    const [light, mid, dark, shine] = colors[kind ?? tile.kind];
+    const [light, mid, dark, shine] = colors[kind || tile.kind];
     const x = i * cell, y = j * cell;
+    const above = grid[j - 1] && grid[j - 1][i];
+    const below = grid[j + 1] && grid[j + 1][i];
     function fill(color, dx = 0, dy = 0, w = cell, h = cell) {
       ctx.fillStyle = color;
       ctx.fillRect(x + dx, y + dy, w, h);
     }
     if (ghost) {
       fill(mid + "3d", 1, 1, 9, 9);
-      if (grid[j - 1]?.[i] == null) fill(light, 0, 0, 7, 3);
-      if (grid[j + 1]?.[i] == null) fill(light, 0, 7, 7, 3);
+      if (above == null) fill(light, 0, 0, 7, 3);
+      if (below == null) fill(light, 0, 7, 7, 3);
       if (row[i - 1] == null) fill(light, 0, 0, 3, 7);
       if (row[i + 1] == null) fill(light, 7, 0, 3, 7);
       return;
@@ -34,20 +36,20 @@ function paint(ctx, grid, kind, ghost = false) {
     fill(light, 0, 0, 2, 10);
     fill(dark, 9, 0, 1, 10);
     fill(dark, 0, 9, 10, 1);
-    if (grid[j - 1]?.[i] !== tile) {
+    if (above !== tile) {
       fill(shine, 0, 0, 10, 4);
       fill(light, 0, 4, 10, 4);
     }
     if (row[i - 1] !== tile) {
       fill(light, 0, 0, 5, 10);
       fill(shine, 0, 0, 2, 10);
-      if (grid[j - 1]?.[i] !== tile) fill("#ffffff", 2, 2, 7, 7);
+      if (above !== tile) fill("#ffffff", 2, 2, 7, 7);
     }
     if (row[i + 1] !== tile) {
       fill(dark, 5, 0, 5, 10);
       fill("#071336", 8, 0, 2, 10);
     }
-    if (grid[j + 1]?.[i] !== tile) {
+    if (below !== tile) {
       fill(dark, 0, 4, 10, 6);
       fill("#071336", 0, 8, 10, 2);
     }

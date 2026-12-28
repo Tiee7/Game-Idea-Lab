@@ -94,6 +94,28 @@ def reef(p, root):
     p.set_default_timeout(8000)
     p.goto(root)
     p.click('a.game[href="apps/reef/"]')
+    p.wait_for_selector('#start:enabled')
+    assert '白俄罗斯方块' in p.title()
+    p.evaluate('document.fonts.ready')
+    for width, height in ((360, 683), (375, 830), (320, 568)):
+        p.set_viewport_size({'width': width, 'height': height})
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        board = p.locator('#board').bounding_box()
+        assert board['width'] >= 180, (width, board)
+        for selector in ('#board', '#left', '#right', '#down', '#rotate', '#drop'):
+            box = p.locator(selector).bounding_box()
+            assert box['width'] >= 44 and box['height'] >= 44, (width, selector, box)
+            assert 0 <= box['x'] <= width - box['width'], (width, selector, box)
+            assert 0 <= box['y'] <= height - box['height'], (height, selector, box)
+        start = p.locator('#start').bounding_box()
+        for axis, size in (('x', 'width'), ('y', 'height')):
+            assert 0 <= start[axis] - board[axis] <= board[size] - start[size], (width, start)
+        assert p.locator('#start span').evaluate("""label => {
+            const text = document.createRange();
+            text.selectNodeContents(label);
+            return text.getClientRects().length === 1;
+        }"""), width
+    p.set_viewport_size({'width': 1280, 'height': 720})
     p.click('#start')
     p.wait_for_selector('#board[data-x="18"]')
     p.keyboard.press('a')
@@ -123,10 +145,29 @@ def reef(p, root):
     x = int(p.get_attribute('#board', 'data-x'))
     p.tap('#left')
     p.wait_for_selector(f'#board[data-x="{x - 1}"]')
+    p.tap('#board')
+    p.wait_for_selector('#board[data-turn="5"]')
+    x = int(p.get_attribute('#board', 'data-x'))
+    # Playwright's touchscreen only supports tapping. Send moves while the
+    # real touch pointer is down, so the board still gets native capture.
+    p.locator('#board').evaluate("""board => {
+        board.addEventListener('pointerdown', e => {
+            for (const dx of [12, 24, 36, 48]) {
+                board.dispatchEvent(new PointerEvent('pointermove', {
+                    bubbles: true, cancelable: true, pointerType: 'touch',
+                    pointerId: e.pointerId, isPrimary: true, buttons: 1,
+                    clientX: e.clientX + dx, clientY: e.clientY
+                }));
+            }
+        }, {once: true});
+    }""")
+    p.tap('#board')
+    assert int(p.get_attribute('#board', 'data-x')) >= x + 3
+    assert p.get_attribute('#board', 'data-turn') == '5'
     p.click('a[href="../../#games"]')
     p.wait_for_selector('a.game[href="apps/reef/"]')
     assert not errors, errors
-    print('PASS reef microsteps, repeat, six rows, pause, turns, touch, return', flush=True)
+    print('PASS reef microsteps, repeat, six rows, pause, turns, portrait, tap, drag, return', flush=True)
 
 
 if __name__ == '__main__':

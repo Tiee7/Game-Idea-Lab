@@ -2,16 +2,16 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#031c4a">
-  <title>深海晶格 · Game Idea Lab</title>
+  <title>白俄罗斯方块 · Game Idea Lab</title>
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="reef.css">
 </head>
 <body>
   <header>
     <a class="tool" href="../../#games" aria-label="返回游戏厅"><svg viewBox="0 0 16 16"><path d="M6 1h3v3H6v2h9v4H6v2h3v3H6v-2H4v-2H2V9H0V7h2V5h2V3h2z"/></svg><span>游戏厅</span></a>
-    <h1>深海晶格</h1>
+    <h1>白俄罗斯方块</h1>
     <nav aria-label="游戏选项">
       <button id="sound" class="tool" aria-label="音效" title="音效" aria-pressed="true">
         <svg viewBox="0 0 20 20"><path d="M1 7h4V5h2V3h3v14H7v-2H5v-2H1z"/><path class="wave" d="M12 6h2v2h1v4h-1v2h-2v-2h1V8h-1zM15 3h2v2h1v2h1v6h-1v2h-1v2h-2v-2h1v-2h1V7h-1V5h-1z"/><path class="mute" d="M12 7h2v2h2V7h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2V9h-2z"/></svg>
@@ -53,37 +53,42 @@
       </div>
     </aside>
     <div class="frame">
-      <canvas id="board" tabindex="-1" width="600" height="1080" aria-label="深海晶格，宽 60 高 108 小格"></canvas>
+      <canvas id="board" tabindex="-1" width="600" height="1080" aria-label="白俄罗斯方块，宽 60 高 108 小格"></canvas>
       <div id="notice" role="status"></div>
       <div id="prompt">
         <div id="summary" hidden></div>
-        <button id="start" disabled><svg viewBox="0 0 16 16"><path d="M3 1v14h3v-2h3v-2h3V9h3V7h-3V5H9V3H6V1z"/></svg><span>开始游戏</span></button>
+        <button id="start" disabled><svg viewBox="0 0 16 16"><path d="M3 1v14h3v-2h3v-2h3V9h3V7h-3V5H9V3H6V1z"/></svg><span>请用浏览器打开</span></button>
+        <p id="hint">轻点变形 · 横拖移动 · 下滑加速</p>
         <button id="restart" hidden>重新开始</button>
       </div>
     </div>
-    <aside class="right">
-      <section class="panel preview">
-        <h2>下一块</h2>
-        <canvas id="next" width="300" height="144" aria-label="下一块形状"></canvas>
-        <div id="size"></div>
-        <div class="queue">
-          <canvas id="second" width="180" height="100" aria-label="第二块"></canvas>
-          <canvas id="third" width="180" height="100" aria-label="第三块"></canvas>
-        </div>
-      </section>
-      <section class="panel keys">
-        <h2>操作</h2>
-        <div class="pair"><span>移动</span><button id="left" aria-label="左移">←</button><button id="right" aria-label="右移">→</button></div>
-        <div><span>下移</span><button id="down" aria-label="下移">↓</button></div>
-        <div><span>变形</span><button id="rotate" aria-label="变形">↑</button></div>
-        <div><span>落底</span><button id="drop" aria-label="落底">Enter</button></div>
-      </section>
-    </aside>
+    <section class="panel preview">
+      <h2>下一块</h2>
+      <canvas id="next" width="300" height="144" aria-label="下一块形状"></canvas>
+      <div id="size"></div>
+      <div class="queue">
+        <canvas id="second" width="180" height="100" aria-label="第二块"></canvas>
+        <canvas id="third" width="180" height="100" aria-label="第三块"></canvas>
+      </div>
+    </section>
+    <section class="panel keys" aria-label="操作">
+      <h2>操作</h2>
+      <span class="shift">移动</span>
+      <button id="left" aria-label="左移"><svg viewBox="0 0 20 20"><path d="M9 2h3v3H9v3h10v4H9v3h3v3H9v-2H6v-3H3v-2H1V9h2V7h3V4h3z"/></svg></button>
+      <button id="right" aria-label="右移"><svg viewBox="0 0 20 20"><path d="M9 2h3v3H9v3h10v4H9v3h3v3H9v-2H6v-3H3v-2H1V9h2V7h3V4h3z"/></svg></button>
+      <span>下移</span>
+      <button id="down" aria-label="下移"><svg viewBox="0 0 20 20"><path d="M9 2h3v3H9v3h10v4H9v3h3v3H9v-2H6v-3H3v-2H1V9h2V7h3V4h3z"/></svg></button>
+      <span>变形</span>
+      <button id="rotate" aria-label="变形"><span>↑</span><svg viewBox="0 0 20 20"><path d="M5 2h9v2h2v2h1V3h3v8h-8V8h3V6h-2V5H6v2H4v6h2v2h7v-2h4v3h-2v2H5v-2H3v-2H1V6h2V4h2z"/></svg><b>变形</b></button>
+      <span>落底</span>
+      <button id="drop" aria-label="落底"><span>Enter</span><svg viewBox="0 0 20 20"><path d="M8 1h4v7h5v2h-2v2h-2v2h-2v1H9v-1H7v-2H5v-2H3V8h5zM2 17h16v3H2z"/></svg><b>落底</b></button>
+    </section>
   </main>
   <dialog aria-labelledby="guide">
     <h2 id="guide">玩法说明</h2>
     <p>每个大格分成 6 × 6 小格。横向填满 60 小格就消一行，一次消得越多，得分越高。每消 36 行升一级，堆到无法放入新块时结束。</p>
-    <p>虚线框标出落点。第一根长条正好能填进中央缺口，按 Enter 试试！</p>
+    <p>虚线框标出落点。第一根长条正好能填进中央缺口，点「落底」试试！</p>
+    <p>轻点棋盘变形，左右拖动平移，下滑加速。方向键点一下移动一小格，长按连续移动。</p>
     <dl>
       <dt>← → ↓ / A D S</dt><dd>一步一小格，长按连移</dd>
       <dt>↑ / W / 空格 / J</dt><dd>变形</dd>

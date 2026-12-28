@@ -46,7 +46,7 @@ function mutate(p, rng) {
       : area === 48 ? [4, 8, 10, 10]
       : [6, 10, 14, 14, 14];
     if (area >= 100) bell.push(14, 14);
-    const span = bell.at(-1);
+    const span = bell[bell.length - 1];
     bell.forEach((width, y) => {
       for (let i = 0; i < width; i++) add((span - width) / 2 + i, y);
     });
@@ -160,7 +160,7 @@ export const level = s => 1 + Math.floor(s.lines / 36);
 function lock(s) {
   const tiles = [];
   for (const {x, y, tile} of s.active.cells) {
-    tiles[tile] ??= {kind: s.active.kind};
+    if (!tiles[tile]) tiles[tile] = {kind: s.active.kind};
     s.board[s.y + y][s.x + x] = tiles[tile];
   }
   s.cleared = [];

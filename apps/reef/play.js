@@ -9,12 +9,24 @@ const held = new Map();
 const recordKey = "gil-reef-best-v1";
 const digits = n => String(n).padStart(6, "0");
 let best = 0;
-try { best = Number(localStorage.getItem(recordKey)) || 0; } catch {}
-let game, mode, last, flash, audio, muted = false;
+try { best = Number(localStorage.getItem(recordKey)) || 0; } catch (error) {}
+let game, mode, last, flash, audio, gesture, muted = false;
+
+// Older mobile WebViews report a taller 100vh while their toolbars are visible.
+if (!CSS.supports("height", "100dvh")) {
+  const fitScreen = () => {
+    const root = document.documentElement;
+    root.style.setProperty("--screen", Math.min(root.clientHeight, window.innerHeight) + "px");
+  };
+  fitScreen();
+  window.addEventListener("resize", fitScreen);
+}
 
 function effect(frequency, end, duration = 0.09) {
   if (muted || !window.AudioContext) return;
-  audio ??= new AudioContext();
+  if (!audio) {
+    try { audio = new AudioContext(); } catch (error) { return; }
+  }
   if (audio.state === "suspended") audio.resume();
   const osc = audio.createOscillator();
   const gain = audio.createGain();
@@ -32,14 +44,14 @@ function effect(frequency, end, duration = 0.09) {
 function notice(text) {
   const el = $("notice");
   el.textContent = text;
-  el.animate([{opacity: 1}, {opacity: 0, transform: "translateY(-45px)"}],
+  if (el.animate) el.animate([{opacity: 1}, {opacity: 0, transform: "translateY(-45px)"}],
     {duration: 950, fill: "forwards"});
 }
 
 function stats() {
   if (game.score > best) {
     best = game.score;
-    try { localStorage.setItem(recordKey, best); } catch {}
+    try { localStorage.setItem(recordKey, best); } catch (error) {}
   }
   $("score").textContent = digits(game.score);
   $("best").textContent = digits(best);
@@ -64,6 +76,7 @@ function release(id) {
 
 function changeMode(next) {
   mode = next;
+  gesture = null;
   for (const id of held.keys()) release(id);
   const paused = mode === "paused";
   $("prompt").hidden = mode === "running";
@@ -105,6 +118,7 @@ function pause() {
 }
 
 function landed() {
+  gesture = null;
   stats();
   flash = game.cleared.length ? 200 : 0;
   if (flash) {
@@ -148,7 +162,7 @@ window.addEventListener("keydown", e => {
   if (guide.open || e.altKey || e.metaKey || e.ctrlKey) return;
   const key = e.code;
   if (!bindings[key] && key !== "KeyP" && key !== "Escape") return;
-  if (key === "Enter" && e.target.matches("button:focus-visible, a:focus-visible")) return;
+  if (key === "Enter" && e.target.matches("button, a")) return;
   e.preventDefault();
   if (e.repeat) return;
   if (key === "KeyP" || key === "Escape") pause();
@@ -171,15 +185,58 @@ for (const id of ["left", "right", "down", "rotate", "drop"]) {
     button.setPointerCapture(e.pointerId);
     press(e.pointerId, id);
   };
-  button.onlostpointercapture = e => release(e.pointerId);
+  button.onpointerup = button.onpointercancel = button.onlostpointercapture =
+    e => release(e.pointerId);
   button.onclick = e => {
-    if (e.detail === 0) {
+    if (!window.PointerEvent || e.detail === 0) {
       press(id, id);
       release(id);
     }
   };
   button.oncontextmenu = e => e.preventDefault();
 }
+// Keep a tap distinct from a drag. A drag never drops or rotates the next piece.
+board.onpointerdown = e => {
+  if (mode !== "running" || e.button !== 0 || gesture) return;
+  e.preventDefault();
+  board.setPointerCapture(e.pointerId);
+  gesture = {
+    id: e.pointerId, x: e.clientX, y: e.clientY, start: e.timeStamp,
+    step: Math.max(5, board.clientWidth / 48), axis: null,
+  };
+};
+board.onpointermove = e => {
+  const g = gesture;
+  if (!g || e.pointerId !== g.id) return;
+  const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  if (!g.axis) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+    g.axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+  }
+  const horizontal = g.axis === "x";
+  const distance = horizontal ? dx : Math.max(0, dy);
+  const step = horizontal ? g.step : g.step / 2;
+  const count = Math.floor(Math.abs(distance) / step);
+  if (!count) return;
+  const sign = Math.sign(distance);
+  g[g.axis] += sign * count * step;
+  // Move one cell at a time, including when the browser coalesces touch events.
+  for (let i = 0; i < count; i++) {
+    if (!move(game, horizontal ? sign : 0, horizontal ? 0 : 1)) break;
+  }
+  paint();
+};
+board.onpointerup = e => {
+  const g = gesture;
+  if (!g || e.pointerId !== g.id) return;
+  gesture = null;
+  if (!g.axis && e.timeStamp - g.start < 400) press(e.pointerId, "rotate");
+};
+board.onpointercancel = board.onlostpointercapture = e => {
+  if (gesture && gesture.id === e.pointerId) gesture = null;
+};
+board.oncontextmenu = e => e.preventDefault();
+
 $("start").onclick = start;
 $("restart").onclick = () => reset("running");
 $("pause").onclick = pause;
