@@ -1,6 +1,6 @@
 // All positions, collisions and rows use individual cells. A tile is only a drawing aid.
 export const WIDTH = 60, HEIGHT = 108, UNIT = 6;
-export const bars = [[24, 6], [23, 6], [22, 6], [24, 5], [24, 3], [24, 4]];
+export const bars = [[24, 6], [23, 6], [22, 6], [24, 5], [24, 3], [24, 4], [1, 24], [2, 24]];
 const forms = {
   I: ["IIII"], O: ["OO", "OO"], T: ["TTT", ".T."],
   J: ["J..", "JJJ"], L: ["..L", "LLL"], S: [".SS", "SS."], Z: ["ZZ.", ".ZZ"],
@@ -24,7 +24,7 @@ export function piece(kind, size = bars[0]) {
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const a = Math.floor(x / UNIT), b = Math.floor(y / UNIT);
-      if (pattern[b][a] !== ".") cells.push({ x, y, tile: b * 4 + a });
+      if (kind === "I" || pattern[b][a] !== ".") cells.push({ x, y, tile: b * 4 + a });
     }
   }
   return shape(kind, cells);
@@ -41,13 +41,20 @@ function mutate(p, rng) {
   const area = p.cells.length;
   const add = (x, y) => cells.push({ x, y, tile: 0 });
   if (rng() < 0.5) {
-    const bell = [6, 10, 14, 14, 14];
+    // Reserve space for the arms even on the 24- and 48-cell bars.
+    const bell = area === 24 ? [4, 6, 6]
+      : area === 48 ? [4, 8, 10, 10]
+      : [6, 10, 14, 14, 14];
     if (area >= 100) bell.push(14, 14);
+    const span = bell.at(-1);
     bell.forEach((width, y) => {
-      for (let i = 0; i < width; i++) add((14 - width) / 2 + i, y);
+      for (let i = 0; i < width; i++) add((span - width) / 2 + i, y);
     });
-    const arms = [0, 1, 4, 5, 8, 9, 12, 13];
-    for (let i = 0; cells.length < area; i++) add(arms[i % 8], bell.length + Math.floor(i / 8));
+    const arms = [];
+    for (let x = 0; x < span; x += 4) arms.push(x, x + 1);
+    for (let i = 0; cells.length < area; i++) {
+      add(arms[i % arms.length], bell.length + Math.floor(i / arms.length));
+    }
   } else {
     const width = pick([7, 8, 9], rng);
     for (let i = 0; i < area; i++) {
@@ -56,6 +63,9 @@ function mutate(p, rng) {
       const tail = i === area - 1 && i % width === 0;
       add(tail ? Math.max(offset, Math.abs(4 - (y - 1) % 8)) : offset + i % width, y);
     }
+    // Short ribbons may end before the first bend reaches x = 0.
+    const left = Math.min(...cells.map(c => c.x));
+    for (const c of cells) c.x -= left;
   }
   return shape(p.kind, cells, true);
 }

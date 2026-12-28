@@ -67,7 +67,7 @@ export function preview(canvas, p) {
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.save();
-  const scale = canvas.width / 280;
+  const scale = Math.min(canvas.width / 280, canvas.height / ((p.h + 1) * cell));
   ctx.translate((canvas.width - p.w * cell * scale) / 2, (canvas.height - p.h * cell * scale) / 2);
   ctx.scale(scale, scale);
   drawPiece(ctx, p, 0, 0);

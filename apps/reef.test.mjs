@@ -25,8 +25,8 @@ test("reef: seven standard pieces each contain four complete 6×6 tiles", () => 
   }
 });
 
-test("reef: all six bar sizes can enter the queue with their exact dimensions", () => {
-  assert.deepEqual(bars, [[24, 6], [23, 6], [22, 6], [24, 5], [24, 3], [24, 4]]);
+test("reef: all eight bar sizes can enter the queue with their exact dimensions", () => {
+  assert.deepEqual(bars, [[24, 6], [23, 6], [22, 6], [24, 5], [24, 3], [24, 4], [1, 24], [2, 24]]);
   bars.forEach(([w, h], index) => {
     const s = emptyBoard();
     s.bag = ["I"];
@@ -36,6 +36,27 @@ test("reef: all six bar sizes can enter the queue with their exact dimensions", 
     assert.deepEqual([bar.kind, bar.w, bar.h, bar.cells.length], ["I", w, h, w * h]);
   });
 });
+
+for (const width of [1, 2]) {
+  test(`reef: rotating a vertical ${width}×24 bar clears exactly ${width} ${width === 1 ? "row" : "rows"}`, () => {
+    const s = emptyBoard();
+    s.next[0] = piece("I", [width, 24]);
+    drop(s);
+    assert.deepEqual([s.active.w, s.active.h, s.y], [width, 24, 0]);
+    assert.equal(transform(s), "rotated");
+    assert.deepEqual([s.active.w, s.active.h], [24, width]);
+    if (s.x !== 18) assert.equal(move(s, 18 - s.x, 0), true);
+    // Leave a 24-cell gap above the opening bar, one row deeper than needed.
+    const base = HEIGHT - 6;
+    for (let y = base - width - 1; y < base; y++)
+      s.board[y].fill({kind: "O"}).fill(null, 18, 42);
+    drop(s);
+    assert.equal(s.lines, width);
+    assert.deepEqual(s.cleared, width === 1 ? [base - 1] : [base - 2, base - 1]);
+    assert.equal(s.board[base - 1].filter(Boolean).length, 36);
+    assert.equal(s.board[base].filter(Boolean).length, 24);
+  });
+}
 
 test("reef: 1% mutation threshold is exclusive, ordinary rotations restore the original cells", () => {
   const s = emptyBoard();
@@ -54,6 +75,7 @@ function assertConnected(p, area) {
   const remaining = new Set(p.cells.map(({x, y}) => `${x},${y}`));
   assert.equal(p.cells.length, area);
   assert.equal(remaining.size, area);
+  assert.equal(Math.min(...p.cells.map(c => c.x)), 0, "mutated pieces must fit flush against the left wall");
   const todo = [p.cells[0]];
   while (todo.length) {
     const {x, y} = todo.pop();
