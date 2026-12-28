@@ -22,7 +22,7 @@ def smoke(p):
     p.goto(root + '#library')
     p.wait_for_selector('#catalog summary')
     assert p.url == root + 'apps/#library'
-    p.goto(root)
+    p.goto(root + 'apps/')
     p.wait_for_selector('#board article')
     assert p.locator('#board article').count() == 16
     p.check('[data-id=genre] [data-op=lock]')
@@ -128,7 +128,7 @@ def smoke(p):
     p.click('#report a')
     applied = [float(x.input_value()) for x in p.locator('#weights input').all()]
     assert applied == [25, 25.5, 19.7, 14.6, 10.2, 5], applied
-    p.click('a.play')
+    p.locator('a.play').first.click()
     p.once('dialog', lambda d: d.accept())
     p.click('#clear')
     assert not p.evaluate("Object.keys(localStorage).some(k=>k.startsWith('gil-'))")

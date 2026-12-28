@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>星环突围 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" /><link
+    rel="stylesheet"
+    href="orbit.css"
+  />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"
+        ><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a
+      >
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a
+        ><a href="../#archive" class="wide">创意档案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">03 / RED ORBIT</div>
+        <h1>星环突围</h1>
+        <select class="level" id="mode" aria-label="飞行模式">
+          <option value="normal">标准航线</option>
+          <option value="fast">极速航线</option>
+        </select>
+        <p class="lead">穿过陨石带，连续收集金色能源。</p>
+        <div class="how">
+          飞船自动环行。<strong>点按切换内外轨</strong>，避开陨石。连续收集提升倍率，撞击会断连并损失一点护盾。满能量时得分翻倍，也可消耗能量清除前方三道门的陨石。
+        </div>
+        <p id="tip"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span role="status" id="voyage">等待发射</span
+          ><button class="hot chip" id="next" hidden>下一关 ▶</button>
+        </div>
+        <div class="stage" id="space">
+          <canvas
+            width="480"
+            height="310"
+            aria-label="两条轨道上的飞船、能源和陨石"
+          ></canvas
+          ><button id="launch" class="chip hot">▶ 开始飞行</button>
+        </div>
+        <div class="controls">
+          <button id="switch" class="chip hot">切轨</button
+          ><button class="chip" id="pulse">脉冲 0/3</button
+          ><button class="chip" id="pause">暂停</button
+          ><span class="note">空格 切轨 · X 脉冲 · P 暂停</span>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

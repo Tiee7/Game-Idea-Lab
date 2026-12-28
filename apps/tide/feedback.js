@@ -10,6 +10,27 @@ export async function feedback() {
   const design = designs.find((x) => x.prototype === "tide/index.html");
   const idea = ideas.find((x) => x.id === design.idea_id);
   const key = "gil-feedback-" + design.id + "-v" + design.version;
+  // Keep earlier consent scopes independent. Never merge predictions across versions.
+  const legacyKey = "gil-feedback-gdd.tide-v1";
+  try {
+    if (key !== legacyKey && localStorage.getItem(legacyKey)) {
+      const legacy = document.createElement("div");
+      legacy.className = "row";
+      legacy.innerHTML =
+        '<span>本机保留了第一版的试玩反馈</span><button class="chip">导出旧版记录</button><button class="chip">删除旧版记录</button>';
+      legacy.querySelector("button").onclick = () =>
+        exportData(JSON.parse(localStorage.getItem(legacyKey)));
+      legacy.lastElementChild.onclick = () => {
+        if (confirm("删除第一版的试玩记录？")) {
+          localStorage.removeItem(legacyKey);
+          legacy.remove();
+        }
+      };
+      document.querySelector("main").append(legacy);
+    }
+  } catch {
+    /* The current version handles unavailable storage below. */
+  }
   const form = $("#response");
   const message = (t) => ($("#notice").textContent = t);
   let state,
@@ -121,14 +142,19 @@ export async function feedback() {
   };
   $("#feedback-export").onclick = () => {
     refresh();
+    exportData(rows);
+  };
+  function exportData(records) {
     const a = document.createElement("a");
     a.download = "feedback-local.json";
     a.href = URL.createObjectURL(
-      new Blob([JSON.stringify(rows, null, 2)], { type: "application/json" }),
+      new Blob([JSON.stringify(records, null, 2)], {
+        type: "application/json",
+      }),
     );
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
+  }
   return (s, path) => {
     state = s;
     route = path;

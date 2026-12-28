@@ -1,0 +1,57 @@
+body {
+  --accent: #ed98ff;
+  --haze: #341741;
+}
+#matrix {
+  background: #1a0d2b;
+  aspect-ratio: 8/6;
+  box-shadow:
+    0 0 0 2px #9354bd,
+    0 0 0 8px #0c041e,
+    0 15px 50px #330755;
+}
+#matrix svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.beam0 {
+  color: #00feff;
+  filter: drop-shadow(0 0 0.055px cyan);
+}
+.beam1 {
+  color: #ff219f;
+  filter: drop-shadow(0 0 0.055px #ff219f);
+}
+#matrix button {
+  position: absolute;
+  width: 11.5%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  border: 1px solid #b086dd66;
+  border-radius: 6px;
+}
+#matrix button:enabled:hover {
+  background: #d28cff36;
+}
+#matrix button::before {
+  content: "";
+  position: absolute;
+  inset: 44% 2%;
+  background: #fcf8ff;
+  transform: rotate(var(--angle));
+  box-shadow:
+    0 0.5cqw #919de0,
+    0 -0.35cqw #58448b,
+    0 0 1cqw #e88aff;
+}
+#matrix span {
+  position: absolute;
+  right: -1px;
+  bottom: 0;
+  background: var(--gold);
+  padding: 0 0.15em;
+  font: clamp(13px, 3cqw, 21px) / 1 var(--pixel);
+  color: #381745;
+}

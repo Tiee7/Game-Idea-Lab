@@ -2,19 +2,149 @@
   {
     "id": "gdd.tide",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "idea_id": "idea.tide",
     "idea_version": 1,
     "title": "潮汐邮路",
     "core": "选择群岛邮站，让一封信借潮水触发多岛投递。",
     "loop": "查看已送达岛和当前实线，设站，结算相邻投递，切换潮位，再选下一站。",
-    "rules": "A 初始已收信。可在与已送达岛有任意航线相邻的未收信岛设站。该岛和本轮实线直连的岛收信，不继续传递。每航后实虚互换。",
-    "resources": "九岛、两种潮位、三次航行，每次只设一站。",
-    "outcome": "九岛全部收到信即胜，优先于航次耗尽判负。可撤回或重来。",
-    "input": "点击或触摸白色岛屿，键盘 Tab 选择、Enter 确认。勾号表示已收信。",
-    "scope": "原生 DOM、SVG 与离散状态机，单人单关，不含账号或联网。",
+    "rules": "A 岛已收信。可到任意邻岛设站，沿实线给下一圈送信，每航后实虚互换。急件须在前两航送达，旗帜岛只接受直接设站。",
+    "resources": "六关，9 至 20 座岛，3 至 6 次出航。",
+    "outcome": "全岛收信即胜。航次耗尽或急件逾期则失败，允许撤销。",
+    "input": "点按黄色岛屿或键盘确认，可自由选关。",
+    "scope": "单人六关。仅首关沿用 v1 反馈样本，其他关卡不采集。",
     "risks": "可能误解虚线能否设站。观察首轮选择与第二轮可达性解释。",
     "prototype": "tide/index.html",
-    "acceptance": ["B → H → D 全部送达", "B → D → F 航次用尽", "结束后可撤回再重置"]
+    "acceptance": [
+      "B → H → D 全部送达",
+      "B → D → F 航次用尽",
+      "结束后可撤回再重置"
+    ],
+    "arcade": {
+      "categories": [
+        "策略",
+        "解谜"
+      ],
+      "mode": "6 关",
+      "pitch": "潮水每航反转，怎样让最后一封信准时抵达？",
+      "screens": [
+        {
+          "file": "shots/tide-1.png",
+          "caption": "灯塔湾 · 首航设站后",
+          "steps": [
+            "[data-island=\"1\"]"
+          ]
+        },
+        {
+          "file": "shots/tide-2.png",
+          "caption": "南风群岛 · 航线展开",
+          "steps": [
+            "#back",
+            "[data-island=\"1\"]",
+            "[data-island=\"7\"]",
+            "[data-island=\"3\"]",
+            "#next",
+            "[data-island=\"4\"]"
+          ]
+        }
+      ],
+      "banner": "assets/tide.png"
+    }
+  },
+  {
+    "id": "gdd.prism",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.prism",
+    "idea_version": 1,
+    "title": "折光阵列",
+    "core": "用同一组镜片把两束光分别引至匹配的接收器。",
+    "loop": "从出口逆推，翻镜，检查两条完整路径，决定是否保留操作。",
+    "rules": "两束光沿格轴传播，斜镜反射九十度。同字母的镜片同步翻转。",
+    "resources": "六个阵列，每关 3 至 6 次操作。",
+    "outcome": "同时命中两个对应出口即胜，用尽操作仍不匹配则失败。",
+    "input": "点按镜片或键盘选中后确认，允许撤销。",
+    "scope": "SVG 光路，每次翻镜重新计算，重复状态截断。",
+    "risks": "只修一束可能破坏另一束，观察玩家是否会从出口反推。",
+    "acceptance": [
+      "首关按从零编号的镜片 2、3、4 接通",
+      "首关连续三次翻镜 0 后失败，撤回可继续",
+      "六关最少翻转数等于各自预算"
+    ],
+    "prototype": "prism/index.html",
+    "arcade": {
+      "categories": [
+        "解谜",
+        "逻辑"
+      ],
+      "mode": "6 关",
+      "pitch": "一片镜子，两条光路。先解开哪一束？",
+      "screens": [
+        {
+          "file": "shots/prism-1.png",
+          "caption": "逆向交会 · 初始光路",
+          "steps": []
+        },
+        {
+          "file": "shots/prism-2.png",
+          "caption": "折返走廊 · 双束反射",
+          "steps": [
+            "[data-mirror=\"2\"]",
+            "[data-mirror=\"3\"]",
+            "[data-mirror=\"4\"]",
+            "#next"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gdd.orbit",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.orbit",
+    "idea_version": 1,
+    "title": "星环突围",
+    "core": "切换内外轨穿过陨石带，积攒能源决定何时释放脉冲。",
+    "loop": "辨认下一道星门，提前切轨或清场，收集能源，随着飞行推进提速。",
+    "rules": "飞船自动转动，切轨需要时间。连续拾取按一至五倍计分，满三格后再拾取额外翻倍，消耗三格能量可清除前方三门的陨石。",
+    "resources": "三点护盾，三格能量，内外轨各一条。",
+    "outcome": "无尽挑战，争取高分。撞击损失护盾并清空连击，第三次撞击结束。",
+    "input": "点击画面或空格切轨，X 释放脉冲，P 暂停，失焦自动暂停。",
+    "scope": "Canvas 单屏实时游戏，两档速度，无远程排行。",
+    "risks": "提前释放避免碰撞但浪费后续救急机会，观察玩家是否有保留能量的动机。",
+    "acceptance": [
+      "连续拾取三次可释放脉冲",
+      "脉冲只清除前方三门陨石",
+      "三次撞击结束，重试恢复护盾"
+    ],
+    "prototype": "orbit/index.html",
+    "arcade": {
+      "categories": [
+        "街机",
+        "反应"
+      ],
+      "mode": "无尽",
+      "pitch": "在两道星环之间切换，擦过陨石，续上连击。",
+      "screens": [
+        {
+          "file": "shots/orbit-1.png",
+          "caption": "标准航线 · 起飞",
+          "steps": [
+            "#launch"
+          ]
+        },
+        {
+          "file": "shots/orbit-2.png",
+          "caption": "切回内轨 · 三连击",
+          "steps": [
+            "#switch",
+            "wait:#voyage:text(\"连击 1\")",
+            "#switch",
+            "wait:#voyage:text(\"连击 3\")"
+          ]
+        }
+      ]
+    }
   }
 ]

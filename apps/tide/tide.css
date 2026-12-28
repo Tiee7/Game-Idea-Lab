@@ -1,114 +1,94 @@
 body {
-  background: #fbf5e5;
-}
-main {
-  max-width: 970px;
-  padding: 24px 0;
-}
-.voyage {
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: 5%;
-  align-items: center;
-  margin-top: 28px;
-}
-h1 {
-  font-family: serif;
-  font-size: clamp(36px, 5vw, 56px);
-  letter-spacing: 0.1em;
+  --accent: #70e7ff;
 }
 #sea {
-  aspect-ratio: 1;
-  position: relative;
-  isolation: isolate;
-  background-color: #a9dedb;
-  background-image: radial-gradient(#529b983d 1px, transparent 1.5px);
-  background-size: 14px 14px;
-  border-radius: 22% 5%;
-  overflow: hidden;
-  box-shadow: inset 0 0 50px #0f898035;
+  background: linear-gradient(165deg, #085499, #076fb1 45%, #063675 93%);
+  box-shadow:
+    0 0 0 2px #53acd0,
+    0 0 0 8px #080d1c,
+    0 18px 30px #0004;
 }
-svg {
-  position: absolute;
-  inset: 0;
+.water {
   width: 100%;
   height: 100%;
+  position: absolute;
 }
-line {
-  stroke: #1b6565;
-  stroke-width: 1.1;
+.live {
+  stroke: #fff2a6;
+  stroke-width: 3;
 }
 .off {
-  stroke-dasharray: 1.5 1.6;
-  stroke-width: 0.6;
+  stroke: #9cdbef;
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
 }
-#sea button {
+.island {
+  width: var(--tile);
   position: absolute;
-  transform: translate(-50%, -50%);
-  width: 15%;
-  aspect-ratio: 1;
-  border: 3px solid #155454;
-  border-radius: 54% 46% 58% 45%;
-  font: bold clamp(15px, 2.4vw, 23px) Georgia;
-  padding: 0;
-  box-shadow:
-    0 4px #26766e66,
-    0 0 0 6px #f8fffb65;
+  transform: translate(-50%, -60%);
+  line-height: 0;
 }
-#sea button:disabled {
+.island svg {
+  width: 100%;
+  filter: drop-shadow(0 4px #063765);
+}
+.island:disabled {
   opacity: 1;
-  background: #c6d6cd;
-  color: #405558;
-  border-color: #74938b;
 }
-#sea button.done {
-  background: #ffce76;
-  color: #4b3821;
-  border-color: #946727;
+.island:disabled:not(.done) svg {
+  filter: brightness(0.65) saturate(0.75) hue-rotate(12deg);
 }
-#sea button:not(:disabled):is(:hover, :focus-visible) {
-  background: #163b35;
-  color: white;
-  outline: 4px solid white;
+.island span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -5%;
+  background: #172954;
+  color: #cfddff;
+  border: 2px solid #698ec6;
+  font: clamp(14px, 3.6cqw, 24px) / 1 var(--pixel);
+  padding: 0 0.3em;
+  white-space: nowrap;
+  box-shadow: 0 2px #0b2144;
 }
-#voyage {
-  font-weight: 600;
-  display: block;
+.island.done span {
+  background: #004459;
+  color: #90ffda;
+  border-color: #64f8db;
 }
-@media (max-width: 740px) {
-  .voyage {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    align-items: stretch;
-    margin-top: 10px;
-  }
-  p {
-    margin: 6px 0;
-  }
-  #voyage {
-    padding: 8px 12px;
-    margin: 12px 0;
-  }
-  h1 {
-    margin: 0;
-  }
+.island:enabled span {
+  background: var(--gold);
+  color: #261d31;
+  border-color: #fff1a2;
+}
+.island:enabled svg {
+  filter: drop-shadow(0 -3px 1px #fff2a6) drop-shadow(0 0 9px #ffd33baa);
+}
+.island:enabled:is(:hover, :focus-visible) svg {
+  translate: 0 -5%;
+}
+#sea > .island:focus-visible {
+  outline: 2px dashed white;
+}
+@media (max-width: 600px) {
   #sea {
-    max-width: 480px;
-    margin: auto;
+    aspect-ratio: 1.1;
+  }
+  .island {
+    min-height: 40px;
   }
 }
-#report,
-form {
-  margin: 24px auto;
-  padding: 18px;
-  border: 1px solid #bfd5cd;
-  border-radius: 12px;
-  background: #fffdf7;
+.arrival svg {
+  animation: land 0.32s ease-out;
 }
-#ratings label {
-  min-width: 140px;
-}
-#note {
-  margin: 10px 0;
+@keyframes land {
+  0% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 -9%;
+  }
+  100% {
+    translate: 0 0;
+  }
 }

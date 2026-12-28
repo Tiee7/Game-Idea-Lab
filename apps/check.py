@@ -71,6 +71,9 @@ def check(data, dimensions):
                     for c in data['case']), 'no case: ' + gene['id'])
     designs = read('ideas/designs')
     require(len({d['id'] for d in designs}) == len(designs), 'duplicate GDD')
+    published = [d['prototype'] for d in designs if d['prototype']]
+    pages = {p.relative_to(ROOT / 'apps').as_posix() for p in (ROOT / 'apps').glob('*/index.html')}
+    require(len(set(published)) == len(published) and set(published) == pages, 'game index coverage')
     for design in designs:
         check_design(design, index[design['idea_id']])
     return {k: len(v) for k, v in data.items()}
@@ -82,6 +85,14 @@ def check_design(design, idea):
             and design['idea_version'] == idea['version'], 'GDD target')
     if design['prototype']:
         require((ROOT / 'apps' / design['prototype']).is_file(), 'missing prototype')
+        arcade = design['arcade']
+        assets = [item['file'] for item in arcade['screens']]
+        if 'banner' in arcade:
+            assets.append(arcade['banner'])
+        require(len(assets) == len(set(assets)), 'duplicate image')
+        for asset in assets:
+            path = ROOT / 'apps' / asset
+            require(path.is_file() and path.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'), asset)
 
 
 def check_feedback(rows):
@@ -93,7 +104,8 @@ def check_feedback(rows):
         validator.validate(row)
         idea, design = ideas[row['idea_id']], designs[row['design_id']]
         check_design(design, idea)
-        require(row['design_version'] == design['version']
+        legacy_tide = design['id'] == 'gdd.tide' and row['design_version'] == 1
+        require((legacy_tide or row['design_version'] == design['version'])
                 and row['idea_version'] == idea['version'], 'feedback version')
         ev = idea['evaluation']
         require(ev['author'] == 'ai' and row['prediction'] == ev['scores']

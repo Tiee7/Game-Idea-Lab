@@ -64,5 +64,124 @@
       ],
       "total": 74.2
     }
+  },
+  {
+    "id": "idea.prism",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "折光阵列",
+    "description": "用同一组镜片把两束光分别引至匹配的接收器。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [
+      "source.net",
+      "source.blackbox"
+    ],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.puzzle",
+      "gene.rotate",
+      "gene.solo",
+      "gene.budget",
+      "gene.link",
+      "gene.exhausted",
+      "gene.diagram",
+      "gene.deliberate",
+      "gene.insight"
+    ],
+    "parent_ids": [],
+    "evaluation": {
+      "author": "ai",
+      "scores": [
+        72,
+        61,
+        85,
+        92,
+        68,
+        77
+      ],
+      "weights": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 74.7,
+      "reasons": [
+        "共享镜面让已完成的光路再次成为问题，若玩家只靠试遍组合就要调整关卡。",
+        "旋转连通已有案例，联动镜给出额外限制。",
+        "镜面方向直接控制两束光，因果可以从画面追踪。",
+        "六个有限阵列可穷举证明最短解。",
+        "双色路径能直观看出目标，镜片联动需要字母标记。",
+        "可替换出口与联动组，仍需检查每关独立性。"
+      ],
+      "evidence": [
+        "case.net",
+        "gene.rotate"
+      ]
+    }
+  },
+  {
+    "id": "idea.orbit",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "星环突围",
+    "description": "切换内外轨穿过陨石带，积攒能源决定何时释放脉冲。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [
+      "source.inertia",
+      "source.kart"
+    ],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.race",
+      "gene.step",
+      "gene.solo",
+      "gene.record",
+      "gene.hazard",
+      "gene.tension",
+      "gene.fast",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": {
+      "author": "ai",
+      "scores": [
+        76,
+        54,
+        82,
+        85,
+        66,
+        64
+      ],
+      "weights": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 71.45,
+      "reasons": [
+        "满能量的加分与保命竞争，需观察玩家是否总是留着脉冲。",
+        "避障和收集都很熟悉，轨道时机是主要变量。",
+        "切轨与收集共用一个动作，能量与得分直接相关。",
+        "单屏碰撞逻辑可测，仍需真机验证输入延迟。",
+        "短局追分容易比较，目前无排行。",
+        "速度和星门顺序可变，长期内容取决于新障碍。"
+      ],
+      "evidence": [
+        "case.inertia",
+        "gene.fast"
+      ]
+    }
   }
 ]

@@ -26,3 +26,14 @@ class Validation(unittest.TestCase):
         data['idea'][0]['evaluation']['total'] = 0
         with self.assertRaises(ValueError):
             check(data, read('taxonomy/dimensions'))
+
+    def test_unlisted_game_or_missing_screenshot(self):
+        from check import check_design
+        design = read('ideas/designs')[0]
+        idea = load()['idea'][0]
+        design['arcade']['screens'][0]['file'] = 'shots/missing.png'
+        with self.assertRaisesRegex(ValueError, 'missing.png'):
+            check_design(design, idea)
+        del design['arcade']
+        with self.assertRaises(ValidationError):
+            check_design(design, idea)

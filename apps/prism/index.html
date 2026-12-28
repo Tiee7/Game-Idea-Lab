@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>折光阵列 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" /><link
+    rel="stylesheet"
+    href="prism.css"
+  />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"
+        ><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a
+      >
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a
+        ><a href="../#archive" class="wide">创意档案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">02 / SPLIT SIGNAL</div>
+        <h1>折光阵列</h1>
+        <select class="level" aria-label="选择关卡" id="level"></select>
+        <p class="lead">把两束光同时送进各自的接收器。</p>
+        <div class="how">
+          点击镜片切换方向。追踪<strong>三角光源</strong>射出的光线，把它引向同色圆环。两束光可以在同一片镜子上反射。
+        </div>
+        <p id="tip"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span role="status" id="voyage"></span
+          ><button class="hot chip" id="next" hidden>下一关 ▶</button>
+        </div>
+        <div class="stage" id="matrix" aria-label="光路"></div>
+        <div class="controls">
+          <button class="chip" id="back">↶ 撤销</button
+          ><button class="chip" id="restart">重新开始</button
+          ><span class="note">▲ 发射　◎ 接收</span>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

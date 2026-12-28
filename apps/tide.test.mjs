@@ -56,7 +56,9 @@ test("feedback consent, revision targets, exact predictions and calibration", ()
   const summary = compare([same, changed]);
   assert.equal(summary.errors[0], 37);
   assert.ok(summary.weights[0] < 25);
-  assert.throws(() => compare([same, { ...changed, design_version: 2 }]));
+  assert.throws(() =>
+    compare([same, { ...changed, design_version: same.design_version + 1 }]),
+  );
 });
 import { replay } from "./tide/game.js";
 test("feedback route replay rejects invalid moves", () => {

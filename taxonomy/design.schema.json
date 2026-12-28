@@ -76,6 +76,69 @@
       },
       "minItems": 2,
       "uniqueItems": true
+    },
+    "arcade": {
+      "type": "object",
+      "properties": {
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "mode": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "pitch": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "screens": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "^shots/[a-z0-9-]+[.]png$"
+              },
+              "caption": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "required": [
+              "file",
+              "caption",
+              "steps"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "banner": {
+          "type": "string",
+          "pattern": "^assets/[a-z0-9-]+[.]png$"
+        }
+      },
+      "required": [
+        "categories",
+        "mode",
+        "pitch",
+        "screens"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -96,5 +159,17 @@
     "prototype",
     "acceptance"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "prototype": {
+        "type": "string"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "arcade"
+    ]
+  }
 }

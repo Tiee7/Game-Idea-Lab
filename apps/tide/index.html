@@ -1,31 +1,49 @@
 <!doctype html>
 <html lang="zh-CN">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>潮汐邮路 · 群岛邮政</title>
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="tide.css" />
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>潮汐邮路 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" /><link
+    rel="stylesheet"
+    href="tide.css"
+  />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"
+        ><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a
+      >
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../#archive">创意档案</a>
+      </nav>
+    </div>
+  </header>
   <main>
-    <a href="../#archive">← 创意档案</a>
-    <div class="voyage">
-      <div>
-        <small>ISLAND MAIL / 01</small>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">01 / TIDAL POST</div>
         <h1>潮汐邮路</h1>
-        <p>三次出航，把信送到九座岛。</p>
-        <p>
-          从 A
-          岛出发。选择与已收信岛屿相邻的白色岛屿设站，邮船会沿<strong>本轮实线</strong>向相邻岛屿再送一程。每航次结束，实线与虚线互换。
-        </p>
-        <div class="summary" role="status" id="voyage"></div>
-        <div class="row">
-          <button id="back">退回一航</button
-          ><button id="restart">重新启航</button>
+        <select class="level" aria-label="选择关卡" id="level"></select>
+        <p class="lead">用有限的航次把信送到每座岛。</p>
+        <div class="how">
+          在已收信岛的邻岛设站，<strong>虚线也能靠岸</strong>。新站沿实线再投递一程。每次出航后，实线与虚线互换。
         </div>
+        <p id="tip"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span role="status" id="voyage">准备出航</span
+          ><button class="hot chip" id="next" hidden>下一关 ▶</button>
+        </div>
+        <div id="sea" class="stage" aria-label="群岛航线图"></div>
         <p id="log"></p>
-      </div>
-      <div>
-        <div id="sea"></div>
-        <p>✓ 已收信　白色可设站　灰色暂不可达</p>
+        <div class="controls">
+          <button class="chip" id="back">↶ 撤销</button
+          ><button class="chip" id="restart">重新开始</button
+          ><span class="note">黄色可设站　✓ 已送达</span>
+        </div>
       </div>
     </div>
     <form hidden id="response" autocomplete="off">

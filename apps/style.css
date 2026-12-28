@@ -1,11 +1,12 @@
+@import "./arcade.css";
 * {
   box-sizing: border-box;
 }
 :root {
-  --ink: #163b35;
-  --green: #126953;
-  --line: #d4dfd8;
-  --paper: #f4f6f1;
+  --ink: #eef3ff;
+  --green: #ffd35c;
+  --line: #363c53;
+  --paper: #0d101c;
 }
 body {
   margin: 0;
@@ -17,7 +18,7 @@ body {
   overflow-wrap: anywhere;
 }
 header {
-  background: white;
+  background: #191e32;
   border-bottom: 1px solid var(--line);
 }
 main,
@@ -57,7 +58,7 @@ nav a {
   font-size: 15px;
 }
 nav a.active {
-  background: #def2e5;
+  background: #3c3240;
 }
 section {
   padding-top: 36px;
@@ -82,10 +83,10 @@ textarea {
   max-width: 100%;
   padding: 9px 12px;
   border-radius: 8px;
-  border: 1px solid #b6c9bf;
+  border: 1px solid #434b66;
   font: inherit;
   color: inherit;
-  background: white;
+  background: #191e32;
 }
 input[type="number"] {
   width: 80px;
@@ -110,12 +111,12 @@ button:disabled {
 .primary,
 .summary {
   color: white;
-  background: var(--ink);
+  background: #263353;
 }
 .summary {
   margin: 20px 0;
   padding: 22px;
-  border-radius: 14px;
+  border-radius: 6px;
   line-height: 2;
 }
 .summary input,
@@ -124,7 +125,7 @@ button:disabled {
   line-height: 1.4;
 }
 .summary button {
-  background: #daf692;
+  background: #ffda76;
 }
 .grid {
   display: grid;
@@ -133,9 +134,9 @@ button:disabled {
 }
 article,
 details {
-  background: white;
+  background: #191e32;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 15px;
 }
 article + article,
@@ -152,7 +153,7 @@ article .row {
 }
 article p {
   font-size: 14px;
-  color: #49685e;
+  color: #b4bdd4;
   margin: 8px 0;
 }
 article select,
@@ -178,12 +179,12 @@ output:not(:empty) {
   color: white;
   background: #164e42;
   padding: 12px 20px;
-  border-radius: 12px;
+  border-radius: 6px;
 }
 footer {
   margin: 48px 0 18px;
   font-size: 13px;
-  color: #526b64;
+  color: #a7b1c9;
 }
 @media (max-width: 600px) {
   .bar {
@@ -215,7 +216,7 @@ textarea {
   display: inline-block;
   padding: 10px 18px;
   border-radius: 10px;
-  background: #dcf89f;
+  background: #ffd35c;
   font-size: 16px;
   font-weight: bold;
   text-decoration: none;
@@ -231,4 +232,58 @@ section {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+h1,
+h2 {
+  font-family: var(--pixel);
+  font-weight: normal;
+}
+h2 {
+  font-size: 25px;
+}
+.brand {
+  color: var(--ink);
+}
+.play,
+.primary,
+.summary button {
+  color: #181723;
+  background: #ffd35c;
+}
+.summary a,
+footer a {
+  text-decoration: underline;
+}
+nav {
+  gap: 6px;
+}
+nav a {
+  padding: 6px 8px;
+}
+#summary {
+  font-size: 17px;
+}
+article select,
+article input[type="text"] {
+  background: #0e1221;
+}
+label input {
+  margin-right: 6px;
+}
+@media (max-width: 415px) {
+  nav a {
+    font-size: 14px;
+    padding: 5px;
+  }
+}
+#lineage {
+  margin: 12px 0;
+  color: var(--dim);
+}
+#rules {
+  margin-bottom: 18px;
+}
+#rules p {
+  margin-bottom: 6px;
 }

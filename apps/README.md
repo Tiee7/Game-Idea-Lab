@@ -28,3 +28,13 @@ python apps/smoke.py
 胜负结算后可自愿提交，逐局勾选同意后才保存最终路线、结果、时间、六项分数与修订建议。仅保存在当前浏览器当前站点，未连接采集服务。查看本机比较、应用建议权重后重新打开档案，或删除本站该版本记录并恢复默认值。导出到设备的副本需单独管理，不要把个人反馈提交到仓库。
 
 `python apps/check.py --feedback 路径.json` 检查导出格式、预测快照、评分与知识引用；页面另用同版本规则回放核对终局。比较方法和样本限制见 docs/method.md。
+
+## 游戏厅与上架
+
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏目录从 ideas/designs.json 读取所有可玩记录。收藏只在当前浏览器保存。首页精选图为插画，每款游戏的相册展示真实游戏区域。
+
+1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
+2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。精选作品另有 banner。
+3. 每张截图指定 shots/ 下唯一的 PNG 文件、说明 caption、从上一张继续的操作 steps。选择器表示点击，wait: 前缀表示等该选择器可见。只使用游戏内控件。运行 `python apps/capture.py` 由 Chromium 操作并截取每个游戏区域，检查实际构图后提交。实时游戏的截图会随帧时序变化。
+4. 运行上述检查与 `python apps/arcade_smoke.py`。校验器检查所有游戏子目录均已登记、截图齐全、创意引用和版本有效。新玩法补单元测试和从目录进入试玩的浏览器步骤。发布后可用 `python apps/arcade_smoke.py --public` 复验。
+5. 潮汐邮路 v2 的反馈仅在第一关开放，v1 记录单独导出或删除。其他关卡和游戏没有采集入口。

@@ -2,6 +2,14 @@
 
 游戏创意实验室：持续积累、组合、评估和演化游戏设计知识，而非单一游戏项目。
 
+[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[创意实验室](https://tiee7.github.io/Game-Idea-Lab/apps/)
+
+|游戏|玩法|内容|
+|---|---|---|
+|[潮汐邮路](https://tiee7.github.io/Game-Idea-Lab/apps/tide/)|潮位轮换、急件、亲签岛|6 关|
+|[折光阵列](https://tiee7.github.io/Game-Idea-Lab/apps/prism/)|双光束、联动镜片|6 关|
+|[星环突围](https://tiee7.github.io/Game-Idea-Lab/apps/orbit/)|切换轨道、蓄能或清场|两档无尽挑战|
+
 ## 架构
 - docs/：设计思想、方法论、路线图
 - decisions/：设计决策与历史
@@ -17,7 +25,7 @@
 
 ## 开始使用
 
-在仓库根目录运行 `python -m http.server 3000 --bind 127.0.0.1`，访问 [组合台](http://127.0.0.1:3000/apps/)。使用 [应用说明及测试命令](apps/README.md)、[分类规范](taxonomy/README.md)、[研究与拆解方法](docs/method.md) 和 [开发路线图](docs/ROADMAP.md)。
+在仓库根目录运行 `python -m http.server 3000 --bind 127.0.0.1`，访问 [游戏厅](http://127.0.0.1:3000/) 或 [组合台](http://127.0.0.1:3000/apps/)。使用 [应用说明及测试命令](apps/README.md)、[分类规范](taxonomy/README.md)、[研究与拆解方法](docs/method.md) 和 [开发路线图](docs/ROADMAP.md)。
 
 ## 授权
 
@@ -25,4 +33,4 @@
 
 ## 当前实验
 
-已收录 64 个基因、45 个案例（44 个外部案例与 1 个原创原型）、46 条来源和 7 个 Skill。进入「创意档案」可查看《潮汐邮路》的 AI 预测、策划和[本地试玩入口](http://127.0.0.1:3000/apps/tide/)。反馈需逐局自愿授权，仅保存在本机。进展和验证范围见[开发记录](docs/LOG.md)。
+已收录 64 个基因、45 个案例（44 个外部案例与 1 个原型案例）、46 条来源和 7 个 Skill。进入「创意档案」可查看《潮汐邮路》的 AI 预测、策划和[本地试玩入口](http://127.0.0.1:3000/apps/tide/)。反馈需逐局自愿授权，仅保存在本机。进展和验证范围见[开发记录](docs/LOG.md)。
