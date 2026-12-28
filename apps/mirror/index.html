@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>镜中来客 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" /><link rel="stylesheet" href="mirror.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" /> GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">游戏目录</a><a href="../?preset=mirror#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">25 / THE VISITOR</div>
+        <h1>镜中来客</h1>
+        <p class="lead">以亮点连通左右两扇门。别让她独自留在镜子里。</p>
+        <p id="line"></p>
+        <p class="how">
+          点<strong>方框</strong>瞄准，开镜后等指针进入斜纹区再开火。命中会翻转高亮的格子。只有横竖相邻的亮点相连。
+        </p>
+        <p id="tip">甲翻转十字，乙翻转斜叉。切换观察员可以看清另一面的问号。红色封印不可触碰。</p>
+        <p id="saved"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="chapter"></span><span id="ammo"></span><span id="door"></span></div>
+        <section id="room" class="stage">
+          <div id="mask"><img id="face" alt="裂开的面具在镜中浮现" /><span id="eye"></span></div>
+          <div id="map">
+            <div id="axes"></div>
+            <div id="numbers"></div>
+            <div id="grid"><svg id="links" viewBox="0 0 500 500" aria-hidden="true"></svg></div>
+            <div id="sight">
+              <div id="range"></div>
+              <div id="ray"></div>
+            </div>
+            <span id="voice"></span>
+          </div>
+        </section>
+        <div class="controls">
+          <button class="chip" id="a">甲 · 十</button><button class="chip" id="b">乙 · 叉</button>
+          <button class="chip hot" id="fire">开镜</button>
+          <button class="chip" id="undo">撤回</button><button class="chip" id="retry">重读</button>
+        </div>
+        <p id="log" role="status"></p>
+        <p class="note">Q / E 切换观察员 · 空格 开镜 / 射击 · Z 撤回 · R 重读本章</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

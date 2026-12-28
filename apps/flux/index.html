@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>电弧机车 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="flux.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=flux#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">30 / FLUX DRIVER</div>
+        <h1>电弧机车</h1>
+        <p class="lead">驾驶布线机车，接通整座聚变厂。</p>
+        <div class="how">
+          <p>从 A 开始，沿高亮邻格驶向相同字母。每格只许经过一次。接通一条线后选一项改装，机车将转移到下个端口。</p>
+          <p><strong>所有格都要覆盖</strong>。红色准星表示无人机伏击，进入后点移动目标或按空格开火。撞击额外损失两步。</p>
+          <p>行驶与无人机交替行动。遇到死路可逐步撤回，改装和步数会一起复原。</p>
+        </div>
+        <p id="inventory"></p><p id="save" class="note"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="zone"></span><span id="cells"></span><span id="budget"></span>
+          <button class="chip" id="retry">重开本章</button>
+        </div>
+        <div class="stage" id="flux">
+          <canvas id="floor" width="930" height="600" aria-label="机车与高压端口所在的聚变厂网格"></canvas>
+          <div id="tiles"></div>
+          <div id="panel"><small>当前端口</small><b></b></div>
+          <div id="dash"><small>击落</small><b></b></div>
+          <div id="raid" hidden>
+            <div><div id="timer"></div></div>
+            <button id="drone" aria-label="击落无人机">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="55" fill="none" stroke="#ff8167" stroke-width="3" stroke-dasharray="13 5"/>
+                <path d="M12 50L21 28 48 55 72 55 99 28 108 50 92 78 28 78Z" fill="#392f3a" stroke="#ffb49a" stroke-width="3"/>
+                <path d="M23 38L42 60 21 55M97 38L78 60 99 55M35 69L85 69 60 93Z" fill="#f94b36"/>
+                <circle cx="60" cy="57" r="19" fill="#ff5035"/><circle cx="60" cy="57" r="11" fill="#fff4c7"/>
+              </svg>
+            </button>
+            <strong>击落无人机 · 空格 / 点目标</strong>
+          </div>
+          <div id="modal" hidden>
+            <section><h2></h2><p></p><div id="choices"></div></section>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="chip" id="undo">撤回</button>
+          <button class="chip" id="hint">路线提示</button>
+          <button class="chip hot" id="fire" disabled>开火</button>
+        </div>
+        <p id="log" role="status"></p>
+        <p class="note">点击邻格或按 WASD、方向键行驶，空格射击，Z 撤回，P 暂停拦截。</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

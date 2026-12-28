@@ -1,0 +1,51 @@
+/* Shared across the action games. Navigation stays usable at 320px. */
+body.playroom {
+  --pixel: ui-sans-serif, "PingFang SC", "Microsoft Yahei", system-ui, sans-serif;
+  --line: #ffffff1e;
+  --bg: #090c10;
+  --gold: var(--accent, #f6c04b);
+  background: radial-gradient(ellipse at 65% 28%,color-mix(in srgb,var(--haze,#324558) 50%,#080b10),transparent 70%),#090c10;
+}
+.playroom .top,.playroom main {width:min(1400px,94%)}
+.playroom .top {height:70px}
+.playroom .brand {font:700 15px system-ui;letter-spacing:.14em}
+.playroom .brand img {width:27px}
+.playroom .nav {color:#c4ccd2;gap:clamp(8px,1.6vw,28px);font-weight:500}
+.playroom .nav a {min-height:44px}
+.playroom #soundToggle {height:44px;min-width:44px;justify-content:center; color:#c6ccd3}
+.playroom #soundToggle:hover {color:white}
+.playroom h1 {font-weight:800;text-shadow:none;letter-spacing:.035em;line-height:1.2}
+.playroom .eyebrow {font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.19em}
+.playroom .how {color:#b4bdc8}
+.playroom .lead {font-size:16px;color:#e6eaee}
+.playroom .hud {font:620 clamp(14px,1.18vw,17px)/1.25 var(--pixel);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.playroom .chip {border-radius:4px;box-shadow:none;min-height:44px;background:#ffffff0a;border-color:#ffffff35;font:600 15px var(--pixel)}
+.playroom .chip:hover:not(:disabled){background:#ffffff17;border-color:#ffffff77}
+.playroom .chip.hot {color:#0a1219;background:var(--accent);border-color:transparent;box-shadow:0 6px 18px #0003}
+.playroom .chip.hot:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 80%,white);border-color:transparent}
+.playroom .stage {box-shadow:0 0 0 1px #ffffff29,0 26px 70px #0005}
+@media(min-width:821px){
+  .playroom .cabinet{grid-template-columns:minmax(230px,24%) 1fr;gap:clamp(20px,3vw,50px);margin-top:clamp(10px,3vh,40px)}
+  .playroom h1 {font-size:clamp(38px,3.15vw,56px)}
+}
+@media(max-width:700px) {
+  .playroom .top {height:56px}
+  .playroom .nav {font-size:13px}
+  .playroom .brand {font-size:12px;letter-spacing:.03em}
+  .playroom .brand img {width:24px}
+  .playroom .hud {gap:4px}
+  .playroom .lead {font-size:14px}
+}
+@media(max-width:415px) {
+  .playroom .top {width:92%}
+  .playroom .brand {font-size:0;gap:0}
+  .playroom .nav {gap:14px}
+}
+.playroom .partner{border-top:1px solid #ffffff30;margin-top:18px;padding:8px 0 24px;color:#c9d8e1;font:14px/1.55 var(--pixel)}
+.partner summary{line-height:44px;cursor:pointer;font-weight:600;color:var(--accent)}
+.partner summary span{color:#ccd3dc}
+.partner[data-connected=true] summary span{color:#82e4b6}
+.partner .actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px auto}
+.partner textarea{display:block;width:100%;max-width:640px;font:13px/1.4 monospace;margin:4px 0 10px;overflow-wrap:anywhere;background:#0004}
+.partner .chip:disabled{opacity:.44}
+.partner .disconnect[hidden]{display:none}

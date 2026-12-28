@@ -1,4 +1,5 @@
 @import "./arcade.css";
+@import "./playroom.css";
 main {
   width: min(1160px, 94%);
   margin: 20px auto 50px;

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>沙海驼铃 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="">GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games"><span class="wide">←</span>游戏目录</a><a href="../?preset=caravan#mix">组合方案</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">27 / CARAVAN</div>
+        <h1>沙海驼铃</h1>
+        <p class="lead">绕绿洲送达三种救急物资。</p>
+        <div class="how"><p>点驼队或下方按钮顺时针走一步。越过黑盗即可清除，落在<b>同色旗</b>下完成交付。</p>
+          <p>灯圈指示下一步的落点。<strong>红色火沙</strong>每回合逆行，踏上即失败。原地停留安全。</p>
+          <p>等风会消耗一步。沙暴前送齐水、香料和丝绸，让更多驼队进入下一座城。</p></div>
+        <div id="stages" aria-label="进度"></div>
+
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="line">正在加载…</span>
+          <div class="row"><button class="chip" id="undo" disabled>撤回</button><button class="chip" id="reset" disabled>重开</button></div>
+        </div>
+        <div id="arena" class="stage">
+          <canvas id="field" aria-label="三支驼队沿顺时针行进。点击对应货物按钮走一步，越过黑盗，避开红色火沙。"></canvas>
+          <div class="overlay">
+            <div id="primary"></div>
+            <div id="second"></div>
+            <div id="third"></div>
+
+          </div>
+          <div id="notice" hidden>
+            <h2 id="result"></h2><p id="reason"></p><button id="again" class="chip hot">继续</button>
+          </div>
+        </div>
+        <div class="keys"><button class="chip" id="water" disabled>泉水</button>
+          <button class="chip" id="spice" disabled>香料</button>
+          <button class="chip" id="silk" disabled>丝绸</button>
+          <button class="chip" id="wait" disabled>等风</button></div>
+        <p id="log" role="status"></p>
+        <p class="note">数字 1 2 3 选择驼队　空格等风　Z 撤回　R 重开</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

@@ -13,17 +13,44 @@ def capture(browser, base, doc):
     page = browser.new_page(viewport={'width': 1280, 'height': 830})
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    page.set_default_timeout(8000)
+    page.set_default_timeout(30000)
     page.goto(base + 'apps/' + doc['prototype'], wait_until='networkidle')
     page.evaluate('document.fonts.ready')
     stage = page.locator('.stage')
     for i, item in enumerate(doc['arcade']['screens']):
+        # Hold the next animation frame at a transient cue, without changing
+        # state or compositing a screenshot. Only actual game controls are used.
+        cue = next((step[6:] for step in item['steps'] if step.startswith('frame:')), None)
+        if cue:
+            page.evaluate("""cue => {
+              const native = window.requestAnimationFrame.bind(window);
+              let held = false;
+              window.requestAnimationFrame = callback => native(function tick(t) {
+                if (held || document.querySelector(cue)) {
+                  held = true;
+                  return native(tick);
+                }
+                callback(t);
+              });
+              window.resumeCapture = () => {
+                window.requestAnimationFrame = native;
+                cue = ':not(*)';
+                held = false;
+              };
+            }""", cue)
         for selector in item['steps']:
-            if selector.startswith('wait:'):
-                page.locator(selector[5:]).first.wait_for()
+            if selector.startswith('key:'):
+                page.keyboard.press(selector[4:])
+            elif selector.startswith('cue:'):
+                # Check each frame for a short reaction window, then continue input.
+                page.wait_for_function("s => !!document.querySelector(s)", arg=selector[4:])
+            elif selector.startswith(('wait:', 'frame:')):
+                page.locator(selector.split(':', 1)[1]).first.wait_for()
             else:
                 page.locator(selector).first.click()
         stage.screenshot(animations='disabled', path=str(ROOT / 'apps' / item['file']))
+        if cue:
+            page.evaluate('window.resumeCapture()')
         assert not errors, errors
         print(item['file'], item['caption'])
     page.close()

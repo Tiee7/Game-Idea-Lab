@@ -1,0 +1,107 @@
+body {
+  --accent: #ffaf53;
+  --haze: #4b1a2c;
+}
+#maps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin: 20px 0;
+}
+#maps button {
+  min-height: 44px;
+  background: #ffffff0c;
+  font: 700 16px monospace;
+  border: 1px solid transparent;
+}
+#maps button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#maps button.clear {
+  color: #84f1f0;
+}
+#best {
+  margin-top: 10px;
+  color: #93dadb;
+  font-size: 14px;
+}
+.stage {
+  aspect-ratio: 1.6;
+  background: #160f19;
+}
+#rail,
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  touch-action: none;
+}
+.controls {
+  margin: 16px auto 10px;
+  gap: 8px;
+}
+#play {
+  min-width: 130px;
+}
+#shield[aria-pressed="true"] {
+  border-color: #66eae7;
+  color: #66eae7;
+}
+.pair {
+  display: flex;
+  gap: 3px;
+}
+#reset {
+  margin-left: auto;
+}
+.chip:disabled {
+  opacity: 0.55;
+}
+#cover:not([hidden]) {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-content: center;
+  text-align: center;
+  background: #160d18df;
+}
+#cover strong {
+  font-size: clamp(24px, 5cqw, 44px);
+  color: var(--accent);
+}
+#cover p {
+  margin: 8px auto 16px;
+  color: #e8d9dd;
+  font-size: clamp(14px, 2.3cqw, 20px);
+}
+@media (max-width: 820px) {
+  .how p {
+    display: inline;
+  }
+  #maps {
+    margin: 8px 0;
+  }
+  #best {
+    margin-top: 5px;
+  }
+}
+@media (max-width: 600px) {
+  .stage {
+    aspect-ratio: 1;
+  }
+  .controls {
+    gap: 4px;
+  }
+  .playroom .controls .chip {
+    font-size: 13px;
+    padding: 0 7px;
+    min-width: 39px;
+  }
+  #play {
+    flex: 1;
+  }
+  .note {
+    display: none;
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日冕之环 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="eclipse.css">
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="">GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games"><span class="wide">←</span>游戏目录</a><a href="../?preset=helios#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">09 / HELIOS</div>
+        <h1>日冕之环</h1>
+        <p class="lead">八轮内击碎蚀日鸮的六枚命印。</p>
+        <div class="how">
+          <p>左右旋转，选与核心同色的环段。也可消耗颜料将核心改成 <b class="sun">◎ 日金</b> 或 <b class="moon">◇ 月青</b>。</p>
+          <p>点「迎战」放出弹幕。异色一击即破。同色能挡下弹幕，在金光亮起时点「回击」可击碎一枚命印。</p>
+          <p><b class="star">✦</b> 星标环段造成双倍伤害。成功两次后外环扩张，可多转一格。</p>
+        </div>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="tipline" role="status">唤醒日轮…</span>
+          <div class="row">
+            <button id="pause" class="chip" disabled>暂停</button>
+            <button id="reset" class="chip" disabled>重开</button>
+          </div>
+        </div>
+        <div class="stage" id="arena">
+          <canvas id="view" aria-label="十二环段竞技场，玩家的守护核心始终位于下方"></canvas>
+          <canvas id="spells" aria-hidden="true"></canvas>
+          <div class="overlay">
+            <div class="enemy">蚀日鸮<div id="seals"></div></div>
+            <div id="round">01 / 08</div>
+            <div class="ink">颜料 <strong id="ink">2</strong></div>
+            <div class="guard">核心 <strong id="shield">◎ 日金</strong></div>
+            <div id="cue"></div>
+            <div id="timing" hidden><i id="target"></i><i id="runner"></i></div>
+          </div>
+          <div id="notice" hidden>
+            <h2 id="result"></h2>
+            <p id="reason"></p>
+            <button id="again" class="chip hot">再次迎战</button>
+          </div>
+        </div>
+        <div class="buttons">
+          <button class="chip" id="left" disabled>← 左转</button>
+          <button class="chip" id="right" disabled>右转 →</button>
+          <button class="chip" id="color" disabled>换色</button>
+          <button class="chip hot" id="action" disabled>准备中…</button>
+        </div>
+        <p id="log">战术阶段不限时。最下方的符号代表将要命中的弹幕。</p>
+        <div class="note">← → 旋转　C 换色　空格迎战 / 回击　P 暂停</div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

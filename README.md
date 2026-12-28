@@ -2,9 +2,9 @@
 
 游戏创意实验室：持续积累、组合、评估和演化游戏设计知识，而非单一游戏项目。
 
-[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[创意实验室](https://tiee7.github.io/Game-Idea-Lab/apps/)
+[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 50 款游戏与实机图](docs/ARCADE.md)　·　[创意实验室](https://tiee7.github.io/Game-Idea-Lab/apps/)
 
-|游戏|玩法|内容|
+|首批六款游戏|玩法|内容|
 |---|---|---|
 |[潮汐邮路](https://tiee7.github.io/Game-Idea-Lab/apps/tide/)|潮位轮换、急件、亲签岛|6 关|
 |[折光阵列](https://tiee7.github.io/Game-Idea-Lab/apps/prism/)|双光束、联动镜片|6 关|
@@ -36,16 +36,26 @@
 
 ## 当前实验
 
-已收录 148 个基因（其中 76 个类型）、105 个案例（104 个外部案例与 1 个原型案例）、106 条来源和 7 个 Skill。进入「创意档案」可查看《潮汐邮路》的 AI 预测、策划和[本地试玩入口](http://127.0.0.1:3000/apps/tide/)。反馈需逐局自愿授权，仅保存在本机。进展和验证范围见[开发记录](docs/LOG.md)。
+已收录 148 个基因（其中 76 个类型）、105 个案例（104 个外部案例与 1 个原型案例）、106 条来源和 8 个 Skill。进入「创意档案」可查看《潮汐邮路》的 AI 预测、策划和[本地试玩入口](http://127.0.0.1:3000/apps/tide/)。反馈需逐局自愿授权，仅保存在本机。进展和验证范围见[开发记录](docs/LOG.md)。
 
 [从第一人称射击开始组合](https://tiee7.github.io/Game-Idea-Lab/apps/?genre=fps#mix) · [浏览类型目录](https://tiee7.github.io/Game-Idea-Lab/apps/?genre=#mix)
 
 组合台提供 11 组设计方向，支持中文名、缩写、别名和案例名检索。游戏厅仅收录可直接运行的作品。
 
-「组合台」顶部的「动作游戏示例」可一次填入 16 维并锁定类型。点「试玩」直接体验该组合。手动填写时，可按下表选择前四维。
+「组合台」顶部的「游戏示例」可一次填入 16 维并锁定类型。点「试玩」直接体验该组合。手动填写时，可按下表选择前四维。
 
 |类型分组|类型|机制|行为|交互|
 |---|---|---|---|---|
 |射击竞技|[第一人称射击](https://tiee7.github.io/Game-Idea-Lab/apps/?preset=beacon#mix)|视线判定|瞄准射击|单人演算|
 |动作冒险|[第三人称动作](https://tiee7.github.io/Game-Idea-Lab/apps/?preset=blade#mix)|精准弹反|闪避|一对一对抗|
 |动作冒险|[肉鸽动作](https://tiee7.github.io/Game-Idea-Lab/apps/?preset=ember#mix)|局内构筑|闪避|单人演算|
+
+## 游戏厅与组合方案
+
+[游戏目录](docs/ARCADE.md)收录 50 款短游戏，含原有 6 款和新增 44 款。22 款使用 Three.js，13 款使用 Phaser，另外 15 款使用浏览器原生的 HTML、SVG 或 Canvas。在[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)可按标题、分类或玩法搜索。
+
+已有离线版的玩家可直接在现代浏览器中打开 Game-Idea-Lab.html。构建和测试见[应用说明](apps/README.md)。
+
+- 《棱港突袭》《风痕剑庭》采用 Three.js，分别强化了港区材质、武器动作与剑庭的弹反、受击。Phaser 驱动《烬火回廊》的角色与地宫。
+- 新作按[原始抽签记录](ideas/draws.json)选取 16 个维度，登记先后与抽签编号无关。查阅[可执行策划](ideas/designs.json)可了解每款的规则和实机截图。[制作流程](skills/build-game/SKILL.md)列出试玩和验收步骤。
+- 试试《夜桥接力》的换道配对、《双星照影》的双舟引力、《停炉调查》的证物推理和《沉海测线》的海上追逐。44 款新作和 3 款重制动作游戏均可从游戏内返回组合台查看完整选择。最初三款保留原有创意档案。

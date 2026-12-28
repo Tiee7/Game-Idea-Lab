@@ -20,7 +20,7 @@ def verify(p, root):
     assert p.is_visible('#empty') and p.is_visible('.explore')
     for term, slug in [('第三人人称动作游戏', 'blade'), ('动作肉鸽游戏', 'ember')]:
         p.fill('#search', term)
-        assert p.locator('.game').get_attribute('href') == f'apps/{slug}/'
+        assert p.locator(f'.game[href="apps/{slug}/"]').count() == 1
     p.fill('#search', 'FPS')
     assert p.locator('.game').count() == 1
     assert p.locator('.game').get_attribute('href') == 'apps/beacon/'

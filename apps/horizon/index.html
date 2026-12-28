@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>雾线以外 · Game Idea Lab</title
+  ><link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" /><link rel="stylesheet" href="horizon.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" /> GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">游戏目录</a><a href="../?preset=horizon#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">43 / BEYOND THE FOG</div>
+        <h1>雾线以外</h1>
+        <p class="lead">穿过封锁线，带着机芯撤回母港。</p>
+        <div class="how">
+          点海面自由航行，点岛屿自动靠港。橙色扇区是猎舰的视野，岛屿能遮挡视线。警报响后，等指针进斜纹区按<strong>干扰</strong>。
+        </div>
+        <div id="ports" aria-label="靠港选择"></div>
+        <p id="tip">
+          列表显示各岛最多可取的机芯。油量随航程减少，备足机芯才可返航。返航信号会暴露船位。
+        </p>
+        <p id="saving"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="wave"></span><span id="fuel"></span><span id="shield"></span></div>
+        <section id="chart" class="stage">
+          <div
+            id="sea"
+            role="img"
+            aria-label="六座工业岛，两处暗礁。黄色是母港，青色船只由你驾驶。"
+          ></div>
+          <div id="manifest"></div>
+          <div id="speed"></div>
+          <div id="warning" hidden>
+            <span id="warnText"></span>
+            <div class="bar"><i></i><b id="needle"></b></div>
+          </div>
+          <div id="panel" hidden>
+            <span id="tag"></span>
+            <h2 id="name"></h2>
+            <p id="info"></p>
+            <div id="actions"></div>
+          </div>
+        </section>
+        <div class="controls">
+          <button class="chip hot" id="active" disabled>载入海图</button>
+          <button class="chip" id="home" disabled>撤回母港</button>
+          <button class="chip" id="pause" disabled>暂停</button>
+          <button class="chip" id="reset" disabled>重试本波</button>
+        </div>
+        <p role="status" id="log"></p>
+        <p class="note">1–6 靠港 · 空格 干扰 · H 返航 · P 暂停 · R 重试</p>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>

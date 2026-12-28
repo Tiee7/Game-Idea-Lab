@@ -1,3 +1,4 @@
+import {asset} from "./assets.js";
 import { picker } from "./picker.js";
 import { metrics, defaults, weightKey } from "./feedback.js";
 import { draft, sections } from "./design.js";
@@ -158,21 +159,23 @@ function chooseGenre(value) {
 
 // Load a whole archived build explicitly. Ordinary genre changes keep the other fields.
 const presets = new Map();
-for (const slug of ["beacon", "blade", "ember"]) {
+for (const design of designs) {
+  if (!design.prototype) continue;
+  const slug = design.prototype.split("/")[0];
   const idea = examples.find((i) => i.id === "idea." + slug);
   if (!idea) continue;
-  const game = designs.find(
-    (d) => d.idea_id === idea.id && d.idea_version === idea.version,
-  );
-  if (!game?.prototype) continue;
+  const game = design;
+  if (game.idea_id !== idea.id || game.idea_version !== idea.version) continue;
   const build = restore(idea);
+  if (Object.keys(build).length !== dims.length) continue;
   presets.set(slug, { idea, build });
   const genre = label(build.genre);
+  $("#presetSelect").add(new Option(idea.title+" · "+genre,slug));
   $("#presetList").insertAdjacentHTML(
     "beforeend",
-    `<div class="preset">
+    `<div class="preset" ${presets.size>3?"hidden":""}>
       <button data-preset="${slug}" aria-label="载入${esc(genre)}组合 · ${esc(idea.title)}">
-        <img src="${esc(game.arcade.screens[0].file)}" alt="">
+        <img loading="lazy" src="${esc(asset(game.arcade.screens[0].file))}" alt="">
         <span><strong>${esc(genre)}</strong><span>${esc(label(build.mechanism))} · ${esc(label(build.action))}</span></span>
       </button>
       <a href="${esc(game.prototype)}" aria-label="试玩${esc(idea.title)}">试玩</a>
@@ -180,6 +183,9 @@ for (const slug of ["beacon", "blade", "ember"]) {
   );
 }
 $("#presets").hidden = !presets.size;
+$("#presetSelect").onchange=event=>{
+  if(event.target.value)loadPreset(event.target.value);
+};
 function loadPreset(slug) {
   const preset = presets.get(slug);
   if (!preset) return say("找不到这套组合");
@@ -232,15 +238,21 @@ function renderGenre() {
 }
 function render() {
   let presetStatus = "选一套填入全部 16 维，可撤销";
-  for (const button of $("#presetList").querySelectorAll("button")) {
+  let selected="";
+  const buttons=[...$("#presetList").querySelectorAll("button")];
+  for (const button of buttons) {
     const preset = presets.get(button.dataset.preset);
     const current =
       parents.length === 1 &&
       parents[0] === preset.idea.id &&
       signature(values) === signature(preset.build);
     button.setAttribute("aria-current", String(current));
+    if (current) selected=button.dataset.preset;
     if (current) presetStatus = `已载入《${preset.idea.title}》· 可撤销`;
   }
+  $("#presetSelect").value=selected;
+  const start=Math.max(0,Math.floor(buttons.findIndex(b=>b.dataset.preset===selected)/3)*3);
+  buttons.forEach((b,i)=>{ b.closest('.preset').hidden=i<start||i>=start+3; });
   $("#presetStatus").textContent = presetStatus;
   $("#lineage").textContent = parents.length
     ? "来自 " + parents.map((id) => lookup(id).title).join(" × ")
@@ -595,7 +607,7 @@ function route() {
 window.onhashchange = route;
 render();
 route();
-const request = new URLSearchParams(location.search);
+const request = new URLSearchParams(globalThis.gamePreset ? {preset:globalThis.gamePreset} : location.search);
 if (request.has("preset") && !$("#mix").hidden) {
   loadPreset(request.get("preset"));
 } else if (request.has("genre") && !$("#mix").hidden) {

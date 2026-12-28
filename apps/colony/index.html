@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>潮轨拓港 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="colony.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=colony#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">31 / TIDAL WORKS</div>
+        <h1>潮轨拓港</h1>
+        <p class="lead">管理海上殖民地的三条循环轨道。</p>
+        <div class="how">
+          <p>点轨道两端的箭头，让<strong>整行货箱</strong>平移一格，越过边缘会从另一端返回。指针进入金色区间时接合。</p>
+          <p>金色吊机自动卸货。任意箱滑进<span class="danger">红色裂口</span>立即停工。有风险时派检修班封堵一班。</p>
+          <p>每班消耗一份口粮。每四班一次医务支援，无法做饭或检修。清空所有货箱即可开拓下一港。</p>
+        </div>
+        <div class="works">
+          <h2>扩建设施 <small>每座 4 钢</small></h2>
+          <div id="techs"></div>
+        </div>
+        <p id="save" class="note"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="port"></span>
+          <span id="food"></span>
+          <span id="metal"></span>
+          <button id="reset" class="chip">重开本港</button>
+        </div>
+        <div class="stage" id="dock">
+          <canvas id="sea" width="930" height="600" aria-label="三列循环货轨，满箱经过金色吊架时自动卸货"></canvas>
+          <div id="counter"></div>
+          <div id="rails"></div>
+          <div id="meter" hidden>
+            <span id="band"></span><b id="needle"></b>
+          </div>
+          <div id="modal" hidden><article><h2></h2><p></p><button class="chip hot" id="next"></button></article></div>
+        </div>
+        <div class="controls">
+          <div id="crew">
+            <button id="cook"></button>
+            <button id="fix"></button>
+          </div>
+          <button class="chip" id="stride" hidden>单格</button>
+          <button id="engage" class="chip hot" disabled>先选轨道</button>
+        </div>
+        <p id="log" role="status"></p>
+        <p class="note" id="stats"></p>
+        <p class="note">从上到下按 Q / E、A / D、Z / C 左右移轨。空格接合，Esc 取消。触屏可直接点轨道和进度条。</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

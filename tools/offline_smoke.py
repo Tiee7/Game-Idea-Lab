@@ -1,0 +1,65 @@
+"""Open the portable edition with Chromium networking switched off."""
+import sys,shutil,json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+def jsonfile(name):
+    return json.loads((ROOT/'ideas'/f'{name}.json').read_text())
+def verify(p,file,slugs):
+    errors=[]
+    p.on('pageerror',lambda e: (errors.append(str(e)),print(e,flush=True)))
+    p.context.set_offline(True)
+    p.on('requestfailed',lambda r:errors.append(r.url[:128]))
+    p.set_default_timeout(30000)
+    # Some managed Chromium builds block all file:// navigations. Fulfil just
+    # the HTML request in memory; no other network resource is allowed.
+    root='https://offline.test/'
+    def serve(route):
+        if route.request.url==root:
+            route.fulfill(path=str(file.resolve()),content_type='text/html; charset=utf-8')
+        else:route.abort()
+    p.route('**/*',serve)
+    p.goto(root)
+    p.wait_for_selector('article')
+    docs=[d for d in jsonfile('designs') if d.get('prototype')]
+    assert len(docs)==p.locator('article').count()
+    for d in reversed(docs):
+        key=d['prototype'].split('/')[0]
+        if slugs and key not in slugs:continue
+        print('Testing',key,flush=True)
+        p.locator(f'.launch[href="#{key}"]').click()
+        f=p.frame_locator('#play')
+        p.wait_for_selector('#load', state='hidden')
+        f.locator('.stage').wait_for()
+        for step in d['arcade']['screens'][0]['steps']:
+            if step.startswith('key:'):
+                p.keyboard.press(step[4:])
+            elif step.startswith(('wait:', 'frame:', 'cue:')):
+                f.locator(step.split(':',1)[1]).first.wait_for()
+            else:
+                f.locator(step).first.click()
+        if key=='beacon':
+            assert f.locator('.stage').get_attribute('data-engine')=='three'
+        if key=='blade':
+            assert f.locator('canvas').first.get_attribute('data-renderer')=='three'
+        link=f.locator('a[href*="?preset="]')
+        if link.count():
+            link.first.click()
+            f.locator(f'[data-preset="{key}"][aria-current="true"]').wait_for()
+            f.locator('#undo').click()
+            assert f.locator('#pick-genre').inner_text()=='推理解谜'
+            f.locator('nav a[href="../#games"]').click()
+        else: f.locator('a[href="../../#games"]').first.click()
+        p.wait_for_selector('#home')
+        assert not errors,errors
+        print('PASS offline',key,flush=True)
+    for w in [1280,375,320]:
+        p.set_viewport_size(dict(width=w,height=850))
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert not errors,errors
+
+if __name__=='__main__':
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
+        try: verify(browser.new_page(has_touch=True),Path(sys.argv[1]),sys.argv[2:])
+        finally: browser.close()

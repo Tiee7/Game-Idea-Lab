@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>天际防线 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="metro.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=metro#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">33 / SKYLINE WATCH</div>
+        <h1>天际防线</h1>
+        <p class="lead">拓展云上都市，守住六波陨星。</p>
+        <div class="how">
+          <p><strong>建设组</strong>每波安排两座设施。先点选岛屿，再点下方建筑。同岛不能重复，建成两种设施就能向相邻岛扩张。</p>
+          <p><strong>护盾组</strong>在光核落进金区时按对应侧的盾牌弹反。过早或过晚会损失一格护盾。可一人兼任，也可同机交接。</p>
+          <p>每座完整城区每波加 60 分。全部守住后，每个已建岛加 180 分，每格剩余护盾加 200 分。</p>
+        </div>
+        <div id="stat"></div>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="wave"></span><span id="life"></span><span id="score"></span><span id="best"></span>
+        </div>
+        <div class="stage" id="metro">
+          <canvas id="sky" width="930" height="600" aria-label="六座通过高架桥连通的空中城区"></canvas>
+          <div id="name"></div>
+          <div id="city"></div>
+          <div id="front" hidden>
+            <div id="skyfall"></div>
+            <button data-side="0">A · 左盾</button>
+            <button data-side="1">D · 右盾</button>
+          </div>
+          <div id="curtain" hidden>
+            <section><h2></h2><p></p><button class="chip hot" id="accept"></button></section>
+          </div>
+        </div>
+        <div id="blueprints"></div>
+        <div class="controls">
+          <span id="role"></span>
+          <button id="undo" class="chip">撤回</button>
+          <button id="pause" class="chip" hidden>暂停</button>
+          <button id="launch" class="chip hot" disabled>迎击</button>
+        </div>
+        <p id="log" role="status"></p>
+        <p class="note">迎击时可点画面左右两侧，也可按 A / D 或 ← / → 弹反。按 P 暂停。</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

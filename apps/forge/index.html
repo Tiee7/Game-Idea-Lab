@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>炼星炉阵 · Game Idea Lab</title
+  ><link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" /><link rel="stylesheet" href="forge.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" /> GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">游戏目录</a><a href="../?preset=forge#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">23 / STELLAR FOUNDRY</div>
+        <h1>炼星炉阵</h1>
+        <p class="lead">将十六座炉心接成唯一的环，挡住八波霜潮。</p>
+        <div class="how">
+          橙点是漏口。选一支<strong>工队</strong>，点炉心高亮整组，再下令。<strong>试压</strong>只测算执行后的漏口和分区。每波可试两次。
+        </div>
+        <div class="title">工队 · 常驻</div>
+        <div id="crew"></div>
+        <div class="title" id="stock">符牌 · 可选</div>
+        <div id="hand"></div>
+        <p class="fine">
+          每张符牌限用一次，自动补牌。再点同一张取消。翼卫转一排，水师转一列，岩工转 2×2 方阵。
+        </p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="wave"></span><span id="saved"></span></div>
+        <section class="stage" id="diagram">
+          <div id="line">
+            <div id="columns"></div>
+            <div id="rows"></div>
+            <div id="nodes"></div>
+          </div>
+          <div id="readout">
+            <div class="meter">
+              <div id="label"></div>
+              <div id="dial"></div>
+            </div>
+            <div class="digits">
+              <div>漏口<b id="ports"></b></div>
+              <div>分区<b id="zones"></b></div>
+            </div>
+            <div id="probe" role="status"></div>
+          </div>
+        </section>
+        <div class="controls">
+          <button class="chip hot" id="fire">执行</button>
+          <button class="chip" id="test">试压</button>
+          <button class="chip" id="undo">撤回</button>
+          <button class="chip" id="restart">本波重来</button>
+        </div>
+        <div id="next" hidden>
+          <div id="award"></div>
+          <div id="draft"></div>
+        </div>
+        <p id="message" role="status"></p>
+        <details>
+          <summary>指令记录与牌库</summary>
+          <div id="log"></div>
+          <div id="library"></div>
+        </details>
+        <p class="fine">1–3 选工队 · Q / W / E 配符牌 · T 试压 · 回车执行 · Z 撤回</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

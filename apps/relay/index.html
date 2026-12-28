@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>夜桥接力 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="relay.css">
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="">GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games"><span class="wide">←</span>游戏目录</a>
+        <a href="../?preset=relay#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">26 / NIGHT RELAY</div>
+        <h1>夜桥接力</h1>
+        <p class="lead">为港口接通六段高架桥。</p>
+        <div class="how">
+          <p>A 车手任选 <b class="azure">◇ 菱形</b> 或 <b class="amber">// 双线</b> 门，B 车手过同一符号的门。避开红叉和门柱。</p>
+          <p>自动行驶。全程可变道 12 次，接通一段桥补充 28 点加速能量。用时越短越好。</p>
+        </div>
+        <div class="mode" role="group" aria-label="驾驶模式">
+          <button id="solo" aria-pressed="true">单人连驾</button>
+          <button id="team" aria-pressed="false">双人接力</button>
+        </div>
+        <div id="modeTip">独自轮流扮演 A、B 车手。</div>
+        <div id="record">本机最佳 <strong id="best">—</strong></div>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="crew" role="status">正在点亮港区…</span>
+          <div class="row">
+            <button id="pause" class="chip" disabled>暂停</button>
+            <button id="reset" class="chip" disabled>重开</button>
+          </div>
+        </div>
+        <div class="stage" id="track">
+          <canvas id="view" aria-label="三车道高架桥赛道，左右拖动变道"></canvas>
+          <div class="overlay">
+            <div class="segment">
+              <span id="section">01 / 06</span>
+              <div id="route"></div>
+            </div>
+            <div class="stopwatch"><span id="raceTime">00:00.00</span><small id="distance">832 M</small></div>
+            <div class="dashboard">
+              <strong id="speed">000</strong> KM/H
+              <div class="bar"><div id="battery"></div></div>
+              <small>BOOST <span id="level">60</span></small>
+            </div>
+            <div class="orders"><small id="next">架桥 · 29 m</small><div id="guide"></div></div>
+          </div>
+          <div id="notice" hidden>
+            <div id="outcome"></div>
+            <p id="reason"></p>
+            <button id="resume" class="chip hot">接管驾驶</button>
+          </div>
+        </div>
+        <div class="buttons">
+          <button class="chip" id="left" aria-label="左移一车道" disabled>←</button>
+          <button class="chip" id="right" aria-label="右移一车道" disabled>→</button>
+          <button class="chip" id="brake" disabled>制动</button>
+          <button class="chip hot" id="launch" disabled>准备中…</button>
+          <button class="chip hot" id="boost" hidden>加速</button>
+        </div>
+        <p id="log">左右拖动变道，按住加速或制动。</p>
+        <p class="note" id="keys">← → 或 A D 变道　↑ 加速　↓ 制动　P 暂停　空格发车</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

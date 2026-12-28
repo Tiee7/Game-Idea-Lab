@@ -28,13 +28,13 @@
           每架命中两枪即可击落。<strong>红线锁定时横移</strong>，借货箱掩护换弹。中央绿色维修点每波可补 35
           点装甲。
         </div>
-        <p id="tip">WASD 移动，按住右键拖动或用 ← → 转向。按住空格或鼠标左键开火，R 换弹，P 暂停。</p>
+        <p id="tip">WASD 移动，拖动或方向键瞄准。按住右键或 Shift 开镜，左键或空格开火。R 换弹，P 暂停。</p>
       </aside>
       <div class="deck">
         <div class="hud">
           <span>击落 <span id="kills">0 / 9</span></span>
           <span id="ammo">弹药 8 / 8</span>
-          <button id="pause" class="chip" disabled>暂停</button>
+          <div class="row"><button id="lock" class="chip" disabled>锁定鼠标</button><button id="pause" class="chip" disabled>暂停</button></div>
         </div>
         <div class="stage" data-status="loading">
           <canvas id="port" aria-label="第一人称港区。拖动画面水平瞄准，雷达的红点标示敌机方向。"></canvas>

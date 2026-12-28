@@ -1,0 +1,176 @@
+body {
+  --accent: #7fdbff;
+  --haze: #0d2b45;
+}
+.stage {
+  background: #021424;
+  display: grid;
+  grid-template-columns: 57% 43%;
+  border: 1px solid #90e0ff54;
+}
+#grid {
+  padding: 2.5cqw;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.65cqw;
+  background-image: radial-gradient(#4e85a83d 0.9px, transparent 0.9px);
+  background-size: 6px 6px;
+}
+#grid button {
+  position: relative;
+  aspect-ratio: 1;
+  justify-content: center;
+  align-self: center;
+  background: #09325396;
+  border: 1px solid #407ca5;
+  color: #69deff;
+  font-size: 5.4cqw;
+}
+#grid small {
+  position: absolute;
+  top: 4%;
+  left: 5%;
+  font: 500 1.3cqw monospace;
+  color: #80aece;
+}
+#grid button:enabled {
+  border-color: #94ecff;
+  box-shadow: inset 0 0 12px #76d3ff38;
+}
+#grid button:enabled:hover,
+#grid button.focus {
+  outline: 2px solid #ffda79;
+  z-index: 2;
+}
+#grid button.ship {
+  color: #ffdb83;
+  background: #554028ad;
+}
+#grid button.decoy {
+  color: #efefef;
+}
+#grid button.enemy {
+  color: #ff715b;
+}
+#grid button.dst {
+  background: #176086;
+  color: white;
+}
+#grid button.visited {
+  background: #0e384274;
+}
+#grid .unseen:after {
+  position: absolute;
+  inset: 18%;
+  content: "";
+  border-radius: 50%;
+  border: 1px dashed #81dcf8;
+  animation: circle 9s linear infinite;
+}
+#scope {
+  position: relative;
+  background: #00101e;
+  border-left: 1px solid #91e7ff4f;
+  overflow: hidden;
+}
+#scope img {
+  display: block;
+  object-fit: cover;
+  width: 100%;
+  height: 32cqw;
+}
+.reticle {
+  position: absolute;
+  width: 21cqw;
+  height: 21cqw;
+  border-radius: 50%;
+  border: 1px dashed #eeffffb2;
+  top: 5cqw;
+  left: 11cqw;
+  animation: circle 24s linear infinite;
+}
+.reticle:before,
+.reticle:after {
+  position: absolute;
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: white;
+  left: 45%;
+  top: -4px;
+  box-shadow: 0 0 10px white;
+}
+.reticle:after {
+  top: auto;
+  bottom: -4px;
+}
+#scope small {
+  letter-spacing: 0.13em;
+  color: #86cfec;
+  font: 550 1.6cqw monospace;
+}
+#tele {
+  padding: 2.2cqw;
+}
+#scope h2 {
+  margin: 0.8cqw auto 1cqw;
+  font: 700 2.8cqw system-ui;
+}
+#icons,
+#readout {
+  font-size: 2cqw;
+  margin: 0.6cqw auto;
+  color: #9ddaf7;
+}
+#readout {
+  color: #ffda79;
+}
+.controls .chip[aria-pressed="true"] {
+  color: #031824;
+  background: var(--accent);
+}
+@keyframes circle {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (max-width: 590px) {
+  .stage {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  #grid {
+    gap: 1.2cqw;
+  }
+  #grid button {
+    font-size: 8cqw;
+  }
+  #grid small {
+    font-size: 2.8cqw;
+  }
+  #scope {
+    display: grid;
+    grid-template-columns: 37% auto;
+    align-items: center;
+  }
+  .reticle {
+    left: 8cqw;
+  }
+  #scope h2 {
+    font-size: 4.2cqw;
+  }
+  #scope small {
+    display: none;
+  }
+  #icons,
+  #readout {
+    font-size: 3.8cqw;
+  }
+  #icons {
+    font-size: 3.4cqw;
+  }
+  .playroom .controls .chip {
+    padding: 0 7px;
+  }
+}
+#grid button:disabled{opacity:.92}#grid button.blank:disabled{opacity:.48}

@@ -205,3 +205,14 @@ canvas {
     margin-top: 13px;
   }
 }
+#visor {position:absolute;inset:0;pointer-events:none}
+#banner {z-index:2}
+#banner #start {font-weight:750;font-size:clamp(16px,2cqw,20px);padding:0 25px}
+.playroom .gates button {min-height:44px}
+.playroom .gates button[aria-pressed=true] {background:#173b40}
+.playroom .hud .row {gap:6px}
+.playroom .hud .chip {font-size:14px;min-height:42px;padding:0 14px}
+@media(max-width:500px) {
+  #lock {display:none}
+  .playroom .hud .chip {min-height:38px}
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>萤火巡林 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="">GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games"><span class="wide">←</span>游戏目录</a><a href="../?preset=lumen#mix">组合方案</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">13 / LUMEN</div>
+        <h1>萤火巡林</h1>
+        <p class="lead">驾驶夜行甲虫，让整座森林复明。</p>
+        <div class="how"><p>点相邻地砖一步步前进。<b>上、下翻转落点整行</b>，左、右翻转落点整列。点亮全场即胜。</p>
+          <p>第一步后光门轮换。<strong>红门</strong>转青才可通行。每行首次全亮产一层护盾，替你抵挡一次红门。</p>
+          <p>双人各自巡林。一步点亮至少两格送同伴一层护盾，每关最多收两层。</p></div>
+        <div id="stages" aria-label="进度"></div>
+
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="line">正在加载…</span>
+          <div class="row"><button class="chip" id="pause" disabled>暂停</button><button class="chip" id="reset" disabled>重开</button></div>
+        </div>
+        <div id="arena" class="stage">
+          <canvas id="field" aria-label="在魔法森林驾驶夜行甲虫。点上下左右相邻格步进，翻转落点行或列。红门转青才能安全通过。"></canvas>
+          <div class="overlay">
+            <div id="primary"></div>
+            <div id="second"></div>
+            <div id="third"></div>
+            <div id="pulse"></div>
+          </div>
+          <div id="notice" hidden>
+            <h2 id="result"></h2><p id="reason"></p><button id="again" class="chip hot">继续</button>
+          </div>
+        </div>
+        <div class="keys"><button class="chip" id="left" disabled>←</button>
+          <button class="chip" id="up" disabled>↑</button>
+          <button class="chip" id="down" disabled>↓</button>
+          <button class="chip" id="right" disabled>→</button></div>
+        <p id="log" role="status"></p>
+        <p class="note">方向键或 WASD 驾驶　P 暂停　R 重开本关</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

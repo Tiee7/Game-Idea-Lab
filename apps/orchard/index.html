@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>与鸦争秋 · Game Idea Lab</title
+  ><link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" /><link rel="stylesheet" href="field.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" /> GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games"><span class="wide">←</span>游戏目录</a
+        ><a href="../?preset=orchard#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">35 / ORCHARD</div>
+        <h1>与鸦争秋</h1>
+        <p class="lead">抢在秋霜前，收完最后一块田。</p>
+        <nav id="maps" aria-label="选择田地"></nav>
+        <div class="how">
+          点一格预览，<strong>收割</strong>上下左右相连的同种成熟作物。收割时漏掉鸦的目标，它会偷走那一格。被偷三格即败。
+        </div>
+        <p id="tip">斜纹是雾地，角标数字是离成熟还差的天数。巡田和改种都能赶走乌鸦一天。</p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="name"></span><span id="remaining"></span></div>
+        <section class="stage" id="field">
+          <div class="report">
+            <div class="turn" id="days"></div>
+            <div class="bird ink kind3" role="img" aria-label="黑鸦"></div>
+            <div class="target">
+              <b id="threat"></b>
+              <div id="loss"></div>
+            </div>
+            <div id="legend"></div>
+          </div>
+          <div id="land">
+            <div id="rows"></div>
+            <div id="cols"></div>
+            <div id="grid"></div>
+          </div>
+        </section>
+        <div id="bar">
+          <div id="modes"></div>
+          <button class="chip hot" id="ok" disabled>确认收割</button>
+          <button class="chip" id="undo" disabled>撤回</button>
+          <button class="chip" id="reset">重来</button>
+        </div>
+        <div id="seeds" hidden></div>
+        <p id="guide" role="status"></p>
+        <p class="note">1 / 2 / 3 换队 · 回车 执行 · Z 撤回 · R 重来</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

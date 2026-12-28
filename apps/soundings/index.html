@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>沉海测线 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="sea.css" />
+  <header>
+    <div class="top">
+      <a class="brand" href="../../"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=soundings#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">41　/　SOUNDINGS</div>
+        <h1>沉海测线</h1>
+        <p class="lead">在巡逻艇截停前，点亮全海域的航标。</p>
+        <nav id="maps" aria-label="选择海图"></nav>
+        <div class="how">
+          拖动海图，指定<strong>金色</strong>拖船的推进方向与力度。船有惯性，会从岛壁弹开。沿虚线经过白圈即可安装航标。
+          <p>每次出航消耗一格燃料。<b>红艇</b>随后追击，红线预告它的路线。</p>
+        </div>
+        <div id="best"></div>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="area"></span><span id="count"></span><span id="fuel"></span></div>
+        <section class="stage" data-state="loading">
+          <div id="sea" role="img" aria-label="拖动调整金船航线，经过白圈建航标"></div>
+          <div id="end" hidden>
+            <strong></strong>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </section>
+        <div class="controls">
+          <button id="send" class="chip hot" disabled>出航　↗</button
+          ><button id="undo" class="chip" disabled>撤回</button
+          ><button id="reset" class="chip" disabled>重试</button><output id="log" aria-live="polite"></output>
+        </div>
+        <p class="note">← → 调整航向　↑ ↓ 改变推力　空格出航　R 重试</p>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>

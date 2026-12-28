@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>铸色护卫 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="../field-kit.css" />
+  <link rel="stylesheet" href="skein.css" />
+  <header>
+    <div class="top">
+      <a class="brand" href="../../"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games">← 游戏目录</a><a href="../?preset=skein#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">22　/　SPECTRUM</div>
+        <h1>铸色护卫</h1>
+        <p class="lead">组建三机护卫队，接管运输线，收集对手的机械图纸。</p>
+        <nav id="maps" aria-label="选择关卡"></nav>
+        <div class="how">
+          点选己方机组，再从收藏中换牌。出战后，每轮选一张牌，<strong>旋转喷头</strong>使颜色与敌方一致。攻击达到敌方强度才能拦截。
+          <p>
+            同路机组加一点攻击，匹配颜色加两点。指针经过中线时出牌，再加一点攻击并回收一点电。上轮机组必须休整。
+          </p>
+        </div>
+        <p id="best"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="area"></span><span id="left"></span><span id="right"></span></div>
+        <div class="stage" data-state="loading">
+          <div id="enemy">
+            <div id="bogey"></div>
+            <div id="plan">
+              <small></small><b></b>
+              <div id="order"></div>
+            </div>
+            <div id="current"></div>
+          </div>
+          <div id="window"><i></i></div>
+          <div id="hand"></div>
+          <div id="status" role="status"></div>
+          <div id="result" hidden>
+            <strong></strong>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="chip hot" id="launch" disabled>出战</button
+          ><button class="chip" id="rotate" disabled>旋转喷头</button
+          ><button id="exhibit" class="chip">收藏</button
+          ><button id="pause" class="chip" hidden disabled>暂停</button
+          ><button id="reset" class="chip" disabled>重试</button>
+        </div>
+        <p class="note">1 2 3 选择机组　·　F 旋转　·　空格出战或拦截　·　R 重试</p>
+        <div id="gallery">
+          <h3>机械图纸</h3>
+          <p>在出战前选中机组，再点已拥有的图纸替换。守住一条线路可解锁该线的敌方机组。</p>
+          <div id="collection"></div>
+          <button id="send" hidden class="chip">分享图纸</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

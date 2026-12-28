@@ -215,7 +215,7 @@ export function picker(index, cases) {
     family = "";
     query.value = term;
     items = Array.from(select.options)
-      .filter((o) => o.value !== "+")
+      .filter((o) => !o.disabled && o.value !== "+")
       .map((o) => {
         const g = index[o.value],
           names = examples.get(o.value) || [];

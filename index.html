@@ -79,7 +79,7 @@
         <section id="games">
           <div class="head">
             <h2>
-              <svg class="icon"><use href="#grid" /></svg>游戏目录
+              <svg class="icon"><use href="#grid" /></svg>游戏目录 <small id="count" aria-live="polite"></small>
             </h2>
             <div id="filters" role="group" aria-label="游戏类别"></div>
             <label class="search"
@@ -98,6 +98,7 @@
                 aria-label="搜索游戏"
             /></label>
           </div>
+          <div id="kinds" aria-label="更多游戏类别" role="group" hidden></div>
           <div id="cards" aria-live="polite">正在读取游戏目录…</div>
         </section>
       </main>

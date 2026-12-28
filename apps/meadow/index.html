@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>星鹿围场 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="meadow.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=meadow#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">42 / THE STAR STAG</div>
+        <h1>星鹿围场</h1>
+        <p class="lead">搭建自己的镜阵，驾驶战车守护林中最后一棵树。</p>
+        <div class="how">
+          <p>准备时可在空地放置岩障或棱镜。每行同类机关最多一个。岩障阻断视线，斜镜能将射线折转九十度。</p>
+          <p>开战后点邻格，依次取得<strong>芽、月、星</strong>。走两步，星鹿沿红色虚线追击一步。被它触及、守护树被毁或无路可走都会失败。</p>
+          <p>三印齐备后原地转向。青色射线直射或经镜面反射命中星鹿，点「放箭」即可守住本波。</p>
+        </div>
+        <p class="note">方向键或 WASD 行驶，Q / E 转向，空格放箭。可随时返回布阵修改场地。</p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="wave"></span><span id="charge"></span><span id="turn"></span>
+          <button class="chip" id="edit" hidden>返回布阵</button>
+        </div>
+        <div class="stage" id="meadow">
+          <div id="map">
+            <svg id="chart" viewBox="0 0 1200 774" aria-label="围场、战车视线与星鹿追击路径"></svg>
+            <div id="cells"></div>
+          </div>
+          <div id="curtain" hidden>
+            <section><h2></h2><p></p><div><button class="chip" id="revise">修改场地</button><button class="chip hot" id="again"></button></div></section>
+          </div>
+        </div>
+        <div id="workshop">
+          <div class="controls" id="tools"></div>
+          <div class="controls setup">
+            <button id="clear" class="chip">清空</button>
+            <button id="default" class="chip">预置</button>
+            <button id="launch" class="chip hot">开始守卫</button>
+          </div>
+        </div>
+        <div id="steer" class="controls" hidden>
+          <button class="chip" id="left">↶ 左转</button>
+          <button class="chip" id="right">右转 ↷</button>
+          <button class="chip hot" id="shoot" disabled>放箭</button>
+        </div>
+        <p id="log" role="status"></p>
+        <p class="note" id="pilot"></p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

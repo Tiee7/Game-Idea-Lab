@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>回声渡线 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="chord.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=chord#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">10 / LAST TRANSMISSION</div>
+        <h1>回声渡线</h1>
+        <p class="lead">炮火即将截断山谷。你们共用一部电台，依次护送三支车队过河。</p>
+        <div class="how">
+          <p>听完前线通话，选一条线路搭桥。红色图钉是下一站。固定设施更费钢材，能延长后续发报时间。</p>
+          <p><strong>调度员</strong>长按左转或右转，把白针转进金色弧段，松手停住。</p>
+          <p><strong>指挥员</strong>等进度条进入金区时发报。指针偏离、过早或过晚都会损失一份钢材。无路可建时行动结束。</p>
+        </div>
+        <p class="note">同机双人也可一人兼任。A / D 转盘，空格发报，P 暂停。</p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="squad"></span><span id="stock"></span><span id="trust"></span>
+          <button class="chip" id="pause" hidden>暂停</button>
+          <button class="chip" id="restart">重开</button>
+        </div>
+        <div class="stage" id="chord">
+          <canvas width="930" height="600" id="desk" aria-label="木桌上的前线线路图与短波电台"></canvas>
+          <div id="labels"></div>
+          <div id="dial">
+            <div id="sector" hidden></div><div id="needle"></div>
+          </div>
+          <div id="window" hidden><div id="zone"></div><div id="cursor"></div></div>
+          <div id="modal" hidden><section><h2></h2><p></p><button id="resume" class="chip hot"></button></section></div>
+        </div>
+        <section class="voice"><b id="speaker"></b><span id="line"></span></section>
+        <div id="routes"></div>
+        <div class="controls" id="operators" hidden>
+          <button id="left" class="chip">↶ 左转</button>
+          <button id="right" class="chip">右转 ↷</button>
+          <button id="send" class="chip hot">发报</button>
+        </div>
+        <p id="log" role="status"></p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

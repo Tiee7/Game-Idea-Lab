@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>静默舱段 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="../field-kit.css" />
+  <link rel="stylesheet" href="echo.css" />
+  <header>
+    <div class="top">
+      <a class="brand" href="../../"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games">← 游戏目录</a><a href="../?preset=echo#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">20　/　ECHO</div>
+        <h1>静默舱段</h1>
+        <p class="lead">一千米深的货运站失去联络。查清所有舱室，别让深海生物穿过隔离门。</p>
+        <nav id="maps" aria-label="选择关卡"></nav>
+        <div class="how">
+          点亮相邻的舱门。数字表示上下左右有几处寄生。遇袭时，等光圈缩到<strong>白环</strong>内，立即反震。
+          <p>看准危险可先开启「封锁」再点舱门，消耗两步安全封舱。误封损伤外壳。每清理三个安全舱返还一步。</p>
+        </div>
+        <p id="best"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="area"></span><span id="left"></span><span id="right"></span></div>
+        <div class="stage" data-state="loading">
+          <div id="scope">
+            <img alt="声呐下的深海生物" />
+            <div id="ping"></div>
+            <span></span>
+          </div>
+          <div id="net"></div>
+          <div id="line"><output aria-live="polite"></output><meter min="0" max="1" value="1"></meter></div>
+          <div id="result" hidden>
+            <strong></strong>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="seal" class="chip" disabled>封锁</button
+          ><button class="chip hot" id="repel" disabled>反震</button
+          ><button id="pause" class="chip" hidden disabled>暂停</button
+          ><button id="reset" class="chip" disabled>重试</button>
+        </div>
+        <p class="note">方向键移动　·　回车探查　·　F 切换封锁　·　空格反震　·　P 暂停</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

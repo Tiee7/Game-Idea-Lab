@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "phaser": "3.90.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

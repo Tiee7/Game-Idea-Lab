@@ -1,0 +1,138 @@
+body {
+  --accent: #fbde9e;
+  --haze: #2d3135;
+}
+#maps,
+#units {
+  display: flex;
+  gap: 4px;
+}
+#maps {
+  margin: 16px auto;
+}
+#maps button,
+#units button {
+  background: #ffffff0a;
+  padding: 0 7px;
+  min-height: 44px;
+  flex: 1;
+  font: 600 14px system-ui;
+  color: #f1ecdf;
+  border-bottom: 2px solid #87837d;
+}
+#maps button[aria-pressed="true"],
+#units button[aria-pressed="true"] {
+  color: var(--accent);
+  background: #ffe58a16;
+  border-color: var(--accent);
+}
+#best {
+  font-size: 14px;
+  color: #ffdf99;
+  margin-top: 12px;
+}
+.stage {
+  aspect-ratio: 960/630;
+  background: #262626;
+  color: #221d1b;
+}
+#scene {
+  width: 100%;
+  display: block;
+  height: 21.875cqw;
+  object-fit: cover;
+  filter: grayscale(100%) sepia(12%);
+}
+#clock {
+  height: 1cqw;
+  background: #b7afa0;
+}
+#clock i {
+  background: #973922;
+  height: 100%;
+  display: block;
+}
+#field {
+  height: 42.7cqw;
+  touch-action: none;
+}
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+  cursor: pointer;
+  display: block;
+}
+#end:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #171514db;
+  color: #f7e7c5;
+}
+#end strong {
+  font: 800 5cqw/1.5 serif;
+}
+#end p {
+  font-size: max(14px, 2.3cqw);
+  margin: 6px 0 14px;
+}
+.controls {
+  gap: 8px;
+  margin: 12px 0;
+}
+#units {
+  flex: 1;
+}
+#supply {
+  font-size: 16px;
+  color: var(--accent);
+}
+#message {
+  font-weight: 600;
+  color: #f3e2b2;
+  margin-left: auto;
+}
+#build:disabled {
+  color: #c6c6c6;
+}
+@media (max-width: 820px) {
+  #maps {
+    margin: 8px 0;
+  }
+  .how p {
+    display: inline;
+  }
+  #best {
+    margin: 5px 0;
+  }
+}
+@media (max-width: 580px) {
+  #units {
+    order: -1;
+    flex: 0 0 100%;
+  }
+  #units button {
+    font-size: 14px;
+  }
+  #message {
+    font-size: 13px;
+  }
+  #build {
+    margin-left: auto;
+  }
+  #maps button {
+    font-size: 13px;
+  }
+  .controls {
+    gap: 5px;
+    margin: 6px 0;
+  }
+  .note {
+    display: none;
+  }
+  .playroom .controls .chip {
+    padding-inline: 9px;
+  }
+}

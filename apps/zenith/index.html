@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>金枝商队 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="../field-kit.css" />
+  <link rel="stylesheet" href="zenith.css" />
+  <header>
+    <div class="top">
+      <a class="brand" href="../../"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games">← 游戏目录</a><a href="../?preset=zenith#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">44　/　ZENITH</div>
+        <h1>金枝商队</h1>
+        <p class="lead">连起灵兽棋子，夺取四枚商印，开辟通往夜幕王庭的货运网络。</p>
+        <nav id="maps" aria-label="选择关卡"></nav>
+        <div class="how">
+          选两枚棋子连线，第一枚为前锋，第二枚提供援护。每场<strong>自动交战七轮</strong>，前锋先手。最多调拨两次能量，强化下一击或抵挡一次反击。
+          <p>每占一站，铁匠铺给前锋加两点生命，每两站再加一点攻击。上场前锋下场只能援护。</p>
+        </div>
+        <p id="best"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="area"></span><span id="left"></span><span id="right"></span></div>
+        <div class="stage" data-state="loading">
+          <div id="duel">
+            <div id="scene"></div>
+            <div id="vitals">
+              <div><b></b><progress></progress></div>
+              <div><b></b><progress></progress></div>
+            </div>
+            <span id="pulse"></span>
+          </div>
+          <div id="roster"></div>
+          <div id="reporter"></div>
+          <div id="result" hidden>
+            <strong></strong>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="launch" class="chip hot" disabled>迎战</button
+          ><button class="chip" id="heat" disabled>强攻</button
+          ><button class="chip" id="fort" disabled>护盾</button
+          ><button id="pause" class="chip" hidden disabled>暂停</button
+          ><button id="reset" class="chip" disabled>重试</button>
+        </div>
+        <p class="note">数字键选择棋子　·　空格迎战或前进　·　A 强攻　S 护盾　P 暂停</p>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>

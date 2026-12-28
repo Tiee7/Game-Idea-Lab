@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>月渡千灯 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="">GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games"><span class="wide">←</span>游戏目录</a><a href="../?preset=ward#mix">组合方案</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">32 / WARD</div>
+        <h1>月渡千灯</h1>
+        <p class="lead">把散落夜海的金莲护送回月宫。</p>
+        <div class="how"><p>轮流指挥两名队员。匠师用月石架桥或回收 2 石。锻炉耗 1 石，此后每座新桥便宜 1 石，最低 1 石。</p>
+          <p>舟师沿<b>青桥</b>航行。进入红圈岛即失败，点闪避可停留一轮。每轮风暴会转移。</p>
+          <p>到访<strong>金莲岛</strong>可采莲并得 1 石。收齐本章金莲再进 9 号月宫。</p></div>
+        <div id="stages" aria-label="进度"></div>
+
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="line">正在加载…</span>
+          <div class="row"><button class="chip" id="undo" disabled>撤回</button><button class="chip" id="reset" disabled>重开</button></div>
+        </div>
+        <div id="arena" class="stage">
+          <canvas id="field" aria-label="月海九岛，点击相邻岛架桥或航行。红圈标出本轮雷击区域。"></canvas>
+          <div class="overlay">
+            <div id="primary"></div>
+            <div id="second"></div>
+            <div id="third"></div>
+
+          </div>
+          <div id="notice" hidden>
+            <h2 id="result"></h2><p id="reason"></p><button id="again" class="chip hot">继续</button>
+          </div>
+        </div>
+        <div class="keys"><button class="chip" id="charge" disabled>回收 +2</button>
+          <button class="chip" id="forge" disabled>锻炉 −1</button>
+          <button class="chip" id="dodge" disabled>闪避</button></div>
+        <p id="log" role="status"></p>
+        <p class="note">数字键选择岛屿　空格回收或闪避　F 锻炉　Z 撤回　R 重开</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

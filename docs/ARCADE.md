@@ -1,0 +1,58 @@
+# 游戏目录
+
+点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看新作的策划和验收条件，或首批六款的源码。末列数字可打开两个不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
+
+新增 44 款按[抽签序号](../ideas/draws.json)排列。编号 7 至 50 来自同一随机种子，每组抽取 16 个维度，各组的游戏类型互不重复。游戏厅采用多种分类标签，便于查找。
+
+|抽签号|作品|分类|技术|模式|玩法|实机图|
+|---|---|---|---|---|---|---|
+|原有|[潮汐邮路](https://tiee7.github.io/Game-Idea-Lab/apps/tide/)|[策略](../apps/tide/)|原生网页|6 关|潮水每航反转，怎样让最后一封信准时抵达？|[1](../apps/shots/tide-1.png) · [2](../apps/shots/tide-2.png)|
+|原有|[折光阵列](https://tiee7.github.io/Game-Idea-Lab/apps/prism/)|[解谜](../apps/prism/)|原生网页|6 关|一片镜子，两条光路。先解开哪一束？|[1](../apps/shots/prism-1.png) · [2](../apps/shots/prism-2.png)|
+|原有|[星环突围](https://tiee7.github.io/Game-Idea-Lab/apps/orbit/)|[街机](../apps/orbit/)|原生网页|无尽|在两道星环之间切换，擦过陨石，续上连击。|[1](../apps/shots/orbit-1.png) · [2](../apps/shots/orbit-2.png)|
+|原有|[棱港突袭](https://tiee7.github.io/Game-Idea-Lab/apps/beacon/)|[射击](../apps/beacon/)|Three.js|3 波|第一人称射击，利用货箱遮挡火线，决定何时离开掩体。|[1](../apps/shots/beacon-1.png) · [2](../apps/shots/beacon-2.png)|
+|原有|[风痕剑庭](https://tiee7.github.io/Game-Idea-Lab/apps/blade/)|[动作](../apps/blade/)|Three.js|3 战|第三人称动作，面对不同剑路，闪避保命还是弹反追击？|[1](../apps/shots/blade-1.png) · [2](../apps/shots/blade-2.png)|
+|原有|[烬火回廊](https://tiee7.github.io/Game-Idea-Lab/apps/ember/)|[动作](../apps/ember/)|Phaser|3 室|肉鸽动作，闪身穿越弹幕，用随机符印改变下一间地宫的打法。|[1](../apps/shots/ember-1.png) · [2](../apps/shots/ember-2.png)|
+|7|[雾海引泉](https://tiee7.github.io/Game-Idea-Lab/apps/wells/)|[策略](../apps/wells/spec.json)|Three.js|单人 / 同机合作|先探雾再架桥，轮班经营浮岛航线，让灵泉汇入星塔。|[1](../apps/shots/wells-1.png) · [2](../apps/shots/wells-2.png)|
+|8|[深渊珠歌](https://tiee7.github.io/Game-Idea-Lab/apps/shoals/)|[肉鸽地牢](../apps/shoals/spec.json)|Three.js|同机双人|交替潜入发光的珊瑚礁，凑齐三种印记，为同伴留下足够的氧气。|[1](../apps/shots/shoals-1.png) · [2](../apps/shots/shoals-2.png)|
+|9|[日冕之环](https://tiee7.github.io/Game-Idea-Lab/apps/helios/)|[弹幕射击](../apps/helios/spec.json)|Three.js|单人 · 八轮决斗|与蚀日鸮决斗，转环换色，在金光亮起时反射弹幕。|[1](../apps/shots/helios-1.png) · [2](../apps/shots/helios-2.png)|
+|10|[回声渡线](https://tiee7.github.io/Game-Idea-Lab/apps/chord/)|[互动叙事](../apps/chord/spec.json)|Three.js|同机双人|两人共用战地电台。一个转盘对频，一个掐准时机发报，决定车队的去路。|[1](../apps/shots/chord-1.png) · [2](../apps/shots/chord-2.png)|
+|11|[星井撤离](https://tiee7.github.io/Game-Idea-Lab/apps/falling/)|[下落方块](../apps/falling/spec.json)|Three.js|单人 / 双人联机 · 五座星井|轰开连成片的晶层，接住下落的星灵。与朋友相互补给，守住井底的最后一线。|[1](../apps/shots/falling-1.png) · [2](../apps/shots/falling-2.png)|
+|12|[停炉调查](https://tiee7.github.io/Game-Idea-Lab/apps/cipher/)|[侦探推理](../apps/cipher/spec.json)|Three.js|3 宗案件|在封锁前抢下关键机位，修复冷却环路，核对纸带与证物后指认责任人。|[1](../apps/shots/cipher-1.png) · [2](../apps/shots/cipher-2.png)|
+|13|[萤火巡林](https://tiee7.github.io/Game-Idea-Lab/apps/lumen/)|[点击解谜](../apps/lumen/spec.json)|Three.js|单人 / 双人联机 · 五片林地|驾驶甲虫踏亮密林，等光门转青，或用同伴送来的护盾闯过下一道红门。|[1](../apps/shots/lumen-1.png) · [2](../apps/shots/lumen-2.png)|
+|14|[蓝礁前哨](https://tiee7.github.io/Game-Idea-Lab/apps/arch/)|[战术射击](../apps/arch/spec.json)|原生网页|8 哨站|侦察组辨认诱饵，突击艇越过信号开火。用有限的牵引机会回收全部核心。|[1](../apps/shots/arch-1.png) · [2](../apps/shots/arch-2.png)|
+|15|[灰沼夜车](https://tiee7.github.io/Game-Idea-Lab/apps/cinder/)|[三消](../apps/cinder/spec.json)|Phaser|双人互助|借跨格换印引燃连锁，把三种炉印烧成动力，让末班车逃离月蚀。|[1](../apps/shots/cinder-1.png) · [2](../apps/shots/cinder-2.png)|
+|16|[白塔飞骑](https://tiee7.github.io/Game-Idea-Lab/apps/aether/)|[即时战略](../apps/aether/spec.json)|Phaser|3 场战役|读出三线战旗，调动克制敌人的军阵，率先抢下扩建所需的宝箱。|[1](../apps/shots/aether-1.png) · [2](../apps/shots/aether-2.png)|
+|17|[双星照影](https://tiee7.github.io/Game-Idea-Lab/apps/eclipse/)|[解谜](../apps/eclipse/spec.json)|Phaser|5 关|借月引力画出航道，两位驾驶者共用一次闪避，穿过星眼的封锁。|[1](../apps/shots/eclipse-1.png) · [2](../apps/shots/eclipse-2.png)|
+|18|[失名群岛](https://tiee7.github.io/Game-Idea-Lab/apps/archivist/)|[视觉小说](../apps/archivist/spec.json)|原生网页|6 幕|六班潮，五份终章。你来决定灰鸥号带回多少人，留下多少个名字。|[1](../apps/shots/archivist-1.png) · [2](../apps/shots/archivist-2.png)|
+|19|[狼口末班](https://tiee7.github.io/Game-Idea-Lab/apps/slate/)|[桌游](../apps/slate/spec.json)|Phaser|5 段|一块煤该拿来移动轨道，还是留给最后一道城门？|[1](../apps/shots/slate-1.png) · [2](../apps/shots/slate-2.png)|
+|20|[静默舱段](https://tiee7.github.io/Game-Idea-Lab/apps/echo/)|[生存恐怖](../apps/echo/spec.json)|原生网页|8 舱区|从相邻舱室的读数找出寄生通道。封锁错误或反震过晚，都会损伤舱壁。|[1](../apps/shots/echo-1.png) · [2](../apps/shots/echo-2.png)|
+|21|[云穹守望](https://tiee7.github.io/Game-Idea-Lab/apps/strata/)|[飞行模拟](../apps/strata/spec.json)|Three.js|单人 · 六章|在浮岛间变向，等橙圈转金再弹反，接通云城的守护网。|[1](../apps/shots/strata-1.png) · [2](../apps/shots/strata-2.png)|
+|22|[铸色护卫](https://tiee7.github.io/Game-Idea-Lab/apps/skein/)|[集换式卡牌](../apps/skein/spec.json)|原生网页|12 张图纸|轮换机械护卫，给喷头上色，卡准回电节拍。守住列车就能收编对手。|[1](../apps/shots/skein-1.png) · [2](../apps/shots/skein-2.png)|
+|23|[炼星炉阵](https://tiee7.github.io/Game-Idea-Lab/apps/forge/)|[卡牌](../apps/forge/spec.json)|原生网页|8 波|试压、打出符牌，借三支工队的力量接通整座星炉。|[1](../apps/shots/forge-1.png) · [2](../apps/shots/forge-2.png)|
+|24|[分界调令](https://tiee7.github.io/Game-Idea-Lab/apps/sector/)|[卡牌对战](../apps/sector/spec.json)|原生网页|8 战区|用四张手牌应对三线攻势。为每座车站配齐工种，别让最后两张调令互相冲突。|[1](../apps/shots/sector-1.png) · [2](../apps/shots/sector-2.png)|
+|25|[镜中来客](https://tiee7.github.io/Game-Idea-Lab/apps/mirror/)|[解谜](../apps/mirror/spec.json)|原生网页|8 章|一张裂开的面具，两份矛盾的证词。你能把镜子里的人带出来吗？|[1](../apps/shots/mirror-1.png) · [2](../apps/shots/mirror-2.png)|
+|26|[夜桥接力](https://tiee7.github.io/Game-Idea-Lab/apps/relay/)|[驾驶模拟](../apps/relay/spec.json)|Three.js|单人 / 双人接力|在暮色中穿过配对信标，用十二次变道接通六段高架桥。|[1](../apps/shots/relay-1.png) · [2](../apps/shots/relay-2.png)|
+|27|[沙海驼铃](https://tiee7.github.io/Game-Idea-Lab/apps/caravan/)|[运输模拟](../apps/caravan/spec.json)|Three.js|单人 · 五波护送|让三支驼队沿同一条绿洲商路运送补给，越过拦路黑盗，避开逆行火沙。|[1](../apps/shots/caravan-1.png) · [2](../apps/shots/caravan-2.png)|
+|28|[熔炉专线](https://tiee7.github.io/Game-Idea-Lab/apps/foundry/)|[自动化工厂](../apps/foundry/spec.json)|Three.js|单人 · 三波抢运|驾驶磁轨车抢运燃料，避开封锁线，打通熔炉的最后一公里。|[1](../apps/shots/foundry-1.png) · [2](../apps/shots/foundry-2.png)|
+|29|[天穹球会](https://tiee7.github.io/Game-Idea-Lab/apps/kinetic/)|[体育竞技](../apps/kinetic/spec.json)|Three.js|单人 · 五场杯赛|驾驶青翼艇骗开红翼门将。每一粒进球，都能让浮城的一座工坊重新转动。|[1](../apps/shots/kinetic-1.png) · [2](../apps/shots/kinetic-2.png)|
+|30|[电弧机车](https://tiee7.github.io/Game-Idea-Lab/apps/flux/)|[肉鸽动作](../apps/flux/spec.json)|Three.js|3 章布线|驾驶机车铺设全域电缆，一边规划端口配对，一边射落伏击无人机。|[1](../apps/shots/flux-1.png) · [2](../apps/shots/flux-2.png)|
+|31|[潮轨拓港](https://tiee7.github.io/Game-Idea-Lab/apps/colony/)|[殖民地模拟](../apps/colony/spec.json)|Three.js|3 个港区|看准节拍推动环形货轨，安排检修与炊事，清空港区的全部货箱。|[1](../apps/shots/colony-1.png) · [2](../apps/shots/colony-2.png)|
+|32|[月渡千灯](https://tiee7.github.io/Game-Idea-Lab/apps/ward/)|[资源管理](../apps/ward/spec.json)|Three.js|单人 · 五章航路|在风暴间隙铺好青桥，轮流指挥匠师和舟师，赶在月落前送回金莲。|[1](../apps/shots/ward-1.png) · [2](../apps/shots/ward-2.png)|
+|33|[天际防线](https://tiee7.github.io/Game-Idea-Lab/apps/metro/)|[城市建设](../apps/metro/spec.json)|Three.js|6 波守城|在云端规划城区，交棒护盾组，看准落点左右弹反陨星。|[1](../apps/shots/metro-1.png) · [2](../apps/shots/metro-2.png)|
+|34|[第七邮亭](https://tiee7.github.io/Game-Idea-Lab/apps/town/)|[经营](../apps/town/spec.json)|原生网页|7 天|早晨去拜访邻居，还是多赚两元，给全镇通邮？|[1](../apps/shots/town-1.png) · [2](../apps/shots/town-2.png)|
+|35|[与鸦争秋](https://tiee7.github.io/Game-Idea-Lab/apps/orchard/)|[经营](../apps/orchard/spec.json)|原生网页|5 关|抢在乌鸦前，合并收成、侦察雾田，守住最后一袋种粮。|[1](../apps/shots/orchard-1.png) · [2](../apps/shots/orchard-2.png)|
+|36|[雨港十一人](https://tiee7.github.io/Game-Idea-Lab/apps/derby/)|[足球](../apps/derby/spec.json)|Phaser|8 场杯赛|六次触球，两组三路配合。先看清门将的位置，再决定把唯一的假跑留给谁。|[1](../apps/shots/derby-1.png) · [2](../apps/shots/derby-2.png)|
+|37|[赤湾夜哨](https://tiee7.github.io/Game-Idea-Lab/apps/bastion/)|[据点防守](../apps/bastion/spec.json)|原生网页|同机双人|一个人看得见装甲，另一个人驾驶快艇。商量好在哪布雷，守住四条海峡。|[1](../apps/shots/bastion-1.png) · [2](../apps/shots/bastion-2.png)|
+|38|[铁环围猎](https://tiee7.github.io/Game-Idea-Lab/apps/hunt/)|[动作](../apps/hunt/spec.json)|Phaser|5 厂区|用两圈接通六站，躲开逆行黑车和涌向炉心的无人机。|[1](../apps/shots/hunt-1.png) · [2](../apps/shots/hunt-2.png)|
+|39|[岸防工事](https://tiee7.github.io/Game-Idea-Lab/apps/bulwark/)|[生存建造](../apps/bulwark/spec.json)|Phaser|8 工区|让军用货柜按序出站。每调车三次，放下调度表，亲自拦截一发炮弹。|[1](../apps/shots/bulwark-1.png) · [2](../apps/shots/bulwark-2.png)|
+|40|[霜垒空战](https://tiee7.github.io/Game-Idea-Lab/apps/rampart/)|[动作](../apps/rampart/spec.json)|Phaser|5 关|空港间开炮跃迁，收齐浮雷中的城印，挡住敌舰反击。|[1](../apps/shots/rampart-1.png) · [2](../apps/shots/rampart-2.png)|
+|41|[沉海测线](https://tiee7.github.io/Game-Idea-Lab/apps/soundings/)|[生存](../apps/soundings/spec.json)|Phaser|6 海域|带着惯性穿过岛礁，用有限的燃料布设航标，避开巡逻艇的下一次截击。|[1](../apps/shots/soundings-1.png) · [2](../apps/shots/soundings-2.png)|
+|42|[星鹿围场](https://tiee7.github.io/Game-Idea-Lab/apps/meadow/)|[沙盒](../apps/meadow/spec.json)|原生网页|3 波布阵|编辑镜阵，驾驶战车取印。让箭绕过障碍，抢在星鹿袭击前守住古树。|[1](../apps/shots/meadow-1.png) · [2](../apps/shots/meadow-2.png)|
+|43|[雾线以外](https://tiee7.github.io/Game-Idea-Lab/apps/horizon/)|[探索](../apps/horizon/spec.json)|Phaser|5 波|航行在猎舰的视野之外，将机芯送进最后一座还在运作的母港。|[1](../apps/shots/horizon-1.png) · [2](../apps/shots/horizon-2.png)|
+|44|[金枝商队](https://tiee7.github.io/Game-Idea-Lab/apps/zenith/)|[自走棋](../apps/zenith/spec.json)|Phaser|4 座市集|挑选两只灵兽连线，临阵调配工坊能量。每个被击败的对手都会成为下一站的同伴。|[1](../apps/shots/zenith-1.png) · [2](../apps/shots/zenith-2.png)|
+|45|[脉冲车间](https://tiee7.github.io/Game-Idea-Lab/apps/impulse/)|[音乐节奏](../apps/impulse/spec.json)|Phaser|6 车间|跟着鼓点敲回失控的锻锤，推移电池，让每次重击都变成电力。|[1](../apps/shots/impulse-1.png) · [2](../apps/shots/impulse-2.png)|
+|46|[逆光圣所](https://tiee7.github.io/Game-Idea-Lab/apps/vault/)|[地牢探索](../apps/vault/spec.json)|Three.js|3 章 · 6 殿|算好三座浮岛的符文顺序，在法球转金时举盾弹反。|[1](../apps/shots/vault-1.png) · [2](../apps/shots/vault-2.png)|
+|47|[灰潮调度](https://tiee7.github.io/Game-Idea-Lab/apps/ash/)|[大战略](../apps/ash/spec.json)|Three.js|8 区|用有限的工程配额接通撤离干线，赶在灰潮来袭前救下整座工业区。|[1](../apps/shots/ash-1.png) · [2](../apps/shots/ash-2.png)|
+|48|[云桥双翼](https://tiee7.github.io/Game-Idea-Lab/apps/skyrun/)|[多人合作](../apps/skyrun/spec.json)|原生网页|双人轮流|你退一步，搭档顺势前进。轮流转动两座云港的环轨，收齐晶核建起空中长桥。|[1](../apps/shots/skyrun-1.png) · [2](../apps/shots/skyrun-2.png)|
+|49|[极昼防线](https://tiee7.github.io/Game-Idea-Lab/apps/citadel/)|[塔防](../apps/citadel/spec.json)|Three.js|单人 · 五座阵地|一步翻转五座炮塔，接通雪原防空网，在金色警报亮起时救下指挥车。|[1](../apps/shots/citadel-1.png) · [2](../apps/shots/citadel-2.png)|
+|50|[霜环撤离](https://tiee7.github.io/Game-Idea-Lab/apps/expanse/)|[4X策略](../apps/expanse/spec.json)|Three.js|3 片星区|探索冰封星区，翻转前线据点，赶在撤离窗口关闭前带生舱返港。|[1](../apps/shots/expanse-1.png) · [2](../apps/shots/expanse-2.png)|

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>星井撤离 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="">GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games"><span class="wide">←</span>游戏目录</a><a href="../?preset=falling#mix">组合方案</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">11 / FALLING</div>
+        <h1>星井撤离</h1>
+        <p class="lead">轰开晶层，接应井下的星灵。</p>
+        <div class="how"><p>点击一列射击底块，四向相连的同色晶块一起碎裂。让<b>白色羽翼</b>落到底线撤离。</p>
+          <p><strong>红刺落底即失败</strong>。一次打碎至少 4 块，工坊补一发，每关最多 3 次。</p>
+          <p>双人联机各自解题。消除至少 3 块，自动为同伴补给一发，每关最多收两发。</p></div>
+        <div id="stages" aria-label="进度"></div>
+
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="line">正在加载…</span>
+          <div class="row"><button class="chip" id="undo" disabled>撤回</button><button class="chip" id="reset" disabled>重开</button></div>
+        </div>
+        <div id="arena" class="stage">
+          <canvas id="field" aria-label="星井八列，从底部射击相连晶块。让羽翼安全落底，避开红刺。"></canvas>
+          <div class="overlay">
+            <div id="primary"></div>
+            <div id="second"></div>
+            <div id="third"></div>
+
+          </div>
+          <div id="notice" hidden>
+            <h2 id="result"></h2><p id="reason"></p><button id="again" class="chip hot">继续</button>
+          </div>
+        </div>
+        <div class="keys"><button class="chip" id="left" disabled>向左</button>
+          <button class="chip" id="fire" disabled>发射</button>
+          <button class="chip" id="right" disabled>向右</button></div>
+        <p id="log" role="status"></p>
+        <p class="note">方向键瞄准　空格射击　1 至 8 直接开火　R 重开</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

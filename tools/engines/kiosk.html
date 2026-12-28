@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏厅 · Game Idea Lab</title>
+<link rel="icon" href="%%MARK%%">
+<style id="base">%%COMMON%%</style>
+<style>
+body{background:radial-gradient(ellipse 86% 980px at 60% -20%,#253347,transparent),#0d1118}
+main{width:min(1320px,92%);margin:0 auto 44px}
+header,.heading,article footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #ffffff20;padding:24px 0}
+h1{font-size:clamp(32px,4vw,56px);letter-spacing:.02em;line-height:1.14}
+.heading{margin:40px 0 24px}
+input{padding:0 16px;border:1px solid #526077;border-radius:6px;background:#131b29;min-height:45px}
+small{font-size:14px;color:#a4bdd1}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr));gap:26px 22px}
+article{background:#171f2c;border:1px solid #334052;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+article:hover{border-color:#7f97b3}
+article .launch{display:block;flex:1}
+.launch div{padding:18px 22px 10px}
+.launch img{width:100%;height:auto;display:block;aspect-ratio:1.6;object-fit:cover}
+h2{font-size:26px;margin:2px 0 9px;letter-spacing:.035em}
+p{color:#c6d1e4;line-height:1.65}
+article footer{font:600 15px system-ui;margin:0 22px;padding:10px 0 14px;border:none;color:#d5def0}
+footer a,.lab{display:flex;min-height:44px;align-items:center}
+footer a:first-child,.lab{color:#ffd579}
+.brand{font:750 17px system-ui;letter-spacing:.1em}.brand img{width:30px}
+details{margin:36px 0;color:#b8c6de} pre{overflow-wrap:anywhere;white-space:pre-wrap}
+iframe,#load{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0c111a}
+#load{padding:20vh 8vw;font-size:19px}
+@media(max-width:650px){header{padding:14px 0}.heading{margin:24px 0 18px}input{width:100%}.brand{font-size:13px}.brand img{width:23px}.lab{font-size:14px}}
+</style>
+<main id="home">
+<header><div class="brand"><img src="%%MARK%%" alt="">GAME IDEA LAB</div><a class="lab" href="#mix">创意组合台 ↗</a></header>
+<div class="heading"><div><h1>游戏厅</h1><small>离线版　/　共 %%COUNT%% 款</small></div><input type="search" placeholder="搜索游戏、类型或玩法" aria-label="搜索游戏"></div>
+<section id="list">%%LIBRARY%%</section>
+<p id="empty" hidden>没有匹配的游戏，试试其他关键词。</p>
+<details id="license"><summary>署名与许可</summary><pre>%%CREDITS%%</pre></details>
+</main>
+<iframe id="play" title="游戏画面" hidden allow="fullscreen"></iframe>
+<div id="load" hidden role="status">正在打开游戏…</div>
+<script>
+const {manifests,thumbs,phaser,library}=%%PAYLOAD%%;
+const frame=document.querySelector('iframe'),main=document.querySelector('main'),loader=document.querySelector('#load');
+const search=document.querySelector('input'),cards=[...document.querySelectorAll('article')];
+search.oninput=()=>{
+ const term=search.value.trim().toLowerCase().replace(/游戏$/,'');
+ for(const c of cards)c.hidden=!c.textContent.toLowerCase().includes(term);
+ document.querySelector('#empty').hidden=cards.some(c=>!c.hidden);
+};
+async function unpack(s) {
+ const bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return new Response(stream).text();
+}
+let revision=0,scroll=0;
+function bridge(){
+ const {game,records,starter,topics}=parent.offlineContent;
+ if(game==='mix') {
+   for(const [file,slug] of Object.entries(topics))gameAssets[file]=parent.document.getElementById('pic-'+slug).src;
+   if(starter==='archive')location.hash='#archive';
+   else globalThis.gamePreset=starter;
+ }
+ if(records)window.fetch=async url=>{
+   const key=String(url).replace(/^(\.\.\/)+/,'');
+   if(!Object.hasOwn(records,key))throw Error('离线版未收录该资料');
+   return new Response(JSON.stringify(records[key]));
+ };
+ document.addEventListener('click',e=>{
+   const link=e.target.closest('a[href]');
+   if(!link)return;
+   const ref=link.getAttribute('href');
+   if(/^(blob:|https?:)/.test(ref)){link.target='_blank';link.rel='noopener';return}
+   e.preventDefault();
+   if(['#library','#archive','#mix'].includes(ref)){location.hash=ref;return}
+   const match=ref.match(/\?preset=([\w-]+)/);
+   if(match)parent.location.hash='mix-'+match[1];
+   else if(ref==='../#archive')parent.location.hash='mix-archive';
+   else if(ref.includes('LICENSE'))parent.location.hash='license';
+   else if(ref.endsWith('/index.html'))parent.location.hash=ref.split('/')[0];
+   else parent.location.hash='games';
+ });
+}
+async function routePage(){
+ const rev=++revision,id=location.hash.slice(1);
+ const game=id.startsWith('mix-')?'mix':id, viewing=Object.hasOwn(manifests,game);
+ if(viewing&&!main.hidden)scroll=window.scrollY;
+ main.hidden=viewing;frame.hidden=true;loader.hidden=!viewing;
+ if(!viewing){
+   frame.onload=null;frame.removeAttribute('srcdoc');
+   if(id==='license'){
+     document.querySelector('details').open=true;
+     document.querySelector('details').scrollIntoView();
+   }else window.scrollTo(0,scroll);
+   return;
+ }
+ try{
+   const [page,records]=await Promise.all([unpack(manifests[game]),['mix','tide'].includes(game)?unpack(library):null]);
+   const engine=page.includes('__PHASER__')?await unpack(phaser):'';
+   if(rev!==revision)return;
+   const script=code=>'<script>'+code.replace(/<\/script/gi,'<\\/script')+'<\/script>';
+   window.offlineContent={game,records:records?JSON.parse(records):null,topics:thumbs,starter:id.slice(4)};
+   frame.hidden=false;
+   frame.onload=()=>{
+     if(revision!==rev)return;
+     loader.hidden=true;
+     frame.title=frame.contentDocument.title;
+     frame.contentWindow.focus();
+   };
+   frame.srcdoc=page.replace('__SHARED_CSS__',()=>document.getElementById('base').textContent)
+     .replace('__PHASER__',()=>script(engine))
+     .replace('__BRIDGE__',()=>script('('+bridge.toString()+')()'));
+ }catch(err){
+   loader.textContent='请使用新版 Chrome、Edge、Firefox 或 Safari 打开此文件。';
+   loader.appendChild(Object.assign(document.createElement('a'),{href:'#games',textContent:'　返回游戏厅'}));
+ }
+}
+history.scrollRestoration='manual';
+addEventListener('hashchange',routePage);
+routePage();
+</script>
+</html>

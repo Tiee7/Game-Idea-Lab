@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>第七邮亭 · Game Idea Lab</title
+  ><link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" /><link rel="stylesheet" href="town.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" /> GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">游戏目录</a><a href="../?preset=town#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">34 / CLOUD POST</div>
+        <h1>第七邮亭</h1>
+        <p class="lead">七天送出 32 封信，抢到比白狐更多的邮戳。</p>
+        <p class="how" id="story"></p>
+        <p id="tip"></p>
+        <details>
+          <summary>邮局日记</summary>
+          <div id="diary"></div>
+        </details>
+        <p id="saving"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="title"></span><span id="sent"></span><span id="marks"></span></div>
+        <section class="stage" id="paper">
+          <div id="map">
+            <div id="print">雾山缆车邮路</div>
+            <svg id="lines" viewBox="0 0 600 600" aria-hidden="true"></svg>
+            <div id="markers"></div>
+            <div id="ledger"></div>
+          </div>
+          <img id="town" alt="山城的缆车和守在邮筒旁的白狐狸" />
+          <div id="timer" hidden>
+            <div id="circleTitle"></div>
+            <div id="meter">
+              <div id="zone"></div>
+              <div id="needle"></div>
+            </div>
+          </div>
+        </section>
+        <div class="controls">
+          <button class="chip hot" id="tea">拜访邻居</button>
+          <button class="chip" id="sort">分拣早班</button>
+          <button class="chip hot" id="depart">发车</button>
+          <button class="chip" id="upgrade">扩仓 −4</button>
+          <button class="chip" id="guide">查地图</button>
+          <button class="chip hot" id="bell">盖戳</button>
+          <button class="chip" id="pause">暂停</button>
+          <button class="chip hot" id="next">次日</button>
+          <button class="chip" id="again">今天重来</button>
+        </div>
+        <p id="status" role="status"></p>
+        <p class="note">1–6 转站牌 · 空格 发车 / 盖戳 · P 暂停</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

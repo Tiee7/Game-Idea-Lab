@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>铁环围猎 · Game Idea Lab</title
+  ><link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" /><link rel="stylesheet" href="hunt.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" /> GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">游戏目录</a><a href="../?preset=hunt#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">38 / IRON RING</div>
+        <h1>铁环围猎</h1>
+        <p class="lead">两圈十二站次。守住炉心，配齐六枚导芯。</p>
+        <div class="how">
+          <strong>驾驶白车</strong
+          >，切换内外圈接住白菱形。每座站只有一枚导芯，上一站通过后才会显形，漏掉可再绕一圈。
+        </div>
+        <p id="tip">
+          靠近无人机会自动射击。避开逆行黑车，或用<strong>震荡波</strong>免受撞击，清除附近敌群。拾取残骸可多赚矿石。
+        </p>
+        <div id="build"></div>
+        <div id="save"></div>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="title"></span><span id="hp"></span><span id="ore"></span></div>
+        <section class="stage" id="arena">
+          <div id="field" role="img" aria-label="灰色厂区，双环赛道。白车顺时针行驶，黑车逆行。"></div>
+          <div id="counter"></div>
+          <div id="order"></div>
+          <div id="end" hidden>
+            <span id="sub"></span>
+            <h2></h2>
+            <p id="reporting"></p>
+            <div id="parts"></div>
+            <button id="next" class="chip hot">下一厂区</button>
+          </div>
+        </section>
+        <div class="controls">
+          <button id="launch" class="chip hot" disabled>准备中</button>
+          <button id="in" class="chip" disabled>内圈</button>
+          <button id="out" class="chip" disabled>外圈</button>
+          <button id="pulse" class="chip hot" disabled>震荡波</button>
+          <button id="pause" class="chip" disabled>暂停</button>
+          <button id="retry" class="chip" disabled>重试</button>
+        </div>
+        <p id="log" role="status"></p>
+        <p class="note">← → 换道 · 空格 发车 / 震荡波 · P 暂停 · R 重试</p>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>

@@ -1,10 +1,30 @@
 import { create, toggle, step, shoot, reload, clamp } from "./game.js";
-import { renderer } from "./port.js";
+import { sound } from "../sound.js";
 
 const $ = (id) => document.getElementById(id);
 const canvas = $("port"),
   stage = canvas.parentElement;
-const paint = renderer(canvas);
+const gl = canvas.getContext("webgl2", {alpha:false,antialias:false,powerPreference:"high-performance"});
+const paint = await load();
+canvas.addEventListener("webglcontextrestored",()=>requestAnimationFrame(update));
+async function load() {
+  if (!gl) {
+    $("tip").textContent += " · 设备未开启 WebGL 2，使用轻量画面。";
+    return (await import("./port.js")).renderer(canvas);
+  }
+  try {
+    const { harbor } = await import("./harbor.js");
+    return await harbor(canvas,gl);
+  } catch (e) {
+    $("log").textContent = "港区素材未能载入，请检查连接后重试。";
+    $("start").textContent = "重新加载";
+    $("start").disabled = false;
+    $("start").onclick = () => location.reload();
+    throw e;
+  }
+}
+stage.dataset.engine=gl?"three":"canvas";
+let focus = false;
 let state = create(),
   last = 0,
   frame,
@@ -25,12 +45,30 @@ function resetStick() {
 }
 function clear() {
   aim = firing = undefined;
+  focus = false;
+  if (document.pointerLockElement===canvas) document.exitPointerLock();
   keys.clear();
   resetStick();
 }
-let lastHud;
+let lastHud,old;
+function notify() {
+  const {status, hp, ammo, reload, hit, kills}=state;
+  const locks = state.drones.filter(d => d.lock).length;
+  if(old && status!=="ready") {
+    if (ammo<old.ammo) sound("shot");
+    if (reload && !old.reload) sound("reload");
+    if (kills>old.kills) sound("kill");
+    else if (hit>old.hit) sound("hit");
+    if (hp<old.hp) sound("hurt");
+    if (hp>old.hp) sound("rune");
+    if (locks>old.locks) sound("lock");
+    if (status!==old.status && (status==="won" || status==="lost")) sound(status==="won"?"win":"loss");
+  }
+  old={status,hp,ammo,reload,hit,kills,locks};
+}
 function update() {
-  paint(state);
+  paint(state, focus || keys.has("ShiftLeft") || keys.has("ShiftRight"));
+  notify();
   // Announce real changes only, not every frame of the 3D view.
   const status = state.status;
   const hud = [
@@ -61,6 +99,7 @@ function update() {
   $("pause").textContent = paused ? "继续" : "暂停";
   $("reload").disabled = !play || !!state.reload || state.ammo === 8;
   $("fire").disabled = !play;
+  $("lock").disabled=!play;
   $("ammo").textContent = state.reload ? "换弹中…" : "弹药 " + state.ammo + " / 8";
   $("kills").textContent = state.kills + " / 9";
   const message = ready
@@ -80,13 +119,14 @@ function update() {
   if ($("log").textContent !== message) $("log").textContent = message;
 }
 function loop(now) {
-  let dt = Math.min(0.1, (now - last) / 1000);
+  let dt = clamp((now-last)/1000,0,0.1);
   last = now;
   const axis = (pos, neg) => Number(keys.has(pos)) - Number(keys.has(neg));
   const input = {
     side: axis("KeyD", "KeyA") + side,
     forward: axis("KeyW", "KeyS") + forward,
     turn: axis("ArrowRight", "ArrowLeft"),
+    tilt: gl ? axis("ArrowUp", "ArrowDown") : 0,
     fire: keys.has("Space") || firing !== undefined,
   };
   while (dt > 0) {
@@ -135,6 +175,7 @@ $("fire").onclick = (e) => {
   if (e.detail === 0) shoot(state);
 };
 const actions = [
+  "ShiftLeft", "ShiftRight", "ArrowUp", "ArrowDown",
   "KeyW",
   "KeyS",
   "KeyA",
@@ -192,11 +233,33 @@ $("joystick").onpointerdown = (e) => {
 $("joystick").onpointermove = (e) => {
   if (e.pointerId === stick) joystick(e);
 };
+function rotate(dx,dy,speed) {
+  const scale = (focus || keys.has("ShiftLeft") || keys.has("ShiftRight")) ? .56 : 1;
+  state.player.angle+=dx*speed*scale;
+  if (gl) state.player.pitch=clamp((state.player.pitch||0)-dy*speed*scale,-.76,.85);
+}
+if (!canvas.requestPointerLock || matchMedia("(pointer: coarse)").matches) $("lock").hidden=true;
+$("lock").onclick=async()=>{
+  if (document.pointerLockElement===canvas) document.exitPointerLock();
+  else if(running()) {
+    try { await canvas.requestPointerLock(); }
+    catch { $("log").textContent="当前窗口无法锁定鼠标，可拖动画面瞄准。"; }
+  }
+};
+document.addEventListener("pointerlockchange",()=>{
+  const locked=document.pointerLockElement===canvas;
+  $("lock").textContent=locked?"解除锁定":"锁定鼠标";
+  aim=firing=undefined;focus=false;
+});
+document.addEventListener("mousemove",e=>{
+  if (running() && document.pointerLockElement===canvas) rotate(e.movementX,e.movementY,.0021);
+});
 for (const el of [canvas, $("fire")]) {
   el.onpointerdown = (e) => {
     if (!running()) return;
-    el.setPointerCapture(e.pointerId);
-    aim = { id: e.pointerId, x: e.clientX };
+    if (document.pointerLockElement!==canvas) el.setPointerCapture(e.pointerId);
+    if (e.button===2) focus=true;
+    aim = { id: e.pointerId, x: e.clientX, y:e.clientY };
     if (el === $("fire") || (e.pointerType === "mouse" && e.button === 0)) {
       firing = e.pointerId;
       shoot(state);
@@ -204,17 +267,28 @@ for (const el of [canvas, $("fire")]) {
   };
   el.onpointermove = (e) => {
     if (!running() || e.pointerId !== aim?.id) return;
-    const diff = clamp((e.clientX - aim.x) / canvas.clientWidth, -1, 1);
-    state.player.angle += diff * (e.pointerType === "mouse" ? 2.42 : 3.25);
+    if (document.pointerLockElement===canvas) return;
+    rotate(e.clientX-aim.x,e.clientY-aim.y,(e.pointerType==="mouse"?2.42:3.25)/canvas.clientWidth);
+    aim.y=e.clientY;
     aim.x = e.clientX;
   };
   el.oncontextmenu = (e) => e.preventDefault();
 }
 function release(e) {
   if (e.pointerId === stick) resetStick();
-  if (e.pointerId === aim?.id) aim = undefined;
+  if (e.pointerId === aim?.id) { aim = undefined; focus=false; }
   if (e.pointerId === firing) firing = undefined;
 }
 for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) addEventListener(name, release);
+// Chorded mouse buttons share one pointer; mousedown still fires for the second button.
+canvas.addEventListener("mousedown", e=>{
+  if(!running())return;
+  if(e.button===2)focus=true;
+  if(e.button===0){ firing="mouse"; shoot(state); }
+});
+addEventListener("mouseup",e=>{
+  if(e.button===2)focus=false;
+  if(e.button===0)firing=undefined;
+});
 update();
 for (const id of ["south", "east", "start", "restart"]) $(id).disabled = false;

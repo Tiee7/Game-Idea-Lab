@@ -1,0 +1,211 @@
+:root,
+body.playroom {
+  --accent: #ffc54f;
+  --haze: #204c58;
+}
+#yard {
+  aspect-ratio: 1.6;
+  background: #172538;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#plant,
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#plant {
+  cursor: grab;
+}
+#plant:active {
+  cursor: grabbing;
+}
+.overlay {
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 77%, transparent 38%, #04111f6b);
+  font: 650 1.79cqw/1.26 system-ui;
+  color: #f9f2dd;
+}
+.overlay > div {
+  position: absolute;
+  background: #090f18dd;
+  padding: 0.66cqw 1.38cqw;
+  border: 1px solid #fff2;
+  border-radius: 2px;
+}
+.overlay b {
+  font:
+    bold 1.98cqw ui-monospace,
+    monospace;
+}
+.meter {
+  left: 2.1%;
+  top: 3%;
+  color: #84ffe9;
+}
+#time {
+  display: inline-block;
+  margin-left: 0.8cqw;
+}
+#rail {
+  height: 0.39cqw;
+  background: #fff3;
+  margin: 0.61cqw 0 0.14cqw;
+}
+#rail i {
+  display: block;
+  background: currentColor;
+  height: 100%;
+  width: 100%;
+}
+#yard[data-danger="live"] .meter {
+  background: #59131ff5;
+  color: #ffac9d;
+}
+#yard[data-danger="warning"] .meter {
+  color: #ffbd56;
+}
+.buffer {
+  right: 2.1%;
+  top: 3%;
+}
+.buffer b {
+  color: #ffcc57;
+}
+.status {
+  right: 2.1%;
+  bottom: 3%;
+}
+.status b {
+  color: #65f9ea;
+}
+#pending {
+  left: 2.1%;
+  bottom: 3%;
+  color: #b4e3f0;
+}
+#notice {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #091421c9;
+  text-align: center;
+  backdrop-filter: blur(3px);
+  padding: 12px;
+}
+#result {
+  font: 800 clamp(19px, 3.8cqw, 41px) system-ui;
+  color: #ffcb67;
+}
+#reason {
+  font-size: clamp(13px, 1.96cqw, 18px);
+  margin-bottom: 1em;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin-top: 17px;
+}
+.playroom .keys .chip {
+  font: 600 23px/1 system-ui;
+  min-height: 48px;
+}
+.playroom .keys .chip:not(:disabled) {
+  background: #febe4723;
+  border-color: #e8aa537d;
+  color: #ffe0a5;
+}
+.how b {
+  color: var(--accent);
+}
+.how strong {
+  color: #78dfd9;
+}
+.how p + p {
+  margin-top: 0.77em;
+}
+#stages {
+  display: flex;
+  gap: 0.65em;
+  font: 600 12px system-ui;
+  letter-spacing: 0.09em;
+  color: #9aabbd;
+  margin-top: 21px;
+}
+#stages span {
+  flex: 1;
+  padding-top: 6px;
+  border-top: 2px solid #73839669;
+}
+#stages .current {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#stages .passed {
+  border-color: #6aded6;
+  color: #6aded6;
+}
+.playroom #line {
+  font-size: inherit;
+  color: #eee;
+}
+.playroom #log {
+  font: 500 15px/1.48 system-ui;
+  color: #ece5d3;
+  margin: 12px 0 5px;
+}
+@media (max-width: 820px) {
+  .playroom h1 {
+    font-size: 27px;
+    margin-bottom: 5px;
+  }
+  .playroom .lead {
+    display: none;
+  }
+  .how {
+    font-size: 13px;
+  }
+  .how p + p {
+    margin-top: 0.22em;
+  }
+  #stages {
+    display: none;
+  }
+  .playroom .hud .chip {
+    padding: 0 10px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .keys {
+    margin-top: 10px;
+    gap: 6px;
+  }
+  .overlay,
+  .overlay b {
+    font-size: clamp(10px, 2.29cqw, 15px);
+  }
+}
+@media (max-width: 520px) {
+  #yard {
+    aspect-ratio: 1.283;
+  }
+  .overlay > div {
+    padding: 0.61cqw 0.92cqw;
+  }
+  #rail {
+    height: 0.67cqw;
+  }
+}
+@media (pointer: coarse) {
+  .deck .note {
+    display: none;
+  }
+}

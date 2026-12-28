@@ -8,7 +8,7 @@ export function levels(names, reset) {
   const choose = (i) => {
     if (!Number.isInteger(i) || i < 0 || i >= names.length) i = 0;
     picker.value = String(i);
-    history.replaceState(null, "", "#" + (i + 1));
+    if (location.protocol !== "about:") history.replaceState(null, "", "#" + (i + 1));
     reset(i);
   };
   next.onclick = () => choose((picker.selectedIndex + 1) % names.length);

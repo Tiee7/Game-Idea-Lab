@@ -20,7 +20,12 @@
       <small>01 / COMPOSE</small>
       <h1>游戏创意组合台</h1>
       <div id="presets" hidden>
-        <p><strong>动作游戏示例</strong> <span id="presetStatus" role="status"></span></p>
+        <div class="presetHead">
+          <p><strong>游戏示例</strong> <span id="presetStatus" role="status"></span></p>
+          <select id="presetSelect" aria-label="游戏组合" hidden>
+            <option value="" disabled>选择其他作品</option>
+          </select>
+        </div>
         <div id="presetList"></div>
       </div>
       <article id="genreBox" data-id="genre"></article>

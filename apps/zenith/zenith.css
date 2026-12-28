@@ -1,0 +1,133 @@
+body {
+  --accent: #f6cc75;
+  --haze: #44325b;
+}
+.stage {
+  background: #171222;
+  border: 1px solid #9e825d;
+}
+#duel {
+  position: relative;
+  aspect-ratio: 2.06;
+  isolation: isolate;
+}
+#scene,
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+#vitals {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  padding: 2cqw;
+  background: linear-gradient(180deg, #10071c 0, transparent 37%);
+}
+#vitals div {
+  width: 36%;
+}
+#vitals div:last-child {
+  text-align: right;
+  direction: rtl;
+}
+#vitals b {
+  font-size: max(13px, 2.3cqw);
+  line-height: 1.6;
+}
+#vitals progress {
+  height: 1.5cqw;
+  width: 100%;
+  display: block;
+  accent-color: #ffdf90;
+}
+#vitals div:last-child progress {
+  accent-color: #cf93ff;
+}
+#pulse {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  top: 4%;
+  font: bold max(14px, 2.4cqw) Georgia;
+  color: #f6ca72;
+}
+#roster {
+  display: flex;
+  position: relative;
+  gap: 0.9cqw;
+  justify-content: center;
+  padding: 1.6cqw 1cqw;
+}
+#roster:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 81%;
+  border-top: 1px solid #9f804c;
+}
+#roster button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 12%;
+  background: #0c0b19;
+  border-radius: 4px;
+  border: 1px solid #6f586e;
+  padding: 0.4cqw 0;
+  font-size: max(11px, 1.6cqw);
+  color: #e0ccbd;
+}
+#roster span {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background-size: 400% 200%;
+  mix-blend-mode: screen;
+}
+#roster button[aria-pressed="true"] {
+  border-color: #ffdc93;
+  color: #fff2bf;
+  background: #322532;
+  box-shadow: 0 0 12px #ea9e4544;
+}
+#roster button:disabled {
+  opacity: 0.86;
+}
+#reporter {
+  font-size: max(13px, 1.95cqw);
+  text-align: center;
+  background: #231b34;
+  color: #fadc9d;
+  padding: 1.4cqw;
+}
+@media (max-width: 590px) {
+  #roster {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #roster button {
+    width: auto;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    gap: 1cqw;
+    font-size: 12px;
+  }
+  #roster span {
+    width: 48%;
+  }
+  #duel {
+    aspect-ratio: 1.86;
+  }
+  .playroom .controls .chip {
+    padding: 0 7px;
+    font-size: 13px;
+  }
+  #pulse {
+    top: 24%;
+  }
+}

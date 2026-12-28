@@ -1,0 +1,252 @@
+body {
+  --accent: #f1ebe0;
+  --haze: #494236;
+  --paper: #f4f1e9;
+  --ink: #232420;
+}
+.playroom h1 {
+  font-family: serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.playroom #story,
+.playroom #tip {
+  line-height: 1.85;
+  color: #f1efe9;
+}
+.playroom #tip {
+  color: #c1c3bf;
+  margin: 12px 0;
+}
+summary {
+  line-height: 44px;
+  cursor: pointer;
+}
+#diary,
+#saving {
+  white-space: pre-line;
+  color: #aaa9a0;
+  font-size: 13px;
+}
+#saving {
+  margin-top: 8px;
+}
+#paper {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  background: var(--paper);
+  aspect-ratio: 5/3;
+  color: var(--ink);
+  border-radius: 0;
+  font-family: serif;
+  overflow: hidden;
+}
+#town {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  min-height: 0;
+  min-width: 0;
+  filter: sepia(0.09);
+}
+#map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+  box-shadow:
+    inset 0 0 0 0.9cqw var(--paper),
+    inset 0 0 0 1cqw #747265;
+  background: radial-gradient(ellipse, #fffefa, #e9e6dc);
+}
+#lines,
+#markers {
+  position: absolute;
+  inset: 0;
+}
+#lines {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#lines path.used {
+  stroke-dasharray: 15 5;
+  animation: progress 2s linear infinite;
+}
+@keyframes progress {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+#markers button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 15cqw;
+  aspect-ratio: 1;
+  border: 1px solid;
+  border-radius: 50%;
+  background: var(--paper);
+  font: 600 5.5cqw/1.1 serif;
+  box-shadow:
+    inset 0 0 0 0.68cqw var(--paper),
+    inset 0 0 0 0.85cqw var(--ink);
+  color: var(--ink);
+  display: grid;
+  place-content: center;
+  transition: background 0.18s;
+}
+#markers button b {
+  font:
+    500 3.15cqw/1.2 ui-monospace,
+    system-ui;
+  display: block;
+}
+#markers button.on {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  box-shadow:
+    inset 0 0 0 0.68cqw var(--ink),
+    inset 0 0 0 0.85cqw var(--paper);
+}
+#markers button.hide {
+  background: repeating-linear-gradient(-45deg, #eeeeea 0 3px, #cac8c2 3px 4px);
+  font-size: 6cqw;
+}
+#markers button:disabled {
+  opacity: 1;
+}
+#markers button:hover:not(:disabled),
+#markers button:focus-visible {
+  outline: 2px solid #424338;
+  outline-offset: 3px;
+}
+#print,
+#ledger {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  font: 600 3.3cqw/1.5 serif;
+  letter-spacing: 0.1em;
+  top: 2.4%;
+}
+#ledger {
+  top: auto;
+  bottom: 2.6%;
+  font: 3.5cqw/1.25 system-ui;
+  letter-spacing: 0.02em;
+}
+.playroom .controls {
+  gap: 8px;
+  margin-top: 16px;
+}
+#timer {
+  position: absolute;
+  left: 4%;
+  width: 52%;
+  top: 40%;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1.3cqw 2cqw 2cqw;
+  box-shadow: 0 0 0 0.35cqw var(--paper);
+  text-align: center;
+  font: 600 2.1cqw/1.4 system-ui;
+  letter-spacing: 0.1em;
+}
+#meter {
+  position: relative;
+  height: 3.7cqw;
+  margin-top: 1cqw;
+  background: #383934;
+}
+#zone,
+#needle {
+  position: absolute;
+  height: 100%;
+}
+#zone {
+  background: repeating-linear-gradient(120deg, #aaa 0 2px, #686961 2px 6px);
+}
+#needle {
+  width: 0.65cqw;
+  background: white;
+  top: -16%;
+  height: 132%;
+  transform: translateX(-50%);
+  border: 1px solid #222;
+}
+#timer[data-cue="hit"] #zone {
+  background: #fefefe;
+}
+#timer[data-cue="hit"] #needle {
+  background: black;
+}
+#status {
+  font-size: 15px;
+  color: #f5f1ec;
+  margin-top: 10px;
+}
+.playroom .note {
+  font-size: 13px;
+  margin: 5px 0;
+}
+@media (max-width: 820px) {
+  #story,
+  #tip {
+    font-size: 14px;
+    line-height: 1.55 !important;
+    margin: 5px 0 !important;
+  }
+  #saving,
+  .note {
+    display: none;
+  }
+  .controls .chip {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 560px) {
+  #paper {
+    grid-template-columns: 1fr;
+    grid-template-rows: 19.3548% 80.6452%;
+    aspect-ratio: 1/1.24;
+  }
+  #town {
+    grid-row: 1;
+    object-position: 50% 59%;
+  }
+  #timer {
+    top: 50%;
+    width: 88%;
+    left: 6%;
+    padding: 2cqw 4cqw 4cqw;
+    font-size: 4cqw;
+  }
+  #meter {
+    height: 7cqw;
+  }
+  #needle {
+    width: 1.4cqw;
+  }
+  #print {
+    font-size: 3.8cqw;
+  }
+  #markers button {
+    width: 16.5cqw;
+  }
+  #markers button b {
+    font-size: 3.5cqw;
+  }
+  #markers button:hover:not(:disabled) {
+    outline: none;
+  }
+  .controls .chip {
+    flex: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lines path.used {
+    animation: none;
+  }
+}

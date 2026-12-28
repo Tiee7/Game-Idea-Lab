@@ -143,6 +143,7 @@ export function aimed(s) {
     if (
       len < nearest &&
       Math.cos(angle) > 0 &&
+      Math.abs(Math.tan(p.pitch || 0))*len < .34 + len*.017 &&
       Math.abs(Math.sin(angle)) * len < 0.68 + len * 0.023 &&
       visible(p, d)
     ) {
@@ -231,6 +232,7 @@ export function step(s, input, dt) {
     f = input.forward || 0,
     side = input.side || 0;
   p.angle += (input.turn || 0) * 2.25 * dt;
+  if (input.tilt) p.pitch=clamp((p.pitch||0) + input.tilt * .68 * dt,-.76,.85);
   const u = Math.sin(p.angle),
     v = Math.cos(p.angle);
   const speed = (dt * 5.55) / Math.max(1, Math.hypot(f, side));

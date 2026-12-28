@@ -501,3 +501,11 @@ label input {
     flex: 1;
   }
 }
+
+.presetHead {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+#presets .presetHead p{margin:0}
+#pick-presetSelect{font-size:14px;max-width:100%;min-width:min(15em,100%);line-height:1.4}
+.preset{min-width:0}
+.preset button{min-width:0}
+.preset a{flex:none;min-height:44px}
+@media(max-width:600px){#pick-presetSelect{width:100%}}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>蓝礁前哨 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="../field-kit.css" />
+  <link rel="stylesheet" href="arch.css" />
+  <header>
+    <div class="top">
+      <a class="brand" href="../../"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games">← 游戏目录</a><a href="../?preset=arch#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">14　/　ARCHIPELAGO</div>
+        <h1>蓝礁前哨</h1>
+        <p class="lead">指挥侦察组和突击艇，回收群岛上空的敌机核心。</p>
+        <nav id="maps" aria-label="选择关卡"></nav>
+        <div class="how">
+          金色箭头是突击艇。选准星落点，直线跃过一枚信号，射击并回收核心。
+          <p>
+            每回合可先<strong>侦察</strong>一次，点一格辨认附近十字区域的敌机和诱饵。前路堵塞时，用<strong>牵引</strong>移动一格。射中诱饵会损伤装甲。
+          </p>
+        </div>
+        <p id="best"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="area"></span><span id="left"></span><span id="right"></span></div>
+        <div class="stage" data-state="loading">
+          <div id="grid"></div>
+          <section id="scope">
+            <img alt="无人机扫描蓝礁群岛" />
+            <div class="reticle"></div>
+            <div id="tele">
+              <small>RECON　/　14</small>
+              <h2></h2>
+              <p id="icons">◇ 未识别　 ◆ 敌机　 × 诱饵</p>
+              <p id="readout" aria-live="polite"></p>
+            </div>
+          </section>
+          <div id="result" hidden>
+            <strong></strong>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="chip" id="scan" disabled>侦察</button
+          ><button class="chip" id="fire" disabled>射击</button
+          ><button class="chip" id="tow" disabled>牵引</button
+          ><button class="chip" id="undo" disabled>撤回</button
+          ><button id="pause" class="chip" hidden disabled>暂停</button
+          ><button id="reset" class="chip" disabled>重试</button>
+        </div>
+        <p class="note">S 侦察　F 射击　T 牵引　·　方向键与回车确认　·　R 重试</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

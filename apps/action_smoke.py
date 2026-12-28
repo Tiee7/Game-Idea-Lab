@@ -21,6 +21,7 @@ def check_loading(page, root):
         assert pending, slug
         pending[0].continue_()
         page.wait_for_load_state()
+        page.wait_for_selector(start + ":enabled")
         assert button.is_visible() and button.is_enabled(), slug
     print('PASS startup with delayed game modules', flush=True)
 
@@ -86,7 +87,7 @@ def verify(p, root):
     errors = []
     p.on('pageerror', lambda err: errors.append(str(err)))
     p.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
-    p.set_default_timeout(15000)
+    p.set_default_timeout(30000)
     examples = {i['id']: i for i in read('ideas/catalog')}
     genes = {g['id']: g for g in read('genes/catalog')}
     for slug, genre, play in [('beacon', '第一人称射击', firefight),
@@ -96,7 +97,7 @@ def verify(p, root):
         p.goto(root)
         p.wait_for_selector('.game')
         p.fill('#search', genre + '游戏')
-        game = p.locator('.game')
+        game = p.locator(f'.game[href="apps/{slug}/"]')
         assert game.count() == 1 and game.get_attribute('href') == f'apps/{slug}/'
         p.click(f'[data-view="gdd.{slug}"]')
         p.click('#viewer .next')

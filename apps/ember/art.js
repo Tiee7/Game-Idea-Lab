@@ -1,432 +1,354 @@
+import {asset} from "../assets.js";
+// All game logic stays in game.js. Phaser owns drawing, timing, sprites and effects.
+// Keep texture frame coordinates in source pixels, separate from simulation units.
 import { width, height } from "./game.js";
 
-// Each row is a hand drawn strip, anchored just above the character's shadow.
-const colors = {
-  x: "#100e21",
-  k: "#32213e",
-  l: "#684361",
-  t: "#ad7692",
-  r: "#9c2345",
-  o: "#ff523c",
-  a: "#ff9c42",
-  y: "#fff5a4",
-  b: "#256184",
-  c: "#45d8de",
-  w: "#d7ffff",
-  p: "#8554cd",
-  u: "#ed75ff",
-  d: "#57347b",
-  g: "#ffcc4d",
-  v: "#8b4852",
+const frames = {
+  archer: [0, 0, 622, 611],
+  guard: [628, 0, 626, 611],
+  mage: [0, 616, 622, 638],
+  king: [628, 616, 626, 638],
 };
-const art = {
-  hero: [
-    ".....xxxx.......",
-    "....xaooox......",
-    "...xaoooorxx....",
-    "..xaoorrrrrox...",
-    ".xaorxxxxrrrox..",
-    ".xorxkkkkxxrox..",
-    ".xrxxyyxyyxxrx..",
-    ".xrrxxxxxxkrrx..",
-    "..xrooygaoorx...",
-    ".xorrakkgkgrrx..",
-    "xoorxakkkkargox.",
-    "xorrxgaggagxrrox",
-    "xrrxxkkkkkkxxrx.",
-    "xrx.xllxxllx.xx.",
-    ".x..xxx..xxx....",
-  ],
-  guard: [
-    ".xx.........xx.",
-    ".xcx.......xcx.",
-    ".xwcxxxxxxxcwx.",
-    "..xbcwwwwwcbx..",
-    "..xwcwwwwwwcx..",
-    "..xcbbbbbccbx..",
-    "..xbxwwwxwwbx..",
-    "...xxcccxcxx...",
-    "..xbxxcccxxbx..",
-    ".xccbkgagkbccx.",
-    "..xbxbkakbxbx..",
-    "....xkbbbkx....",
-    "....xbbxbbx....",
-    "....xxx.xxx....",
-  ],
-  mage: [
-    ".......xx......",
-    "......xupx.....",
-    ".....xupdx.....",
-    "....xuppdxx....",
-    "..xxppddpppx...",
-    ".xuuupppuuuux..",
-    "...dxxxxxxd....",
-    "...xdwuxuwx....",
-    "..xpxxdxxdpx...",
-    ".xupdxupxddpx..",
-    ".xpdxdyddxdpx..",
-    "..x.dxpppx.x...",
-    "...xxpddpxx....",
-    "..xppx..xppx...",
-    "...x......x....",
-  ],
-  king: [
-    "x....x....x....x",
-    "gx..xgx..xgx..xg",
-    "ayxagyaggaygaxya",
-    ".vggggyyggggggv.",
-    ".xkaarrorraakkx.",
-    "..xllktltkkllx..",
-    "..xkxxxxxxxxkx..",
-    "..xxgyaxxaygxx..",
-    "..xkxrrxxrrxkx..",
-    ".xvxkxkxxkxkxvx.",
-    "xgtvxxklllxxvtgx",
-    "xkkgvxgxxgxvgkkx",
-    ".arxkkgyygkkxra.",
-    ".vrxkkxaaxkkxrv.",
-    "xxx.xxxvvxxx.xxx",
-    "....xkkxxkkx....",
-    "...xggxxxxggx...",
-    "....xx....xx....",
-  ],
-  heart: [
-    ".xx...xx.",
-    "xogx.xoox",
-    "xyaooooox",
-    "xaooooorx",
-    ".xoooorx.",
-    "..xoorx..",
-    "...xrx...",
-    "....x....",
-  ],
-};
-const tau = Math.PI * 2;
-let ctx;
-function rect(x, y, w, h, color) {
-  ctx.fillStyle = color;
-  ctx.fillRect(Math.round(x), Math.round(y), w, h);
-}
-function line(x, y, u, v, color) {
-  const n = Math.max(1, Math.ceil(Math.max(Math.abs(u - x), Math.abs(v - y))));
-  for (let i = 0; i <= n; i++)
-    rect(x + ((u - x) * i) / n, y + ((v - y) * i) / n, 1, 1, color);
-}
-function ring(x, y, radius, color, ratio = 1) {
-  for (let i = 0; i < radius * tau; i++) {
-    rect(
-      x + Math.cos(i / radius) * radius,
-      y + Math.sin(i / radius) * radius * ratio,
-      1,
-      1,
-      color,
-    );
-  }
-}
-function glow(x, y, radius, rgb) {
-  const l = ctx.createRadialGradient(x, y, 0, x, y, radius);
-  l.addColorStop(0, rgb + "b0");
-  l.addColorStop(0.46, rgb + "42");
-  l.addColorStop(1, rgb + "00");
-  rect(x - radius, y - radius, radius * 2, radius * 2, l);
-}
-function sprite(type, x, y, z = 1, paint = null) {
-  const rows = art[type];
-  for (let i = 0; i < rows.length; i++) {
-    const row = rows[i];
-    for (let j = 0; j < row.length; j++) {
-      const c = colors[row[j]];
-      if (c)
-        rect(
-          x + (j - rows[0].length / 2) * z,
-          y + (i - rows.length) * z,
-          z,
-          z,
-          paint || c,
-        );
-    }
-  }
-}
-const trim = ["#ff9d48", "#7ae8ff", "#fb4384"];
-function backdrop(room) {
-  const layer = document.createElement("canvas");
-  layer.width = width;
-  layer.height = height;
-  ctx = layer.getContext("2d");
-  let seed = 7741 + room;
-  function rand(n) {
-    seed = (seed * 16807) % 2147483647;
-    return Math.floor((n * seed) / 2147483647);
-  }
-  rect(0, 0, width, height, "#090c20");
-  const floors = [
-    ["#342b49", "#392f50", "#3c3151", "#3e3350", "#433453"],
-    ["#243453", "#253454", "#243952", "#263552", "#30395a"],
-    ["#402337", "#492843", "#3e233e", "#412a43", "#472845"],
-  ][room - 1];
-  for (let y = 36; y < 233; y += 16) {
-    for (let x = 0; x < width; x += 24) {
-      rect(x, y, 24, 16, "#211c35");
-      rect(x, y, 23, 15, floors[rand(5)]);
-      rect(x + 1, y, 21, 1, "#c09bd71e");
-      rect(x, y + 1, 1, 12, "#fff6ef0b");
-      if (!rand(7)) {
-        line(x + 5, y, x + 9, y + 4, "#211b34");
-        line(x + 9, y + 4, x + 7, y + 6, "#211b34");
-      }
-      for (let i = 0; i < 4; i++)
-        rect(x + rand(20), y + rand(14), rand(2) + 1, 1, "#0d0e203b");
-    }
-  }
-  const light = trim[room - 1];
-  // The seal is a tiled star inlaid into the paving.
-  const ink = light + "64";
-  rect(25, 51, 335, 1, ink);
-  rect(25, 221, 335, 1, ink);
-  for (const x of [25, 359]) rect(x, 51, 1, 171, ink);
-  for (let i = 0; i < 8; i++) {
-    const a = (i * tau) / 8;
-    const point = (t, r) => [
-      192 + Math.cos(t) * r,
-      136 + Math.sin(t) * r * 0.84,
-    ];
-    const [x, y] = point(a, 55);
-    line(x, y, ...point(a + tau / 8, 26), ink);
-    line(x, y, ...point(a - tau / 8, 26), ink);
-    const [u, v] = point(a, 62);
-    rect(u - 1, v - 1, 3, 3, light);
-  }
-  for (const r of [23, 46, 55, 59, 65]) ring(192, 136, r, ink, 0.84);
-  for (let i = 0; i < 150; i++) {
-    const x = 20 + rand(345),
-      y = rand(2) ? 43 + rand(16) : 207 + rand(22);
-    const z = 1 + rand(4);
-    rect(x, y, z + 1, z + 1, "#161225");
-    rect(x, y, z, 1, "#756182");
-  }
-  for (let i = 0; i < 24; i++) {
-    const x = rand(2) ? 18 + rand(19) : 347 + rand(19),
-      y = 55 + rand(155);
-    for (let j = 0; j < 10; j++) {
-      const h = 4 + rand(8),
-        px = x + rand(10) - 5;
-      rect(px, y - h, 2, h, ["#21233d", "#574273", "#3e3157"][rand(3)]);
-      rect(px, y - h, 2, 2, "#926791");
-    }
-  }
-  function brick(x, y, w, h) {
-    rect(x, y, w, h, "#110f26");
-    rect(
-      x + 1,
-      y + 1,
-      w - 2,
-      h - 3,
-      ["#393150", "#403854", "#302b4b"][rand(3)],
-    );
-    rect(x + 1, y + 1, w - 2, 1, "#766089");
-    rect(x + 2, y + h - 3, w - 4, 1, "#221d3b");
-  }
-  for (let i = 0; i < 5; i++) {
-    for (let x = -12 * (i % 2); x < width; x += 24) brick(x, i * 9, 24, 9);
-  }
-  for (let y = 0; y < height; y += 14) {
-    brick(0, y, 17, 14);
-    brick(width - 17, y, 17, 14);
-  }
-  for (let x = 0; x < width; x += 24) brick(x, 230, 24, 21);
-  for (const x of [13, 69, 131, 253, 315, 371]) {
-    brick(x - 10, 0, 20, 45);
-    brick(x - 12, 0, 24, 12);
-    brick(x - 12, 31, 24, 10);
-    rect(x - 8, 12, 2, 19, "#645978");
-    rect(x + 4, 12, 3, 19, "#221b3f");
-  }
-  // Recessed gate and torches.
-  for (let i = 0; i < 5; i++)
-    brick(162 + i * 4, 12 - i * 3, 60 - 8 * i, 35 + i * 3);
-  for (let i = 0; i < 4; i++)
-    rect(170 + i * 4, 19 - i * 3, 44 - i * 8, 26 + i * 3, "#100f26");
-  for (let i = -2; i < 3; i++) {
-    rect(191 + i * 8, 12 + Math.abs(i) * 3, 3, 30, "#3c2a51");
-    rect(191 + i * 8, 13 + Math.abs(i) * 3, 1, 29, "#71576b");
-  }
-  for (const x of [192, 195, 189]) rect(x - 10, 43, 20, 2, light);
-  glow(192, 32, 30, light);
-  for (let i = 0; i < 4; i++)
-    line(
-      192 + Math.sin((i * tau) / 4) * 6,
-      24 + Math.cos((i * tau) / 4) * 9,
-      192 + Math.sin(((i + 1) * tau) / 4) * 6,
-      24 + Math.cos(((i + 1) * tau) / 4) * 9,
-      colors.y,
-    );
-  rect(191, 21, 3, 7, colors.y);
-  const shade = ctx.createRadialGradient(192, 130, 76, 192, 130, 225);
-  shade.addColorStop(0, "#06041b00");
-  shade.addColorStop(1, "#06041bba");
-  rect(0, 0, width, height, shade);
-  for (const [x, y] of torches) {
-    rect(x - 6, y, 12, 7, "#160f28");
-    rect(x - 8, y - 1, 16, 3, "#815057");
-    rect(x - 2, y + 2, 4, 8, "#503555");
-    glow(x, y - 4, 51, light);
-  }
-  return layer;
-}
-const torches = [
-  [69, 32],
-  [315, 32],
-  [13, 110],
-  [371, 110],
-  [13, 199],
-  [371, 199],
-  [112, 235],
-  [272, 235],
+const rooms = [
+  {
+    texture: "gate",
+    color: "fire",
+    torches: [
+      [96, 29],
+      [129, 29],
+      [255, 29],
+      [288, 29],
+    ],
+  },
+  {
+    texture: "crypt",
+    color: "ice",
+    torches: [
+      [18, 41],
+      [146, 34],
+      [237, 34],
+      [366, 41],
+      [13, 213],
+      [371, 213],
+    ],
+  },
+  {
+    texture: "throne",
+    color: "fire",
+    torches: [
+      [91, 43],
+      [295, 43],
+      [7, 104],
+      [376, 104],
+      [8, 209],
+      [375, 209],
+    ],
+  },
 ];
-function fire(x, y, t, room) {
-  const light = trim[room - 1];
-  for (let i = -3; i <= 3; i++) {
-    const h = Math.round(
-      11 - Math.abs(i) * 2.2 + Math.sin(i + t * 10 + x) * 2.7,
-    );
-    rect(x + i * 2 - 1, y - h, 2, h, room === 2 ? "#4e85f8" : "#ed4d23");
-    rect(x + i * 2 - 1, y - h + 3, 2, h - 3, light);
-  }
-  rect(x - 3, y - 4, 6, 5, "#fffac0");
-  rect(x - 1, y - 7, 2, 5, "#fffac0");
-  glow(x, y - 6, 18, light);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ADD = Phaser.BlendModes.ADD;
+const tau = 2 * Math.PI;
+
+// Bake falloff once, including the additive glows used for cast and hit events.
+function material(scene, name, colors) {
+  const tex = scene.textures.createCanvas(name, 128, 128);
+  const ctx = tex.context;
+  const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  colors.forEach((color, i) => gradient.addColorStop(i / (colors.length - 1), color));
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 128, 128);
+  tex.refresh();
 }
-function drawUnit(s, unit, t) {
-  const hero = unit === s.player;
-  const boss = unit.type === "king";
-  const z = boss ? 3 : 2;
-  const x = Math.round(unit.x),
-    y = Math.round(unit.y);
-  const bob = Math.round(
-    Math.sin(x * 0.02 + t * 5) * (unit.type === "mage" ? 3 : 1),
-  );
-  const light = hero
-    ? "#ff8730"
-    : boss
-      ? "#ff4343"
-      : unit.type === "guard"
-        ? "#2faeba"
-        : "#c746ff";
-  glow(x, y, hero ? 36 : boss ? 44 : 22, light);
-  rect(x - z * 6, y + 4, z * 12, 5, "#100b25b0");
-  if (hero) {
-    ring(x, y + 5, 17, "#ffe681", 0.44);
-    if (unit.shield > 0) ring(x, y, 22, "#fffab1");
-    const side = Math.cos(unit.aim ?? 0) < 0 ? -1 : 1;
-    const staffX = x + side * 16;
-    rect(staffX - 1, y - 11 + bob, 3, 19, "#3d162e");
-    rect(staffX, y - 11 + bob, 1, 18, "#ffa358");
-    fire(staffX, y - 11 + bob, t, 1);
-  } else {
-    if (unit.fire < 0.45 && unit.type !== "guard") {
-      ring(x, y + 4, Math.round(18 + unit.fire * 19), colors.u, 0.55);
-      glow(x, y - 8, 18, "#ff64ec");
-    }
-    if (unit.slow > 0) ring(x, y + 4, 14, colors.c, 0.55);
-    const w = boss ? 50 : 18,
-      top = y - Math.round(z * art[unit.type].length);
-    rect(x - w / 2 - 1, top, w + 2, 4, "#150e26");
-    rect(
-      x - w / 2,
-      top + 1,
-      Math.ceil((w * unit.hp) / unit.max),
-      2,
-      boss ? "#ff7648" : "#f65283",
-    );
-  }
-  sprite(
-    hero ? "hero" : unit.type,
-    x,
-    y + 7 + bob,
-    z,
-    unit.flash > 0 ? colors.w : null,
-  );
+
+function prepare(scene) {
+  const actors = scene.textures.get("actors");
+  for (const [key, frame] of Object.entries(frames)) actors.add(key, 0, ...frame);
+  const stone = scene.textures.get("depths");
+  stone.add("crypt", 0, 0, 0, 1024, 760);
+  stone.add("throne", 0, 0, 766, 1024, 770);
+  material(scene, "fire", ["#fff8bd", "#ff9d22ba", "#ff541353", "#ff611312", "#ff320000"]);
+  material(scene, "ice", ["#d7ffff", "#33defab9", "#0098ca50", "#167bfd0f", "#225aff00"]);
+  material(scene, "arcane", ["#fff7ff", "#e568ffdf", "#9e06ff6e", "#9000fd24", "#8d42ff00"]);
+  material(scene, "shadow", ["#030308ee", "#030308c8", "#07030ac2", "#0603095a", "#06030900"]);
+  material(scene, "spark", ["#fff", "#ffffbe", "#ffdc83ad", "#ff7b4600"]);
 }
-export function renderer(canvas) {
-  const main = canvas.getContext("2d");
-  let layer, room;
-  return (s, t) => {
-    if (room !== s.room) {
-      room = s.room;
-      layer = backdrop(room);
+
+class Hall extends Phaser.Scene {
+  constructor(host, scale) {
+    super("Ember Hall");
+    this.host = host;
+    this.k = scale;
+    this.sprites = new Map();
+    this.shots = new Map();
+    this.seen = new WeakSet();
+    this.castle = 0;
+    this.phase = 0;
+  }
+
+  preload() {
+    this.load.on("loaderror", () => {
+      this.failed = true;
+    });
+    for (const texture of ["actors", "gate", "depths"]) this.load.image(texture, asset(texture + ".webp"));
+  }
+
+  create() {
+    if (this.failed) {
+      this.host.error();
+      return;
     }
-    ctx = main;
-    ctx.drawImage(layer, 0, 0);
-    torches.forEach(([x, y]) => fire(x, y, t, room));
-    for (let i = 0; i < 40; i++) {
-      const x = (i * 103 + Math.cos(i + t) * 6 + width) % width;
-      const y = height - ((i * 47 + t * (9 + (i % 10))) % height);
-      rect(x, y, i % 3 ? 1 : 2, 2, trim[room - 1] + "ac");
-    }
-    for (const fx of s.effects) {
-      const k = fx.age / 0.35,
-        r = k * (fx.type === "blaze" ? 58 : 23);
-      const color = {
-        harm: "#ff2c56",
-        spark: "#ffe075",
-        blaze: "#ff9c36",
-        trail: "#ff9145",
-        shatter: "#93efff",
-      }[fx.type];
-      ctx.globalAlpha = 1 - k;
-      if (fx.type === "trail") glow(fx.x, fx.y, 20, color);
-      else {
-        if (fx.type === "blaze") ring(fx.x, fx.y, r, color);
-        for (let i = 0; i < 13; i++) {
-          const v = r * (1 - (i % 3) * 0.15);
-          rect(
-            fx.x + Math.cos(i * 2.4) * v,
-            fx.y + Math.sin(i * 2.4) * v,
-            2,
-            2,
-            color,
-          );
+    prepare(this);
+    this.back = this.add.image(0, 0, "gate").setOrigin(0);
+    this.fires = [];
+    // Depths 50–270 belong to the actors. Feet define their order.
+    this.floor = this.add.graphics().setScale(this.k).setDepth(6);
+    this.glyphs = this.add.graphics().setScale(this.k).setDepth(280);
+    this.sparks = this.add
+      .particles(0, 0, "spark", {
+        emitting: false,
+        lifespan: { min: 170, max: 430 },
+        maxParticles: 100,
+        speed: { min: 65, max: 275 },
+        gravityY: 180,
+        angle: { min: -160, max: 20 },
+        alpha: { start: 1, end: 0 },
+        scale: { start: 0.085, end: 0 },
+        blendMode: ADD,
+      })
+      .setDepth(285);
+    this.ashes = this.add
+      .particles(0, 0, "spark", {
+        x: { min: 0, max: width * this.k },
+        y: { min: 20, max: height * this.k },
+        speedX: { min: -8, max: 26 },
+        speedY: { min: -60, max: -9 },
+        lifespan: 3300,
+        scale: { start: 0.045, end: 0.005 },
+        alpha: { start: 0.9, end: 0 },
+        frequency: 71,
+        blendMode: ADD,
+        emitting: !reduced,
+      })
+      .setDepth(290);
+    if (!reduced) this.ashes.fastForward(2500, 50);
+    this.events.once("render", () => this.host.ready());
+  }
+
+  light(name, x, y, size, level) {
+    return this.add
+      .image(x * this.k, y * this.k, name)
+      .setDisplaySize(size * this.k, size * this.k)
+      .setBlendMode(ADD)
+      .setDepth(level);
+  }
+
+  enter(number) {
+    const room = rooms[number - 1];
+    this.castle = number;
+    if (number === 1) this.back.setTexture("gate");
+    else this.back.setTexture("depths", room.texture);
+    this.back.setDisplaySize(width * this.k, height * this.k);
+    for (const fx of this.fires) fx.destroy();
+    this.fires = room.torches.map(([x, y]) => this.light(room.color, x, y, 50, 1));
+    if (number === 2) this.fires.push(this.light("ice", 192, 35, 78, 1));
+    if (number === 3) this.fires.push(this.light("fire", 192, 49, 72, 1));
+    if (number > 1 && !reduced) this.cameras.main.fadeIn(270, 28, 15, 16);
+  }
+
+  // Shadow, halo and character reuse the same Phaser objects for the entire life.
+  summon(actor) {
+    const name = actor.type || "archer";
+    const size = { archer: 40, guard: 33, mage: 36, king: 55 }[name];
+    const magic = name === "archer" ? "fire" : name === "guard" ? "ice" : "arcane";
+    return {
+      size,
+      phase: this.phase++ * 2.41,
+      x: actor.x,
+      y: actor.y,
+      shadow: this.add
+        .image(0, 0, "shadow")
+        .setDisplaySize(size * this.k, size * this.k * 0.28)
+        .setDepth(5),
+      body: this.add.sprite(0, 0, "actors", name).setDisplaySize(size * this.k, size * this.k),
+      halo: this.light(magic, 0, 0, size * 1.6, 4),
+      focus: this.light(magic, 0, 0, size * 0.66, 260),
+    };
+  }
+
+  pose(actor, player, time) {
+    const { k } = this;
+    const isPlayer = actor === player;
+    const boss = actor.type === "king";
+    let view = this.sprites.get(actor);
+    if (!view) this.sprites.set(actor, (view = this.summon(actor)));
+    const { size, body, halo, focus, shadow, phase } = view;
+    const { x, y } = actor;
+    const side = (isPlayer ? Math.cos(player.aim ?? 0) : player.x - x) < 0 ? -1 : 1;
+    const walking = view.x !== x || view.y !== y;
+    const wave = reduced ? 0 : Math.sin(time * (walking ? 14 : 3.2) + phase);
+    const stagger = Math.max(0, actor.flash || 0) / 0.09;
+    const swift = isPlayer && actor.dash > 0;
+    const power = !isPlayer && actor.type !== "guard" ? Math.max(0, 1 - actor.fire / 0.65) : 0;
+    const pulse = isPlayer ? Math.max(0, (actor.fire - 0.13) * 5) : power;
+    const lift = actor.type === "mage" ? 3 + wave * 2 : walking ? Math.abs(wave) * 1.2 : wave * 0.32;
+    const yBody = y - size * 0.12 - lift;
+    body
+      .setPosition((x - side * stagger * 2) * k, yBody * k)
+      .setDepth(y + 10)
+      .setFlipX(side < 0)
+      .setAngle(side * (swift ? 14 : wave * (walking ? 2.2 : 0.6) - stagger * 7 - pulse * 4));
+    shadow.setPosition(x * k, (y + size * 0.29) * k);
+    halo.setPosition(x * k, y * k).setAlpha((isPlayer ? 0.43 : 0.14) + pulse * 0.35 + stagger * 0.4);
+    focus
+      .setPosition(
+        (x + side * size * (actor.type === "mage" ? -0.19 : 0.33)) * k,
+        (yBody - size * (actor.type === "mage" ? 0.36 : 0.12)) * k,
+      )
+      .setAlpha(0.18 + pulse * 0.72 + stagger * 0.45);
+    view.x = x;
+    view.y = y;
+
+    const floor = this.floor;
+    if (isPlayer) {
+      // The amber arc shows dash recharge even when looking at the player.
+      const base = y + size * 0.27;
+      floor.lineStyle(0.7, 0x341611, 0.95).strokeEllipse(x, base, 28, 10);
+      floor.lineStyle(0.62, 0xffd087, 0.95);
+      const progress = 1 - player.cooldown / this.recharge;
+      floor.beginPath();
+      for (let i = 0; i <= 36 * progress; i++) {
+        const a = (i * tau) / 36 - Math.PI / 2;
+        const px = x + Math.cos(a) * 14,
+          py = base + Math.sin(a) * 5;
+        if (!i) floor.moveTo(px, py);
+        else floor.lineTo(px, py);
+      }
+      floor.strokePath();
+      if (player.shield > 0)
+        this.glyphs
+          .lineStyle(0.55, 0xffe0a0, Math.min(0.8, player.shield * 3))
+          .strokeCircle(x, y - 3, 17);
+    } else {
+      if (actor.slow > 0) floor.lineStyle(0.6, 0x89e9ff, 0.8).strokeEllipse(x, y + size * 0.3, 20, 7);
+      if (power) {
+        // Telegraph the firing line (or radial volley) before the projectile spawns.
+        const n = boss ? (actor.hp > actor.max / 2 ? 8 : 11) : 1;
+        const aim = Math.atan2(player.y - y, player.x - x);
+        for (let i = 0; i < n; i++) {
+          const a = aim + (tau * i) / n,
+            c = Math.cos(a),
+            s = Math.sin(a);
+          const len = boss ? 43 : Math.min(95, Math.hypot(player.x - x, player.y - y));
+          floor
+            .lineStyle(0.65, 0xf5a7ff, 0.28 + power * 0.6)
+            .lineBetween(x, y, x + c * len, y + s * len);
         }
       }
-      ctx.globalAlpha = 1;
+      if (!boss && actor.hp < actor.max) {
+        const top = y - size * 0.63 - 3;
+        this.glyphs.fillStyle(0x0b060c).fillRect(x - 9, top, 18, 2.2);
+        this.glyphs
+          .fillStyle(stagger ? 0xffefd8 : 0xe26a65)
+          .fillRect(x - 8.7, top + 0.35, (17.4 * actor.hp) / actor.max, 1.5);
+      }
     }
-    for (const unit of [...s.enemies, s.player].sort((a, b) => a.y - b.y))
-      drawUnit(s, unit, t);
-    for (const a of s.arrows) {
-      glow(a.x, a.y, 14, colors.a);
-      for (let i = 6; i >= 0; i--)
-        rect(
-          a.x - 1 - Math.cos(a.dir) * i * 2,
-          a.y - 1 - Math.sin(a.dir) * i * 2,
-          3,
-          3,
-          i > 2 ? colors.o : colors.y,
-        );
+  }
+
+  projectile(b, friendly) {
+    const { x, y, dir } = b;
+    const dx = Math.cos(dir),
+      dy = Math.sin(dir),
+      g = this.glyphs;
+    let light = this.shots.get(b);
+    if (!light) {
+      light = this.light(friendly ? "fire" : "arcane", x, y, friendly ? 19 : 23, 271);
+      this.shots.set(b, light);
     }
-    for (const b of s.orbs) {
-      glow(b.x, b.y, 14, "#ec29ff");
-      rect(b.x - 4, b.y - 4, 8, 8, "#66087b");
-      rect(b.x - 3, b.y - 3, 6, 6, "#fe50df");
-      rect(b.x - 1, b.y - 1, 3, 3, "#fff8fe");
+    light.setPosition(x * this.k, y * this.k);
+    if (friendly) {
+      g.lineStyle(2, 0xff5714, 0.8).lineBetween(x, y, x - dx * 21, y - dy * 21);
+      g.lineStyle(0.9, 0xfffacc).lineBetween(x + dx * 3, y + dy * 3, x - dx * 16, y - dy * 16);
+      g.fillStyle(0xffffff).fillCircle(x, y, 1.85);
+    } else {
+      g.lineStyle(1.2, 0xb842ff, 0.74).lineBetween(x, y, x - dx * 10, y - dy * 10);
+      g.fillStyle(0x9c28fa).fillCircle(x, y, 3.9);
+      g.lineStyle(0.6, 0xffdeff).strokeCircle(x, y, 4);
+      g.fillStyle(0xfff8ff).fillCircle(x, y, 2);
     }
-    rect(5, 5, 9 + 12 * s.player.max, 16, "#100a23de");
-    for (let i = 0; i < s.player.max; i++)
-      sprite("heart", 14 + 12 * i, 17, 1, i < s.player.hp ? null : "#49394e");
-    if (s.player.shield > 0.85) {
-      ctx.globalAlpha = (s.player.shield - 0.85) * 0.9;
-      rect(0, 0, width, height, "#ff2654");
-      ctx.globalAlpha = 1;
+  }
+
+  effect(fx) {
+    const { x, y, type, age } = fx;
+    const t = age / 0.35;
+    if (type === "trail") {
+      this.floor.fillStyle(0xffdd83, 0.36 * (1 - t)).fillEllipse(x, y, 12 * (1 - t), 16 * (1 - t));
+      return;
     }
-    if (s.player.cooldown > 0) {
-      const p = s.player;
-      rect(p.x - 10, p.y + 12, 20, 2, "#140b29");
-      rect(
-        p.x - 10,
-        p.y + 12,
-        20 * (1 - p.cooldown / (s.build.includes("step") ? 0.9 : 1.8)),
-        2,
-        "#ffdb74",
-      );
+    const harm = type === "harm",
+      blast = type === "blaze",
+      death = type === "shatter";
+    if (!this.seen.has(fx)) {
+      this.seen.add(fx);
+      if (!reduced) {
+        this.sparks.explode(death || blast ? 17 : 6, x * this.k, y * this.k);
+        if (harm) this.cameras.main.shake(100, 0.005);
+      }
     }
-  };
+    this.glyphs
+      .lineStyle(0.85, harm ? 0xff6060 : death ? 0xafc9fe : 0xffcf6c, 1 - t)
+      .strokeCircle(x, y, 2 + (blast ? 56 : death ? 19 : 10) * Math.sqrt(t));
+  }
+
+  update(_, delta) {
+    if (this.failed) return;
+    const { run, clock } = this.host.advance(delta);
+    if (run.room !== this.castle) this.enter(run.room);
+    const playing = run.state === "play" || run.state === "ready";
+    this.ashes.setActive(playing);
+    this.sparks.setActive(playing);
+    if (!playing) return;
+    this.recharge = run.build.includes("step") ? 0.9 : 1.8;
+    this.fires.forEach((f, i) =>
+      f.setAlpha(
+        0.33 + (reduced ? 0 : 0.11 * Math.sin(clock * 15 + i * 2) + 0.06 * Math.sin(clock * 25 + i)),
+      ),
+    );
+    this.floor.clear();
+    this.glyphs.clear();
+    for (const [e, view] of this.sprites) {
+      if (e !== run.player && !run.enemies.includes(e)) {
+        for (const obj of [view.body, view.shadow, view.halo, view.focus]) obj.destroy();
+        this.sprites.delete(e);
+      }
+    }
+    for (const [b, light] of this.shots) {
+      if (!run.orbs.includes(b) && !run.arrows.includes(b)) {
+        light.destroy();
+        this.shots.delete(b);
+      }
+    }
+    this.pose(run.player, run.player, clock);
+    for (const e of run.enemies) this.pose(e, run.player, clock);
+    for (const b of run.arrows) this.projectile(b, true);
+    for (const b of run.orbs) this.projectile(b, false);
+    for (const fx of run.effects) this.effect(fx);
+  }
+}
+
+export function boot(parent, host) {
+  const scale = parent.clientWidth < 565 ? 2 : 3;
+  new Phaser.Game({
+    type: Phaser.CANVAS,
+    width: width * scale,
+    height: height * scale,
+    loader: { imageLoadType: "HTMLImageElement" },
+    fps: { smoothStep: false },
+    parent,
+    autoFocus: false,
+    banner: false,
+    backgroundColor: "#100e10",
+    audio: { noAudio: true },
+    input: { keyboard: false, mouse: false, touch: false },
+    scene: new Hall(host, scale),
+  });
 }
