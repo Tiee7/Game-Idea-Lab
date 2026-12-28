@@ -1,0 +1,186 @@
+import { choose, dash, dt, newRun, rooms, runes, step } from "./game.js";
+import { renderer } from "./art.js";
+
+const $ = (id) => document.getElementById(id);
+const canvas = document.querySelector("canvas");
+const render = renderer(canvas);
+const keys = new Set();
+let run = newRun(),
+  drag = null,
+  remaining = 0,
+  last = 0,
+  clock = 0;
+const titles = {
+  paused: "已暂停",
+  choose: "选一枚符印 · 进入下一室",
+  lost: "火种熄灭",
+  won: "灰烬之王已倒下",
+};
+
+const symbols = {
+  fork: "M12 21V3m-4 4 4-4 4 4M12 18 3 9v5m0-5h5m4 9 9-9v5m0-5h-5",
+  surge: "M4 17 10 12 4 7M12 17 18 12 12 7",
+  blaze: "M6 18 4 12 8 6v4L14 3l1 7 4-3 1 7-3 6H8zM9 20l3-6 3 6",
+  frost: "M12 2v20M3 7l18 10M3 17l18-10M9 4l3 3 3-3M9 20l3-3 3 3",
+  ward: "M12 21 3 12V6l4-3 5 4 5-4 4 3v6zM9 12h6m-3-3v6",
+  step: "M14 2 5 14h6l-1 8L20 9h-7z",
+};
+function updateLog() {
+  const log = [
+    "生命 " + run.player.hp + "/" + run.player.max,
+    "击破 " + run.killed,
+  ];
+  if (run.build.length)
+    log.push(run.build.map((id) => runes[id][0]).join(" + "));
+  $("log").textContent =
+    run.state === "ready"
+      ? "每局敌阵与符印随机，生命在房间之间保留。"
+      : log.join("　");
+}
+function sync() {
+  keys.clear();
+  drag = null;
+  const state = run.state;
+  $("hall").dataset.state = state;
+  $("hall").dataset.room = run.room;
+  $("room").textContent = "0" + run.room + " / " + rooms[run.room - 1];
+  $("modal").hidden = !(state in titles);
+  $("result").textContent = titles[state] || "";
+  $("start").hidden = state !== "ready" && state !== "paused";
+  $("start").textContent = state === "ready" ? "进入回廊" : "继续";
+  $("dash").hidden = $("pause").hidden = state !== "play";
+  $("retry").hidden = !["paused", "won", "lost"].includes(state);
+  $("retry").classList.toggle("hot", state !== "paused");
+  updateLog();
+  $("hint").textContent =
+    state === "choose" ? "点击符印，或按 1 / 2 / 3 选取" : "空格 闪身 · P 暂停";
+  $("offers").replaceChildren();
+  for (const [i, id] of run.offers.entries()) {
+    const button = document.createElement("button");
+    const [title, text] = runes[id];
+    button.style.setProperty("--rune", ["#ffad5b", "#81fff6", "#ec9dfc"][i]);
+    button.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${symbols[id]}"/></svg><strong>${title}</strong>${text}`;
+    button.onclick = () => {
+      choose(run, id);
+      sync();
+    };
+    $("offers").append(button);
+  }
+}
+function updateHud() {
+  const count = "敌人 " + run.enemies.length;
+  if ($("count").textContent !== count) $("count").textContent = count;
+  const cool = run.player.cooldown;
+  const text =
+    cool > 0 ? "闪身 " + (Math.ceil(cool * 10) / 10).toFixed(1) : "闪身";
+  if ($("dash").textContent !== text) {
+    $("dash").textContent = text;
+    $("dash").disabled = cool > 0;
+  }
+}
+function direction() {
+  if (drag) {
+    const dx = drag.x - drag.originX,
+      dy = drag.y - drag.originY;
+    return Math.hypot(dx, dy) < 5 ? [0, 0] : [dx, dy];
+  }
+  const down = (a, b) => keys.has(a) || keys.has(b);
+  return [
+    down("KeyD", "ArrowRight") - down("KeyA", "ArrowLeft"),
+    down("KeyS", "ArrowDown") - down("KeyW", "ArrowUp"),
+  ];
+}
+function hitDash() {
+  dash(run, ...direction());
+}
+function toggle() {
+  if (run.state === "play") run.state = "paused";
+  else if (run.state === "paused" || run.state === "ready") run.state = "play";
+  else return;
+  sync();
+}
+$("start").onclick = $("pause").onclick = toggle;
+$("retry").onclick = () => {
+  run = newRun();
+  toggle();
+};
+$("dash").onclick = hitDash;
+// A second finger does not generate a click while the first controls movement.
+$("dash").onpointerdown = (event) => {
+  if (!event.isPrimary && event.pointerType === "touch") hitDash();
+};
+
+window.addEventListener("keydown", (event) => {
+  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  const code = event.code;
+  if (run.state === "choose" && !event.repeat && /^Digit[123]$/.test(code)) {
+    $("offers").children[Number(code.at(-1)) - 1]?.click();
+    return;
+  }
+  if (code === "KeyP" && !event.repeat) toggle();
+  if (run.state !== "play") return;
+  if (code === "Space") {
+    if (!event.repeat) hitDash();
+    event.preventDefault();
+  }
+  if (/^Arrow/.test(code)) event.preventDefault();
+  keys.add(code);
+});
+window.addEventListener("keyup", (event) => keys.delete(event.code));
+window.addEventListener("blur", () => {
+  if (run.state === "play") toggle();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && run.state === "play") toggle();
+});
+canvas.onpointerdown = (e) => {
+  if (run.state !== "play" || drag) return;
+  canvas.setPointerCapture(e.pointerId);
+  drag = {
+    id: e.pointerId,
+    x: e.clientX,
+    y: e.clientY,
+    originX: e.clientX,
+    originY: e.clientY,
+  };
+};
+canvas.onpointermove = (e) => {
+  if (drag?.id !== e.pointerId) return;
+  drag.x = e.clientX;
+  drag.y = e.clientY;
+  // The thumb origin follows long swipes, allowing quick reversals.
+  const dx = drag.x - drag.originX,
+    dy = drag.y - drag.originY;
+  const factor = 32 / Math.hypot(dx, dy);
+  if (factor < 1) {
+    drag.originX = drag.x - dx * factor;
+    drag.originY = drag.y - dy * factor;
+  }
+};
+canvas.onlostpointercapture = (e) => {
+  if (drag?.id === e.pointerId) drag = null;
+};
+
+function frame(now) {
+  const elapsed = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  if (run.state === "play" || run.state === "ready") clock += elapsed;
+  if (run.state === "play") {
+    remaining += elapsed;
+    const [dx, dy] = direction();
+    const hp = run.player.hp,
+      killed = run.killed;
+    while (remaining >= dt) {
+      step(run, dx, dy);
+      remaining -= dt;
+    }
+    if (run.state !== "play") sync();
+    else if (hp !== run.player.hp || killed !== run.killed) updateLog();
+  }
+  updateHud();
+  render(run, clock);
+  requestAnimationFrame(frame);
+}
+sync();
+frame(performance.now());
+$("start").disabled = false;

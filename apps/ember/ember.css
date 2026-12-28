@@ -1,0 +1,99 @@
+body {
+  --accent: #ffb276;
+  --haze: #49223a;
+}
+#hall {
+  aspect-ratio: 384 / 248;
+  box-shadow:
+    0 0 0 2px #905778,
+    0 0 0 8px #0e0d1d,
+    0 18px 30px #0004;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+#hall[data-state="play"] canvas,
+#dash {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#modal {
+  position: absolute;
+  inset: 0;
+  background: #100b22c7;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3cqw;
+}
+#result {
+  margin: 0;
+  font: clamp(19px, 5cqw, 36px) / 1.2 var(--pixel);
+  color: var(--gold);
+}
+#offers {
+  display: flex;
+  width: 94%;
+  gap: 2cqw;
+}
+#offers:empty {
+  display: none;
+}
+#offers button {
+  flex: 1;
+  padding: 2cqw 1.7cqw;
+  border: 1px solid var(--rune);
+  box-shadow: 0 3px var(--rune);
+  border-radius: 5px;
+  background: #201933;
+  font-size: clamp(12px, 2.6cqw, 17px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+#offers svg {
+  display: block;
+  margin: 0 auto 1.5cqw;
+  width: 6cqw;
+  height: 6cqw;
+  fill: none;
+  stroke: var(--rune);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#offers button:hover {
+  background: #3d284d;
+}
+#offers strong {
+  display: block;
+  font: clamp(17px, 4cqw, 28px) var(--pixel);
+  margin-bottom: 1.3cqw;
+  color: var(--rune);
+}
+#count {
+  color: #f5ebec;
+}
+#dash {
+  width: 7em;
+}
+#dash:disabled {
+  opacity: 0.75;
+}
+#log {
+  line-height: 1.5;
+}
+@media (max-width: 420px) {
+  .brand {
+    font-size: clamp(14px, 4.3vw, 18px);
+  }
+  .top {
+    gap: 6px;
+  }
+  .nav {
+    white-space: nowrap;
+  }
+}

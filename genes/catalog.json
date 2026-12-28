@@ -1659,7 +1659,7 @@
     "id": "gene.fps",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "第一人称射击",
     "description": "视野和准星同步，探头换取射击机会",
     "status": "active",
@@ -1670,7 +1670,13 @@
       "source.steam-578080",
       "source.steam-1144200"
     ],
-    "relations": [],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.sight",
+        "evidence": "准星瞄准和对手锁定都受掩体阻挡，探身时需要权衡射击与暴露。"
+      }
+    ],
     "dimension": "genre",
     "tags": [
       "类型",
@@ -3689,5 +3695,102 @@
     ],
     "difficulty": 2,
     "implementation_notes": "区分临时与永久结构"
+  },
+  {
+    "id": "gene.third-person-action",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "第三人称动作",
+    "description": "从角色身后观察对手的起手动作，根据距离决定出招还是让开。",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.ps-sekiro"
+    ],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.parry",
+        "evidence": "同时看见角色和对手，便于判断剑锋接触前的反制时机。"
+      }
+    ],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "动作冒险",
+      "第三人称动作",
+      "Third Person Action",
+      "第三人称动作游戏",
+      "第三人称近战",
+      "第三人称剑斗",
+      "第三人称动作类",
+      "第三人称"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "把镜头放在角色身后，检查贴身时是否仍能看清对手的攻击范围。"
+  },
+  {
+    "id": "gene.action-roguelike",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "肉鸽动作",
+    "description": "实时走位和攻击，每一局从随机出现的能力中搭配自己的打法。",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1145360"
+    ],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.draft",
+        "evidence": "房间之间挑选能力，让上一场的损伤影响下一次取舍。"
+      }
+    ],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "动作冒险",
+      "肉鸽动作",
+      "动作肉鸽",
+      "肉鸽动作游戏",
+      "动作肉鸽游戏",
+      "Action Roguelike",
+      "Roguelike Action",
+      "动作类肉鸽"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "保留相同操作，改变每局可选强化，比较两套组合下的安全距离。"
+  },
+  {
+    "id": "gene.parry",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "精准弹反",
+    "description": "在攻击命中前短暂招架，成功后获得反击机会。",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.ps-ghost"
+    ],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.duel",
+        "evidence": "一对一时可以看清起手动作，再决定闪避或冒险反击。"
+      }
+    ],
+    "dimension": "mechanism",
+    "tags": [
+      "机制",
+      "精准弹反",
+      "招架",
+      "Parry"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "用可见信号提示有效窗口，测试过早、命中前、过晚三种输入。"
   }
 ]

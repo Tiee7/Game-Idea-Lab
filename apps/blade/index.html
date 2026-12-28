@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>风痕剑庭 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="blade.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a>
+        <a href="../?preset=blade#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">05 / WIND COURT</div>
+        <h1>风痕剑庭</h1>
+        <p class="lead">以一柄剑，连破三位守关人。</p>
+        <div class="how">
+          自动面向对手。近身挥斩，每剑削去一点体力。
+          红区亮起时可闪避。<strong>转金</strong>时敌人免伤，此刻弹反可破防，
+          随后每剑造成三倍伤害。
+        </div>
+        <p id="tip">挥斩时无法防御。每过一关回复一点体力。</p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span role="status" id="voyage">剑庭准备中</span>
+          <div class="row">
+            <button id="pause" class="chip" disabled>暂停</button>
+            <button id="restart" class="chip" disabled>重开</button>
+          </div>
+        </div>
+        <div class="stage" id="court">
+          <canvas width="930" height="600" aria-label="第三人称剑斗，青衣剑客与守关人"></canvas>
+          <div id="result" hidden></div>
+          <button id="launch" class="chip hot" hidden>进入剑庭</button>
+        </div>
+        <div class="controls">
+          <div id="stick" role="group" aria-label="拖动摇杆移动"><span></span></div>
+          <button id="dodge" class="chip" disabled>闪避<kbd>K</kbd></button>
+          <button id="parry" class="chip" disabled>弹反<kbd>L</kbd></button>
+          <button id="slash" class="chip hot" disabled>挥斩<kbd>J</kbd></button>
+        </div>
+        <p id="log"></p>
+        <p class="note">WASD / 方向键 / 摇杆移动 · P 暂停</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

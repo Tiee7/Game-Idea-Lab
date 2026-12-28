@@ -1429,7 +1429,7 @@
     "id": "case.steam-1145360",
     "kind": "case",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "Hades",
     "description": "把近身追击与保留退路做成取舍",
     "status": "active",
@@ -1440,7 +1440,8 @@
     "relations": [],
     "game": "Hades",
     "observations": [
-      "商店介绍为包含砍杀战斗的肉鸽地牢探索"
+      "商店介绍为包含砍杀战斗的肉鸽地牢探索",
+      "商店页的玩家标签包含 Action Roguelike。"
     ],
     "gene_refs": [
       "gene.slash",
@@ -1449,7 +1450,8 @@
       "gene.dungeon",
       "gene.dodge",
       "gene.fast",
-      "gene.fantasy"
+      "gene.fantasy",
+      "gene.action-roguelike"
     ]
   },
   {
@@ -2596,6 +2598,56 @@
       "gene.platform",
       "gene.explore",
       "gene.volume"
+    ]
+  },
+  {
+    "id": "case.ps-sekiro",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Sekiro: Shadows Die Twice",
+    "description": "人物与对手同时入镜时，尝试用脚步和剑距帮助玩家决定是否接近。",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.ps-sekiro"
+    ],
+    "relations": [],
+    "game": "Sekiro: Shadows Die Twice",
+    "observations": [
+      "PlayStation 将游戏描述为第三人称动作冒险。"
+    ],
+    "gene_refs": [
+      "gene.third-person-action",
+      "gene.action",
+      "gene.dodge",
+      "gene.volume",
+      "gene.fast"
+    ]
+  },
+  {
+    "id": "case.ps-ghost",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Ghost of Tsushima",
+    "description": "用两种防守方式比较稳妥脱离与抢反击时机的收益。",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.ps-ghost"
+    ],
+    "relations": [],
+    "game": "Ghost of Tsushima",
+    "observations": [
+      "官方指南说明，在对手命中前格挡可以弹反并反击，也可以闪避。"
+    ],
+    "gene_refs": [
+      "gene.third-person-action",
+      "gene.parry",
+      "gene.dodge",
+      "gene.duel",
+      "gene.fast"
     ]
   }
 ]

@@ -3,6 +3,7 @@ const fold = (value) =>
   value
     .normalize("NFKC")
     .toLowerCase()
+    .replace("第三人人称", "第三人称")
     .replace(/[\s.\-:’'™]/gu, "");
 const node = (tag, content, style) => {
   const el = document.createElement(tag);

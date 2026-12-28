@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>烬火回廊 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="ember.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"
+        ><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a
+      >
+      <nav class="nav">
+        <a href="../../#games"><span class="wide">←</span>游戏目录</a>
+        <a href="../?preset=ember#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">06 / EMBER HALL</div>
+        <h1>烬火回廊</h1>
+        <p class="lead">穿过三间地宫，击败灰烬之王。</p>
+        <div class="how">
+          火矢自动锁定最近的敌人。<strong>闪身能免伤并击穿敌群</strong>，也能留着躲避紫色弹幕。清场选一枚符印，阵亡后失去全部符印。
+        </div>
+        <p id="tip">拖动场地移动，或按 WASD / 方向键。</p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="room"></span>
+          <span id="count"></span>
+        </div>
+        <div class="stage" id="hall" data-room="1">
+          <canvas
+            width="384"
+            height="248"
+            aria-label="地宫战场，红色斗篷为玩家"
+          ></canvas>
+          <div id="modal" hidden>
+            <h2 id="result"></h2>
+            <div id="offers"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="chip hot" id="start" disabled>进入回廊</button>
+          <button class="chip hot" id="dash" hidden>闪身</button>
+          <button class="chip" id="pause" hidden>暂停</button>
+          <button class="chip" id="retry" hidden>再来一局</button>
+          <span id="hint" class="note">空格 闪身 · P 暂停</span>
+        </div>
+        <p id="log" role="status"></p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

@@ -407,6 +407,80 @@ label input {
 #mix #controls {
   gap: 12px;
 }
+#presets {
+  margin: 0 0 18px;
+}
+#presets p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--dim);
+}
+#presets strong {
+  color: var(--ink);
+  margin-right: 8px;
+}
+#presetList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.preset {
+  display: flex;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.preset:has([aria-current="true"]) {
+  background: #353043;
+  border-color: var(--gold);
+}
+.preset button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 9px;
+}
+.preset img {
+  width: clamp(64px, 7vw, 92px);
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.preset span span {
+  display: block;
+  font-size: 13px;
+  color: #c0cce4;
+}
+.preset a {
+  padding: 10px 12px;
+  font-size: 14px;
+  text-decoration: none;
+  border-left: 1px solid #434b66;
+}
+.preset a:hover,
+#presets button:is(:hover, [aria-current="true"]) strong {
+  color: var(--gold);
+  text-decoration: underline;
+}
+@media (min-width: 791px) and (max-width: 960px) {
+  .preset img {
+    display: none;
+  }
+}
+@media (max-width: 790px) {
+  #presetList {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .preset button {
+    padding: 6px 9px;
+  }
+}
 @media (max-width: 700px) {
   #mix #genreBox > div:nth-child(2) > .row:first-child {
     gap: 8px;

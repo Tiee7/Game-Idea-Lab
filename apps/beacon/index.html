@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>棱港突袭 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="port.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=beacon#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">04 / PRISM PORT</div>
+        <h1>棱港突袭</h1>
+        <div class="gates" role="group" aria-label="选择入口并重新部署">
+          <button id="south" aria-pressed="true">南港货道</button>
+          <button id="east" aria-pressed="false">东侧栈桥</button>
+        </div>
+        <p class="lead">清除三波巡逻机，守住港口。</p>
+        <div class="how">
+          每架命中两枪即可击落。<strong>红线锁定时横移</strong>，借货箱掩护换弹。中央绿色维修点每波可补 35
+          点装甲。
+        </div>
+        <p id="tip">WASD 移动，按住右键拖动或用 ← → 转向。按住空格或鼠标左键开火，R 换弹，P 暂停。</p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span>击落 <span id="kills">0 / 9</span></span>
+          <span id="ammo">弹药 8 / 8</span>
+          <button id="pause" class="chip" disabled>暂停</button>
+        </div>
+        <div class="stage" data-status="ready">
+          <canvas id="port" aria-label="第一人称港区。拖动画面水平瞄准，雷达的红点标示敌机方向。"></canvas>
+          <div id="banner">
+            <div id="result" role="status"></div>
+            <button class="chip hot" id="start">开始突袭 ▶</button>
+          </div>
+        </div>
+        <div class="controls">
+          <div id="joystick" aria-label="移动摇杆"><i></i></div>
+          <button class="chip" id="restart">重置</button>
+          <button class="chip" id="reload">换弹</button>
+          <button class="chip hot" id="fire">开火</button>
+        </div>
+        <p id="log" role="status">准备就绪 · 选择入口开始行动</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

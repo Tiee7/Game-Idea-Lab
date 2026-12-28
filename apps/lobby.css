@@ -436,7 +436,8 @@ dialog .close {
   }
 }
 
-#empty .explore {
+#cards .explore {
+  grid-column: 1/-1;
   display: block;
   margin: 16px auto;
   color: var(--gold);

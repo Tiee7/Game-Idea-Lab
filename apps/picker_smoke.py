@@ -16,8 +16,15 @@ def verify(p, root):
     p.set_default_timeout(12000)
     p.goto(root)
     p.wait_for_selector('.game')
+    p.fill('#search', 'MOBA')
+    assert p.is_visible('#empty') and p.is_visible('.explore')
+    for term, slug in [('第三人人称动作游戏', 'blade'), ('动作肉鸽游戏', 'ember')]:
+        p.fill('#search', term)
+        assert p.locator('.game').get_attribute('href') == f'apps/{slug}/'
     p.fill('#search', 'FPS')
-    p.click('#empty .explore')
+    assert p.locator('.game').count() == 1
+    assert p.locator('.game').get_attribute('href') == 'apps/beacon/'
+    p.click('.explore')
     p.wait_for_selector('#pick-genre')
     fps = 'gene.fps'
     current = lambda: p.input_value('#genreBox select')
@@ -30,6 +37,10 @@ def verify(p, root):
     p.click('[data-family="射击竞技"]')
     assert options.count() >= 8
     for term, expected in [('FPS', fps), ('第一人称', fps),
+                           ('第三人称动作游戏', 'gene.third-person-action'),
+                           ('第三人人称动作游戏', 'gene.third-person-action'),
+                           ('肉鸽动作', 'gene.action-roguelike'),
+                           ('动作肉鸽', 'gene.action-roguelike'),
                            ('first-person shooter', fps), ('搜打撤', 'gene.extraction'),
                            ('MMORPG', 'gene.mmorpg'), ('实时战略', 'gene.rts'),
                            ('Counter-Strike 2', None), ('MOBA', 'gene.moba')]:

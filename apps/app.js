@@ -155,6 +155,41 @@ function chooseGenre(value) {
   update({ ...values, genre: value }, [...new Set([...locks, "genre"])]);
   if (value.startsWith("+")) $("#genreBox input[type=text]").select();
 }
+
+// Load a whole archived build explicitly. Ordinary genre changes keep the other fields.
+const presets = new Map();
+for (const slug of ["beacon", "blade", "ember"]) {
+  const idea = examples.find((i) => i.id === "idea." + slug);
+  if (!idea) continue;
+  const game = designs.find(
+    (d) => d.idea_id === idea.id && d.idea_version === idea.version,
+  );
+  if (!game?.prototype) continue;
+  const build = restore(idea);
+  presets.set(slug, { idea, build });
+  const genre = label(build.genre);
+  $("#presetList").insertAdjacentHTML(
+    "beforeend",
+    `<div class="preset">
+      <button data-preset="${slug}" aria-label="载入${esc(genre)}组合 · ${esc(idea.title)}">
+        <img src="${esc(game.arcade.screens[0].file)}" alt="">
+        <span><strong>${esc(genre)}</strong><span>${esc(label(build.mechanism))} · ${esc(label(build.action))}</span></span>
+      </button>
+      <a href="${esc(game.prototype)}" aria-label="试玩${esc(idea.title)}">试玩</a>
+    </div>`,
+  );
+}
+$("#presets").hidden = !presets.size;
+function loadPreset(slug) {
+  const preset = presets.get(slug);
+  if (!preset) return say("找不到这套组合");
+  update(preset.build, ["genre"], [preset.idea.id]);
+}
+$("#presetList").onclick = (event) => {
+  const button = event.target.closest("[data-preset]");
+  if (button) loadPreset(button.dataset.preset);
+};
+
 function renderGenre() {
   const g = index[values.genre];
   const example =
@@ -196,6 +231,17 @@ function renderGenre() {
     };
 }
 function render() {
+  let presetStatus = "选一套填入全部 16 维，可撤销";
+  for (const button of $("#presetList").querySelectorAll("button")) {
+    const preset = presets.get(button.dataset.preset);
+    const current =
+      parents.length === 1 &&
+      parents[0] === preset.idea.id &&
+      signature(values) === signature(preset.build);
+    button.setAttribute("aria-current", String(current));
+    if (current) presetStatus = `已载入《${preset.idea.title}》· 可撤销`;
+  }
+  $("#presetStatus").textContent = presetStatus;
   $("#lineage").textContent = parents.length
     ? "来自 " + parents.map((id) => lookup(id).title).join(" × ")
     : "独立草案 · 从档案恢复后可创建分支";
@@ -550,7 +596,9 @@ window.onhashchange = route;
 render();
 route();
 const request = new URLSearchParams(location.search);
-if (request.has("genre") && !$("#mix").hidden) {
+if (request.has("preset") && !$("#mix").hidden) {
+  loadPreset(request.get("preset"));
+} else if (request.has("genre") && !$("#mix").hidden) {
   const q = request.get("genre").trim().toLowerCase();
   if (pools.genre.includes("gene." + q)) chooseGenre("gene." + q);
   else menu.search(q);

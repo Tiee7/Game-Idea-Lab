@@ -18,6 +18,10 @@ const favorite = (g, hero = false) =>
 let games = [];
 function render() {
   const q = $("#search").value.trim().toLowerCase();
+  const term =
+    q.replace("第三人人称", "第三人称")
+      .replace("动作肉鸽", "肉鸽动作")
+      .replace(/游戏$/, "") || q;
   const found = games.filter(
     (g) =>
       (!onlySaved || favorites.has(g.id)) &&
@@ -25,7 +29,7 @@ function render() {
       [g.title, ...g.arcade.categories, g.arcade.pitch, g.arcade.mode]
         .join(" ")
         .toLowerCase()
-        .includes(q),
+        .includes(term),
   );
   $("#favs").setAttribute("aria-pressed", onlySaved);
   $("#all").classList.toggle("active", !onlySaved);
@@ -42,7 +46,12 @@ function render() {
  <div class="tags">${[...g.arcade.categories, g.arcade.mode].map((t) => `<span>${esc(t)}</span>`).join("")}</div></article>`,
       )
       .join("") ||
-    `<p id="empty">${onlySaved && !favorites.size ? "还没有收藏，点击游戏右上角的爱心即可收藏。" : "没有符合条件的游戏。"}<button id="reset">显示全部</button>${q ? `<a class="explore" href="apps/?genre=${encodeURIComponent(q)}#mix">在组合台查找「${esc(q)}」类型 ↗</a>` : ""}</p>`;
+    `<p id="empty">${onlySaved && !favorites.size ? "还没有收藏，点击游戏右上角的爱心即可收藏。" : "没有符合条件的游戏。"}<button id="reset">显示全部</button></p>`;
+  if (q)
+    $("#cards").insertAdjacentHTML(
+      "beforeend",
+      `<a class="explore" href="apps/?genre=${encodeURIComponent(term)}#mix">在组合台查找「${esc(q)}」类型 ↗</a>`,
+    );
   const featured = games.find((g) => g.arcade.banner);
   if (featured) {
     $("#feature").hidden = false;

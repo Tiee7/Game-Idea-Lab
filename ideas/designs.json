@@ -146,5 +146,146 @@
         }
       ]
     }
+  },
+  {
+    "id": "gdd.beacon",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.beacon",
+    "idea_version": 1,
+    "title": "棱港突袭",
+    "core": "在货箱和通道间寻找射界，抢在无人机开火前击落它。",
+    "loop": "选入口，瞄准，开火，观察预警，换位或换弹，再选择下一个目标。",
+    "rules": "货箱阻挡双方视线。两次命中击落一架巡逻机。敌机锁定位置后可横移规避，受损时进入中央维修区可以修复装甲。",
+    "resources": "三波，每波三架。初始装甲 100，弹匣八发，换弹约 1.3 秒。每波可在中央修复一次，最多补 35 点装甲。",
+    "outcome": "击落九架巡逻机获胜，装甲归零失败。",
+    "input": "WASD 移动，拖动或左右键转向，空格射击，R 换弹。触屏用摇杆、拖动和开火键。",
+    "scope": "单人第一人称港区战斗，两处出生入口，水平瞄准。",
+    "risks": "中心维修点视野开阔，低装甲时冒险出掩体可能先被击中。换入口后重新选择掩体路线。",
+    "acceptance": [
+      "连续两次命中同一架敌机，击落数增加一",
+      "换弹期间不能发射，换弹完成恢复八发",
+      "装甲耗尽后重开恢复满装甲和第一波"
+    ],
+    "prototype": "beacon/index.html",
+    "arcade": {
+      "categories": [
+        "射击",
+        "FPS"
+      ],
+      "mode": "3 波",
+      "pitch": "第一人称射击，利用货箱遮挡火线，决定何时离开掩体。",
+      "screens": [
+        {
+          "file": "shots/beacon-1.png",
+          "caption": "港区入口 · 第一波来袭",
+          "steps": [
+            "#start",
+            "wait:.stage[data-status='running']"
+          ]
+        },
+        {
+          "file": "shots/beacon-2.png",
+          "caption": "东侧入口 · 另一条射线",
+          "steps": [
+            "#east",
+            "#start",
+            "wait:.stage[data-status='running']"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gdd.blade",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.blade",
+    "idea_version": 1,
+    "title": "风痕剑庭",
+    "core": "跟随剑客靠近守卫，读出剑路，判断应该脱离还是反制。",
+    "loop": "绕行控距，辨认攻击方向，闪避或弹反，利用空当挥斩。",
+    "rules": "自动面向守卫，挥剑期间不能防御。守卫出招前 0.28 秒转金并挡下普通攻击。可闪开剑路，或在金光时弹反破防，在 0.84 秒内追击可造成三倍伤害。",
+    "resources": "五点初始体力，过关回复一点。三名守卫各有一组不同的蓄力节奏。",
+    "outcome": "连续击退三位守卫获胜，体力归零后从第一位重来。",
+    "input": "WASD 或方向键移动，J 挥斩，K 闪避，L 弹反。触屏用摇杆及动作键。",
+    "scope": "单人第三人称近身剑斗，镜头跟随角色，场地边界限制退路。",
+    "risks": "提前弹反会错过窗口，连斩会失去防御时间。观察剑路变色后尝试更晚招架，或侧闪出范围。",
+    "acceptance": [
+      "距离过远挥斩无法命中",
+      "在有效时间弹反后追击，伤害由一变三",
+      "三名守卫全部击败后停止结算，重开恢复体力"
+    ],
+    "prototype": "blade/index.html",
+    "arcade": {
+      "categories": [
+        "动作",
+        "剑斗"
+      ],
+      "mode": "3 战",
+      "pitch": "第三人称动作，面对不同剑路，闪避保命还是弹反追击？",
+      "screens": [
+        {
+          "file": "shots/blade-1.png",
+          "caption": "落樱剑庭 · 持剑对峙",
+          "steps": [
+            "#launch"
+          ]
+        },
+        {
+          "file": "shots/blade-2.png",
+          "caption": "守卫蓄力 · 预判剑路",
+          "steps": [
+            "wait:#court[data-phase=windup]"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gdd.ember",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.ember",
+    "idea_version": 1,
+    "title": "烬火回廊",
+    "core": "在地宫里边走位边射击，连续两次选择符印，形成当局打法。",
+    "loop": "绕开追兵，闪身穿敌，清空房间，三选一强化，进入下一室。",
+    "rules": "自动射向最近的敌人。闪身可短暂无敌并穿过敌群。前两室清场后从三枚随机符印中选一枚，效果叠加到本局结束。",
+    "resources": "初始五颗生命，三间地宫，六种符印，两次选择。",
+    "outcome": "清空末室并击败灰烬之王获胜。阵亡后重开清空符印，重新生成敌阵和奖励。",
+    "input": "WASD、方向键或在场地上拖动移动，空格或闪身键突进，点击符印选取。",
+    "scope": "单人俯视像素动作肉鸽，随机敌阵与局内构筑，无跨局数值继承。",
+    "risks": "主动穿敌可能在冷却期内无力躲避弹幕。下一局可换成减速拉距或缩短闪身间隔。",
+    "acceptance": [
+      "闪身冷却中再次按键不会连续突进",
+      "清场给出三枚不同符印，选定后进入下一室",
+      "重开清除强化并回到第一室"
+    ],
+    "prototype": "ember/index.html",
+    "arcade": {
+      "categories": [
+        "动作",
+        "肉鸽"
+      ],
+      "mode": "3 室",
+      "pitch": "肉鸽动作，闪身穿越弹幕，用随机符印改变下一间地宫的打法。",
+      "screens": [
+        {
+          "file": "shots/ember-1.png",
+          "caption": "余烬门廊 · 火矢迎敌",
+          "steps": [
+            "#start"
+          ]
+        },
+        {
+          "file": "shots/ember-2.png",
+          "caption": "清场奖励 · 三选一符印",
+          "steps": [
+            "wait:#offers button"
+          ]
+        }
+      ]
+    }
   }
 ]

@@ -183,5 +183,213 @@
         "gene.fast"
       ]
     }
+  },
+  {
+    "id": "idea.beacon",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "棱港突袭",
+    "description": "在货箱之间寻找射界，躲开巡逻机的锁定，守住港口。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [
+      "source.steam-730",
+      "source.steam-1144200"
+    ],
+    "relations": [],
+    "custom": {
+      "constraint": "八发弹匣",
+      "goal": "击落三波巡逻机",
+      "growth": "波间整备",
+      "failure": "装甲耗尽",
+      "role": "港区守卫",
+      "scene": "集装箱码头"
+    },
+    "gene_refs": [
+      "gene.fps",
+      "gene.sight",
+      "gene.aim",
+      "gene.solo",
+      "gene.factoryworld",
+      "gene.protect",
+      "gene.tension",
+      "gene.volume",
+      "gene.wave",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": {
+      "author": "ai",
+      "scores": [
+        72,
+        52,
+        86,
+        78,
+        64,
+        70
+      ],
+      "weights": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 69.8,
+      "reasons": [
+        "选择绕行换弹或抢占维修点。如果原地持续开火就能获胜，走位的价值会很低。",
+        "沿用常见的射击与掩体，区别在于无人机锁定落点后仍可横移。",
+        "货箱同时影响瞄准与避险，若攻击穿箱则需重查射线。",
+        "有限场地适合单人原型，窄屏的转向精度仍需实机检查。",
+        "红色预警能让旁观者理解走位，画外攻击可能难以辨认。",
+        "可调整入口和来袭方向，需防止固定掩体成为唯一解。"
+      ],
+      "evidence": [
+        "case.steam-730",
+        "gene.sight",
+        "gene.aim"
+      ]
+    }
+  },
+  {
+    "id": "idea.blade",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "风痕剑庭",
+    "description": "从剑客身后观察剑路，在闪避与弹反之间做选择，连破三名守卫。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [
+      "source.ps-sekiro",
+      "source.ps-ghost"
+    ],
+    "relations": [],
+    "custom": {
+      "constraint": "挥斩期间无法防守",
+      "goal": "连破三名守卫",
+      "growth": "过关回复体力",
+      "failure": "体力耗尽",
+      "world": "剑术门派",
+      "role": "试剑人",
+      "scene": "落樱庭院",
+      "theme": "以守为攻"
+    },
+    "gene_refs": [
+      "gene.third-person-action",
+      "gene.parry",
+      "gene.dodge",
+      "gene.duel",
+      "gene.tension",
+      "gene.volume",
+      "gene.fast",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": {
+      "author": "ai",
+      "scores": [
+        75,
+        53,
+        87,
+        76,
+        70,
+        68
+      ],
+      "weights": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 71.2,
+      "reasons": [
+        "闪避换安全，弹反换高伤。如果连续挥斩更有效，读招的激励不足。",
+        "近身反击已有成熟案例，这里把变化集中在三名守卫的出手节奏。",
+        "背后视角让剑距和预警同屏，需检查近身是否挡住信号。",
+        "单个对手便于复测窗口，触控延迟可能改变难度。",
+        "成功弹反后的追击有明显结果，若提示被忽略则需要加强反馈。",
+        "可调起手节奏与攻击角度，过多细微差别可能难以学习。"
+      ],
+      "evidence": [
+        "case.ps-ghost",
+        "gene.parry",
+        "gene.duel"
+      ]
+    }
+  },
+  {
+    "id": "idea.ember",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "烬火回廊",
+    "description": "穿过三间地宫，利用闪身和随机符印活到最后。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [
+      "source.steam-1145360",
+      "source.steam-1794680",
+      "source.steam-646570"
+    ],
+    "relations": [],
+    "custom": {
+      "constraint": "闪身冷却",
+      "goal": "清场并击败灰烬之王",
+      "growth": "清场后三选一符印",
+      "failure": "阵亡清空本局强化",
+      "role": "火矢游侠",
+      "scene": "三室地宫",
+      "theme": "绝境求生",
+      "art": "俯视像素"
+    },
+    "gene_refs": [
+      "gene.action-roguelike",
+      "gene.draft",
+      "gene.dodge",
+      "gene.solo",
+      "gene.fantasy",
+      "gene.tension",
+      "gene.fast",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": {
+      "author": "ai",
+      "scores": [
+        76,
+        54,
+        85,
+        82,
+        67,
+        79
+      ],
+      "weights": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 72.45,
+      "reasons": [
+        "低生命时要选续航或伤害。如果每次都选同一项，应调整收益。",
+        "借鉴动作肉鸽的单局重置，自动射击让注意力集中于闪身路线。",
+        "闪身既能脱险也能穿敌，强化后应能改变近身策略。",
+        "三室便于覆盖组合，随机敌阵可能造成意外难度峰值。",
+        "不同符印的战斗效果可直接对比，短局能否引发分享尚待观察。",
+        "增加一种符印即可产生多种组合，也会扩大平衡测试范围。"
+      ],
+      "evidence": [
+        "case.steam-1145360",
+        "gene.draft",
+        "gene.dodge"
+      ]
+    }
   }
 ]

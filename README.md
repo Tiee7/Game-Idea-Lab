@@ -9,6 +9,9 @@
 |[潮汐邮路](https://tiee7.github.io/Game-Idea-Lab/apps/tide/)|潮位轮换、急件、亲签岛|6 关|
 |[折光阵列](https://tiee7.github.io/Game-Idea-Lab/apps/prism/)|双光束、联动镜片|6 关|
 |[星环突围](https://tiee7.github.io/Game-Idea-Lab/apps/orbit/)|切换轨道、蓄能或清场|两档无尽挑战|
+|[棱港突袭](https://tiee7.github.io/Game-Idea-Lab/apps/beacon/)|第一人称射击，借掩体摆脱锁定，探身射击|3 波巡逻机|
+|[风痕剑庭](https://tiee7.github.io/Game-Idea-Lab/apps/blade/)|第三人称剑斗，闪避或弹反后追击|3 名守卫|
+|[烬火回廊](https://tiee7.github.io/Game-Idea-Lab/apps/ember/)|肉鸽动作，闪身穿敌，清场后选符印|3 间地宫，含首领战|
 
 ## 架构
 - docs/：设计思想、方法论、路线图
@@ -33,8 +36,16 @@
 
 ## 当前实验
 
-已收录 145 个基因（其中 74 个类型）、103 个案例（102 个外部案例与 1 个原型案例）、104 条来源和 7 个 Skill。进入「创意档案」可查看《潮汐邮路》的 AI 预测、策划和[本地试玩入口](http://127.0.0.1:3000/apps/tide/)。反馈需逐局自愿授权，仅保存在本机。进展和验证范围见[开发记录](docs/LOG.md)。
+已收录 148 个基因（其中 76 个类型）、105 个案例（104 个外部案例与 1 个原型案例）、106 条来源和 7 个 Skill。进入「创意档案」可查看《潮汐邮路》的 AI 预测、策划和[本地试玩入口](http://127.0.0.1:3000/apps/tide/)。反馈需逐局自愿授权，仅保存在本机。进展和验证范围见[开发记录](docs/LOG.md)。
 
 [从第一人称射击开始组合](https://tiee7.github.io/Game-Idea-Lab/apps/?genre=fps#mix) · [浏览类型目录](https://tiee7.github.io/Game-Idea-Lab/apps/?genre=#mix)
 
 组合台提供 11 组设计方向，支持中文名、缩写、别名和案例名检索。游戏厅仅收录可直接运行的作品。
+
+「组合台」顶部的「动作游戏示例」可一次填入 16 维并锁定类型。点「试玩」直接体验该组合。手动填写时，可按下表选择前四维。
+
+|类型分组|类型|机制|行为|交互|
+|---|---|---|---|---|
+|射击竞技|[第一人称射击](https://tiee7.github.io/Game-Idea-Lab/apps/?preset=beacon#mix)|视线判定|瞄准射击|单人演算|
+|动作冒险|[第三人称动作](https://tiee7.github.io/Game-Idea-Lab/apps/?preset=blade#mix)|精准弹反|闪避|一对一对抗|
+|动作冒险|[肉鸽动作](https://tiee7.github.io/Game-Idea-Lab/apps/?preset=ember#mix)|局内构筑|闪避|单人演算|

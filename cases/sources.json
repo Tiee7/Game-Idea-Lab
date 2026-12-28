@@ -1662,5 +1662,37 @@
     "rights": "商店页面与游戏素材归各权利人，仅链接与概述",
     "license_url": "https://store.steampowered.com/legal/",
     "checked": "2026-12-28"
+  },
+  {
+    "id": "source.ps-sekiro",
+    "kind": "source",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Sekiro: Shadows Die Twice · PlayStation",
+    "description": "PlayStation 官方页面，仅作索引和规则概述",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [],
+    "relations": [],
+    "url": "https://www.playstation.com/en-us/games/sekiro-shadows-die-twice/",
+    "rights": "页面及作品归各权利人所有，仅链接与概述",
+    "license_url": "https://www.playstation.com/en-us/legal/",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "source.ps-ghost",
+    "kind": "source",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Ghost of Tsushima · PlayStation 新手指南",
+    "description": "PlayStation 官方页面，仅作索引和规则概述",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [],
+    "relations": [],
+    "url": "https://www.playstation.com/en-us/editorial/ghost-of-tsushima-beginners-guide/",
+    "rights": "页面及作品归各权利人所有，仅链接与概述",
+    "license_url": "https://www.playstation.com/en-us/legal/",
+    "checked": "2026-12-28"
   }
 ]
