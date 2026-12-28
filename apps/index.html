@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>游戏创意实验室 · Game Idea Lab</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="bar">
+      <strong><b>✣</b> Game Idea Lab</strong>
+      <nav>
+        <a href="#mix">组合台</a><a href="#library">知识库</a
+        ><a href="#archive">创意档案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="mix">
+      <small>01 / COMPOSE</small>
+      <h1>游戏创意组合台</h1>
+      <div id="controls" class="row">
+        <button id="roll" class="primary">随机组合</button>
+        <input
+          id="seed"
+          aria-label="种子"
+          placeholder="随机种子（可选）"
+          maxlength="60"
+        />
+        <input
+          id="count"
+          type="number"
+          aria-label="批量数量"
+          min="1"
+          max="50"
+          value="5"
+        />
+        <button id="batch">批量生成</button><button id="undo">撤销</button
+        ><button id="copy">复制</button>
+      </div>
+      <div class="summary">
+        <div id="summary"></div>
+        <div class="row">
+          <input
+            id="title"
+            aria-label="创意名称"
+            placeholder="为创意命名"
+            maxlength="60"
+          /><button id="save">☆ 收藏</button>
+        </div>
+      </div>
+      <div id="board"></div>
+      <div id="results"></div>
+    </section>
+    <section id="library" hidden>
+      <small>02 / LIBRARY</small>
+      <h1>知识库</h1>
+      <input
+        type="search"
+        id="find"
+        placeholder="搜索基因、标签、案例或 ID"
+        aria-label="搜索知识"
+      />
+      <div id="catalog"></div>
+    </section>
+    <section id="archive" hidden>
+      <small>03 / ARCHIVE</small>
+      <h1>创意档案</h1>
+      <div class="row">
+        <input
+          type="search"
+          id="query"
+          placeholder="搜索名称或组合"
+          aria-label="搜索档案"
+        />
+        <button id="export">导出档案 JSON</button>
+      </div>
+      <p>保存在此浏览器及当前站点，清除站点数据前请导出。</p>
+      <div id="saved"></div>
+    </section>
+    <output role="status"></output>
+    <footer>
+      Game Idea Lab contributors ·
+      <a href="../LICENSE.md">ODbL 1.0 / 许可范围</a> · 设计推断需经试玩验证
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</html>

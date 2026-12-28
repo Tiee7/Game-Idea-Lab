@@ -1,0 +1,413 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "relation": {
+      "type": "object",
+      "required": [
+        "type",
+        "target_id",
+        "evidence"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "fits",
+            "conflicts"
+          ]
+        },
+        "target_id": {
+          "type": "string",
+          "pattern": "^gene\\.[a-z][a-z0-9-]*$"
+        },
+        "evidence": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
+    "gene": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "schema_version",
+        "version",
+        "title",
+        "description",
+        "status",
+        "license",
+        "sources",
+        "relations",
+        "dimension",
+        "tags",
+        "difficulty",
+        "implementation_notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^gene\\.[a-z][a-z0-9-]*$"
+        },
+        "kind": {
+          "const": "gene"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "archived"
+          ]
+        },
+        "license": {
+          "const": "ODbL-1.0"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^source\\.[a-z][a-z0-9-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "dimension": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "implementation_notes": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "schema_version",
+        "version",
+        "title",
+        "description",
+        "status",
+        "license",
+        "sources",
+        "relations",
+        "game",
+        "observations",
+        "gene_refs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^case\\.[a-z][a-z0-9-]*$"
+        },
+        "kind": {
+          "const": "case"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "archived"
+          ]
+        },
+        "license": {
+          "const": "ODbL-1.0"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^source\\.[a-z][a-z0-9-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "game": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "gene_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^gene\\.[a-z][a-z0-9-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "schema_version",
+        "version",
+        "title",
+        "description",
+        "status",
+        "license",
+        "sources",
+        "relations",
+        "url",
+        "rights",
+        "license_url",
+        "checked"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^source\\.[a-z][a-z0-9-]*$"
+        },
+        "kind": {
+          "const": "source"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "archived"
+          ]
+        },
+        "license": {
+          "const": "ODbL-1.0"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^source\\.[a-z][a-z0-9-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://",
+          "format": "uri"
+        },
+        "rights": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "license_url": {
+          "type": "string",
+          "pattern": "^https://",
+          "format": "uri"
+        },
+        "checked": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false
+    },
+    "idea": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "schema_version",
+        "version",
+        "title",
+        "description",
+        "status",
+        "license",
+        "sources",
+        "relations",
+        "gene_refs",
+        "parent_ids",
+        "evaluation",
+        "custom"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^idea\\.[a-z][a-z0-9-]*$"
+        },
+        "kind": {
+          "const": "idea"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "archived"
+          ]
+        },
+        "license": {
+          "const": "reserved"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^source\\.[a-z][a-z0-9-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "gene_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^gene\\.[a-z][a-z0-9-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "parent_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^idea\\.[a-z][a-z0-9-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "evaluation": {
+          "type": "null"
+        },
+        "custom": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/gene"
+    },
+    {
+      "$ref": "#/$defs/case"
+    },
+    {
+      "$ref": "#/$defs/source"
+    },
+    {
+      "$ref": "#/$defs/idea"
+    }
+  ]
+}

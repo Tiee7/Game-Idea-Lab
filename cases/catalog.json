@@ -1,0 +1,1162 @@
+[
+  {
+    "id": "case.net",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Net",
+    "description": "方向选择可转化为邻接检查",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.net"
+    ],
+    "relations": [],
+    "game": "Net",
+    "observations": [
+      "转动格子恢复网络"
+    ],
+    "gene_refs": [
+      "gene.rotate",
+      "gene.link",
+      "gene.puzzle",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.cube",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Cube",
+    "description": "展开面预览能降低记忆负担",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.cube"
+    ],
+    "relations": [],
+    "game": "Cube",
+    "observations": [
+      "用方向键将立方体滚向相邻格"
+    ],
+    "gene_refs": [
+      "gene.step",
+      "gene.grid",
+      "gene.puzzle",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.fifteen",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Fifteen",
+    "description": "腾出移动空间本身可以是子目标",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.fifteen"
+    ],
+    "relations": [],
+    "game": "Fifteen",
+    "observations": [
+      "编号块借空位滑动"
+    ],
+    "gene_refs": [
+      "gene.slide",
+      "gene.grid",
+      "gene.order",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.sixteen",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Sixteen",
+    "description": "批量操作会拆散已排好的局部",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.sixteen"
+    ],
+    "relations": [],
+    "game": "Sixteen",
+    "observations": [
+      "移动整行或整列"
+    ],
+    "gene_refs": [
+      "gene.slide",
+      "gene.group",
+      "gene.grid",
+      "gene.order",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.twiddle",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Twiddle",
+    "description": "移动的作用域可作为难度旋钮",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.twiddle"
+    ],
+    "relations": [],
+    "game": "Twiddle",
+    "observations": [
+      "旋转方阵让数字升序"
+    ],
+    "gene_refs": [
+      "gene.rotate",
+      "gene.group",
+      "gene.order",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.rect",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Rectangles",
+    "description": "大数可先排除狭窄区域",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.rect"
+    ],
+    "relations": [],
+    "game": "Rectangles",
+    "observations": [
+      "每个矩形恰有一个数字且面积与它相等"
+    ],
+    "gene_refs": [
+      "gene.partition",
+      "gene.count",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.netslide",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Netslide",
+    "description": "保留目标替换动作可得到变体",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.netslide"
+    ],
+    "relations": [],
+    "game": "Netslide",
+    "observations": [
+      "用整行移动重排网络"
+    ],
+    "gene_refs": [
+      "gene.slide",
+      "gene.group",
+      "gene.link",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.pattern",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Pattern",
+    "description": "两个方向的证据能交叉排除",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.pattern"
+    ],
+    "relations": [],
+    "game": "Pattern",
+    "observations": [
+      "行列线索给出连续黑格的长度"
+    ],
+    "gene_refs": [
+      "gene.count",
+      "gene.binary",
+      "gene.puzzle",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.solo",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Solo",
+    "description": "同一格受多组限制会缩小候选",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.solo"
+    ],
+    "relations": [],
+    "game": "Solo",
+    "observations": [
+      "行列与分区要求数字互异"
+    ],
+    "gene_refs": [
+      "gene.unique",
+      "gene.grid",
+      "gene.puzzle",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.mines",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Mines",
+    "description": "不可见风险可能带来紧张感",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.mines"
+    ],
+    "relations": [],
+    "game": "Mines",
+    "observations": [
+      "揭开地雷即输，需翻出所有安全格"
+    ],
+    "gene_refs": [
+      "gene.reveal",
+      "gene.hidden",
+      "gene.hazard",
+      "gene.tension",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.samegame",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Same Game",
+    "description": "保留小块可换取稍后的大组",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.samegame"
+    ],
+    "relations": [],
+    "game": "Same Game",
+    "observations": [
+      "连片同色块可消除，只剩孤块时失败"
+    ],
+    "gene_refs": [
+      "gene.clear",
+      "gene.group",
+      "gene.stuck",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.flip",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Flip",
+    "description": "连带改变让局部进展可能倒退",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.flip"
+    ],
+    "relations": [],
+    "game": "Flip",
+    "observations": [
+      "翻转一格同时改变周围一些格的亮暗，需全部点亮"
+    ],
+    "gene_refs": [
+      "gene.toggle",
+      "gene.binary",
+      "gene.cover",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.guess",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Guess",
+    "description": "可牺牲一次机会来分辨候选",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.guess"
+    ],
+    "relations": [],
+    "game": "Guess",
+    "observations": [
+      "有限次提交颜色序列，获得位置和颜色命中数"
+    ],
+    "gene_refs": [
+      "gene.budget",
+      "gene.exhausted",
+      "gene.probe",
+      "gene.hidden",
+      "gene.insight",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.pegs",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Pegs",
+    "description": "最后几步可反推可达区域",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.pegs"
+    ],
+    "relations": [],
+    "game": "Pegs",
+    "observations": [
+      "跳过相邻棋子移除它，最终只留一枚"
+    ],
+    "gene_refs": [
+      "gene.step",
+      "gene.jump",
+      "gene.puzzle",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.dominosa",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Dominosa",
+    "description": "稀有配对能作为起点",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.dominosa"
+    ],
+    "relations": [],
+    "game": "Dominosa",
+    "observations": [
+      "按数字还原每种无序数对各一张的骨牌布局"
+    ],
+    "gene_refs": [
+      "gene.pair",
+      "gene.unique",
+      "gene.puzzle",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.untangle",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Untangle",
+    "description": "局部拉开可能暴露下一个交点",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.untangle"
+    ],
+    "relations": [],
+    "game": "Untangle",
+    "observations": [
+      "移动点让连线互不交叉"
+    ],
+    "gene_refs": [
+      "gene.drag",
+      "gene.planar",
+      "gene.diagram",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.blackbox",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Black Box",
+    "description": "观测出口能验证内部模型",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.blackbox"
+    ],
+    "relations": [],
+    "game": "Black Box",
+    "observations": [
+      "从边缘发射激光推测隐藏球的位置"
+    ],
+    "gene_refs": [
+      "gene.hidden",
+      "gene.probe",
+      "gene.insight",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.slant",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Slant",
+    "description": "临近闭合的链会限制下一笔",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.slant"
+    ],
+    "relations": [],
+    "game": "Slant",
+    "observations": [
+      "逐格选择对角线方向且不能成环"
+    ],
+    "gene_refs": [
+      "gene.draw",
+      "gene.grid",
+      "gene.puzzle",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.lightup",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Light Up",
+    "description": "选择照射范围可替代逐格涂色",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.lightup"
+    ],
+    "relations": [],
+    "game": "Light Up",
+    "observations": [
+      "放置灯泡照亮所有空格"
+    ],
+    "gene_refs": [
+      "gene.place",
+      "gene.cover",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.map",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Map",
+    "description": "共同边界让填色产生外部影响",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.map"
+    ],
+    "relations": [],
+    "game": "Map",
+    "observations": [
+      "相邻区域不能用同色"
+    ],
+    "gene_refs": [
+      "gene.paint",
+      "gene.puzzle",
+      "gene.diagram",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.loopy",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Loopy",
+    "description": "局部接通可能妨碍最终闭合",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.loopy"
+    ],
+    "relations": [],
+    "game": "Loopy",
+    "observations": [
+      "沿允许的边画单条闭环"
+    ],
+    "gene_refs": [
+      "gene.draw",
+      "gene.loop",
+      "gene.diagram",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.inertia",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Inertia",
+    "description": "停止点比经过点更值得规划",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.inertia"
+    ],
+    "relations": [],
+    "game": "Inertia",
+    "observations": [
+      "球在障碍间持续滑行，需收集全部宝石并避雷"
+    ],
+    "gene_refs": [
+      "gene.glide",
+      "gene.collect",
+      "gene.hazard",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.tents",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Tents",
+    "description": "共享空位可能造成匹配瓶颈",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.tents"
+    ],
+    "relations": [],
+    "game": "Tents",
+    "observations": [
+      "每顶帐篷要与一棵相邻的树匹配"
+    ],
+    "gene_refs": [
+      "gene.pair",
+      "gene.place",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.bridges",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Bridges",
+    "description": "先检查孤岛能减少死路",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.bridges"
+    ],
+    "relations": [],
+    "game": "Bridges",
+    "observations": [
+      "桥梁连接各岛，岛上数字限定桥数"
+    ],
+    "gene_refs": [
+      "gene.link",
+      "gene.count",
+      "gene.islands",
+      "gene.draw",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.unequal",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Unequal",
+    "description": "长的比较链可确定极值",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.unequal"
+    ],
+    "relations": [],
+    "game": "Unequal",
+    "observations": [
+      "填数须满足行列互异及不等号"
+    ],
+    "gene_refs": [
+      "gene.unique",
+      "gene.grid",
+      "gene.order",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.galaxies",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Galaxies",
+    "description": "放置一格同时承诺其镜像位置",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.galaxies"
+    ],
+    "relations": [],
+    "game": "Galaxies",
+    "observations": [
+      "每区以一个点为中心旋转对称"
+    ],
+    "gene_refs": [
+      "gene.partition",
+      "gene.grid",
+      "gene.puzzle",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.filling",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Filling",
+    "description": "合并区域会消耗面积余量",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.filling"
+    ],
+    "relations": [],
+    "game": "Filling",
+    "observations": [
+      "同数连通区的面积等于该数字"
+    ],
+    "gene_refs": [
+      "gene.count",
+      "gene.partition",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.keen",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Keen",
+    "description": "算术可作为空间排除的另一条线索",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.keen"
+    ],
+    "relations": [],
+    "game": "Keen",
+    "observations": [
+      "行列数字互异并给出分块运算提示"
+    ],
+    "gene_refs": [
+      "gene.unique",
+      "gene.grid",
+      "gene.puzzle",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.towers",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Towers",
+    "description": "边缘视角能让高度成为信息",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.towers"
+    ],
+    "relations": [],
+    "game": "Towers",
+    "observations": [
+      "在格子里建不同高度的塔，外围提供数字提示"
+    ],
+    "gene_refs": [
+      "gene.place",
+      "gene.grid",
+      "gene.puzzle",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.singles",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Singles",
+    "description": "删除也是一种选择表达",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.singles"
+    ],
+    "relations": [],
+    "game": "Singles",
+    "observations": [
+      "涂黑部分数字以移除它们"
+    ],
+    "gene_refs": [
+      "gene.paint",
+      "gene.binary",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.magnets",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Magnets",
+    "description": "两端绑定减少独立决策",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.magnets"
+    ],
+    "relations": [],
+    "game": "Magnets",
+    "observations": [
+      "根据轮廓与线索区分磁铁与空白骨牌"
+    ],
+    "gene_refs": [
+      "gene.hidden",
+      "gene.pair",
+      "gene.puzzle",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.signpost",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Signpost",
+    "description": "方向提示可缩小后继搜索",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.signpost"
+    ],
+    "relations": [],
+    "game": "Signpost",
+    "observations": [
+      "按箭头连接格子形成连续数字序列"
+    ],
+    "gene_refs": [
+      "gene.link",
+      "gene.order",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.range",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Range",
+    "description": "预置禁区会分割选择空间",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.range"
+    ],
+    "relations": [],
+    "game": "Range",
+    "observations": [
+      "数字格不能涂黑，黑格不能正交相邻"
+    ],
+    "gene_refs": [
+      "gene.paint",
+      "gene.binary",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.pearl",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Pearl",
+    "description": "局部转向影响整体连通",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.pearl"
+    ],
+    "relations": [],
+    "game": "Pearl",
+    "observations": [
+      "沿相邻格中心画单闭环"
+    ],
+    "gene_refs": [
+      "gene.draw",
+      "gene.loop",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.undead",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Undead",
+    "description": "用不同角色承载可见性规则",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.undead"
+    ],
+    "relations": [],
+    "game": "Undead",
+    "observations": [
+      "镜子之外的格子须填入三类怪物之一"
+    ],
+    "gene_refs": [
+      "gene.place",
+      "gene.fantasy",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.unruly",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Unruly",
+    "description": "局部禁形和全局配额互相约束",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.unruly"
+    ],
+    "relations": [],
+    "game": "Unruly",
+    "observations": [
+      "各行列黑白格数相等且不能三连同色"
+    ],
+    "gene_refs": [
+      "gene.count",
+      "gene.binary",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.flood",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Flood",
+    "description": "扩大边界可提高下一步收益",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.flood"
+    ],
+    "relations": [],
+    "game": "Flood",
+    "observations": [
+      "有限步内将起点连通色块改色扩张至全盘同色"
+    ],
+    "gene_refs": [
+      "gene.paint",
+      "gene.budget",
+      "gene.cover",
+      "gene.expand",
+      "gene.exhausted",
+      "gene.group",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.tracks",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Tracks",
+    "description": "线路可用余量与格数交叉核对",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.tracks"
+    ],
+    "relations": [],
+    "game": "Tracks",
+    "observations": [
+      "补齐起终点之间的轨道并满足行列数量"
+    ],
+    "gene_refs": [
+      "gene.link",
+      "gene.count",
+      "gene.network",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.palisade",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Palisade",
+    "description": "先处理边角可减少不完整区域",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.palisade"
+    ],
+    "relations": [],
+    "game": "Palisade",
+    "observations": [
+      "划分成等面积连通区"
+    ],
+    "gene_refs": [
+      "gene.partition",
+      "gene.count",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.mosaic",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Mosaic",
+    "description": "重叠窗口的差异能隔离未知格",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.mosaic"
+    ],
+    "relations": [],
+    "game": "Mosaic",
+    "observations": [
+      "数字给出周围九宫格含自身的黑格数"
+    ],
+    "gene_refs": [
+      "gene.count",
+      "gene.binary",
+      "gene.grid",
+      "gene.solo",
+      "gene.abstract",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.wes",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "The Battle for Wesnoth",
+    "description": "轮换指挥适合长线分章叙事",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.wes"
+    ],
+    "relations": [],
+    "game": "The Battle for Wesnoth",
+    "observations": [
+      "奇幻战术战役支持回合制战斗和热座对战"
+    ],
+    "gene_refs": [
+      "gene.strategy",
+      "gene.fantasy",
+      "gene.commander",
+      "gene.turns",
+      "gene.shared",
+      "gene.campaign"
+    ]
+  },
+  {
+    "id": "case.kart",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "SuperTuxKart",
+    "description": "追逐个人记录可支持短局重试",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.kart"
+    ],
+    "relations": [],
+    "game": "SuperTuxKart",
+    "observations": [
+      "三维街机竞速提供计时挑战和同机多人"
+    ],
+    "gene_refs": [
+      "gene.race",
+      "gene.driver",
+      "gene.track",
+      "gene.shared",
+      "gene.record",
+      "gene.fast",
+      "gene.short",
+      "gene.volume"
+    ]
+  },
+  {
+    "id": "case.factory",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Mindustry",
+    "description": "生产能力积累可能缓解下一波压力",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.factory"
+    ],
+    "relations": [],
+    "game": "Mindustry",
+    "observations": [
+      "加工材料并防守敌人波次，支持多人联机"
+    ],
+    "gene_refs": [
+      "gene.defense",
+      "gene.factoryworld",
+      "gene.protect",
+      "gene.wave",
+      "gene.production",
+      "gene.tension",
+      "gene.online"
+    ]
+  },
+  {
+    "id": "case.rail",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "OpenTTD",
+    "description": "公司视角可将连接难题扩为长期经营",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.rail"
+    ],
+    "relations": [],
+    "game": "OpenTTD",
+    "observations": [
+      "运输模拟支持铁路建设、公司和多人游戏"
+    ],
+    "gene_refs": [
+      "gene.simulation",
+      "gene.operator",
+      "gene.network",
+      "gene.industry",
+      "gene.online",
+      "gene.long"
+    ]
+  }
+]

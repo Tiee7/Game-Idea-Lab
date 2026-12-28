@@ -1,0 +1,75 @@
+"""Validate the public JSON catalogues and optional browser exports."""
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1]
+FILES = dict(source='cases/sources', gene='genes/catalog', case='cases/catalog', idea='ideas/catalog')
+
+
+def read(name):
+    return json.loads((ROOT / (name + '.json')).read_text(encoding='utf8'))
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def schema(name):
+    doc = read('taxonomy/' + name + '.schema')
+    Draft202012Validator.check_schema(doc)
+    return Draft202012Validator(doc, format_checker=FormatChecker())
+
+
+def check(data, dimensions):
+    schema('dimensions').validate(dimensions)
+    dims = {d['id'] for d in dimensions}
+    require(len(dims) == 16 and set(Counter(d['layer'] for d in dimensions).values()) == {4}, 'layers')
+    validator = schema('object')
+    index = {}
+    for kind, rows in data.items():
+        require(isinstance(rows, list), kind)
+        for row in rows:
+            validator.validate(row)
+            key = row['id']
+            require(row['kind'] == kind and key not in index, key)
+            index[key] = row
+    for key, row in index.items():
+        refs = row['sources'] + row.get('gene_refs', []) + row.get('parent_ids', [])
+        refs += [r['target_id'] for r in row['relations']]
+        for ref in refs:
+            require(ref != key and ref in index, f'{key} -> {ref}')
+        if row['kind'] == 'idea':
+            used = [index[g]['dimension'] for g in row['gene_refs']] + list(row['custom'])
+            require(used and len(used) == len(set(used)) and set(used) <= dims, key)
+    done = set()
+
+    def visit(key, path):
+        require(key not in path, 'cycle: ' + key)
+        if key not in done:
+            for parent in index[key]['parent_ids']:
+                visit(parent, path | {key})
+            done.add(key)
+
+    for idea in data['idea']:
+        visit(idea['id'], set())
+    require({g['dimension'] for g in data['gene']} == dims, 'coverage')
+    for gene in data['gene']:
+        require(any(gene['id'] in c['gene_refs'] and set(gene['sources']) & set(c['sources'])
+                    for c in data['case']), 'no case: ' + gene['id'])
+    return {k: len(v) for k, v in data.items()}
+
+
+def load():
+    return {kind: read(path) for kind, path in FILES.items()}
+
+
+if __name__ == '__main__':
+    data = load()
+    for path in sys.argv[1:]:
+        data['idea'].extend(json.loads(Path(path).read_text(encoding='utf8')))
+    print(check(data, read('taxonomy/dimensions')))

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "genre",
+    "title": "类型",
+    "layer": "玩法"
+  },
+  {
+    "id": "mechanism",
+    "title": "机制",
+    "layer": "玩法"
+  },
+  {
+    "id": "action",
+    "title": "行为",
+    "layer": "玩法"
+  },
+  {
+    "id": "interaction",
+    "title": "交互",
+    "layer": "玩法"
+  },
+  {
+    "id": "constraint",
+    "title": "约束",
+    "layer": "规则"
+  },
+  {
+    "id": "goal",
+    "title": "目标",
+    "layer": "规则"
+  },
+  {
+    "id": "growth",
+    "title": "成长",
+    "layer": "规则"
+  },
+  {
+    "id": "failure",
+    "title": "失败",
+    "layer": "规则"
+  },
+  {
+    "id": "world",
+    "title": "世界观",
+    "layer": "内容"
+  },
+  {
+    "id": "role",
+    "title": "身份",
+    "layer": "内容"
+  },
+  {
+    "id": "scene",
+    "title": "场景",
+    "layer": "内容"
+  },
+  {
+    "id": "theme",
+    "title": "主题",
+    "layer": "内容"
+  },
+  {
+    "id": "mood",
+    "title": "情绪",
+    "layer": "体验"
+  },
+  {
+    "id": "art",
+    "title": "美术",
+    "layer": "体验"
+  },
+  {
+    "id": "pace",
+    "title": "节奏",
+    "layer": "体验"
+  },
+  {
+    "id": "duration",
+    "title": "时长",
+    "layer": "体验"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "layer"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z]+$"
+      },
+      "title": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "layer": {
+        "enum": [
+          "玩法",
+          "规则",
+          "内容",
+          "体验"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "minItems": 16,
+  "uniqueItems": true,
+  "maxItems": 16
+}

@@ -1,0 +1,1635 @@
+[
+  {
+    "id": "gene.puzzle",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "推理解谜",
+    "description": "依据线索排除非法解",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.cube",
+      "source.dominosa",
+      "source.galaxies",
+      "source.keen",
+      "source.magnets",
+      "source.map",
+      "source.net",
+      "source.pattern",
+      "source.pegs",
+      "source.slant",
+      "source.solo",
+      "source.towers"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "推理解谜"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "先制作唯一解小盘"
+  },
+  {
+    "id": "gene.strategy",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "战术策略",
+    "description": "比较多单位行动的后果",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.wes"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "战术策略"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "单位队列逐个结算"
+  },
+  {
+    "id": "gene.race",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "竞速",
+    "description": "争取更短的完成时间",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.kart"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "竞速"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "记录起终点时间差"
+  },
+  {
+    "id": "gene.defense",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "据点防守",
+    "description": "抵御多次进攻以保全设施",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.factory"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "据点防守"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "按批次生成威胁"
+  },
+  {
+    "id": "gene.simulation",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "经营模拟",
+    "description": "调整系统以维持运转",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.rail"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "经营模拟"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "每轮结算收支"
+  },
+  {
+    "id": "gene.rotate",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "局部旋转",
+    "description": "围绕中心改变朝向或排列",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.net",
+      "source.twiddle"
+    ],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.link",
+        "evidence": "旋转端口直接改变可达性"
+      }
+    ],
+    "dimension": "mechanism",
+    "tags": [
+      "机制",
+      "局部旋转"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "用索引置换保留内容"
+  },
+  {
+    "id": "gene.group",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "成组操作",
+    "description": "一次改变多个关联对象",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.flood",
+      "source.netslide",
+      "source.samegame",
+      "source.sixteen",
+      "source.twiddle"
+    ],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.clear",
+        "evidence": "扩大连片能改变消除收益"
+      }
+    ],
+    "dimension": "mechanism",
+    "tags": [
+      "机制",
+      "成组操作"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "高亮整组再确认"
+  },
+  {
+    "id": "gene.partition",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "空间划分",
+    "description": "将区域分成互不重叠的子区",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.filling",
+      "source.galaxies",
+      "source.palisade",
+      "source.rect"
+    ],
+    "relations": [],
+    "dimension": "mechanism",
+    "tags": [
+      "机制",
+      "空间划分"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "标记每格所属区域"
+  },
+  {
+    "id": "gene.toggle",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "联动翻转",
+    "description": "改变自身及相关对象的二元状态",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.flip"
+    ],
+    "relations": [],
+    "dimension": "mechanism",
+    "tags": [
+      "机制",
+      "联动翻转"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "先收集影响集合再取反"
+  },
+  {
+    "id": "gene.pair",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "一一配对",
+    "description": "两对象形成排他绑定",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.dominosa",
+      "source.magnets",
+      "source.tents"
+    ],
+    "relations": [],
+    "dimension": "mechanism",
+    "tags": [
+      "机制",
+      "一一配对"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "维护双向索引"
+  },
+  {
+    "id": "gene.jump",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "越子移除",
+    "description": "跨越中间对象并移除它",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.pegs"
+    ],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.step",
+        "evidence": "落点约束可用邻接表实现"
+      }
+    ],
+    "dimension": "mechanism",
+    "tags": [
+      "机制",
+      "越子移除"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "检查落点和中间格"
+  },
+  {
+    "id": "gene.glide",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "惯性滑行",
+    "description": "沿选定方向前进直到被挡",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.inertia"
+    ],
+    "relations": [],
+    "dimension": "mechanism",
+    "tags": [
+      "机制",
+      "惯性滑行"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "逐格检测停止条件"
+  },
+  {
+    "id": "gene.step",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "步进",
+    "description": "一次移动到相邻位置",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.cube",
+      "source.pegs"
+    ],
+    "relations": [],
+    "dimension": "action",
+    "tags": [
+      "行为",
+      "步进"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "枚举可达邻格"
+  },
+  {
+    "id": "gene.slide",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "推移",
+    "description": "沿轴线平移对象",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.fifteen",
+      "source.netslide",
+      "source.sixteen"
+    ],
+    "relations": [],
+    "dimension": "action",
+    "tags": [
+      "行为",
+      "推移"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "对一维序列做移位"
+  },
+  {
+    "id": "gene.reveal",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "揭示",
+    "description": "主动公开遮挡信息",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.mines"
+    ],
+    "relations": [],
+    "dimension": "action",
+    "tags": [
+      "行为",
+      "揭示"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "分离真值与可见状态"
+  },
+  {
+    "id": "gene.probe",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "试探",
+    "description": "提交行动以观察间接反馈",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.blackbox",
+      "source.guess"
+    ],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.hidden",
+        "evidence": "探针反馈可缩小未知集合"
+      }
+    ],
+    "dimension": "action",
+    "tags": [
+      "行为",
+      "试探"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "记录输入和返回摘要"
+  },
+  {
+    "id": "gene.drag",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "拖动",
+    "description": "连续改变对象位置",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.untangle"
+    ],
+    "relations": [],
+    "dimension": "action",
+    "tags": [
+      "行为",
+      "拖动"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "用指针捕获并限制边界"
+  },
+  {
+    "id": "gene.draw",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "连线",
+    "description": "选择端点构造边",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.bridges",
+      "source.loopy",
+      "source.pearl",
+      "source.slant"
+    ],
+    "relations": [],
+    "dimension": "action",
+    "tags": [
+      "行为",
+      "连线"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "对边的两端排序去重"
+  },
+  {
+    "id": "gene.place",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "放置",
+    "description": "指定位置加入物件",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.lightup",
+      "source.tents",
+      "source.towers",
+      "source.undead"
+    ],
+    "relations": [],
+    "dimension": "action",
+    "tags": [
+      "行为",
+      "放置"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "检查空格并更新占用"
+  },
+  {
+    "id": "gene.paint",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "着色",
+    "description": "给目标赋予颜色类别",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.flood",
+      "source.map",
+      "source.range",
+      "source.singles"
+    ],
+    "relations": [],
+    "dimension": "action",
+    "tags": [
+      "行为",
+      "着色"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "颜色同时标注符号"
+  },
+  {
+    "id": "gene.solo",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "单人演算",
+    "description": "只有一个决策者",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.blackbox",
+      "source.bridges",
+      "source.cube",
+      "source.dominosa",
+      "source.fifteen",
+      "source.filling",
+      "source.flip",
+      "source.flood",
+      "source.galaxies",
+      "source.guess",
+      "source.inertia",
+      "source.keen",
+      "source.lightup",
+      "source.loopy",
+      "source.magnets",
+      "source.map",
+      "source.mines",
+      "source.mosaic",
+      "source.net",
+      "source.netslide",
+      "source.palisade",
+      "source.pattern",
+      "source.pearl",
+      "source.pegs",
+      "source.range",
+      "source.rect",
+      "source.samegame",
+      "source.signpost",
+      "source.singles",
+      "source.sixteen",
+      "source.slant",
+      "source.solo",
+      "source.tents",
+      "source.towers",
+      "source.tracks",
+      "source.twiddle",
+      "source.undead",
+      "source.unequal",
+      "source.unruly",
+      "source.untangle"
+    ],
+    "relations": [],
+    "dimension": "interaction",
+    "tags": [
+      "交互",
+      "单人演算"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "用本地状态栈支持回看"
+  },
+  {
+    "id": "gene.shared",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "同机多人",
+    "description": "多人共享设备操作",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.kart",
+      "source.wes"
+    ],
+    "relations": [],
+    "dimension": "interaction",
+    "tags": [
+      "交互",
+      "同机多人"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "划分输入区或交接回合"
+  },
+  {
+    "id": "gene.online",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "联机互动",
+    "description": "通过网络同步参与者的行动",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.factory",
+      "source.rail"
+    ],
+    "relations": [
+      {
+        "type": "conflicts",
+        "target_id": "gene.abstract",
+        "evidence": "纯个人封闭演算需要额外定义同步对象"
+      }
+    ],
+    "dimension": "interaction",
+    "tags": [
+      "交互",
+      "联机互动"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "原型先模拟消息延迟"
+  },
+  {
+    "id": "gene.count",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "数量配额",
+    "description": "特定区域必须满足规定数量",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.bridges",
+      "source.filling",
+      "source.mosaic",
+      "source.palisade",
+      "source.pattern",
+      "source.rect",
+      "source.tracks",
+      "source.unruly"
+    ],
+    "relations": [],
+    "dimension": "constraint",
+    "tags": [
+      "约束",
+      "数量配额"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "显示当前值与目标差"
+  },
+  {
+    "id": "gene.unique",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "组内互异",
+    "description": "同组不允许重复",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.dominosa",
+      "source.keen",
+      "source.solo",
+      "source.unequal"
+    ],
+    "relations": [],
+    "dimension": "constraint",
+    "tags": [
+      "约束",
+      "组内互异"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "用集合检查重复值"
+  },
+  {
+    "id": "gene.hidden",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "隐藏信息",
+    "description": "关键状态只能通过间接线索获得",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.blackbox",
+      "source.guess",
+      "source.magnets",
+      "source.mines"
+    ],
+    "relations": [],
+    "dimension": "constraint",
+    "tags": [
+      "约束",
+      "隐藏信息"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "单独渲染可见视图"
+  },
+  {
+    "id": "gene.budget",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "有限步数",
+    "description": "每次有效行动消耗一次机会",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.flood",
+      "source.guess"
+    ],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.tension",
+        "evidence": "剩余次数提供倒计时信号"
+      }
+    ],
+    "dimension": "constraint",
+    "tags": [
+      "约束",
+      "有限步数"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "先判成功再判耗尽"
+  },
+  {
+    "id": "gene.planar",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "禁止交叉",
+    "description": "线段内部不得相交",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.untangle"
+    ],
+    "relations": [],
+    "dimension": "constraint",
+    "tags": [
+      "约束",
+      "禁止交叉"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "区分公共端点与穿越"
+  },
+  {
+    "id": "gene.link",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "建立连接",
+    "description": "让指定端点间存在路径",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.bridges",
+      "source.net",
+      "source.netslide",
+      "source.signpost",
+      "source.tracks"
+    ],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.network",
+        "evidence": "线路能直接表现连通状态"
+      }
+    ],
+    "dimension": "goal",
+    "tags": [
+      "目标",
+      "建立连接"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "从起点搜索可达集"
+  },
+  {
+    "id": "gene.order",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "有序排列",
+    "description": "满足元素间的先后关系",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.fifteen",
+      "source.signpost",
+      "source.sixteen",
+      "source.twiddle",
+      "source.unequal"
+    ],
+    "relations": [],
+    "dimension": "goal",
+    "tags": [
+      "目标",
+      "有序排列"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "逐对检查顺序"
+  },
+  {
+    "id": "gene.clear",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "清空棋盘",
+    "description": "移除全部目标对象",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.samegame"
+    ],
+    "relations": [],
+    "dimension": "goal",
+    "tags": [
+      "目标",
+      "清空棋盘"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "维护剩余数量"
+  },
+  {
+    "id": "gene.cover",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "全域覆盖",
+    "description": "使所有目标位置达到指定状态",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.flip",
+      "source.flood",
+      "source.lightup"
+    ],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.expand",
+        "evidence": "新增面积是覆盖进度"
+      }
+    ],
+    "dimension": "goal",
+    "tags": [
+      "目标",
+      "全域覆盖"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "逐格判断并显示比例"
+  },
+  {
+    "id": "gene.loop",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "单一闭环",
+    "description": "构成一个连续且首尾相接的环",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.loopy",
+      "source.pearl"
+    ],
+    "relations": [],
+    "dimension": "goal",
+    "tags": [
+      "目标",
+      "单一闭环"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "同时检查连通性和度数"
+  },
+  {
+    "id": "gene.collect",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "全部收集",
+    "description": "取得场内全部指定物件",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.inertia"
+    ],
+    "relations": [],
+    "dimension": "goal",
+    "tags": [
+      "目标",
+      "全部收集"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "用集合移除已取得的物件"
+  },
+  {
+    "id": "gene.record",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "刷新纪录",
+    "description": "超越历史最好成绩",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.kart"
+    ],
+    "relations": [],
+    "dimension": "goal",
+    "tags": [
+      "目标",
+      "刷新纪录"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "保存同条件下的最佳值"
+  },
+  {
+    "id": "gene.expand",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "边界扩张",
+    "description": "扩大下一轮可作用的区域",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.flood"
+    ],
+    "relations": [],
+    "dimension": "growth",
+    "tags": [
+      "成长",
+      "边界扩张"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "更新边缘候选集合"
+  },
+  {
+    "id": "gene.production",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "扩大产能",
+    "description": "以产出投入后续生产",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.factory"
+    ],
+    "relations": [],
+    "dimension": "growth",
+    "tags": [
+      "成长",
+      "扩大产能"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "对投入产出设置上限"
+  },
+  {
+    "id": "gene.campaign",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "分章推进",
+    "description": "逐段开放后续任务",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.wes"
+    ],
+    "relations": [
+      {
+        "type": "conflicts",
+        "target_id": "gene.short",
+        "evidence": "若一局必须完成整段战役，章节过多可能超时"
+      }
+    ],
+    "dimension": "growth",
+    "tags": [
+      "成长",
+      "分章推进"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "记录完成的关卡编号"
+  },
+  {
+    "id": "gene.hazard",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "触险失败",
+    "description": "进入危险位置立即结束",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.inertia",
+      "source.mines"
+    ],
+    "relations": [],
+    "dimension": "failure",
+    "tags": [
+      "失败",
+      "触险失败"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "移动途中检查碰撞"
+  },
+  {
+    "id": "gene.stuck",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "无步可走",
+    "description": "目标未达成且无合法操作",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.samegame"
+    ],
+    "relations": [],
+    "dimension": "failure",
+    "tags": [
+      "失败",
+      "无步可走"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "枚举剩余合法行动"
+  },
+  {
+    "id": "gene.exhausted",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "机会耗尽",
+    "description": "额度用完仍未完成目标",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.flood",
+      "source.guess"
+    ],
+    "relations": [],
+    "dimension": "failure",
+    "tags": [
+      "失败",
+      "机会耗尽"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "失败时保留最后盘面"
+  },
+  {
+    "id": "gene.abstract",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "抽象系统",
+    "description": "封闭符号规则决定全部状态",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.blackbox",
+      "source.bridges",
+      "source.cube",
+      "source.dominosa",
+      "source.fifteen",
+      "source.filling",
+      "source.flip",
+      "source.flood",
+      "source.galaxies",
+      "source.guess",
+      "source.inertia",
+      "source.keen",
+      "source.lightup",
+      "source.loopy",
+      "source.magnets",
+      "source.map",
+      "source.mines",
+      "source.mosaic",
+      "source.net",
+      "source.netslide",
+      "source.palisade",
+      "source.pattern",
+      "source.pearl",
+      "source.pegs",
+      "source.range",
+      "source.rect",
+      "source.samegame",
+      "source.signpost",
+      "source.singles",
+      "source.sixteen",
+      "source.slant",
+      "source.solo",
+      "source.tents",
+      "source.towers",
+      "source.tracks",
+      "source.twiddle",
+      "source.undead",
+      "source.unequal",
+      "source.unruly",
+      "source.untangle"
+    ],
+    "relations": [],
+    "dimension": "world",
+    "tags": [
+      "世界观",
+      "抽象系统"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "用图形图例代替背景说明"
+  },
+  {
+    "id": "gene.fantasy",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "奇幻世界",
+    "description": "超自然存在参与世界运行",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.undead",
+      "source.wes"
+    ],
+    "relations": [],
+    "dimension": "world",
+    "tags": [
+      "世界观",
+      "奇幻世界"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让特殊能力有可见标记"
+  },
+  {
+    "id": "gene.factoryworld",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "工业前线",
+    "description": "设施承担生产与防御",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.factory"
+    ],
+    "relations": [],
+    "dimension": "world",
+    "tags": [
+      "世界观",
+      "工业前线"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "用物流线连接据点"
+  },
+  {
+    "id": "gene.commander",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "战场指挥",
+    "description": "调配作战单位的行动",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.wes"
+    ],
+    "relations": [],
+    "dimension": "role",
+    "tags": [
+      "身份",
+      "战场指挥"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "提供单位选择和指令预览"
+  },
+  {
+    "id": "gene.driver",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "驾驶者",
+    "description": "直接控制载具的行进",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.kart"
+    ],
+    "relations": [],
+    "dimension": "role",
+    "tags": [
+      "身份",
+      "驾驶者"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "输入映射到转向与速度"
+  },
+  {
+    "id": "gene.operator",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "经营者",
+    "description": "统筹建设与运力",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.rail"
+    ],
+    "relations": [],
+    "dimension": "role",
+    "tags": [
+      "身份",
+      "经营者"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "以线路视图汇总成本"
+  },
+  {
+    "id": "gene.grid",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "方格棋盘",
+    "description": "用离散坐标组织交互",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.cube",
+      "source.fifteen",
+      "source.filling",
+      "source.flip",
+      "source.galaxies",
+      "source.inertia",
+      "source.keen",
+      "source.lightup",
+      "source.mines",
+      "source.mosaic",
+      "source.net",
+      "source.palisade",
+      "source.pearl",
+      "source.range",
+      "source.rect",
+      "source.samegame",
+      "source.signpost",
+      "source.singles",
+      "source.sixteen",
+      "source.slant",
+      "source.solo",
+      "source.tents",
+      "source.towers",
+      "source.undead",
+      "source.unequal",
+      "source.unruly"
+    ],
+    "relations": [],
+    "dimension": "scene",
+    "tags": [
+      "场景",
+      "方格棋盘"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "将行列转换为格号"
+  },
+  {
+    "id": "gene.islands",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "群岛",
+    "description": "节点之间隔有不可落脚区域",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.bridges"
+    ],
+    "relations": [],
+    "dimension": "scene",
+    "tags": [
+      "场景",
+      "群岛"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "区分节点与连接边"
+  },
+  {
+    "id": "gene.track",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "赛道",
+    "description": "受边界引导的行进路线",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.kart"
+    ],
+    "relations": [],
+    "dimension": "scene",
+    "tags": [
+      "场景",
+      "赛道"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "检查途经点顺序"
+  },
+  {
+    "id": "gene.network",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "运输网络",
+    "description": "由线路与站点组成空间",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.rail",
+      "source.tracks"
+    ],
+    "relations": [],
+    "dimension": "scene",
+    "tags": [
+      "场景",
+      "运输网络"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "构建邻接表"
+  },
+  {
+    "id": "gene.protect",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "守护",
+    "description": "围绕避免核心受损做取舍",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.factory"
+    ],
+    "relations": [],
+    "dimension": "theme",
+    "tags": [
+      "主题",
+      "守护"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "明确标识被保护对象"
+  },
+  {
+    "id": "gene.industry",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "工业建设",
+    "description": "将有限空间组织为生产系统",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.rail"
+    ],
+    "relations": [],
+    "dimension": "theme",
+    "tags": [
+      "主题",
+      "工业建设"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "以产物流向展示建设效果"
+  },
+  {
+    "id": "gene.tension",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "紧张感",
+    "description": "预期损失迫使玩家谨慎",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.factory",
+      "source.mines"
+    ],
+    "relations": [],
+    "dimension": "mood",
+    "tags": [
+      "情绪",
+      "紧张感"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "观察危险前是否停顿"
+  },
+  {
+    "id": "gene.insight",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "顿悟感",
+    "description": "碎片线索形成可验证的新解法",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.blackbox",
+      "source.guess"
+    ],
+    "relations": [],
+    "dimension": "mood",
+    "tags": [
+      "情绪",
+      "顿悟感"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "记录玩家如何解释关键一步"
+  },
+  {
+    "id": "gene.diagram",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "线框示意",
+    "description": "用节点和线段突出结构",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.loopy",
+      "source.map",
+      "source.untangle"
+    ],
+    "relations": [],
+    "dimension": "art",
+    "tags": [
+      "美术",
+      "线框示意"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "用线型区分状态"
+  },
+  {
+    "id": "gene.binary",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "黑白对照",
+    "description": "用两档明度区分主要状态",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.flip",
+      "source.mosaic",
+      "source.pattern",
+      "source.range",
+      "source.singles",
+      "source.unruly"
+    ],
+    "relations": [],
+    "dimension": "art",
+    "tags": [
+      "美术",
+      "黑白对照"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "加纹理避免仅依赖色彩"
+  },
+  {
+    "id": "gene.volume",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "立体造型",
+    "description": "通过三维体积传达空间关系",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.kart"
+    ],
+    "relations": [],
+    "dimension": "art",
+    "tags": [
+      "美术",
+      "立体造型"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "用简单几何体先测遮挡"
+  },
+  {
+    "id": "gene.deliberate",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "自主思考",
+    "description": "由玩家主动提交下一步",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.blackbox",
+      "source.bridges",
+      "source.cube",
+      "source.dominosa",
+      "source.fifteen",
+      "source.filling",
+      "source.flip",
+      "source.flood",
+      "source.galaxies",
+      "source.guess",
+      "source.inertia",
+      "source.keen",
+      "source.lightup",
+      "source.loopy",
+      "source.magnets",
+      "source.map",
+      "source.mines",
+      "source.mosaic",
+      "source.net",
+      "source.netslide",
+      "source.palisade",
+      "source.pattern",
+      "source.pearl",
+      "source.pegs",
+      "source.range",
+      "source.rect",
+      "source.samegame",
+      "source.signpost",
+      "source.singles",
+      "source.sixteen",
+      "source.slant",
+      "source.solo",
+      "source.tents",
+      "source.towers",
+      "source.tracks",
+      "source.twiddle",
+      "source.undead",
+      "source.unequal",
+      "source.unruly",
+      "source.untangle"
+    ],
+    "relations": [
+      {
+        "type": "conflicts",
+        "target_id": "gene.race",
+        "evidence": "必须实时操控时不能无限停顿思考"
+      }
+    ],
+    "dimension": "pace",
+    "tags": [
+      "节奏",
+      "自主思考"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "空闲时冻结逻辑更新"
+  },
+  {
+    "id": "gene.turns",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "轮流行动",
+    "description": "按顺序切换控制权",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.wes"
+    ],
+    "relations": [],
+    "dimension": "pace",
+    "tags": [
+      "节奏",
+      "轮流行动"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "显示当前行动方"
+  },
+  {
+    "id": "gene.wave",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "波次推进",
+    "description": "每批威胁之间有准备窗口",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.factory"
+    ],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.defense",
+        "evidence": "到达批次定义防守窗口"
+      }
+    ],
+    "dimension": "pace",
+    "tags": [
+      "节奏",
+      "波次推进"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "维护批次计数器"
+  },
+  {
+    "id": "gene.fast",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "连续操控",
+    "description": "需要持续跟随状态变化",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.kart"
+    ],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.race",
+        "evidence": "连续输入能直接修正线路"
+      }
+    ],
+    "dimension": "pace",
+    "tags": [
+      "节奏",
+      "连续操控"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "用固定时间步更新位置"
+  },
+  {
+    "id": "gene.short",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "短局",
+    "description": "目标是在短暂休息内完成一次尝试",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.kart",
+      "source.intro"
+    ],
+    "relations": [],
+    "dimension": "duration",
+    "tags": [
+      "时长",
+      "短局"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "控制初始盘面并实测用时"
+  },
+  {
+    "id": "gene.long",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "长线",
+    "description": "目标是多次返回同一局继续经营",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.rail"
+    ],
+    "relations": [],
+    "dimension": "duration",
+    "tags": [
+      "时长",
+      "长线"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "保存可恢复快照"
+  }
+]
