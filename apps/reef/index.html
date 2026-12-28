@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#031c4a">
+  <title>深海晶格 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="reef.css">
+</head>
+<body>
+  <header>
+    <a class="tool" href="../../#games" aria-label="返回游戏厅"><svg viewBox="0 0 16 16"><path d="M6 1h3v3H6v2h9v4H6v2h3v3H6v-2H4v-2H2V9H0V7h2V5h2V3h2z"/></svg><span>游戏厅</span></a>
+    <h1>深海晶格</h1>
+    <nav aria-label="游戏选项">
+      <button id="sound" class="tool" aria-label="音效" title="音效" aria-pressed="true">
+        <svg viewBox="0 0 20 20"><path d="M1 7h4V5h2V3h3v14H7v-2H5v-2H1z"/><path class="wave" d="M12 6h2v2h1v4h-1v2h-2v-2h1V8h-1zM15 3h2v2h1v2h1v6h-1v2h-1v2h-2v-2h1v-2h1V7h-1V5h-1z"/><path class="mute" d="M12 7h2v2h2V7h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2V9h-2z"/></svg>
+      </button>
+      <button id="help" class="tool" aria-label="玩法说明" title="玩法说明"><svg viewBox="0 0 16 16"><path d="M4 1h8v2h2v5h-3v2H9v1H6V8h2V6h3V4H5v2H2V3h2zM6 13h3v3H6z"/></svg></button>
+      <button id="pause" class="tool" aria-label="暂停" title="暂停 (P)" aria-pressed="false"><svg viewBox="0 0 16 16"><path class="bars" d="M2 2h4v12H2zM10 2h4v12h-4z"/><path class="play" d="M3 1v14h3v-2h3v-2h3V9h3V7h-3V5H9V3H6V1z"/></svg></button>
+    </nav>
+  </header>
+  <main class="stage">
+    <aside class="stats">
+      <section class="panel score">
+        <h2>得分</h2>
+        <strong id="score">000000</strong>
+        <div class="best">
+          <svg viewBox="0 0 20 18" role="img" aria-label="最高分"><path fill="#ffbe34" d="M4 1h12v1h4v6h-2v2h-4v1h-2v3h3v2h2v2H3v-2h2v-2h3v-3H6v-1H2V8H0V2h4z"/><path fill="#173966" d="M2 4h2v4H2zM16 4h2v4h-2z"/><path fill="#fff695" d="M5 1h10v2H5zM6 4h2v4H6zM5 14h10v2H5z"/></svg>
+          <span id="best" title="最高分">000000</span>
+        </div>
+      </section>
+      <section class="panel progress">
+        <div><h2>消行</h2><b id="lines">0</b></div>
+        <div><h2>等级</h2><b id="level">1</b></div>
+        <div class="meter" title="每消除 36 行升一级"><div id="fill"></div></div>
+      </section>
+      <div class="sub" aria-hidden="true">
+        <svg viewBox="0 0 60 41" shape-rendering="crispEdges">
+          <path fill="#00173e" d="M23 3h4V1h9v8h-7v3h10v2h5v3h4v4h3v4h3v6h-5v3h-5v3H33v3H20v-3h-6v-3h-4v-4H7v3H2V16h5v3h4v-3h5v-3h7z"/>
+          <path fill="#f89726" d="M25 5h3V3h6v4h-7v6h-2zM4 19h2v4h7v4H6v4H4zM12 21h3v-3h4v-3h20v2h4v3h3v3h3v7h-3v2h-4v3H19v-2h-5v-4h-2z"/>
+          <path fill="#ffda49" d="M13 21h3v-3h4v-3h18v2h4v4h4v8H15v-3h-2zM4 19h2v4H4z"/>
+          <path fill="#fff9b3" d="M21 16h12v2H21zM17 19h5v2h-5zM31 3h3v4h-3z"/>
+          <path fill="#b05136" d="M18 32h25v2H18zM21 34h19v1H21z"/>
+          <path fill="#324c77" d="M21 23h-3v5h3zM24 23h-2v5h2zM22 36h9v2h-9zM33 16h9v2h3v3h2v8h-2v2h-3v2h-9v-2h-3v-2h-2v-8h2v-3h3z"/>
+          <path fill="#b6f4ff" d="M34 18h8v2h2v2h1v6h-2v2h-2v1h-7v-1h-2v-2h-2v-6h2v-2h2z"/>
+          <path fill="#2086ca" d="M35 20h6v2h2v5h-2v2h-7v-2h-2v-5h3z"/>
+          <path fill="#42efff" d="M35 20h6v2h2v3H32v-3h3z"/>
+          <path fill="white" d="M35 21h4v2h-4zM33 23h2v2h-2z"/>
+          <path fill="#ff5254" d="M48 25h4v4h-4z"/>
+          <path fill="#a9faff" d="M4 5h3v1H4zM7 6h1v3H7zM4 9h3v1H4zM3 6h1v3H3zM12 1h2v2h-2zM10 11h2v2h-2z"/>
+        </svg>
+      </div>
+    </aside>
+    <div class="frame">
+      <canvas id="board" tabindex="-1" width="600" height="1080" aria-label="深海晶格，宽 60 高 108 小格"></canvas>
+      <div id="notice" role="status"></div>
+      <div id="prompt">
+        <div id="summary" hidden></div>
+        <button id="start" disabled><svg viewBox="0 0 16 16"><path d="M3 1v14h3v-2h3v-2h3V9h3V7h-3V5H9V3H6V1z"/></svg><span>开始游戏</span></button>
+        <button id="restart" hidden>重新开始</button>
+      </div>
+    </div>
+    <aside class="right">
+      <section class="panel preview">
+        <h2>下一块</h2>
+        <canvas id="next" width="300" height="144" aria-label="下一块形状"></canvas>
+        <div id="size"></div>
+        <div class="queue">
+          <canvas id="second" width="180" height="100" aria-label="第二块"></canvas>
+          <canvas id="third" width="180" height="100" aria-label="第三块"></canvas>
+        </div>
+      </section>
+      <section class="panel keys">
+        <h2>操作</h2>
+        <div class="pair"><span>移动</span><button id="left" aria-label="左移">←</button><button id="right" aria-label="右移">→</button></div>
+        <div><span>下移</span><button id="down" aria-label="下移">↓</button></div>
+        <div><span>变形</span><button id="rotate" aria-label="变形">↑</button></div>
+        <div><span>落底</span><button id="drop" aria-label="落底">Enter</button></div>
+      </section>
+    </aside>
+  </main>
+  <dialog aria-labelledby="guide">
+    <h2 id="guide">玩法说明</h2>
+    <p>每个大格分成 6 × 6 小格。横向填满 60 小格就消一行，一次消得越多，得分越高。每消 36 行升一级，堆到无法放入新块时结束。</p>
+    <p>虚线框标出落点。第一根长条正好能填进中央缺口，按 Enter 试试！</p>
+    <dl>
+      <dt>← → ↓ / A D S</dt><dd>一步一小格，长按连移</dd>
+      <dt>↑ / W / 空格 / J</dt><dd>变形</dd>
+      <dt>Enter</dt><dd>直接落底</dd>
+      <dt>P</dt><dd>暂停或继续</dd>
+    </dl>
+    <p>每次变形有 1% 概率变成异形，小格总数不变。留意长条的尺寸，短一格也会留下空隙。</p>
+    <p class="sizes">24×6　23×6　22×6　24×5　24×3　24×4</p>
+    <form method="dialog"><button class="tool">知道了</button></form>
+  </dialog>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

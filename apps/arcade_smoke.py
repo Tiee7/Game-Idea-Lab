@@ -87,6 +87,48 @@ def arcade(p, root):
     print('PASS orbit switch, score, pause, loss, retry, lab entry', flush=True)
 
 
+def reef(p, root):
+    errors = []
+    p.on('pageerror', lambda e: errors.append(str(e)))
+    p.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+    p.set_default_timeout(8000)
+    p.goto(root)
+    p.click('a.game[href="apps/reef/"]')
+    p.click('#start')
+    p.wait_for_selector('#board[data-x="18"]')
+    p.keyboard.press('a')
+    p.wait_for_selector('#board[data-x="17"]')
+    p.keyboard.press('ArrowRight')
+    p.wait_for_selector('#board[data-x="18"]')
+    p.keyboard.down('ArrowRight')
+    try:
+        p.wait_for_function("Number(document.querySelector('#board').dataset.x) >= 21")
+    finally:
+        p.keyboard.up('ArrowRight')
+
+    p.reload()
+    p.click('#start')
+    p.keyboard.press('Enter')
+    p.wait_for_function("Number(document.querySelector('#lines').textContent) === 6")
+    p.keyboard.press('p')
+    p.wait_for_selector('#pause[aria-pressed="true"]')
+    p.keyboard.press('p')
+    p.wait_for_selector('#pause[aria-pressed="false"]')
+    for turn, key in enumerate(('ArrowUp', 'w', 'Space', 'j'), 1):
+        p.keyboard.press(key)
+        p.wait_for_selector(f'#board[data-turn="{turn}"]')
+
+    p.set_viewport_size({'width': 375, 'height': 830})
+    assert p.evaluate('document.body.scrollWidth <= innerWidth')
+    x = int(p.get_attribute('#board', 'data-x'))
+    p.tap('#left')
+    p.wait_for_selector(f'#board[data-x="{x - 1}"]')
+    p.click('a[href="../../#games"]')
+    p.wait_for_selector('a.game[href="apps/reef/"]')
+    assert not errors, errors
+    print('PASS reef microsteps, repeat, six rows, pause, turns, touch, return', flush=True)
+
+
 if __name__ == '__main__':
     with ThreadingHTTPServer(('127.0.0.1', 0), Project) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
@@ -95,6 +137,8 @@ if __name__ == '__main__':
             public = 'https://tiee7.github.io/Game-Idea-Lab/'
             local = f'http://127.0.0.1:{server.server_port}/Game-Idea-Lab/'
             arcade(browser.new_page(), public if '--public' in sys.argv else local)
+            if '--public' not in sys.argv:
+                reef(browser.new_page(has_touch=True), local)
         finally:
             browser.close()
             server.shutdown()
