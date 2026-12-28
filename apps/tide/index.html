@@ -28,6 +28,48 @@
         <p>✓ 已收信　白色可设站　灰色暂不可达</p>
       </div>
     </div>
+    <form hidden id="response" autocomplete="off">
+      <h2>试玩反馈 · 可选</h2>
+      <p>
+        请按 0–100 分独立评价，0 表示极弱，100
+        表示极强。不确定时可跳过整个表单。
+      </p>
+      <div class="row" id="ratings"></div>
+      <p>从一次具体操作出发，建议修改什么？</p>
+      <select id="kind" aria-label="修订类型">
+        <option value="gene">基因定义</option>
+        <option value="case">案例映射</option>
+        <option value="relation">基因关系</option>
+        <option value="rule">组合规则</option>
+      </select>
+      <select id="target" aria-label="修订对象"></select>
+      <textarea
+        id="note"
+        required
+        maxlength="500"
+        aria-label="试玩建议"
+        placeholder="说明操作、观察和修改建议，请勿填写个人信息。"
+      ></textarea>
+      <label
+        ><input
+          type="checkbox"
+          id="consent"
+          required
+        />同意在本浏览器保存本局最终路线、胜负、提交时间、评分和建议，用于本地比较与校准。不会上传，可随时删除。</label
+      >
+      <p><button class="primary" id="submit">保存本局反馈</button></p>
+    </form>
+    <p role="status" id="notice"></p>
+    <div hidden id="report">
+      <h2>本地比较与修订提案</h2>
+      <p id="stats" style="white-space: pre-line"></p>
+      <div class="row">
+        <button id="apply">应用建议权重</button>
+        <button id="feedback-export">导出本地记录</button>
+        <button id="clear">删除记录并重置权重</button>
+        <a href="../#archive">查看档案</a>
+      </div>
+    </div>
   </main>
   <script type="module" src="play.js"></script>
 </html>

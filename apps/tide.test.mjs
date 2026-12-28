@@ -20,3 +20,48 @@ test("enumerate every tide path, including win on last trip", () => {
   walk(start);
   assert.deepEqual({ won, lost }, { won: 4, lost: 12 });
 });
+import { readFileSync } from "node:fs";
+import { record, compare } from "./feedback.js";
+test("feedback consent, revision targets, exact predictions and calibration", () => {
+  const [idea] = JSON.parse(
+    readFileSync(new URL("../ideas/catalog.json", import.meta.url)),
+  );
+  const [design] = JSON.parse(
+    readFileSync(new URL("../ideas/designs.json", import.meta.url)),
+  );
+  const fixture = {
+    id: "feedback.test",
+    idea,
+    design,
+    scores: idea.evaluation.scores,
+    consent: true,
+    outcome: "won",
+    path: [1, 7, 3],
+    proposal: { kind: "rule", target: "gene.budget", text: "fixture" },
+  };
+  assert.throws(() => record({ ...fixture, consent: false }));
+  assert.throws(() =>
+    record({
+      ...fixture,
+      proposal: { kind: "case", target: "case.gone", text: "fixture" },
+    }),
+  );
+  const same = record(fixture);
+  assert.equal(compare([]), null);
+  assert.deepEqual(compare([same]).weights, idea.evaluation.weights);
+  const changed = record({
+    ...fixture,
+    scores: [0, ...fixture.scores.slice(1)],
+  });
+  const summary = compare([same, changed]);
+  assert.equal(summary.errors[0], 37);
+  assert.ok(summary.weights[0] < 25);
+  assert.throws(() => compare([same, { ...changed, design_version: 2 }]));
+});
+import { replay } from "./tide/game.js";
+test("feedback route replay rejects invalid moves", () => {
+  assert.equal(replay([1, 7, 3]), "won");
+  assert.equal(replay([1, 3, 5]), "lost");
+  assert.throws(() => replay([1, 1, 1]));
+  assert.throws(() => replay([1, 7, 3, 0]));
+});

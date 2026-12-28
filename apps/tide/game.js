@@ -53,3 +53,14 @@ export function move(s, k) {
       served.length === islands.length ? "won" : left ? "playing" : "lost",
   };
 }
+
+// Recompute the result before including a saved route in the local report.
+export function replay(path) {
+  let state = start;
+  for (const k of path) {
+    const next = move(state, k);
+    if (next === state) throw Error("路线包含非法操作");
+    state = next;
+  }
+  return state.status;
+}

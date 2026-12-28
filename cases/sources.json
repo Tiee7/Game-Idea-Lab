@@ -718,5 +718,21 @@
     "rights": "官网声明游戏 GPL 2.0",
     "license_url": "https://www.openttd.org/about",
     "checked": "2026-12-28"
+  },
+  {
+    "schema_version": 1,
+    "version": 1,
+    "title": "潮汐邮路",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "relations": [],
+    "id": "source.tide",
+    "kind": "source",
+    "description": "Game Idea Lab · P2 规则实现，另见同提交 apps/tide.test.mjs",
+    "sources": [],
+    "url": "https://github.com/Tiee7/Game-Idea-Lab/blob/8c169ecde770058935ac2a0a408c315c4c1ecea2/apps/tide/game.js",
+    "rights": "本仓库原型代码 Apache-2.0",
+    "license_url": "https://github.com/Tiee7/Game-Idea-Lab/blob/8c169ecde770058935ac2a0a408c315c4c1ecea2/LICENSE.md",
+    "checked": "2026-12-28"
   }
 ]

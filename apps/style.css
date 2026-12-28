@@ -224,3 +224,11 @@ textarea {
   display: block;
   margin-top: 12px;
 }
+section {
+  scroll-margin-top: 100px;
+}
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

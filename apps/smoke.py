@@ -6,7 +6,7 @@ from threading import Thread
 from functools import partial
 
 from playwright.sync_api import sync_playwright
-from check import ROOT, check, load, read, check_design
+from check import ROOT, check, load, read, check_design, check_feedback
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -105,8 +105,34 @@ def smoke(p):
     assert '全岛送达' in p.inner_text('#voyage')
     assert p.locator('#sea button:enabled').count() == 0
     assert p.evaluate('document.body.scrollWidth <= innerWidth')
+    assert not p.evaluate("Object.keys(localStorage).some(k=>k.startsWith('gil-feedback-'))")
+    for i in range(6):
+        p.fill(f'#score{i}', str(60 + i))
+    p.fill('#note', '自动化测试，勿入库')
+    p.click('#submit')
+    assert p.is_visible('#response') and not p.is_visible('#report')
+    p.check('#consent')
+    p.click('#submit')
+    p.wait_for_selector('#report')
+    assert '获胜 1 局' in p.inner_text('#stats')
+    with p.expect_download() as exported:
+        p.click('#feedback-export')
+    records = json.loads(exported.value.path().read_text())
+    check_feedback(records)
+    assert records[0]['path'] == [1, 7, 3]
+    p.click('#apply')
+    p.click('#report a')
+    applied = [float(x.input_value()) for x in p.locator('#weights input').all()]
+    assert applied == [25, 25.5, 19.7, 14.6, 10.2, 5], applied
+    p.click('a.play')
+    p.once('dialog', lambda d: d.accept())
+    p.click('#clear')
+    assert not p.evaluate("Object.keys(localStorage).some(k=>k.startsWith('gil-'))")
+    p.click('a[href="../#archive"] >> nth=0')
+    reset = [float(x.input_value()) for x in p.locator('#weights input').all()]
+    assert reset == [25, 25, 20, 15, 10, 5], reset
     assert not errors, errors
-    print('Browser OK: mix, batch, undo, custom, archive, export, evidence, mobile')
+    print('Browser OK: mix, batch, undo, custom, archive, export, evidence, mobile, evolution, GDD, win/loss, consent, calibration, erasure')
 
 
 if __name__ == '__main__':

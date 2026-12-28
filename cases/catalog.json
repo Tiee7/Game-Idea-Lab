@@ -1158,5 +1158,37 @@
       "gene.online",
       "gene.long"
     ]
+  },
+  {
+    "schema_version": 1,
+    "version": 1,
+    "title": "潮汐邮路",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "relations": [],
+    "id": "case.tide",
+    "kind": "case",
+    "game": "潮汐邮路",
+    "description": "连接存在并不保证限步可达，成组投递还要检验潮位顺序。自动化穷举只证明规则性质。",
+    "sources": [
+      "source.tide"
+    ],
+    "observations": [
+      "九岛三航，设站后向当轮实线邻岛投递并交换潮位。",
+      "P2 固定图有 16 条合法终局路径，其中 4 条覆盖全部九岛。"
+    ],
+    "gene_refs": [
+      "gene.puzzle",
+      "gene.group",
+      "gene.place",
+      "gene.solo",
+      "gene.budget",
+      "gene.cover",
+      "gene.expand",
+      "gene.exhausted",
+      "gene.islands",
+      "gene.diagram",
+      "gene.deliberate"
+    ]
   }
 ]

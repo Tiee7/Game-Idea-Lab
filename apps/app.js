@@ -1,3 +1,4 @@
+import { metrics, defaults, weightKey } from "./feedback.js";
 import { draft, sections } from "./design.js";
 import {
   explore,
@@ -91,19 +92,20 @@ function download(name, data) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-const metrics = [
-  "趣味性",
-  "创新性",
-  "融合度",
-  "可行性",
-  "传播潜力",
-  "扩展潜力",
-];
-const defaults = [25, 25, 20, 15, 10, 5];
+let preference = defaults;
+try {
+  const stored = JSON.parse(localStorage.getItem(weightKey));
+  if (stored) {
+    average(defaults, stored);
+    preference = stored;
+  }
+} catch {
+  say("权重不可读，使用默认值");
+}
 $("#weights").innerHTML = metrics
   .map(
     (m, i) =>
-      `<label>${m} <input type="number" min="0" max="100" step="any" value="${defaults[i]}"></label>`,
+      `<label>${m} <input type="number" min="0" max="100" step="any" value="${preference[i]}"></label>`,
   )
   .join("");
 const weights = () =>

@@ -5,3 +5,5 @@
 [object.schema.json](object.schema.json) 的 $defs 包含 source、case、gene、idea 和内嵌 relation。对象 ID 采用 kind.slug，永久保留，不随改名改变。删项改 archived，更新内容递增 version，格式不兼容才递增 schema_version。Git 保留历史。关系从所在对象指向 target_id，evidence 是适配或冲突的理由。难度 1–3 对应单一状态、关联状态、跨系统协作的原型成本估计。cases 中 observations 为事实，description 和基因归类为推断。source.rights 记录许可对象。
 
 运行 python apps/check.py 检查 schema 和跨库引用。另传网页导出的 JSON 路径可连同本地档案检查。来源 URL 可达性和证据是否支持结论须人工复核。
+
+[design.schema.json](design.schema.json) 规定设计档案字段与可选相对原型路径。已入库设计的 idea_version 必须对应当前创意快照。[feedback.schema.json](feedback.schema.json) 对应本地反馈，含同意标志、设计与创意版本、六项预测及实际评分、终局、零起算的岛屿编号序列和修订对象。记录 ID 末尾为提交毫秒时间戳，禁止纳入公开库。

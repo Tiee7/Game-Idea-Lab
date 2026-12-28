@@ -76,3 +76,10 @@ test("review evidence and weighting", () => {
     review({ ...ev, evidence: ["case.gone"] }, ev.weights, index, values),
   );
 });
+test("budget and coverage surface the prototype reachability check", () => {
+  const rules = inspect(
+    { goal: "gene.cover", constraint: "gene.budget" },
+    index,
+  );
+  assert.ok(rules.some((r) => r.evidence.includes("case.tide")));
+});

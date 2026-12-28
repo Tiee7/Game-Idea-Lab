@@ -1,9 +1,12 @@
+import { feedback } from "./feedback.js";
 import { islands, routes, start, options, move } from "./game.js";
 const $ = (s) => document.querySelector(s);
 const name = (k) => "ABCDEFGHI"[k];
 let stack = [start],
   path = [];
+let report = () => {};
 function render() {
+  report(stack.at(-1), path);
   const s = stack.at(-1),
     legal = options(s);
   $("#sea").innerHTML =
@@ -53,3 +56,11 @@ $("#restart").onclick = () => {
   render();
 };
 render();
+feedback()
+  .then((fn) => {
+    report = fn;
+    report(stack.at(-1), path);
+  })
+  .catch(() => {
+    $("#notice").textContent = "反馈暂不可用，仍可试玩。";
+  });

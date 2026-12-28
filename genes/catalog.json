@@ -667,20 +667,26 @@
     "id": "gene.budget",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "有限步数",
-    "description": "每次有效行动消耗一次机会",
+    "description": "有效行动扣除额度，最后一次行动仍可成功",
     "status": "active",
     "license": "ODbL-1.0",
     "sources": [
       "source.flood",
-      "source.guess"
+      "source.guess",
+      "source.tide"
     ],
     "relations": [
       {
         "type": "fits",
         "target_id": "gene.tension",
         "evidence": "剩余次数提供倒计时信号"
+      },
+      {
+        "type": "fits",
+        "target_id": "gene.cover",
+        "evidence": "剩余目标与剩余步数可共同显示。先验证限步可解，见 case.tide 的终局枚举。"
       }
     ],
     "dimension": "constraint",
@@ -689,7 +695,7 @@
       "有限步数"
     ],
     "difficulty": 1,
-    "implementation_notes": "先判成功再判耗尽"
+    "implementation_notes": "先判成功再判耗尽。覆盖型关卡需检验预算内存在可达终局。"
   },
   {
     "id": "gene.planar",

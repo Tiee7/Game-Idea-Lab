@@ -84,12 +84,38 @@ def check_design(design, idea):
         require((ROOT / 'apps' / design['prototype']).is_file(), 'missing prototype')
 
 
+def check_feedback(rows):
+    validator = schema('feedback')
+    ideas = {i['id']: i for i in read('ideas/catalog')}
+    designs = {d['id']: d for d in read('ideas/designs')}
+    require(len({r['id'] for r in rows}) == len(rows), 'duplicate feedback')
+    for row in rows:
+        validator.validate(row)
+        idea, design = ideas[row['idea_id']], designs[row['design_id']]
+        check_design(design, idea)
+        require(row['design_version'] == design['version']
+                and row['idea_version'] == idea['version'], 'feedback version')
+        ev = idea['evaluation']
+        require(ev['author'] == 'ai' and row['prediction'] == ev['scores']
+                and row['weights'] == ev['weights'] and row['total'] == ev['total'], 'prediction')
+        score = sum(a*b for a, b in zip(row['weights'], row['scores'])) / sum(row['weights'])
+        require(abs(score - row['observed']) <= 0.050001, 'observed')
+        proposal = row['proposal']
+        allowed = ([x for x in ev['evidence'] if x.startswith('case.')]
+                   if proposal['kind'] == 'case' else idea['gene_refs'])
+        require(proposal['target'] in allowed, 'feedback reference')
+
+
 def load():
     return {kind: read(path) for kind, path in FILES.items()}
 
 
 if __name__ == '__main__':
     data = load()
+    if sys.argv[1:2] == ['--feedback']:
+        check_feedback(json.loads(Path(sys.argv[2]).read_text(encoding='utf8')))
+        print('Feedback schema and references OK')
+        sys.exit(0)
     for path in sys.argv[1:]:
         data['idea'].extend(json.loads(Path(path).read_text(encoding='utf8')))
     print(check(data, read('taxonomy/dimensions')))

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^feedback\\.[a-z][a-z0-9-]*$"
+    },
+    "consent": {
+      "const": true
+    },
+    "idea_id": {
+      "type": "string",
+      "pattern": "^idea\\.[a-z][a-z0-9-]*$"
+    },
+    "idea_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "design_id": {
+      "type": "string",
+      "pattern": "^gdd\\.[a-z][a-z0-9-]*$"
+    },
+    "design_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "scores": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "prediction": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "weights": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "total": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "observed": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "proposal": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "gene",
+            "relation",
+            "case",
+            "rule"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^(gene|case)\\.[a-z][a-z0-9-]*$"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "kind",
+        "target",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "path": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 1
+    },
+    "outcome": {
+      "enum": [
+        "won",
+        "lost"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "consent",
+    "idea_id",
+    "idea_version",
+    "design_id",
+    "design_version",
+    "scores",
+    "prediction",
+    "weights",
+    "total",
+    "observed",
+    "proposal",
+    "path",
+    "outcome"
+  ],
+  "additionalProperties": false
+}
