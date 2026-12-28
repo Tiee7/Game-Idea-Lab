@@ -173,3 +173,24 @@ body {
     min-width: 68px;
   }
 }
+@media (max-width: 600px) and (orientation: portrait) {
+  .cabinet aside .note {
+    order: 5;
+  }
+  .hud {
+    margin-bottom: 3px;
+  }
+  #workshop, #steer {
+    margin-top: 7px;
+    gap: 6px;
+  }
+  #log {
+    margin: 7px 0;
+    font-size: 14px;
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  body.has-guide .cabinet aside .lead {
+    order: 5;
+  }
+}

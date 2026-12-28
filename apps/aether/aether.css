@@ -136,3 +136,31 @@ canvas {
     padding-inline: 9px;
   }
 }
+@media (max-width: 580px) and (orientation: portrait) {
+  .cabinet aside {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+  .cabinet aside > :not(h1, #best) {
+    grid-column: 1/-1;
+  }
+  #best {
+    grid-area: 1/2;
+    margin: 0 0 5px 8px;
+    font-size: 13px;
+    text-align: right;
+  }
+  #maps, .hud {
+    margin: 0;
+  }
+  .stage {
+    aspect-ratio: auto;
+  }
+  #scene {
+    height: clamp(28px, 100svh - 550px, 21.875cqw);
+  }
+  #field {
+    min-height: 132px;
+  }
+}

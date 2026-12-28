@@ -55,33 +55,95 @@
 .playroom .controls .chip {
   padding-inline: 14px;
 }
-.controls .chip:disabled {
+.controls .chip:disabled,
+.controls .chip[inert] {
   opacity: 0.55;
 }
 #reset {
   margin-left: auto;
+}
+.area-picker {
+  display: contents;
+}
+.area-picker select {
+  display: none;
 }
 @media (max-width: 820px) {
   .how p {
     display: inline;
   }
   #maps {
-    margin: 6px auto;
-    grid-template-columns: repeat(auto-fit, minmax(31px, 1fr));
+    display: none;
   }
-  #maps button {
-    padding: 0;
+  .area-picker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 1px #ffffff30;
+    background: #ffffff09;
+  }
+  .area-picker::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .area-picker:focus-within {
+    outline: 2px solid var(--accent);
+  }
+  .area-picker select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    font-size: 16px;
+    opacity: 0;
+  }
+  .cabinet > aside {
+    position: relative;
   }
   #best {
-    margin: 5px auto;
+    position: absolute;
+    right: 0;
+    top: 3px;
+    margin: 0;
+    font-size: 13px;
   }
-  .controls {
-    gap: 4px;
-    margin: 9px auto;
+  .deck .hud {
+    margin-bottom: 6px;
   }
-  .playroom .controls .chip {
-    padding-inline: 10px;
-    font-size: 14px;
+  .deck .controls {
+    gap: 6px;
+    margin: 7px 0;
+    align-items: stretch;
+  }
+  body.playroom .deck .controls .chip {
+    flex: 1 0 auto;
+    min-width: 44px;
+    min-height: 48px;
+    padding: 0 6px;
+    font-size: clamp(14px, 4vw, 16px);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .playroom .deck .controls #reset {
+    flex: none;
+    min-width: 48px;
+    margin-left: 4px;
+    color: #c4ccd2;
+    background: transparent;
+    border-color: #ffffff26;
+  }
+  .playroom .deck .controls .chip[aria-pressed="true"] {
+    color: #0a1219;
+    background: var(--accent);
   }
   .note {
     display: none;

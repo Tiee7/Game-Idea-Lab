@@ -9,6 +9,52 @@ from arcade_smoke import Project
 from check import read
 
 
+def portrait(browser, root):
+    p = browser.new_page(viewport={'width': 320, 'height': 640},
+                         has_touch=True, is_mobile=True)
+    p.set_default_timeout(8000)
+    p.goto(root + 'apps/')
+    p.wait_for_selector('#pick-genre')
+
+    def touch_targets():
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert p.evaluate("""() => [...document.querySelectorAll(
+          'header a, main button, main summary, main input:not([type=checkbox]), main textarea, .play'
+        )].filter(el => el.offsetHeight).every(el => el.offsetHeight >= 44 && el.offsetWidth >= 44)""")
+
+    def unobstructed(selector):
+        assert p.eval_on_selector(selector, """el => {
+          const r = el.getBoundingClientRect();
+          return r.top >= 0 && r.bottom <= innerHeight &&
+            el.contains(document.elementFromPoint(r.left + r.width/2, r.top + r.height/2));
+        }"""), selector
+
+    touch_targets()
+    p.tap('[data-jump=settings]')
+    unobstructed('#roll')
+    p.tap('#pick-mode')
+    p.tap('[data-value=random]')
+    p.tap('#batch')
+    p.tap('[data-batch="2"]')
+    unobstructed('#save')
+    p.tap('a[href="#library"]')
+    p.tap('[data-jump=cases]')
+    unobstructed('[data-jump=genes]')
+    unobstructed('#find')
+    p.tap('[data-jump=genes]')
+    p.locator('#catalog summary').first.tap()
+    touch_targets()
+    p.tap('a[href="#archive"]')
+    p.fill('#query', 'idea.tide')
+    p.tap('.gdd summary')
+    touch_targets()
+    p.eval_on_selector('.play', 'el => el.scrollIntoView()')
+    unobstructed('#query')
+    unobstructed('nav a[aria-current=page]')
+    p.close()
+    print('PASS portrait touch targets, search, navigation and jumps')
+
+
 def verify(p, root):
     errors = []
     p.on('pageerror', lambda err: errors.append(str(err)))
@@ -117,6 +163,7 @@ if __name__ == '__main__':
             root = ('https://tiee7.github.io/Game-Idea-Lab/' if '--public' in sys.argv else
                     f'http://127.0.0.1:{server.server_port}/Game-Idea-Lab/')
             verify(browser.new_page(has_touch=True), root)
+            portrait(browser, root)
         finally:
             browser.close()
             server.shutdown()

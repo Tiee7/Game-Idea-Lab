@@ -76,6 +76,10 @@ def arcade(p, root):
         p.click('#next')
     print('PASS catalog, filters, favorites, screenshots, six mirror levels', flush=True)
     p.click('a[href="../../#games"]')
+    p.wait_for_selector('.game[href="apps/prism/"]')
+    assert p.get_attribute('#favs', 'aria-pressed') == 'true'
+    assert p.locator('.game').count() == 1
+    p.click('#all')
     p.click('a[href="apps/tide/"].game')
     for route in ('BHD','EGDI','BEJH','BMDJF','GLIEB','BLPIRO'):
         for k in route:

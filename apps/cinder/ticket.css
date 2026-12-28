@@ -177,3 +177,31 @@ canvas {
     font-size: 12px;
   }
 }
+@media (max-width: 610px) and (orientation: portrait) {
+  .cabinet aside {
+    position: relative;
+  }
+  #best {
+    position: absolute;
+    top: 4px;
+    right: 0;
+    margin: 0;
+    font-size: 13px;
+  }
+  #lines, .hud {
+    margin: 0;
+  }
+  .stage {
+    aspect-ratio: auto;
+  }
+  #rail {
+    height: clamp(28px, 100svh - 570px, 21cqw);
+  }
+  .controls {
+    margin-top: 7px;
+    gap: 6px;
+  }
+  .controls .chip {
+    flex: 1;
+  }
+}

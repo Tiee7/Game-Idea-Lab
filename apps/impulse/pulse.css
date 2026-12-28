@@ -100,8 +100,35 @@ canvas {
   }
   #play {
     flex: 1;
+    min-width: 68px;
   }
   .note {
     display: none;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .cabinet aside {
+    position: relative;
+  }
+  #best {
+    position: absolute;
+    top: 3px;
+    right: 0;
+    margin: 0;
+    font-size: 13px;
+  }
+  #maps, .hud {
+    margin: 0;
+  }
+  .controls {
+    margin-top: 7px;
+    gap: 6px;
+  }
+  .pair {
+    gap: 6px;
+  }
+  #rail, .stage {
+    max-width: max(268px, 100svh - 280px);
+    margin-inline: auto;
   }
 }

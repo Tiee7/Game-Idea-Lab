@@ -206,3 +206,42 @@ canvas {
     padding-inline: 8px;
   }
 }
+#depot {
+  display: none;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .cabinet aside {
+    position: relative;
+  }
+  #record {
+    position: absolute;
+    top: 4px;
+    right: 0;
+    margin: 0;
+    font-size: 13px;
+  }
+  #maps, #port {
+    display: none;
+  }
+  #depot {
+    display: block;
+    width: 124px;
+    font-size: 16px;
+    color: var(--accent);
+    background-color: #ffffff09;
+    border-color: #ffffff30;
+  }
+  .hud {
+    margin-bottom: 6px;
+  }
+  #bay {
+    height: clamp(36px, 100svh - 535px, 19cqw);
+  }
+  .controls {
+    gap: 7px;
+  }
+  #status {
+    flex: 1;
+    text-align: right;
+  }
+}

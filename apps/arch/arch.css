@@ -141,20 +141,34 @@ body {
   }
   #grid {
     gap: 1.2cqw;
+    width: clamp(240px, 100svh - 340px, 100%);
+    align-self: center;
   }
   #grid button {
-    font-size: 8cqw;
+    font-size: min(8cqw, 4.4svh);
   }
   #grid small {
     font-size: 2.8cqw;
   }
   #scope {
     display: grid;
-    grid-template-columns: 37% auto;
+    grid-template-columns: 30% auto;
     align-items: center;
   }
+  #scope img {
+    height: 100%;
+    position: absolute;
+    width: 30%;
+  }
+  #tele {
+    grid-column: 2;
+    min-height: 76px;
+    line-height: 1.35;
+  }
   .reticle {
-    left: 8cqw;
+    left: 5cqw;
+    top: 50%;
+    translate: 0 -50%;
   }
   #scope h2 {
     font-size: 4.2cqw;
@@ -171,6 +185,19 @@ body {
   }
   .playroom .controls .chip {
     padding: 0 7px;
+  }
+}
+@media (max-width: 590px) and (max-height: 690px) {
+  #grid {
+    gap: 3px;
+    padding: 4px;
+  }
+  #tele {
+    padding-block: 3px;
+    min-height: 64px;
+  }
+  #scope h2, #icons, #readout {
+    margin: 0;
   }
 }
 #grid button:disabled{opacity:.92}#grid button.blank:disabled{opacity:.48}

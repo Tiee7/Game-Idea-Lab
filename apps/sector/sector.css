@@ -149,7 +149,7 @@ body {
 }
 @media (max-width: 500px) {
   #rail button {
-    min-height: 19cqw;
+    min-height: clamp(46px, 8.5svh, 19cqw);
     grid-template-columns: 11% 28% 34% 27%;
   }
   #sector-head {
@@ -159,13 +159,13 @@ body {
     white-space: nowrap;
   }
   #cards svg {
-    height: 15cqw;
+    height: clamp(26px, 5svh, 15cqw);
   }
   #cards b {
     font-size: 21px;
   }
   #logbook {
-    margin: 2.5cqw auto;
+    margin: 1.6cqw auto;
   }
   #cards {
     margin: 0 0.7cqw 1cqw;

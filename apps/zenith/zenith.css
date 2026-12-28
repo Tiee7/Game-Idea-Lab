@@ -130,4 +130,7 @@ canvas {
   #pulse {
     top: 24%;
   }
+  #vitals div {
+    text-wrap: balance;
+  }
 }

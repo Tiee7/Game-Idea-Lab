@@ -228,3 +228,8 @@ body {
     left: 12%;
   }
 }
+@media (max-height: 655px) and (orientation: portrait) {
+  .has-guide .how:not(.expanded) ~ #tip {
+    display: none;
+  }
+}

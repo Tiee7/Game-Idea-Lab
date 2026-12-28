@@ -80,5 +80,6 @@ body {
   }
   #logbook {
     min-height: 3.6em;
+    text-wrap: balance;
   }
 }

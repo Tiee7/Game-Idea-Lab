@@ -204,3 +204,14 @@ body {
     font-size: 14px;
   }
 }
+@media (max-height: 640px) and (orientation: portrait) {
+  .has-guide aside:not(:has(.expanded)) .lead {
+    display: none;
+  }
+  #maps {
+    margin: 2px 0;
+  }
+  .controls {
+    margin-top: 6px;
+  }
+}

@@ -187,23 +187,6 @@ footer {
   font-size: 13px;
   color: #a7b1c9;
 }
-@media (max-width: 600px) {
-  .bar {
-    justify-content: center;
-  }
-  section {
-    padding-top: 20px;
-  }
-  .summary {
-    padding: 14px;
-  }
-  .summary input {
-    width: 60%;
-  }
-  nav {
-    gap: 0;
-  }
-}
 textarea {
   width: 100%;
 }
@@ -298,13 +281,6 @@ label input {
   }
 }
 @media (max-width: 700px) {
-  #genreBox #shortcuts {
-    flex-wrap: wrap;
-  }
-  #genreBox #shortcuts button {
-    flex: none;
-    min-height: 44px;
-  }
   #genreBox > div {
     min-width: 0;
   }
@@ -313,21 +289,6 @@ label input {
   }
   #mix #genreBox > div:first-child .row {
     justify-content: space-between;
-  }
-  #mix #genreBox #applyCase {
-    font-size: 14px;
-  }
-  #mix #genreBox button {
-    min-height: 44px;
-  }
-  #mix #genreBox .row {
-    gap: 8px;
-  }
-  #mix h1 {
-    margin-bottom: 12px;
-  }
-  #picker .pickHead {
-    padding-block: 4px;
   }
 }
 
@@ -481,27 +442,6 @@ label input {
     padding: 6px 9px;
   }
 }
-@media (max-width: 700px) {
-  #mix #genreBox > div:nth-child(2) > .row:first-child {
-    gap: 8px;
-  }
-  #mix .summary .field {
-    width: 100%;
-  }
-  #mix .summary .field input {
-    flex: 1;
-  }
-  #mix #controls #roll {
-    flex: 1 0 100%;
-  }
-  #mix #controls .field:has(#seed) {
-    flex: 1 0 100%;
-  }
-  #seed {
-    flex: 1;
-  }
-}
-
 .presetHead {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
 #presets .presetHead p{margin:0}
 #pick-presetSelect{font-size:14px;max-width:100%;min-width:min(15em,100%);line-height:1.4}
@@ -509,3 +449,294 @@ label input {
 .preset button{min-width:0}
 .preset a{flex:none;min-height:44px}
 @media(max-width:600px){#pick-presetSelect{width:100%}}
+
+.jump {
+  display: none;
+}
+@media (max-width: 700px) {
+  :root {
+    --nav-height: 55px;
+    scroll-padding-top: calc(var(--nav-height) + 8px);
+  }
+  header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 3;
+  }
+  .bar {
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 5px 0;
+  }
+  .brand {
+    width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    font-size: 0;
+    letter-spacing: 0;
+    gap: 0;
+  }
+  nav {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) 1.3fr;
+    gap: 2px;
+  }
+  nav a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0;
+    color: #cdd8ef;
+  }
+  nav a.active {
+    color: var(--gold);
+    background: #383342;
+    box-shadow: inset 0 -3px var(--gold);
+  }
+  section {
+    padding-top: 12px;
+    scroll-margin-top: 0;
+  }
+  section > small {
+    display: none;
+  }
+  h1, #mix h1 {
+    margin: 0;
+    font-size: 25px;
+  }
+  h2 {
+    margin-top: 16px;
+    font-size: 22px;
+  }
+  .composeHead, #cases {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .composeHead {
+    margin-bottom: 8px;
+  }
+  button.jump {
+    display: block;
+    flex: none;
+    padding-inline: 8px;
+    color: var(--gold);
+    font: 14px system-ui, sans-serif;
+  }
+  button, summary, textarea, input:not([type=checkbox]), #catalog a {
+    min-height: 44px;
+  }
+  input:not([type=checkbox]), textarea {
+    font-size: 16px;
+    min-width: 0;
+  }
+  #mix #genreBox, #mix article, #saved article {
+    padding: 10px 12px;
+  }
+  #mix #genreBox .row, #mix article .row, #mix #controls, #settings {
+    gap: 6px;
+  }
+  #mix .pickerBtn {
+    min-width: 0;
+    gap: 10px;
+    padding: 8px 10px;
+  }
+  #mix article .row:first-child {
+    margin-bottom: 6px;
+  }
+  #mix article .pickerBtn, #mix article input[type="text"] {
+    margin-top: 0;
+  }
+  #mix article [data-op=custom] {
+    margin-top: 6px;
+  }
+  #mix #shortcuts {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #mix #genreBox #shortcuts {
+    gap: 5px;
+  }
+  #mix #genreBox #shortcuts button {
+    padding-inline: 0;
+    font-size: 13px;
+  }
+  #settings .pickerBtn {
+    flex: 1;
+  }
+  #settings #pick-mode, #settings #pick-partner {
+    flex-basis: 100%;
+  }
+  #settings label {
+    justify-content: center;
+    flex: 1;
+  }
+  #mix #lineage {
+    margin: 8px 0;
+  }
+  #mix #controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  #undo, #copy {
+    grid-row: 1;
+  }
+  #undo { grid-column: 2 }
+  #copy { grid-column: 3 }
+  #mix #controls .field, #mix #controls input {
+    min-width: 0;
+    width: 100%;
+  }
+  #mix #controls .field {
+    gap: 4px;
+    white-space: nowrap;
+  }
+  #controls input {
+    margin: 0;
+    padding-inline: 6px;
+  }
+  #controls #count {
+    max-width: 60px;
+  }
+  #controls button {
+    padding-inline: 9px;
+  }
+  #mix .summary, #mix .summary .row {
+    gap: 8px;
+  }
+  #mix .summary {
+    margin: 12px 0;
+    padding: 12px;
+  }
+  #mix #summary {
+    font-size: 16px;
+  }
+  #mix .summary .row {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+  #mix .summary .field {
+    flex: 1;
+    white-space: nowrap;
+  }
+  #mix .summary input {
+    flex: 1;
+    margin: 0;
+  }
+  #mix #save {
+    flex: none;
+  }
+  #rules, #archive > p, #archive > details p {
+    font-size: 14px;
+    color: #c0cce4;
+    margin-bottom: 10px;
+  }
+  .searchBar {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 2;
+    background: var(--paper);
+    display: flex;
+    flex-wrap: nowrap;
+    padding: 8px 0;
+    gap: 8px;
+  }
+  .searchBar input {
+    flex: 1;
+    width: 100%;
+  }
+  .searchBar button {
+    flex: none;
+    font-size: 14px;
+    padding-inline: 8px;
+  }
+  #library :is(details, h2, button, a),
+  #archive :is(#saved, article, details, button, input, textarea, a) {
+    scroll-margin-top: 64px;
+  }
+  details {
+    padding: 0 12px;
+  }
+  details + details {
+    margin-top: 6px;
+  }
+  details[open] {
+    padding-bottom: 10px;
+    border-color: #62779e;
+  }
+  summary {
+    margin: 0 -12px;
+    padding: 11px 12px;
+    line-height: 1.5;
+    font-size: 15px;
+  }
+  details[open] > summary {
+    color: var(--gold);
+  }
+  #catalog p {
+    margin: 6px 0;
+    color: #d9e3fa;
+    font-size: 15px;
+  }
+  #catalog details button {
+    margin: 3px 2px 3px 0;
+    padding: 6px 10px;
+    font-size: 15px;
+    background: #25304c;
+  }
+  #catalog a {
+    display: inline-block;
+    padding-block: 10px;
+    text-decoration: underline;
+  }
+  #weights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  #weights input {
+    display: block;
+    width: 100%;
+    margin: 2px 0 0;
+    padding-inline: 6px;
+    background: var(--paper);
+  }
+  #archive > details p {
+    margin-bottom: 0;
+  }
+  #saved details {
+    background: #11172a;
+  }
+  #saved textarea {
+    display: block;
+    margin-block: 6px;
+    min-height: 96px;
+    max-height: 50dvh;
+    field-sizing: content;
+  }
+  #saved .play {
+    text-align: center;
+    width: 100%;
+  }
+  output:not(:empty) {
+    z-index: 4;
+    pointer-events: none;
+    width: max-content;
+    max-width: 92%;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  footer {
+    display: block;
+    line-height: 2;
+    margin: 22px 0 0;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+}

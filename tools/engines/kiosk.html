@@ -6,13 +6,21 @@
 <link rel="icon" href="%%MARK%%">
 <style id="base">%%COMMON%%</style>
 <style>
-body{background:radial-gradient(ellipse 86% 980px at 60% -20%,#253347,transparent),#0d1118}
+body{min-height:100dvh;background:radial-gradient(ellipse 86% 980px at 60% -20%,#253347,transparent) no-repeat,#0d1118}
 main{width:min(1320px,92%);margin:0 auto 44px}
 header,.heading,article footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 header{border-bottom:1px solid #ffffff20;padding:24px 0}
 h1{font-size:clamp(32px,4vw,56px);letter-spacing:.02em;line-height:1.14}
-.heading{margin:40px 0 24px}
+.heading{margin:40px 0 14px}
+.browse{margin-bottom:20px}
+.nav{gap:8px}
+.nav button,.nav select,#reset{min-height:44px;min-width:44px;border-radius:7px;border:1px solid #38465d;background-color:#182233}
+.nav button,#reset{justify-content:center;padding:0 18px}
+.nav select{max-width:12em}
+.nav button[aria-pressed=true],.nav select.active,#reset{background-color:#382f28;border-color:#ebbd60;color:#ffd579}
+#reset{display:block;margin-top:12px}
 input{padding:0 16px;border:1px solid #526077;border-radius:6px;background:#131b29;min-height:45px}
+input::placeholder{color:#aab8ce}
 small{font-size:14px;color:#a4bdd1}
 #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr));gap:26px 22px}
 article{background:#171f2c;border:1px solid #334052;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
@@ -29,13 +37,50 @@ footer a:first-child,.lab{color:#ffd579}
 details{margin:36px 0;color:#b8c6de} pre{overflow-wrap:anywhere;white-space:pre-wrap}
 iframe,#load{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0c111a}
 #load{padding:20vh 8vw;font-size:19px}
-@media(max-width:650px){header{padding:14px 0}.heading{margin:24px 0 18px}input{width:100%}.brand{font-size:13px}.brand img{width:23px}.lab{font-size:14px}}
+@media(max-width:720px){
+  header{padding:4px 0;gap:8px}
+  .brand{font-size:13px}.brand img{width:23px}.lab{font-size:14px}
+  .browse{margin:0 -4vw 12px;padding:10px 4vw 8px;background:#101724;border-bottom:1px solid #334052}
+  .heading{margin:0 0 8px;gap:10px;flex-wrap:nowrap}
+  .heading>div{flex:none}
+  h1{font-size:22px}
+  .heading small{font-size:12px}
+  input{width:100%;min-width:0;padding-inline:10px}
+  .nav{display:grid;grid-template-columns:repeat(4,1fr) minmax(98px,2fr);gap:5px}
+  .nav button{padding:0;font-size:14px}
+  .nav #more{min-width:0;width:100%;padding-inline:4px 22px;background-position:right 4px center;font-size:16px}
+  #list{grid-template-columns:1fr;gap:12px}
+  article .launch{display:grid;grid-template-columns:35% minmax(0,1fr);gap:4px 12px;padding:12px}
+  .launch img{grid-row:1/3;align-self:center;border-radius:5px}
+  .launch div{display:contents}
+  .launch h2{grid-area:1 / 2;align-self:end;font-size:20px;margin:0}
+  .launch small{font-size:13px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .launch p{grid-column:1/-1;font-size:14px;line-height:1.5;margin-top:4px}
+  article footer{border-top:1px solid #334052;margin:0;gap:0;padding:0}
+  article footer a{flex:1;justify-content:center;min-height:46px}
+  article footer a+a{border-left:1px solid #334052}
+  #license{margin:14px 0}
+  #license summary{min-height:44px;padding:10px 0}
+}
+@media(max-width:720px) and (min-height:500px){
+  .browse{position:sticky;top:0;z-index:1}
+  html{scroll-padding-top:125px}
+}
 </style>
 <main id="home">
 <header><div class="brand"><img src="%%MARK%%" alt="">GAME IDEA LAB</div><a class="lab" href="#mix">创意组合台 ↗</a></header>
-<div class="heading"><div><h1>游戏厅</h1><small>离线版　/　共 %%COUNT%% 款</small></div><input type="search" placeholder="搜索游戏、类型或玩法" aria-label="搜索游戏"></div>
+<div class="browse">
+  <div class="heading"><div><h1>游戏厅</h1><small>离线版 · <span id="count" role="status">%%COUNT%% 款</span></small></div><input type="search" placeholder="搜索游戏、类型或玩法" aria-label="搜索游戏"></div>
+  <nav class="nav" aria-label="按游戏类型筛选">
+    <button data-kind="" aria-pressed="true">全部</button>
+    <button data-kind="解谜">解谜</button>
+    <button data-kind="动作">动作</button>
+    <button data-kind="策略">策略</button>
+    <select id="more" aria-label="更多类型"><option value="">更多</option></select>
+  </nav>
+</div>
 <section id="list">%%LIBRARY%%</section>
-<p id="empty" hidden>没有匹配的游戏，试试其他关键词。</p>
+<p id="empty" hidden>没有匹配的游戏，试试其他关键词。<button id="reset">清除筛选</button></p>
 <details id="license"><summary>署名与许可</summary><pre>%%CREDITS%%</pre></details>
 </main>
 <iframe id="play" title="游戏画面" hidden allow="fullscreen"></iframe>
@@ -43,18 +88,49 @@ iframe,#load{position:fixed;inset:0;width:100%;height:100%;border:0;background:#
 <script>
 const {manifests,thumbs,phaser,library}=%%PAYLOAD%%;
 const frame=document.querySelector('iframe'),main=document.querySelector('main'),loader=document.querySelector('#load');
-const search=document.querySelector('input'),cards=[...document.querySelectorAll('article')];
-search.oninput=()=>{
- const term=search.value.trim().toLowerCase().replace(/游戏$/,'');
- for(const c of cards)c.hidden=!c.textContent.toLowerCase().includes(term);
- document.querySelector('#empty').hidden=cards.some(c=>!c.hidden);
+const search=document.querySelector('input'),more=document.querySelector('#more');
+const filters=[...document.querySelectorAll('[data-kind]')];
+// Packed cards list their categories first and their play mode last.
+const games=[...document.querySelectorAll('article')].map(card=>{
+  const caption=card.querySelector('small');
+  const labels=caption.textContent.split('　/　');
+  caption.textContent=labels.join(' / ');
+  return {card,text:card.querySelector('.launch').textContent.toLowerCase(),tags:labels.slice(0,-1)};
+});
+const tags=new Set(games.flatMap(g=>g.tags));
+for(const b of filters)tags.delete(b.dataset.kind);
+for(const tag of [...tags].sort((a,b)=>a.localeCompare(b,'zh')))more.add(new Option(tag,tag));
+let category='';
+function filter(kind){
+  category=kind;
+  more.value=tags.has(kind)?kind:'';
+  more.classList.toggle('active',!!more.value);
+  for(const b of filters)b.setAttribute('aria-pressed',b.dataset.kind===kind);
+  const q=search.value.trim().toLowerCase();
+  const term=q.replace(/游戏$/,'')||q;
+  let count=0;
+  for(const {card,tags,text} of games){
+    card.hidden=(kind&&!tags.includes(kind))||!text.includes(term);
+    if(!card.hidden)count++;
+  }
+  document.querySelector('#count').textContent=count+' 款';
+  document.querySelector('#empty').hidden=count>0;
+  window.scrollTo(0,0);
+}
+search.oninput=()=>filter(category);
+for(const b of filters)b.onclick=()=>filter(b.dataset.kind);
+more.onchange=()=>filter(more.value);
+document.querySelector('#reset').onclick=()=>{
+  search.value='';
+  filter('');
+  filters[0].focus({preventScroll:true});
 };
 async function unpack(s) {
  const bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
  return new Response(stream).text();
 }
-let revision=0,scroll=0;
+let revision=0,returnY=0,returnLink,returnCard;
 function bridge(){
  const {game,records,starter,topics}=parent.offlineContent;
  if(game==='mix') {
@@ -85,14 +161,29 @@ function bridge(){
 async function routePage(){
  const rev=++revision,id=location.hash.slice(1);
  const game=id.startsWith('mix-')?'mix':id, viewing=Object.hasOwn(manifests,game);
- if(viewing&&!main.hidden)scroll=window.scrollY;
+ if(viewing&&!main.hidden){
+   returnY=window.scrollY;
+   returnLink=main.contains(document.activeElement)?document.activeElement:null;
+   const card=returnLink?.closest('article');
+   returnCard=card && {card,width:innerWidth,top:card.getBoundingClientRect().top};
+ }
  main.hidden=viewing;frame.hidden=true;loader.hidden=!viewing;
  if(!viewing){
    frame.onload=null;frame.removeAttribute('srcdoc');
    if(id==='license'){
      document.querySelector('details').open=true;
      document.querySelector('details').scrollIntoView();
-   }else window.scrollTo(0,scroll);
+   }else{
+     // A phone may rotate in the game, changing the number of columns.
+     if(returnCard && returnCard.width!==innerWidth) {
+       const {card,top}=returnCard;
+       const inset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+       const y=Math.max(inset,Math.min(top,innerHeight-card.offsetHeight));
+       returnY=card.offsetTop-y;
+     }
+     window.scrollTo(0,returnY);
+     returnLink?.focus({preventScroll:true});
+   }
    return;
  }
  try{

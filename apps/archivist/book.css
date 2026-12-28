@@ -447,3 +447,19 @@ dialog li {
     padding: 24px;
   }
 }
+@media (max-width: 780px) and (orientation: portrait) {
+  .bar button { min-width: 44px; }
+  #art { aspect-ratio: auto; height: clamp(100px, 15svh, 200px); }
+  #engraving { top: clamp(50%, 31cqw, 80%); }
+  .voyage { padding: 10px 12px; }
+  #chart { max-width: 296px; margin: 0 auto 4px; }
+  .numbers { padding-top: 7px; }
+  #paper { padding: 14px 16px; }
+  .rubric, #paper h2, .body { margin-bottom: 8px; }
+  .body, blockquote { line-height: 1.55; }
+  blockquote { padding-left: 12px; margin: 2px 0 14px; }
+  .choice { padding-block: 7px; }
+  .jobs { margin-block: 8px; }
+  .jobs .choice { padding: 7px; }
+  .help { margin-top: 10px; }
+}

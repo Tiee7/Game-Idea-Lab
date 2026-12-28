@@ -279,3 +279,11 @@ body {
     animation: none;
   }
 }
+@media (max-width: 575px) and (orientation: portrait) {
+  body.has-guide .how:not(.expanded) + #tip { display: none; }
+  #line { margin: 6px 0 0; }
+  .hud { min-height: 26px; margin-bottom: 6px; }
+  #room { aspect-ratio: 1 / 1.35; grid-template-rows: 20% 80%; }
+  #eye { bottom: 0; }
+  .playroom #log { margin: 7px 0; }
+}

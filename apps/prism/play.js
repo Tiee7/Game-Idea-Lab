@@ -1,3 +1,4 @@
+import "../game-guide.js";
 import { boards, beams, turn, cols } from "./game.js";
 import { levels } from "../levels.js";
 const $ = (s) => document.querySelector(s);

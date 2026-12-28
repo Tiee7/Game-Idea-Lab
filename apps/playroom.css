@@ -49,3 +49,35 @@ body.playroom {
 .partner textarea{display:block;width:100%;max-width:640px;font:13px/1.4 monospace;margin:4px 0 10px;overflow-wrap:anywhere;background:#0004}
 .partner .chip:disabled{opacity:.44}
 .partner .disconnect[hidden]{display:none}
+@media (max-width: 700px) {
+  .playroom .partner {
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+  .partner summary {
+    padding: 12px 0;
+    line-height: 1.5;
+    font-size: 16px;
+    touch-action: manipulation;
+  }
+  .partner .purpose {
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  .partner .actions .chip {
+    flex: 1 0 auto;
+    min-height: 48px;
+    padding: 0 10px;
+  }
+  .partner textarea, .partner input {
+    display: block;
+    width: 100%;
+    margin: 6px 0 14px;
+    font-size: 16px;
+    min-height: 48px;
+    border-color: #ffffff50;
+  }
+  .partner .disconnect {
+    margin-top: 16px;
+    color: #ffc8bb;
+  }
+}

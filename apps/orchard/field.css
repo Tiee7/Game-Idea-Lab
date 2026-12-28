@@ -340,3 +340,14 @@ body {
     font-size: 11px;
   }
 }
+@media (max-width: 590px) and (orientation: portrait) {
+  body.has-guide .how:not(.expanded) + #tip { display: none; }
+  #maps { margin: 6px 0 0; }
+  .hud { min-height: 24px; margin-bottom: 6px; }
+  .report { padding-block: 4px; row-gap: 0; }
+  .bird, .turn { grid-row: 1 / 3; }
+  .target { align-self: end; }
+  #legend { grid-area: 2 / 2; align-self: start; padding: 0; border: none; }
+  #seeds, #guide { margin-top: 7px; }
+  #seeds button { flex: 1; padding-inline: 4px; }
+}

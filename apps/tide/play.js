@@ -1,3 +1,4 @@
+import "../game-guide.js";
 import { feedback } from "./feedback.js";
 import { maps, begin, options, move } from "./game.js";
 import { sprite } from "./sprites.js";

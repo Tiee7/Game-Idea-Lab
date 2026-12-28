@@ -5,6 +5,7 @@ import { sound } from "../sound.js";
 
 const $ = (id) => document.getElementById(id);
 const canvas = $("battle");
+const stick = $("stick");
 const keys = new Set();
 let run = newRun(),
   drag = null,
@@ -43,7 +44,7 @@ function updateLog() {
 }
 function sync() {
   keys.clear();
-  drag = null;
+  clearDrag();
   const state = run.state;
   if (state === "lost") sound("loss");
   if (state === "won") sound("win");
@@ -59,7 +60,8 @@ function sync() {
   $("retry").hidden = !["paused", "won", "lost"].includes(state);
   $("retry").classList.toggle("hot", state !== "paused");
   updateLog();
-  $("hint").textContent = state === "choose" ? "点击符印，或按 1 / 2 / 3 选取" : "空格 闪身 · P 暂停";
+  $("hint").textContent = state === "choose" ? "点击符印，或按 1 / 2 / 3 选取" :
+    matchMedia("(pointer: coarse)").matches ? "拖动画面移动，点按闪身避开弹幕" : "空格 闪身 · P 暂停";
   $("offers").replaceChildren();
   for (const [i, id] of run.offers.entries()) {
     const button = document.createElement("button");
@@ -146,33 +148,46 @@ window.addEventListener("blur", () => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && run.state === "play") toggle();
 });
-canvas.onpointerdown = (e) => {
+function clearDrag() {
+  drag = null;
+  stick.firstElementChild.style.transform = "";
+}
+function beginDrag(e) {
   if (run.state !== "play" || drag) return;
-  canvas.setPointerCapture(e.pointerId);
+  e.currentTarget.setPointerCapture(e.pointerId);
+  const pad = e.currentTarget === stick ? stick.getBoundingClientRect() : null;
   drag = {
     id: e.pointerId,
-    x: e.clientX,
-    y: e.clientY,
-    originX: e.clientX,
-    originY: e.clientY,
+    originX: pad ? pad.left + pad.width / 2 : e.clientX,
+    originY: pad ? pad.top + pad.height / 2 : e.clientY,
   };
-};
-canvas.onpointermove = (e) => {
+  moveDrag(e);
+}
+function moveDrag(e) {
   if (drag?.id !== e.pointerId) return;
   drag.x = e.clientX;
   drag.y = e.clientY;
-  // The thumb origin follows long swipes, allowing quick reversals.
   const dx = drag.x - drag.originX,
     dy = drag.y - drag.originY;
+  if (e.currentTarget === stick) {
+    const scale = Math.min(1, 21 / Math.hypot(dx, dy));
+    stick.firstElementChild.style.transform = `translate(${dx * scale}px, ${dy * scale}px)`;
+    return;
+  }
+  // The thumb origin follows long swipes, allowing quick reversals.
   const factor = 32 / Math.hypot(dx, dy);
   if (factor < 1) {
     drag.originX = drag.x - dx * factor;
     drag.originY = drag.y - dy * factor;
   }
-};
-canvas.onlostpointercapture = (e) => {
-  if (drag?.id === e.pointerId) drag = null;
-};
+}
+for (const region of [canvas, stick]) {
+  region.onpointerdown = beginDrag;
+  region.onpointermove = moveDrag;
+  region.onlostpointercapture = (e) => {
+    if (drag?.id === e.pointerId) clearDrag();
+  };
+}
 
 function advance(milliseconds) {
   const elapsed = Math.min(0.2, milliseconds / 1000);

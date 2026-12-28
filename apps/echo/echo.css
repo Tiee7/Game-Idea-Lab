@@ -145,13 +145,18 @@ meter {
     grid-template-columns: 1fr;
   }
   #scope {
-    height: 46cqw;
+    height: clamp(94px, 100svh - 475px, 46cqw);
+    min-height: 0;
+  }
+  #ping {
+    width: min(100%, 42svh);
+    margin: 0 auto;
   }
   #scope img {
     object-position: 50% 43%;
   }
   #net {
-    height: 60cqw;
+    height: clamp(160px, 28svh, 60cqw);
     padding: 1.7cqw 0.4cqw;
   }
   meter {

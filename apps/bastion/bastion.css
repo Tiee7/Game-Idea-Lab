@@ -117,8 +117,19 @@ body {
   color: #151a17;
 }
 @media (max-width: 510px) {
+  .channel {
+    grid-template-columns: repeat(var(--slots), 1fr);
+  }
+  .channel:before,
+  .channel:after {
+    left: calc(100% / var(--slots));
+  }
+  .channel:after {
+    background: linear-gradient(90deg, transparent calc(100% - 1px), #7cbfb433 0);
+    background-size: calc(100% / (var(--slots) - 1)) 100%;
+  }
   .channel button {
-    min-height: 47px;
+    min-height: 50px;
   }
   #sonar {
     padding: 0 0.4cqw;

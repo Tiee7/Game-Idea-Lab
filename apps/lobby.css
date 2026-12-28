@@ -203,7 +203,7 @@ article .meta {
 }
 h3 {
   margin: 0;
-  font: 27px var(--pixel);
+  font: 750 22px/1.3 system-ui;
 }
 .meta button {
   color: #b9c2d6;
@@ -271,7 +271,8 @@ dialog .head:last-child {
 dialog .close {
   font-size: 32px;
   line-height: 1;
-  width: 40px;
+  width: 44px;
+  height: 44px;
 }
 #caption {
   flex: 1;
@@ -290,9 +291,6 @@ dialog .close {
   }
   #cards {
     gap: 16px;
-  }
-  h3 {
-    font-size: 23px;
   }
   #feature {
     min-height: 280px;
@@ -361,7 +359,7 @@ dialog .close {
     height: 32px;
   }
   h3 {
-    font-size: 21px;
+    font-size: 18px;
   }
   .tags {
     font-size: 12px;
@@ -375,17 +373,18 @@ dialog .close {
 }
 @media (max-width: 620px) {
   #feature {
-    --scene: min(56vw, 260px);
+    --scene: min(48vw, 218px);
     background-size: auto var(--scene);
     background-position: right top;
-    padding: calc(var(--scene) - 24px) 5% 22px;
+    padding: calc(var(--scene) - 24px) 5% 18px;
   }
   #feature::after {
     background: linear-gradient(transparent calc(var(--scene) - 76px), #051436 var(--scene));
   }
   #feature h1 {
     margin-top: 0;
-    font-size: clamp(34px, 11vw, 50px);
+    font-size: clamp(34px, 10vw, 46px);
+    margin-bottom: 9px;
   }
   #feature small {
     position: absolute;
@@ -396,38 +395,28 @@ dialog .close {
     background: #061539cf;
     font-size: 14px;
   }
-  #feature .keep {
-    padding-inline: 12px;
+  #feature > div {
+    width: 100%;
   }
-}
-@media (max-width: 520px) {
-  #filters button {
-    padding: 6px 8px;
+  #feature h1 {
+    font-size: clamp(34px, 10vw, 46px);
+    margin-bottom: 9px;
   }
-  .top .nav {
+  #feature .actions {
+    margin-top: 12px;
     gap: 10px;
   }
-  .nav button,
-  .nav a {
-    gap: 4px;
+  #feature .chip {
+    min-height: 46px;
+    border-radius: 9px;
+  }
+  #feature .hot {
+    flex: 1;
+  }
+  #feature .keep {
+    padding-inline: 16px;
   }
 }
-@media (max-width: 395px) {
-  .nav svg {
-    display: none;
-  }
-  .brand {
-    font-size: 19px;
-  }
-  #filters button {
-    font-size: 13px;
-    padding: 6px;
-  }
-  h3 {
-    font-size: 19px;
-  }
-}
-
 #cards .explore {
   grid-column: 1/-1;
   display: block;
@@ -449,74 +438,10 @@ dialog .close {
 #kinds button {
   min-height: 44px;
 }
-#kinds {
-  display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
-  padding: 14px;
-  align-items: center;
-  background: #141b2a;
-  border: 1px solid #ffffff22;
-  margin: 0 0 18px;
-  border-radius: 6px;
-}
-#kinds button {
-  font-weight: 500;
-  padding: 6px 12px;
-  color: #c1cbda;
-  border-radius: 4px;
-}
-#kinds button:hover {
-  background: #26334b;
-  color: white;
-}
 #kinds button[aria-pressed="true"],
 #filters #more.selected {
   color: #10131b;
   background: var(--gold);
-}
-h3 {
-  font: 750 22px/1.3 system-ui;
-}
-@media (max-width: 760px) {
-  #games .head {
-    gap: 8px;
-  }
-  #filters {
-    justify-content: flex-start;
-  }
-  #filters button {
-    padding: 5px 9px;
-  }
-  #kinds {
-    padding: 8px;
-  }
-  #kinds button {
-    padding: 5px 8px;
-    font-size: 14px;
-  }
-  h3 {
-    font-size: 18px;
-  }
-}
-@media (max-width: 510px) {
-  #filters button {
-    font-size: 13px;
-    padding: 5px 6px;
-  }
-  #filters {
-    gap: 2px;
-  }
-  #games .head h2 {
-    gap: 6px;
-    font-size: 22px;
-  }
-  #count {
-    font-size: 12px;
-  }
-  h3 {
-    font-size: 16px;
-  }
 }
 #filters #more::after {
   content: "";
@@ -540,24 +465,313 @@ h3 {
 .top .nav button {
   min-height: 44px;
 }
-@media (max-width: 510px) {
+/* Catalog overlays share a close target and never scroll the page behind them. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  max-height: 92vh;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+#kind-picker {
+  width: min(700px, 96vw);
+  padding: 0 16px 16px;
+}
+#kind-picker .head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 0;
+  margin-bottom: 0;
+  background: var(--panel);
+}
+#kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+}
+#kinds button {
+  background: #252c46;
+  color: #e4eafa;
+  padding: 6px 4px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+#kinds button:hover {
+  background: #333e5e;
+}
+#shot {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.mobile,
+.top .nav .mobile {
+  display: none;
+}
+@media (max-width: 700px) {
+  :root {
+    --bar: calc(62px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(var(--bar) + 8px);
+  }
+  body {
+    padding: env(safe-area-inset-top) 0 var(--bar);
+  }
   .frame > .top {
     width: 100%;
-    gap: 8px;
+    height: 58px;
   }
   .frame > .top .brand {
-    font: 650 clamp(11px, 3.25vw, 15px) system-ui;
-    gap: 6px;
-    letter-spacing: 0.02em;
+    min-height: 44px;
+    font: 20px var(--pixel);
+    gap: 9px;
+    letter-spacing: .03em;
   }
   .frame > .top .brand img {
-    width: 24px;
+    width: 27px;
+  }
+  .mobile, .top .nav .mobile {
+    display: inline-flex;
+  }
+  #find {
+    align-items: center;
+    justify-content: end;
+    min-width: 68px;
+    min-height: 44px;
+    font-size: 15px;
+    gap: 6px;
+    color: #d6dff1;
+  }
+  #find svg {
+    width: 18px;
   }
   .frame > .top .nav {
-    font-size: 13px;
-    gap: 12px;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    height: var(--bar);
+    padding-bottom: env(safe-area-inset-bottom);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    background: #13192b;
+    border-top: 1px solid #303852;
+    box-shadow: 0 -5px 24px #06080e44;
   }
-  #games .head {
-    row-gap: 12px;
+  .top .nav a, .top .nav button {
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    gap: 4px;
+    font: 550 12px/1.25 system-ui;
+  }
+  .top .nav svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+  .top .nav :is(a, button):not(.active) {
+    color: #abb7cf;
+  }
+  .top .nav .active {
+    color: var(--gold);
+  }
+  #cards :is(a, button) {
+    scroll-margin-top: 114px;
+  }
+  #feature {
+    scroll-margin-top: 62px;
+  }
+  #games {
+    scroll-margin-top: env(safe-area-inset-top);
+    min-height: calc(100svh - var(--bar));
+    margin-top: 14px;
+  }
+  #games > .head {
+    position: sticky;
+    top: env(safe-area-inset-top);
+    z-index: 2;
+    margin: 0 -1px;
+    padding: 8px 1px;
+    gap: 6px;
+    background: #0c0f1b;
+    box-shadow: 0 1px #ffffff19;
+  }
+  #games > .head h2 {
+    font: 700 19px/1.25 system-ui;
+  }
+  #count {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .search {
+    width: 45%;
+    min-height: 44px;
+    border-radius: 10px;
+    gap: 6px;
+  }
+  .search input {
+    padding: 0;
+    font-size: 16px;
+  }
+  .search:focus-within {
+    width: 100%;
+  }
+  #games > .head:has(input:focus) h2 {
+    display: none;
+  }
+  #filters {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(44px, 1fr)) minmax(64px, 1.5fr);
+    gap: 2px;
+  }
+  #filters button {
+    min-width: 44px;
+    padding: 0 3px;
+    font-size: 14px;
+    border-radius: 8px;
+    line-height: 1.25;
+  }
+  #filters #more::after {
+    margin-left: 6px;
+  }
+  #filters #more.selected {
+    padding: 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  #filters #more.selected::after {
+    display: none;
+  }
+  #kind-picker, #viewer {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 18px 18px 0 0;
+    border: 0;
+    margin: auto 0 0;
+    padding: 0 4% calc(16px + env(safe-area-inset-bottom));
+  }
+  #kind-picker {
+    max-height: 78dvh;
+  }
+  #kinds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #viewer .head {
+    margin: 10px 0;
+  }
+  #viewer .chip {
+    min-width: 44px;
+    min-height: 46px;
+  }
+  #shot {
+    max-height: 52dvh;
+    border-radius: 8px;
+    background: #080e1a;
+  }
+  #start {
+    margin-top: 4px;
+  }
+  #cards {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  #cards article {
+    display: grid;
+    grid-template-columns: 40% 1fr auto 44px;
+    grid-template-rows: 40px auto 44px;
+    align-items: center;
+    column-gap: 0;
+    padding: 10px 0;
+    border-bottom: 1px solid #262e43;
+  }
+  article .game {
+    grid-area: 1/1/4/2;
+    margin-right: 12px;
+    background: #12192c;
+  }
+  .game img {
+    aspect-ratio: 1.2;
+  }
+  .game:after {
+    display: none;
+  }
+  .game:hover img {
+    scale: 1;
+  }
+  #cards .meta {
+    display: contents;
+  }
+  #cards .meta h3 {
+    grid-area: 1/2/2/4;
+    font: 700 clamp(16px, 4.5vw, 20px)/1.25 system-ui;
+  }
+  .meta h3 a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  #cards .keep {
+    position: static;
+    grid-area: 1/4;
+    width: 44px;
+    height: 44px;
+    background: none;
+    color: #abb8d6;
+  }
+  #cards .tags {
+    grid-area: 2/2/3/5;
+    font: 13px/1.5 system-ui;
+    margin-bottom: 6px;
+    text-wrap: pretty;
+  }
+  #cards .tags span {
+    display: inline-block;
+  }
+  #cards .tags span + span::before {
+    margin-inline: 5px;
+  }
+  #cards .try, #cards .meta button {
+    display: flex;
+    min-height: 44px;
+    min-width: 68px;
+    font: 600 14px system-ui;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0;
+    border-radius: 9px;
+  }
+  #cards .try {
+    grid-area: 3/2/4/3;
+    background: #ffd35c1c;
+    color: var(--gold);
+    max-width: 94px;
+  }
+  #cards .meta button {
+    grid-area: 3/3/4/5;
+    margin-left: 8px;
+    color: #d1dcef;
+  }
+  #cards .meta .icon {
+    width: 17px;
+  }
+  #empty button, #cards .explore {
+    min-height: 44px;
+  }
+}
+@media (max-width: 365px) {
+  #games > .head h2 .icon {
+    display: none;
+  }
+  #feature .chip {
+    padding-inline: 9px;
+  }
+  #filters button {
+    font-size: 13px;
   }
 }

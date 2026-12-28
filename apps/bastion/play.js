@@ -83,7 +83,10 @@ const k = campaign({
     log.length = 0;
     charged = false;
     cursor = -1;
-    return start(i);
+    const s = start(i);
+    // Keep a fixed scale for the round, with no empty columns past its farthest ship.
+    $("#sonar").style.setProperty("--slots", 1 + Math.max(...s.ships.map(b => b.at)));
+    return s;
   },
   report: (s) => ({
     left: s.state === "watch" ? "观察员" : s.state === "drive" ? "驾驶员" : "轮换",

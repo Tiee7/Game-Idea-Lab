@@ -14,6 +14,12 @@ let s,
 try {
   Object.assign(marks, JSON.parse(localStorage.getItem("bulwark.v1")));
 } catch {}
+const selector = document.createElement("select");
+selector.id = "depot";
+selector.disabled = true;
+selector.setAttribute("aria-label", "选择工区");
+selector.onchange = () => reset(selector.selectedIndex);
+$("#port").after(selector);
 const tabs = depots.map(([name], i) => {
   const b = document.createElement("button");
   b.disabled = true;
@@ -21,6 +27,7 @@ const tabs = depots.map(([name], i) => {
   b.textContent = "0" + (i + 1);
   b.onclick = () => reset(i);
   $("#maps").append(b);
+  selector.add(new Option(name, i));
   return b;
 });
 function show(text) {
@@ -28,6 +35,8 @@ function show(text) {
     over = ["won", "lost"].includes(s.state);
   $(".stage").dataset.state = paused ? "paused" : s.state;
   $("#port").textContent = s.name;
+  selector.disabled = false;
+  selector.selectedIndex = s.i;
   $("#wall").textContent = "工事 " + s.built + "/" + s.count;
   $("#energy").textContent = "动力 " + s.energy;
   $("#record").textContent = marks[s.i]
@@ -37,6 +46,7 @@ function show(text) {
     b.disabled = false;
     b.setAttribute("aria-pressed", i === s.i);
     b.classList.toggle("done", !!marks[i]);
+    selector.options[i].text = b.title + (marks[i] ? " ✓" : "");
   });
   $("#blocks").innerHTML = Array.from(
     { length: s.count },
@@ -155,7 +165,7 @@ function create() {
   $("#reset").onclick = () => reset(s.i);
   $("#next").onclick = () => (paused ? pause() : reset(s.state === "won" ? (s.i + 1) % tabs.length : s.i));
   addEventListener("keydown", (e) => {
-    if (e.altKey || e.metaKey || e.ctrlKey || e.repeat) return;
+    if (e.altKey || e.metaKey || e.ctrlKey || e.repeat || e.target.closest("input,textarea,select")) return;
     if ("1234".includes(e.key)) select(+e.key - 1);
     if (e.code === "Space") {
       e.preventDefault();

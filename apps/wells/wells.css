@@ -411,3 +411,32 @@ canvas,
     animation: none !important;
   }
 }
+@media (max-width: 610px) and (orientation: portrait) {
+  .cabinet aside {
+    display: contents;
+  }
+  .crew, #journal {
+    order: 2;
+  }
+  .crew {
+    min-height: 44px;
+  }
+  #tip {
+    order: 3;
+  }
+  .how.expanded + #tip {
+    order: 0;
+  }
+  #cells {
+    touch-action: manipulation;
+  }
+  .hud {
+    margin-bottom: 0;
+  }
+  .controls, #log {
+    margin: 6px 0;
+  }
+  .deck .note {
+    display: none;
+  }
+}

@@ -265,3 +265,12 @@ body {
     width: 90%;
   }
 }
+@media (max-height: 660px) and (orientation: portrait) {
+  .voice {
+    padding: 6px 0;
+    gap: 2px;
+  }
+  .has-guide aside:not(:has(.expanded)) .lead {
+    display: none;
+  }
+}

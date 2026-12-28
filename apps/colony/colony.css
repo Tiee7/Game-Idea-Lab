@@ -280,3 +280,11 @@ body {
     border-width: 1px;
   }
 }
+@media (pointer: coarse) {
+  /* Leave the cargo visible while extending each rail arrow's hit area. */
+  #rails button::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+  }
+}

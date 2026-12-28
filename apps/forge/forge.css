@@ -352,3 +352,21 @@ summary {
     animation: none;
   }
 }
+@media (max-width: 580px) and (orientation: portrait) {
+  .title { margin: 3px 0 2px; }
+  .hud { min-height: 24px; margin-bottom: 5px; }
+  #diagram { grid-template-columns: 70% 30%; align-items: center; }
+  #line { padding: 1cqw 2.6cqw 2.6cqw 1cqw; }
+  #readout {
+    display: flex;
+    align-self: stretch;
+    margin: 2cqw 0;
+    padding: 1cqw;
+    border: 0;
+    border-left: 1px solid #6bb8bd61;
+  }
+  #label { font-size: 12px; letter-spacing: .04em; }
+  .digits { width: 100%; font-size: 13px; }
+  #probe { font-size: 13px; line-height: 1.4; }
+  .controls { margin-top: 8px; }
+}

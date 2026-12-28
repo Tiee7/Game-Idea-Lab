@@ -545,6 +545,16 @@ body {
     letter-spacing: -0.055em;
   }
 }
+@media (max-width: 690px) and (orientation: portrait) {
+  /* Keep the tools next to the board even when the case file grows. */
+  .deck { display: flex; flex-direction: column; }
+  #cases { margin-bottom: 0; }
+  .hud { order: -3; min-height: 26px; margin: 0; }
+  #charge { margin: 0; }
+  .controls { order: -2; margin-top: 6px; }
+  #log { order: -1; margin: 5px 0; min-height: 3em; line-height: 1.5; }
+  #tabs button, #submit, #records button { min-height: 44px; }
+}
 @media (prefers-reduced-motion: reduce) {
   #slots button::before,
   #slots button::after,

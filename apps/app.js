@@ -109,7 +109,7 @@ try {
 $("#weights").innerHTML = metrics
   .map(
     (m, i) =>
-      `<label>${m} <input type="number" min="0" max="100" step="any" value="${preference[i]}"></label>`,
+      `<label>${m} <input type="number" inputmode="decimal" min="0" max="100" step="any" value="${preference[i]}"></label>`,
   )
   .join("");
 const weights = () =>
@@ -386,7 +386,8 @@ $("#genreBox").onclick = $("#board").onclick = (e) => {
 $("#results").onclick = (e) => {
   if (e.target.dataset.batch !== undefined) {
     update(batch[e.target.dataset.batch], batchLocks, batchParents);
-    scrollTo(0, 0);
+    if (innerWidth <= 700) $("#controls").scrollIntoView();
+    else scrollTo(0, 0);
   }
 };
 $("#roll").onclick = () => roll(1);
@@ -527,7 +528,6 @@ $("#saved").onclick = (e) => {
     }
   }
 };
-$("#query").oninput = archive;
 $("#export").onclick = () => download("ideas.json", saved);
 function library() {
   const q = $("#find").value.toLowerCase();
@@ -542,7 +542,7 @@ function library() {
       )
       .join("");
   $("#catalog").innerHTML =
-    `<h2>基因 · ${matchingGenes.length}</h2>` +
+    `<h2 id="genes">基因 · ${matchingGenes.length}</h2>` +
     cards(
       matchingGenes,
       (g) => `
@@ -555,7 +555,7 @@ function library() {
       .map((c) => `<button data-ref="${c.id}">${c.title}</button>`)
       .join(" ")}`,
     ) +
-    `<h2>案例 · ${matchingCases.length}</h2>` +
+    `<h2 id="cases">案例 · ${matchingCases.length}<button class="jump" data-jump="genes">基因 ↑</button></h2>` +
     cards(
       matchingCases,
       (c) => `
@@ -564,7 +564,17 @@ function library() {
     ${c.sources.map((s) => `<p><a href="${index[s].url}">原始来源</a> · <a href="${index[s].license_url}">${index[s].rights}</a></p>`).join("")}`,
     );
 }
-$("#find").oninput = library;
+// Keep the first match below the search bar even after scrolling a long list.
+for (const [selector, renderList] of [["#find", library], ["#query", archive]]) {
+  $(selector).oninput = () => {
+    renderList();
+    if (innerWidth <= 700) $(selector === "#query" ? "#saved" : "#genes").scrollIntoView();
+  };
+}
+$("main").addEventListener("click", (event) => {
+  const target = event.target.dataset.jump;
+  if (target) document.getElementById(target).scrollIntoView();
+});
 $("#catalog").onclick = (e) => {
   if (e.target.dataset.use) {
     chooseGenre(e.target.dataset.use);
@@ -589,8 +599,12 @@ function route() {
     )?.id || "mix";
   for (const s of document.querySelectorAll("section"))
     s.hidden = s.id !== page;
-  for (const a of document.querySelectorAll("nav a"))
-    a.classList.toggle("active", a.hash === "#" + page);
+  for (const a of document.querySelectorAll("nav a")) {
+    const active = a.hash === "#" + page;
+    a.classList.toggle("active", active);
+    if (active) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
   if (page === "archive") archive();
   if (page === "library") {
     library();

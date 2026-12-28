@@ -1,3 +1,4 @@
+import "./game-guide.js";
 // Short, event-driven Web Audio effects. No stream, microphone or sample download.
 let ctx, master, noise, muted = false;
 const key = "game-idea-lab.muted";

@@ -11,6 +11,15 @@ export function campaign({ id, names, start, report, render, keydown, tick, canP
   try {
     Object.assign(records, JSON.parse(localStorage.getItem(id + ".v1")));
   } catch {}
+  // On phones the current area doubles as a native level picker.
+  const area = $("#area");
+  const selector = document.createElement("label");
+  selector.className = "area-picker";
+  const levels = document.createElement("select");
+  levels.setAttribute("aria-label", "选择关卡");
+  area.before(selector);
+  selector.append(area, levels);
+  levels.onchange = () => reset(levels.selectedIndex);
   const maps = names.map((name, i) => {
     const b = document.createElement("button");
     b.textContent = String(i + 1).padStart(2, "0");
@@ -18,6 +27,7 @@ export function campaign({ id, names, start, report, render, keydown, tick, canP
     b.setAttribute("aria-label", name);
     b.onclick = () => reset(i);
     $("#maps").append(b);
+    levels.add(new Option(b.textContent + "　" + name + (records[i] === undefined ? "" : " ✓"), i));
     return b;
   });
   const kit = {
@@ -36,7 +46,8 @@ export function campaign({ id, names, start, report, render, keydown, tick, canP
     paused = false;
     saved = false;
     last = performance.now();
-    $("#area").textContent = names[i];
+    area.textContent = names[i];
+    levels.selectedIndex = i;
     draw();
   }
   function pause() {
@@ -53,6 +64,7 @@ export function campaign({ id, names, start, report, render, keydown, tick, canP
       saved = true;
       sound(win ? "win" : "loss");
       if (win) {
+        if (records[s.i] === undefined) levels.options[s.i].text += " ✓";
         if (records[s.i] === undefined || result.score > records[s.i]) records[s.i] = result.score;
         try {
           localStorage.setItem(id + ".v1", JSON.stringify(records));
@@ -86,12 +98,14 @@ export function campaign({ id, names, start, report, render, keydown, tick, canP
       b.classList.toggle("done", records[i] !== undefined);
     });
     render(s, kit);
+    for (const button of document.querySelectorAll(".controls button:not(#pause, #reset)"))
+      button.inert = paused;
   }
   $("#reset").onclick = () => reset(s.i);
   $("#next").onclick = () => (paused ? pause() : reset(s.state === "won" ? (s.i + 1) % names.length : s.i));
   $("#pause").onclick = pause;
   addEventListener("keydown", (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest("textarea,input")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest("textarea,input,select")) return;
     if (e.code === "KeyR") reset(s.i);
     else if (e.code === "KeyP") pause();
     else if (!$("#result").hidden) {
