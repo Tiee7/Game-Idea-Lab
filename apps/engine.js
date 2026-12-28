@@ -137,9 +137,9 @@ export function explore({
       case "mix": {
         const origins = Object.values(index).filter((x) => x.kind === "case");
         const casesFor = (g) => origins.filter((c) => c.gene_refs.includes(g));
-        const genre = pick(
-          pools.genre.filter((g) => index[g].difficulty <= max),
-        );
+        const genre = locks.includes("genre")
+          ? values.genre
+          : pick(pools.genre.filter((g) => index[g].difficulty <= max));
         const role = pick(
           pools.role.filter(
             (g) =>
@@ -148,7 +148,7 @@ export function explore({
           ),
         );
         if (!genre || !role) throw Error("没有满足难度的异源组合");
-        force("genre", genre);
+        if (!locks.includes("genre")) force("genre", genre);
         force("role", role);
       }
     }

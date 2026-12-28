@@ -83,3 +83,31 @@ test("budget and coverage surface the prototype reachability check", () => {
   );
   assert.ok(rules.some((r) => r.evidence.includes("case.tide")));
 });
+test("genre navigation and locked crossovers retain the chosen genre", () => {
+  const ids = pools.genre;
+  assert.ok(ids.length >= 50);
+  for (const id of ids) {
+    const g = index[id];
+    assert.equal(g.tags[0], "类型");
+    assert.ok(g.tags[1] && g.tags.slice(2).some((x) => /[a-z]/i.test(x)), id);
+  }
+  for (const id of [
+    "gene.fps",
+    "gene.moba",
+    "gene.tps",
+    "gene.rpg",
+    "gene.rts",
+  ]) {
+    const input = {
+      ...args,
+      values: { ...values, genre: id },
+      locks: ["genre"],
+      count: 5,
+    };
+    for (const mode of ["mix", "random", "direct"]) {
+      const results = explore({ ...input, mode });
+      assert.equal(results.length, 5);
+      assert.ok(results.every((x) => x.genre === id));
+    }
+  }
+});

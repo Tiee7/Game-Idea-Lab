@@ -435,3 +435,10 @@ dialog .close {
     font-size: 19px;
   }
 }
+
+#empty .explore {
+  display: block;
+  margin: 16px auto;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}

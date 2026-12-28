@@ -1190,5 +1190,1412 @@
       "gene.diagram",
       "gene.deliberate"
     ]
+  },
+  {
+    "id": "case.steam-730",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Counter-Strike 2",
+    "description": "视线暴露越久，瞄准机会与风险一同增加",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-730"
+    ],
+    "relations": [],
+    "game": "Counter-Strike 2",
+    "observations": [
+      "玩家标签包含第一人称射击、团队与竞技"
+    ],
+    "gene_refs": [
+      "gene.fps",
+      "gene.tactical",
+      "gene.aim",
+      "gene.sight",
+      "gene.squad",
+      "gene.arena",
+      "gene.tension",
+      "gene.fast",
+      "gene.volume",
+      "gene.short"
+    ]
+  },
+  {
+    "id": "case.steam-440",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Team Fortress 2",
+    "description": "让队伍缺少的能力影响选角",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-440"
+    ],
+    "relations": [],
+    "game": "Team Fortress 2",
+    "observations": [
+      "商店介绍列出九个职业，标签包含英雄射击"
+    ],
+    "gene_refs": [
+      "gene.hero",
+      "gene.fps",
+      "gene.squad",
+      "gene.aim",
+      "gene.fast",
+      "gene.online"
+    ]
+  },
+  {
+    "id": "case.steam-578080",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "PUBG: BATTLEGROUNDS",
+    "description": "转移时机可迫使玩家放弃已有优势",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-578080"
+    ],
+    "relations": [],
+    "game": "PUBG: BATTLEGROUNDS",
+    "observations": [
+      "商店介绍将其归为大逃杀射击"
+    ],
+    "gene_refs": [
+      "gene.br",
+      "gene.fps",
+      "gene.aim",
+      "gene.survival",
+      "gene.tension",
+      "gene.online"
+    ]
+  },
+  {
+    "id": "case.steam-632360",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Risk of Rain 2",
+    "description": "绕行拾取会压缩应对怪群的时间",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-632360"
+    ],
+    "relations": [],
+    "game": "Risk of Rain 2",
+    "observations": [
+      "可单人或合作对抗怪群并组合战利品，玩家标签含第三人称射击"
+    ],
+    "gene_refs": [
+      "gene.tps",
+      "gene.rogue",
+      "gene.loot",
+      "gene.aim",
+      "gene.fast",
+      "gene.online"
+    ]
+  },
+  {
+    "id": "case.steam-1808500",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "ARC Raiders",
+    "description": "让继续搜索与带回已有收获互相牵制",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1808500"
+    ],
+    "relations": [],
+    "game": "ARC Raiders",
+    "observations": [
+      "商店介绍为多人撤离冒险，玩家标签含撤离射击与第三人称射击"
+    ],
+    "gene_refs": [
+      "gene.extraction",
+      "gene.tps",
+      "gene.loot",
+      "gene.escape",
+      "gene.tension",
+      "gene.online"
+    ]
+  },
+  {
+    "id": "case.steam-1144200",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Ready or Not",
+    "description": "先观察再进入可换取信息优势",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1144200"
+    ],
+    "relations": [],
+    "game": "Ready or Not",
+    "observations": [
+      "商店介绍定位为第一人称战术射击"
+    ],
+    "gene_refs": [
+      "gene.tactical",
+      "gene.fps",
+      "gene.sight",
+      "gene.aim",
+      "gene.squad",
+      "gene.tension"
+    ]
+  },
+  {
+    "id": "case.steam-2452800",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "EON Trooper",
+    "description": "将移动和攻击方向拆开，允许边退边打",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-2452800"
+    ],
+    "relations": [],
+    "game": "EON Trooper",
+    "observations": [
+      "玩家标签包含双摇杆、俯视射击与弹幕"
+    ],
+    "gene_refs": [
+      "gene.topdown",
+      "gene.bullet",
+      "gene.aim",
+      "gene.dodge",
+      "gene.fast"
+    ]
+  },
+  {
+    "id": "case.steam-238960",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Path of Exile",
+    "description": "装备选择可以改变进攻距离",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-238960"
+    ],
+    "relations": [],
+    "game": "Path of Exile",
+    "observations": [
+      "玩家标签包括动作角色扮演、地下城探索与战利品"
+    ],
+    "gene_refs": [
+      "gene.arpg",
+      "gene.dungeon",
+      "gene.loot",
+      "gene.fantasy"
+    ]
+  },
+  {
+    "id": "case.steam-367520",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Hollow Knight",
+    "description": "用可辨认的障碍引导获得能力后折返",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-367520"
+    ],
+    "relations": [],
+    "game": "Hollow Knight",
+    "observations": [
+      "商店介绍为动作冒险，玩家标签含类银河战士恶魔城、类魂与平台"
+    ],
+    "gene_refs": [
+      "gene.metroid",
+      "gene.souls",
+      "gene.adventure",
+      "gene.explore",
+      "gene.fantasy"
+    ]
+  },
+  {
+    "id": "case.steam-1145360",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Hades",
+    "description": "把近身追击与保留退路做成取舍",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1145360"
+    ],
+    "relations": [],
+    "game": "Hades",
+    "observations": [
+      "商店介绍为包含砍杀战斗的肉鸽地牢探索"
+    ],
+    "gene_refs": [
+      "gene.slash",
+      "gene.rogue",
+      "gene.lite",
+      "gene.dungeon",
+      "gene.dodge",
+      "gene.fast",
+      "gene.fantasy"
+    ]
+  },
+  {
+    "id": "case.steam-1778820",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "TEKKEN 8",
+    "description": "使出招后的空当成为反击机会",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1778820"
+    ],
+    "relations": [],
+    "game": "TEKKEN 8",
+    "observations": [
+      "商店介绍为三维格斗"
+    ],
+    "gene_refs": [
+      "gene.fight",
+      "gene.duel",
+      "gene.dodge",
+      "gene.arena",
+      "gene.volume"
+    ]
+  },
+  {
+    "id": "case.steam-985890",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Streets of Rage 4",
+    "description": "控制前后两侧压力，避免被包夹",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-985890"
+    ],
+    "relations": [],
+    "game": "Streets of Rage 4",
+    "observations": [
+      "商店介绍以街头清版格斗为核心"
+    ],
+    "gene_refs": [
+      "gene.beat",
+      "gene.action",
+      "gene.fast"
+    ]
+  },
+  {
+    "id": "case.steam-39210",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "FINAL FANTASY XIV Online",
+    "description": "用分工产生长期的队友依赖",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-39210"
+    ],
+    "relations": [],
+    "game": "FINAL FANTASY XIV Online",
+    "observations": [
+      "玩家标签包含大型多人在线角色扮演与角色定制"
+    ],
+    "gene_refs": [
+      "gene.mmorpg",
+      "gene.rpg",
+      "gene.online",
+      "gene.fantasy",
+      "gene.long"
+    ]
+  },
+  {
+    "id": "case.steam-268500",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "XCOM 2",
+    "description": "用出战成员的后续价值衡量当回合风险",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-268500"
+    ],
+    "relations": [],
+    "game": "XCOM 2",
+    "observations": [
+      "玩家标签包含回合战术、角色扮演和永久死亡"
+    ],
+    "gene_refs": [
+      "gene.srpg",
+      "gene.strategy",
+      "gene.squad",
+      "gene.commander",
+      "gene.turns"
+    ]
+  },
+  {
+    "id": "case.steam-281990",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Stellaris",
+    "description": "扩张可能同时提高边防成本",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-281990"
+    ],
+    "relations": [],
+    "game": "Stellaris",
+    "observations": [
+      "商店介绍聚焦星系探索与大战略，玩家标签含 4X"
+    ],
+    "gene_refs": [
+      "gene.grand",
+      "gene.fourx",
+      "gene.expand",
+      "gene.long"
+    ]
+  },
+  {
+    "id": "case.steam-570",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Dota 2",
+    "description": "让局部人数优势付出其他线路的机会成本",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-570"
+    ],
+    "relations": [],
+    "game": "Dota 2",
+    "observations": [
+      "商店介绍提供多名英雄参战，玩家标签含 MOBA"
+    ],
+    "gene_refs": [
+      "gene.moba",
+      "gene.squad",
+      "gene.online",
+      "gene.fast"
+    ]
+  },
+  {
+    "id": "case.steam-813780",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Age of Empires II: Definitive Edition",
+    "description": "让经济投入与当前防线争夺同一资源",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-813780"
+    ],
+    "relations": [],
+    "game": "Age of Empires II: Definitive Edition",
+    "observations": [
+      "商店列出文明与战役，玩家标签含即时战略"
+    ],
+    "gene_refs": [
+      "gene.rts",
+      "gene.commander",
+      "gene.production",
+      "gene.expand"
+    ]
+  },
+  {
+    "id": "case.steam-289070",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Sid Meier’s Civilization VI",
+    "description": "让延迟收益和即时扩张竞争",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-289070"
+    ],
+    "relations": [],
+    "game": "Sid Meier’s Civilization VI",
+    "observations": [
+      "介绍包括帝国扩张与文化发展，玩家标签含回合制策略"
+    ],
+    "gene_refs": [
+      "gene.tbs",
+      "gene.fourx",
+      "gene.turns",
+      "gene.expand",
+      "gene.long"
+    ]
+  },
+  {
+    "id": "case.steam-413150",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Stardew Valley",
+    "description": "同一天的时间可以用于生产或社交",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-413150"
+    ],
+    "relations": [],
+    "game": "Stardew Valley",
+    "observations": [
+      "玩家接手农场，玩家标签包含农场模拟与生活模拟"
+    ],
+    "gene_refs": [
+      "gene.farm",
+      "gene.life",
+      "gene.operator",
+      "gene.deliberate"
+    ]
+  },
+  {
+    "id": "case.steam-646570",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Slay the Spire",
+    "description": "拒绝卡牌可以提高关键牌的出现率",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-646570"
+    ],
+    "relations": [],
+    "game": "Slay the Spire",
+    "observations": [
+      "介绍为单人肉鸽牌组构筑游戏"
+    ],
+    "gene_refs": [
+      "gene.deck",
+      "gene.card",
+      "gene.rogue",
+      "gene.draft",
+      "gene.turns"
+    ]
+  },
+  {
+    "id": "case.steam-1794680",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Vampire Survivors",
+    "description": "靠近奖励可能牺牲下一步的安全空间",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1794680"
+    ],
+    "relations": [],
+    "game": "Vampire Survivors",
+    "observations": [
+      "介绍要求在怪群中活到黎明，标签含轻度肉鸽与弹幕"
+    ],
+    "gene_refs": [
+      "gene.survivors",
+      "gene.bullet",
+      "gene.lite",
+      "gene.dodge",
+      "gene.fast",
+      "gene.wave"
+    ]
+  },
+  {
+    "id": "case.steam-294100",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "RimWorld",
+    "description": "给效率最高的方案加入人际成本",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-294100"
+    ],
+    "relations": [],
+    "game": "RimWorld",
+    "observations": [
+      "介绍为模拟心理与生态等因素的科幻殖民地游戏"
+    ],
+    "gene_refs": [
+      "gene.colony",
+      "gene.simulation",
+      "gene.long"
+    ]
+  },
+  {
+    "id": "case.steam-774171",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Muse Dash",
+    "description": "把路线选择和节拍判断放在同一刻",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-774171"
+    ],
+    "relations": [],
+    "game": "Muse Dash",
+    "observations": [
+      "介绍结合跑酷和节奏玩法"
+    ],
+    "gene_refs": [
+      "gene.rhythm",
+      "gene.runner",
+      "gene.beatclock",
+      "gene.fast"
+    ]
+  },
+  {
+    "id": "case.steam-250900",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "The Binding of Isaac: Rebirth",
+    "description": "让道具组合改变下一间房的打法",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-250900"
+    ],
+    "relations": [],
+    "game": "The Binding of Isaac: Rebirth",
+    "observations": [
+      "商店介绍为随机生成并含肉鸽元素的动作角色扮演射击"
+    ],
+    "gene_refs": [
+      "gene.rogue",
+      "gene.arpg",
+      "gene.loot"
+    ]
+  },
+  {
+    "id": "case.steam-391540",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Undertale",
+    "description": "用后续人物态度反馈玩家的解决方式",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-391540"
+    ],
+    "relations": [],
+    "game": "Undertale",
+    "observations": [
+      "介绍明确可不消灭任何对手，标签包括选择影响结果和多结局"
+    ],
+    "gene_refs": [
+      "gene.rpg",
+      "gene.narrative",
+      "gene.fantasy"
+    ]
+  },
+  {
+    "id": "case.steam-1891700",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Tap Ninja - Idle game",
+    "description": "在即时收益和未来产出间分配金币",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1891700"
+    ],
+    "relations": [],
+    "game": "Tap Ninja - Idle game",
+    "observations": [
+      "击败敌人获得金币并升级村庄，标签含放置"
+    ],
+    "gene_refs": [
+      "gene.idle",
+      "gene.production"
+    ]
+  },
+  {
+    "id": "case.steam-1665460",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "eFootball",
+    "description": "前压进攻会让回防更困难",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1665460"
+    ],
+    "relations": [],
+    "game": "eFootball",
+    "observations": [
+      "商店介绍为足球游戏"
+    ],
+    "gene_refs": [
+      "gene.football",
+      "gene.sport",
+      "gene.squad",
+      "gene.fast"
+    ]
+  },
+  {
+    "id": "case.steam-413410",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Danganronpa: Trigger Happy Havoc",
+    "description": "证据用途可随证词改变",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-413410"
+    ],
+    "relations": [],
+    "game": "Danganronpa: Trigger Happy Havoc",
+    "observations": [
+      "调查现场、寻找线索与交谈以准备审判，标签含视觉小说"
+    ],
+    "gene_refs": [
+      "gene.vn",
+      "gene.detective",
+      "gene.probe",
+      "gene.hidden"
+    ]
+  },
+  {
+    "id": "case.steam-2050650",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Resident Evil 4",
+    "description": "消耗稀缺资源能换来短暂安全",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-2050650"
+    ],
+    "relations": [],
+    "game": "Resident Evil 4",
+    "observations": [
+      "玩家标签包括生存恐怖与第三人称射击"
+    ],
+    "gene_refs": [
+      "gene.horror",
+      "gene.tps",
+      "gene.aim",
+      "gene.tension"
+    ]
+  },
+  {
+    "id": "case.steam-739630",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Phasmophobia",
+    "description": "让队友共享互补的危险信息",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-739630"
+    ],
+    "relations": [],
+    "game": "Phasmophobia",
+    "observations": [
+      "介绍为四人在线合作心理恐怖"
+    ],
+    "gene_refs": [
+      "gene.psych",
+      "gene.coop",
+      "gene.online",
+      "gene.tension"
+    ]
+  },
+  {
+    "id": "case.steam-945360",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Among Us",
+    "description": "让看似可疑的行动也有合理解释",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-945360"
+    ],
+    "relations": [],
+    "game": "Among Us",
+    "observations": [
+      "介绍为兼有合作与背叛的派对游戏，标签含社交推理"
+    ],
+    "gene_refs": [
+      "gene.social",
+      "gene.party",
+      "gene.hidden",
+      "gene.online"
+    ]
+  },
+  {
+    "id": "case.steam-620",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Portal 2",
+    "description": "要求同伴从另一侧验证空间假设",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-620"
+    ],
+    "relations": [],
+    "game": "Portal 2",
+    "observations": [
+      "支持设计合作谜题，标签包含物理与第一人称"
+    ],
+    "gene_refs": [
+      "gene.physics",
+      "gene.coop",
+      "gene.puzzle",
+      "gene.insight"
+    ]
+  },
+  {
+    "id": "case.steam-236390",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "War Thunder",
+    "description": "改变载具转向能力即可改变交战范围",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-236390"
+    ],
+    "relations": [],
+    "game": "War Thunder",
+    "observations": [
+      "介绍涵盖航空和装甲载具，标签含载具战斗"
+    ],
+    "gene_refs": [
+      "gene.vehicle",
+      "gene.driver",
+      "gene.online",
+      "gene.volume"
+    ]
+  },
+  {
+    "id": "case.steam-648800",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Raft",
+    "description": "将现有材料分配给生存和扩大平台",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-648800"
+    ],
+    "relations": [],
+    "game": "Raft",
+    "observations": [
+      "玩家独自或与朋友在海上求生，标签含建造与合成"
+    ],
+    "gene_refs": [
+      "gene.craft",
+      "gene.survival",
+      "gene.coop",
+      "gene.build",
+      "gene.expand"
+    ]
+  },
+  {
+    "id": "case.steam-1222670",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "The Sims 4",
+    "description": "让日常安排间接改变角色关系",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1222670"
+    ],
+    "relations": [],
+    "game": "The Sims 4",
+    "observations": [
+      "介绍允许创造角色世界，玩家标签含生活模拟与建造"
+    ],
+    "gene_refs": [
+      "gene.life",
+      "gene.sandbox",
+      "gene.build"
+    ]
+  },
+  {
+    "id": "case.steam-1449850",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Yu-Gi-Oh! Master Duel",
+    "description": "在组牌时为对手的意外动作留出应对空间",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1449850"
+    ],
+    "relations": [],
+    "game": "Yu-Gi-Oh! Master Duel",
+    "observations": [
+      "介绍为跨平台策略卡牌对决，玩家标签含集换式卡牌"
+    ],
+    "gene_refs": [
+      "gene.tcg",
+      "gene.card",
+      "gene.duel",
+      "gene.turns"
+    ]
+  },
+  {
+    "id": "case.steam-588650",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Dead Cells",
+    "description": "让路线熟悉度与局内变化互补",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-588650"
+    ],
+    "relations": [],
+    "game": "Dead Cells",
+    "observations": [
+      "介绍为借鉴类银河战士恶魔城的轻度肉鸽动作平台游戏"
+    ],
+    "gene_refs": [
+      "gene.lite",
+      "gene.metroid",
+      "gene.platform",
+      "gene.action",
+      "gene.fast"
+    ]
+  },
+  {
+    "id": "case.steam-1260320",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Party Animals",
+    "description": "把场景变化作为打破领先优势的机会",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1260320"
+    ],
+    "relations": [],
+    "game": "Party Animals",
+    "observations": [
+      "玩家可以远程或在本地和朋友对战，玩家标签含派对游戏"
+    ],
+    "gene_refs": [
+      "gene.party",
+      "gene.shared",
+      "gene.arena"
+    ]
+  },
+  {
+    "id": "case.steam-225080",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Brothers - A Tale of Two Sons",
+    "description": "把两种能力的协同变成叙事手段",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-225080"
+    ],
+    "relations": [],
+    "game": "Brothers - A Tale of Two Sons",
+    "observations": [
+      "介绍要求引导两兄弟完成童话旅程"
+    ],
+    "gene_refs": [
+      "gene.adventure",
+      "gene.fantasy"
+    ]
+  },
+  {
+    "id": "case.steam-427520",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Factorio",
+    "description": "用上下游吞吐差引导扩建",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-427520"
+    ],
+    "relations": [],
+    "game": "Factorio",
+    "observations": [
+      "建造自动化工厂，生产越来越复杂的物品"
+    ],
+    "gene_refs": [
+      "gene.automation",
+      "gene.build",
+      "gene.production",
+      "gene.industry",
+      "gene.factoryworld"
+    ]
+  },
+  {
+    "id": "case.steam-247080",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Crypt of the NecroDancer",
+    "description": "为攻击占用一次移动机会",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-247080"
+    ],
+    "relations": [],
+    "game": "Crypt of the NecroDancer",
+    "observations": [
+      "跟随节拍移动和战斗的肉鸽节奏游戏"
+    ],
+    "gene_refs": [
+      "gene.rhythm",
+      "gene.rogue",
+      "gene.beatclock",
+      "gene.step"
+    ]
+  },
+  {
+    "id": "case.steam-255710",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Cities: Skylines",
+    "description": "用地密度与通行压力可以形成反馈",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-255710"
+    ],
+    "relations": [],
+    "game": "Cities: Skylines",
+    "observations": [
+      "介绍为城市模拟，玩家标签含城市建设与管理"
+    ],
+    "gene_refs": [
+      "gene.city",
+      "gene.simulation",
+      "gene.build",
+      "gene.operator",
+      "gene.expand"
+    ]
+  },
+  {
+    "id": "case.steam-1623730",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Palworld",
+    "description": "让同一伙伴在基地与外出之间二选一",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1623730"
+    ],
+    "relations": [],
+    "game": "Palworld",
+    "observations": [
+      "玩家可与生物共同战斗、种植和建造，介绍包含多人开放世界生存"
+    ],
+    "gene_refs": [
+      "gene.open",
+      "gene.creature",
+      "gene.survival",
+      "gene.build"
+    ]
+  },
+  {
+    "id": "case.steam-108600",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Project Zomboid",
+    "description": "补给点可同时成为危险聚集地",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-108600"
+    ],
+    "relations": [],
+    "game": "Project Zomboid",
+    "observations": [
+      "介绍包含搜集物品、建造、制作和对抗僵尸"
+    ],
+    "gene_refs": [
+      "gene.survival",
+      "gene.craft",
+      "gene.loot",
+      "gene.tension"
+    ]
+  },
+  {
+    "id": "case.steam-457140",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Oxygen Not Included",
+    "description": "把维持生命的系统做成互相依赖的回路",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-457140"
+    ],
+    "relations": [],
+    "game": "Oxygen Not Included",
+    "observations": [
+      "介绍为太空殖民地模拟，玩家标签含资源管理"
+    ],
+    "gene_refs": [
+      "gene.colony",
+      "gene.resource",
+      "gene.build",
+      "gene.production"
+    ]
+  },
+  {
+    "id": "case.steam-227300",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Euro Truck Simulator 2",
+    "description": "让路线选择改变履约代价",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-227300"
+    ],
+    "relations": [],
+    "game": "Euro Truck Simulator 2",
+    "observations": [
+      "驾驶卡车在欧洲长途运货"
+    ],
+    "gene_refs": [
+      "gene.driving",
+      "gene.transport",
+      "gene.driver",
+      "gene.long"
+    ]
+  },
+  {
+    "id": "case.steam-960090",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Bloons TD 6",
+    "description": "在路口覆盖和单点火力之间分配预算",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-960090"
+    ],
+    "relations": [],
+    "game": "Bloons TD 6",
+    "observations": [
+      "介绍为三维塔防游戏"
+    ],
+    "gene_refs": [
+      "gene.td",
+      "gene.defense",
+      "gene.place",
+      "gene.wave"
+    ]
+  },
+  {
+    "id": "case.steam-286160",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Tabletop Simulator",
+    "description": "允许玩家自行约定组件的含义",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-286160"
+    ],
+    "relations": [],
+    "game": "Tabletop Simulator",
+    "observations": [
+      "商店介绍允许翻桌，玩家标签含桌游与沙盒"
+    ],
+    "gene_refs": [
+      "gene.tabletop",
+      "gene.sandbox",
+      "gene.place"
+    ]
+  },
+  {
+    "id": "case.steam-742120",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Dragon Quest XI: Echoes of an Elusive Age",
+    "description": "用同伴的互补能力设计行动顺序",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-742120"
+    ],
+    "relations": [],
+    "game": "Dragon Quest XI: Echoes of an Elusive Age",
+    "observations": [
+      "玩家标签包含日式角色扮演和回合战斗"
+    ],
+    "gene_refs": [
+      "gene.jrpg",
+      "gene.rpg",
+      "gene.turns",
+      "gene.fantasy"
+    ]
+  },
+  {
+    "id": "case.steam-728880",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Overcooked! 2",
+    "description": "设计两条必须交接的工序",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-728880"
+    ],
+    "relations": [],
+    "game": "Overcooked! 2",
+    "observations": [
+      "玩家标签包含本地合作与在线合作，介绍为烹饪行动"
+    ],
+    "gene_refs": [
+      "gene.coop",
+      "gene.shared",
+      "gene.fast"
+    ]
+  },
+  {
+    "id": "case.steam-1046930",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Dota Underlords",
+    "description": "让站位决定开战后的攻击对象",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1046930"
+    ],
+    "relations": [],
+    "game": "Dota Underlords",
+    "observations": [
+      "介绍要求招募队伍，玩家标签含自动对战"
+    ],
+    "gene_refs": [
+      "gene.auto",
+      "gene.draft",
+      "gene.place",
+      "gene.turns"
+    ]
+  },
+  {
+    "id": "case.steam-206190",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Gunpoint",
+    "description": "让玩家通过改造环境绕开视野",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-206190"
+    ],
+    "relations": [],
+    "game": "Gunpoint",
+    "observations": [
+      "介绍为可重新接线误导他人的潜行解谜游戏"
+    ],
+    "gene_refs": [
+      "gene.stealth",
+      "gene.hidden",
+      "gene.probe"
+    ]
+  },
+  {
+    "id": "case.steam-78000",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Bejeweled 3",
+    "description": "保留一组可消除目标可供后续连锁",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-78000"
+    ],
+    "relations": [],
+    "game": "Bejeweled 3",
+    "observations": [
+      "商店介绍有八种模式，玩家标签含三消"
+    ],
+    "gene_refs": [
+      "gene.match",
+      "gene.grid",
+      "gene.group"
+    ]
+  },
+  {
+    "id": "case.steam-1250410",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Microsoft Flight Simulator",
+    "description": "用进场角度与速度联动约束着陆",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1250410"
+    ],
+    "relations": [],
+    "game": "Microsoft Flight Simulator",
+    "observations": [
+      "介绍涵盖滑翔机、直升机与喷气客机"
+    ],
+    "gene_refs": [
+      "gene.flight",
+      "gene.driver",
+      "gene.volume"
+    ]
+  },
+  {
+    "id": "case.steam-288160",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "The Room",
+    "description": "引导从不同方向检查同一机关",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-288160"
+    ],
+    "relations": [],
+    "game": "The Room",
+    "observations": [
+      "介绍提到阁楼保险柜，玩家标签包括点击解谜"
+    ],
+    "gene_refs": [
+      "gene.point",
+      "gene.puzzle",
+      "gene.probe",
+      "gene.insight"
+    ]
+  },
+  {
+    "id": "case.steam-1172620",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Sea of Thieves",
+    "description": "让自主选路改变遭遇风险",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1172620"
+    ],
+    "relations": [],
+    "game": "Sea of Thieves",
+    "observations": [
+      "商店介绍为海盗寻宝冒险，玩家标签含开放世界"
+    ],
+    "gene_refs": [
+      "gene.open",
+      "gene.adventure",
+      "gene.explore",
+      "gene.online"
+    ]
+  },
+  {
+    "id": "case.steam-1003590",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Tetris Effect: Connected",
+    "description": "在即时消除和为未来留空之间取舍",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1003590"
+    ],
+    "relations": [],
+    "game": "Tetris Effect: Connected",
+    "observations": [
+      "介绍提供多人模式，玩家标签含下落方块"
+    ],
+    "gene_refs": [
+      "gene.blocks",
+      "gene.grid",
+      "gene.place"
+    ]
+  },
+  {
+    "id": "case.steam-253230",
+    "kind": "case",
+    "schema_version": 1,
+    "version": 1,
+    "title": "A Hat in Time",
+    "description": "让落点预判和寻找路线同时发生",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-253230"
+    ],
+    "relations": [],
+    "game": "A Hat in Time",
+    "observations": [
+      "介绍为可探索世界的三维平台游戏"
+    ],
+    "gene_refs": [
+      "gene.platform",
+      "gene.explore",
+      "gene.volume"
+    ]
   }
 ]

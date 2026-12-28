@@ -42,7 +42,7 @@ function render() {
  <div class="tags">${[...g.arcade.categories, g.arcade.mode].map((t) => `<span>${esc(t)}</span>`).join("")}</div></article>`,
       )
       .join("") ||
-    `<p id="empty">${onlySaved && !favorites.size ? "还没有收藏，点击游戏右上角的爱心即可收藏。" : "没有符合条件的游戏。"}<button id="reset">显示全部</button></p>`;
+    `<p id="empty">${onlySaved && !favorites.size ? "还没有收藏，点击游戏右上角的爱心即可收藏。" : "没有符合条件的游戏。"}<button id="reset">显示全部</button>${q ? `<a class="explore" href="apps/?genre=${encodeURIComponent(q)}#mix">在组合台查找「${esc(q)}」类型 ↗</a>` : ""}</p>`;
   const featured = games.find((g) => g.arcade.banner);
   if (featured) {
     $("#feature").hidden = false;

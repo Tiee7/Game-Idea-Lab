@@ -1,4 +1,5 @@
 @import "./arcade.css";
+@import "./picker.css";
 * {
   box-sizing: border-box;
 }
@@ -286,4 +287,143 @@ label input {
 }
 #rules p {
   margin-bottom: 6px;
+}
+
+#board .grid:first-of-type {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 850px) {
+  #board .grid:first-of-type {
+    grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  }
+}
+@media (max-width: 700px) {
+  #genreBox #shortcuts {
+    flex-wrap: wrap;
+  }
+  #genreBox #shortcuts button {
+    flex: none;
+    min-height: 44px;
+  }
+  #genreBox > div {
+    min-width: 0;
+  }
+  #mix #genreBox .row:first-child {
+    justify-content: flex-start;
+  }
+  #mix #genreBox > div:first-child .row {
+    justify-content: space-between;
+  }
+  #mix #genreBox #applyCase {
+    font-size: 14px;
+  }
+  #mix #genreBox button {
+    min-height: 44px;
+  }
+  #mix #genreBox .row {
+    gap: 8px;
+  }
+  #mix h1 {
+    margin-bottom: 12px;
+  }
+  #picker .pickHead {
+    padding-block: 4px;
+  }
+}
+
+#mix #genreBox button,
+#mix article button,
+#mix article label,
+#mix .row label,
+#mix #shortcuts button {
+  min-height: 44px;
+  min-width: 44px;
+}
+#mix #genreBox #shortcuts {
+  gap: 8px;
+}
+#mix .row label {
+  display: inline-flex;
+  align-items: center;
+}
+#mix input[type="checkbox"] {
+  height: 17px;
+  width: 17px;
+  margin-left: 0;
+}
+#mix .row .field {
+  font-size: 13px;
+  gap: 8px;
+  color: #c8d4ed;
+}
+#mix .field input {
+  font-size: 16px;
+  min-width: 0;
+  color: var(--ink);
+}
+#seed {
+  width: 148px;
+}
+#mix #summary {
+  line-height: 1.7;
+}
+#mix .summary {
+  gap: 16px;
+}
+#mix input::placeholder,
+#picker input::placeholder {
+  color: #a7b1c9;
+}
+#mix #genreBox > div:nth-child(2) > .row:first-child {
+  justify-content: flex-start;
+}
+#mix #genreBox .row strong {
+  margin-right: 6px;
+}
+#mix #genreBox .row [data-evidence] {
+  color: #bdd5ff;
+  border-color: transparent;
+}
+#mix #genreBox #applyCase {
+  border-color: #6d82b1;
+  background: #2a375d;
+}
+#mix #genreBox #applyCase:hover {
+  border-color: var(--gold);
+}
+#mix #genreBox:empty {
+  min-height: 198px;
+}
+#mix #genreBox:empty:before {
+  content: "正在载入游戏类型…";
+  color: var(--dim);
+}
+#mix #shortcuts button {
+  font-weight: 600;
+}
+#mix #lineage {
+  font-size: 14px;
+}
+#mix #controls {
+  gap: 12px;
+}
+@media (max-width: 700px) {
+  #mix #genreBox > div:nth-child(2) > .row:first-child {
+    gap: 8px;
+  }
+  #mix .summary .field {
+    width: 100%;
+  }
+  #mix .summary .field input {
+    flex: 1;
+  }
+  #mix #controls #roll {
+    flex: 1 0 100%;
+  }
+  #mix #controls .field:has(#seed) {
+    flex: 1 0 100%;
+  }
+  #seed {
+    flex: 1;
+  }
 }

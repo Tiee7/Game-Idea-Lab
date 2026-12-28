@@ -19,9 +19,10 @@
     <section id="mix">
       <small>01 / COMPOSE</small>
       <h1>游戏创意组合台</h1>
+      <article id="genreBox" data-id="genre"></article>
       <div class="row">
         <select id="mode" aria-label="生成模式">
-          <option value="random">完全随机</option>
+          <option value="random">随机生成 · 保留锁定</option>
           <option value="direct">定向生成 · 锁定维度</option>
           <option value="mix">跨界混搭 · 异源身份</option>
           <option value="limit">极限约束 · 限步短局</option>
@@ -40,32 +41,35 @@
       <p id="lineage"></p>
       <div id="controls" class="row">
         <button id="roll" class="primary">生成组合</button>
-        <input
-          id="seed"
-          aria-label="种子"
-          placeholder="随机种子（可选）"
-          maxlength="60"
-        />
-        <input
-          id="count"
-          type="number"
-          aria-label="批量数量"
-          min="1"
-          max="50"
-          value="5"
-        />
+        <label class="field"
+          >种子<input
+            id="seed"
+            aria-label="种子"
+            placeholder="留空随机"
+            maxlength="60"
+        /></label>
+        <label class="field"
+          >数量<input
+            id="count"
+            type="number"
+            aria-label="批量数量"
+            min="1"
+            max="50"
+            value="5"
+        /></label>
         <button id="batch">批量生成</button><button id="undo">撤销</button
         ><button id="copy">复制</button>
       </div>
       <div class="summary">
         <div id="summary"></div>
         <div class="row">
-          <input
-            id="title"
-            aria-label="创意名称"
-            placeholder="为创意命名"
-            maxlength="60"
-          /><button id="save">☆ 收藏</button>
+          <label class="field"
+            >名称<input
+              id="title"
+              aria-label="创意名称"
+              placeholder="为创意命名"
+              maxlength="60" /></label
+          ><button id="save">收藏</button>
         </div>
       </div>
       <div id="rules"></div>

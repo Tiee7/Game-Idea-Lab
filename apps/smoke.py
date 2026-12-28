@@ -24,7 +24,7 @@ def smoke(p):
     assert p.url == root + 'apps/#library'
     p.goto(root + 'apps/')
     p.wait_for_selector('#board article')
-    assert p.locator('#board article').count() == 16
+    assert p.locator('#mix [data-id]').count() == 16
     p.check('[data-id=genre] [data-op=lock]')
     p.uncheck('[data-id=mood] [data-op=on]')
     p.fill('#seed', 'field')
@@ -38,7 +38,8 @@ def smoke(p):
     p.click('#batch')
     assert p.locator('#results article').count() == 5
     p.click('[data-batch="2"]')
-    p.select_option('[data-id=role] select', '+')
+    p.click('#pick-role')
+    p.click('#customPick')
     p.fill('[data-id=role] input[type=text]', '测试员<1>')
     p.keyboard.press('Tab')
     p.fill('#title', '北极星')
@@ -59,11 +60,14 @@ def smoke(p):
     p.click('[data-review]')
     assert '原始 50' in p.inner_text('#saved')
     p.click('[data-open]')
-    p.select_option('#mode', 'mutate')
+    p.click('#pick-mode')
+    p.click('#pickList [data-value="mutate"]')
     p.click('#roll')
     p.click('#save')
-    p.select_option('#mode', 'hybrid')
-    p.select_option('#partner', 'idea.tide')
+    p.click('#pick-mode')
+    p.click('#pickList [data-value="hybrid"]')
+    p.click('#pick-partner')
+    p.click('#pickList [data-value="idea.tide"]')
     p.click('#roll')
     assert '×' in p.inner_text('#lineage')
     p.click('#save')
@@ -126,6 +130,7 @@ def smoke(p):
     assert records[0]['path'] == [1, 7, 3]
     p.click('#apply')
     p.click('#report a')
+    p.wait_for_selector('#weights input')
     applied = [float(x.input_value()) for x in p.locator('#weights input').all()]
     assert applied == [25, 25.5, 19.7, 14.6, 10.2, 5], applied
     p.locator('a.play').first.click()
@@ -133,6 +138,7 @@ def smoke(p):
     p.click('#clear')
     assert not p.evaluate("Object.keys(localStorage).some(k=>k.startsWith('gil-'))")
     p.click('a[href="../#archive"] >> nth=0')
+    p.wait_for_selector('#weights input')
     reset = [float(x.input_value()) for x in p.locator('#weights input').all()]
     assert reset == [25, 25, 20, 15, 10, 5], reset
     assert not errors, errors

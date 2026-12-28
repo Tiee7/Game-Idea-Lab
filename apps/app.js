@@ -1,3 +1,4 @@
+import { picker } from "./picker.js";
 import { metrics, defaults, weightKey } from "./feedback.js";
 import { draft, sections } from "./design.js";
 import {
@@ -38,6 +39,7 @@ const [dims, genes, cases, sources, examples, designs] = await Promise.all(
     return (await r.json()).filter((x) => x.status !== "archived");
   }),
 ).catch((e) => {
+  $("#genreBox").hidden = true;
   $("#summary").textContent = "知识库加载失败，请从仓库根目录启动 HTTP 服务。";
   throw e;
 });
@@ -50,6 +52,7 @@ const pools = Object.fromEntries(
     genes.filter((g) => g.dimension === d.id).map((g) => g.id),
   ]),
 );
+const menu = picker(index, cases);
 const label = (v) => index[v]?.title ?? (v.startsWith("+") ? v.slice(1) : v);
 const describe = (values) =>
   dims
@@ -116,7 +119,8 @@ const weights = () =>
 const all = () => [...saved, ...examples];
 const lookup = (id) => all().find((i) => i.id === id);
 let parents = [],
-  batchParents = [];
+  batchParents = [],
+  batchLocks = [];
 let values = Object.fromEntries(dims.map((d) => [d.id, pools[d.id][0]])),
   locks = [],
   history = [],
@@ -128,6 +132,68 @@ function update(next, newLocks = locks, nextParents = parents) {
   values = next;
   locks = newLocks;
   render();
+}
+function dimension({ id, title }) {
+  const v = values[id],
+    locked = locks.includes(id);
+  return `<div class="row">
+      <label><input type="checkbox" data-op="on" ${v ? "checked" : ""}>${title}${id === "genre" ? " · " + pools.genre.length : ""}</label>
+      <label><input type="checkbox" data-op="lock" ${locked ? "checked" : ""} ${!v ? "disabled" : ""}>锁定</label>
+      <button data-op="again" ${locked || !v ? "disabled" : ""}>重抽</button></div>
+      ${
+        v
+          ? `<select aria-label="${title}" data-op="pick" ${locked && id !== "genre" ? "disabled" : ""}>
+      ${pools[id].map((x) => `<option value="${x}" ${x === v ? "selected" : ""}>${label(x)}</option>`).join("")}
+      <option value="+" ${v.startsWith("+") ? "selected" : ""}>自定义…</option></select>
+      ${v.startsWith("+") ? `<input data-op="custom" type="text" maxlength="80" aria-label="自定义${title}" value="${esc(label(v))}" ${locked && id !== "genre" ? "disabled" : ""}>` : `<p>${esc(index[v].description)}</p>`}`
+          : "<p>已停用</p>"
+      }
+      `;
+}
+
+function chooseGenre(value) {
+  update({ ...values, genre: value }, [...new Set([...locks, "genre"])]);
+  if (value.startsWith("+")) $("#genreBox input[type=text]").select();
+}
+function renderGenre() {
+  const g = index[values.genre];
+  const example =
+    g &&
+    cases.find(
+      (c) =>
+        c.gene_refs.includes(g.id) &&
+        c.gene_refs.some((id) => index[id].dimension !== "genre"),
+    );
+  const suggestion = {};
+  for (const id of example?.gene_refs || []) {
+    const key = index[id].dimension;
+    if (
+      key !== "genre" &&
+      values[key] &&
+      values[key] !== id &&
+      !values[key].startsWith("+") &&
+      !locks.includes(key) &&
+      !suggestion[key]
+    )
+      suggestion[key] = id;
+  }
+  const quick = ["fps", "tps", "rpg", "moba", "rts", "extraction"]
+    .map((id) => index["gene." + id])
+    .filter((x) => x && x !== g)
+    .slice(0, 5);
+  $("#genreBox").innerHTML =
+    `<div>${dimension(dims.find((d) => d.id === "genre"))}</div><div>
+ <div class="row"><strong>${g ? esc(g.tags[1]) : "选择类型"}</strong>
+ ${g ? `<button data-evidence="${g.id}">查看案例 ↗</button>` : ""}
+ ${Object.keys(suggestion).length ? `<button id="applyCase">采用「${esc(example.title)}」搭配</button>` : ""}</div>
+ <p>${Object.keys(suggestion).length ? Object.values(suggestion).map(label).map(esc).join(" · ") : "从类型开始，手选后自动锁定，可随时改选。"}</p>
+ <div id="shortcuts" class="row">${quick.map((x) => `<button data-genre="${x.id}" title="${esc(x.title)}">${esc(x.tags.slice(2).find((t) => /^[A-Z]{3,5}$/.test(t)) || x.title)}</button>`).join("")}</div>
+ </div>`;
+  if ($("#applyCase"))
+    $("#applyCase").onclick = () => {
+      update({ ...values, ...suggestion });
+      say("已采用案例搭配，可撤销");
+    };
 }
 function render() {
   $("#lineage").textContent = parents.length
@@ -157,30 +223,24 @@ function render() {
     <h2>${layer}</h2><div class="grid" style="--accent:${["#70b99b", "#e8b460", "#a399d7", "#7eaed1"][i]}">
     ${dims
       .filter((d) => d.layer === layer)
-      .map(({ id, title }) => {
-        const v = values[id],
-          locked = locks.includes(id);
-        return `<article data-id="${id}"><div class="row">
-      <label><input type="checkbox" data-op="on" ${v ? "checked" : ""}>${title}</label>
-      <label><input type="checkbox" data-op="lock" ${locked ? "checked" : ""} ${!v ? "disabled" : ""}>锁定</label>
-      <button data-op="again" ${locked || !v ? "disabled" : ""}>重抽</button></div>
-      ${
-        v
-          ? `<select aria-label="${title}" data-op="pick" ${locked ? "disabled" : ""}>
-      ${pools[id].map((x) => `<option value="${x}" ${x === v ? "selected" : ""}>${label(x)}</option>`).join("")}
-      <option value="+" ${v.startsWith("+") ? "selected" : ""}>自定义…</option></select>
-      ${v.startsWith("+") ? `<input data-op="custom" type="text" maxlength="80" aria-label="自定义${title}" value="${esc(label(v))}" ${locked ? "disabled" : ""}>` : `<p>${esc(index[v].description)}</p>`}`
-          : "<p>已停用</p>"
-      }
-      </article>`;
-      })
+      .filter((d) => d.id !== "genre")
+      .map((d) => `<article data-id="${d.id}">${dimension(d)}</article>`)
       .join("")}</div>`,
     )
     .join("");
+  renderGenre();
+  menu.sync();
 }
+$("#mode").onchange = () => menu.sync();
+$("#max").onchange = $("#partner").onchange = () => menu.sync();
 function roll(count, only) {
   const seed = $("#seed").value || String(Math.random());
   const mode = $("#mode").value;
+  const over = locks.find(
+    (k) => index[values[k]]?.difficulty > +$("#max").value,
+  );
+  if (over)
+    return say(label(values[over]) + " 已锁定且超出难度上限，请解锁或调整上限");
   const other = lookup($("#partner").value);
   let results;
   try {
@@ -210,6 +270,7 @@ function roll(count, only) {
   batchParents =
     mode === "hybrid" && !only && other ? [...parents, other.id] : parents;
   if (!results.length) return say("没有可用组合，请调整条件");
+  batchLocks = locks;
   batch = count > 1 ? results : [];
   $("#results").innerHTML = batch
     .map(
@@ -223,7 +284,7 @@ function roll(count, only) {
     say("已生成 " + batch.length + " 个不重复组合");
   }
 }
-$("#board").onchange = (e) => {
+$("#genreBox").onchange = $("#board").onchange = (e) => {
   const k = e.target.closest("article").dataset.id,
     t = e.target,
     next = { ...values };
@@ -245,6 +306,7 @@ $("#board").onchange = (e) => {
       break;
     case "pick":
       next[k] = t.value === "+" ? "+自定义内容" : t.value;
+      if (k === "genre") return chooseGenre(next[k]);
       break;
     default:
       return;
@@ -252,13 +314,20 @@ $("#board").onchange = (e) => {
   update(next);
   if (t.value === "+") $(`[data-id="${k}"] input[type=text]`).select();
 };
-$("#board").onclick = (e) => {
+$("#genreBox").onclick = $("#board").onclick = (e) => {
+  const { genre, evidence } = e.target.dataset;
+  if (genre) return chooseGenre(genre);
+  if (evidence) {
+    $("#find").value = evidence;
+    location.hash = "library";
+    return;
+  }
   if (e.target.dataset.op === "again")
     roll(1, e.target.closest("article").dataset.id);
 };
 $("#results").onclick = (e) => {
   if (e.target.dataset.batch !== undefined) {
-    update(batch[e.target.dataset.batch], [], batchParents);
+    update(batch[e.target.dataset.batch], batchLocks, batchParents);
     scrollTo(0, 0);
   }
 };
@@ -405,19 +474,21 @@ $("#export").onclick = () => download("ideas.json", saved);
 function library() {
   const q = $("#find").value.toLowerCase();
   const match = (x) => JSON.stringify(x).toLowerCase().includes(q);
+  const matchingGenes = genes.filter(match);
+  const matchingCases = cases.filter(match);
   const cards = (items, detail) =>
     items
-      .filter(match)
       .map(
         (x) => `<details><summary>${esc(x.title)} · ${x.id}</summary>
   ${detail(x)}</details>`,
       )
       .join("");
   $("#catalog").innerHTML =
-    `<h2>基因 · ${genes.length}</h2>` +
+    `<h2>基因 · ${matchingGenes.length}</h2>` +
     cards(
-      genes,
+      matchingGenes,
       (g) => `
+    ${g.dimension === "genre" ? `<button data-use="${g.id}">用于组合</button>` : ""}
     <p>${g.tags.join(" / ")} · 实现难度 ${g.difficulty}/3 · ${g.description}</p>
     <p>实验建议 · ${g.implementation_notes}</p>
     ${g.relations.map((r) => `<p>${r.type === "fits" ? "适配" : "冲突"} · ${label(r.target_id)} · ${r.evidence}</p>`).join("")}
@@ -426,9 +497,9 @@ function library() {
       .map((c) => `<button data-ref="${c.id}">${c.title}</button>`)
       .join(" ")}`,
     ) +
-    `<h2>案例 · ${cases.length}</h2>` +
+    `<h2>案例 · ${matchingCases.length}</h2>` +
     cards(
-      cases,
+      matchingCases,
       (c) => `
     <p>事实 · ${c.observations.join(" ")}</p><p>推断 · ${c.description}</p>
     ${c.gene_refs.map((g) => `<button data-ref="${g}">${label(g)}</button>`).join(" ")}
@@ -437,6 +508,11 @@ function library() {
 }
 $("#find").oninput = library;
 $("#catalog").onclick = (e) => {
+  if (e.target.dataset.use) {
+    chooseGenre(e.target.dataset.use);
+    location.hash = "mix";
+    return;
+  }
   const ref = e.target.dataset.ref;
   if (ref) {
     $("#find").value = ref;
@@ -458,9 +534,24 @@ function route() {
   for (const a of document.querySelectorAll("nav a"))
     a.classList.toggle("active", a.hash === "#" + page);
   if (page === "archive") archive();
-  if (page === "library") library();
+  if (page === "library") {
+    library();
+    const target = $("#find").value;
+    if (index[target])
+      [...document.querySelectorAll("#catalog details")]
+        .find((x) =>
+          x.querySelector("summary").textContent.endsWith(" · " + target),
+        )
+        ?.setAttribute("open", "");
+  }
   scrollTo(0, 0);
 }
 window.onhashchange = route;
 render();
 route();
+const request = new URLSearchParams(location.search);
+if (request.has("genre") && !$("#mix").hidden) {
+  const q = request.get("genre").trim().toLowerCase();
+  if (pools.genre.includes("gene." + q)) chooseGenre("gene." + q);
+  else menu.search(q);
+}

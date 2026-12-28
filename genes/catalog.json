@@ -3,7 +3,7 @@
     "id": "gene.puzzle",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "推理解谜",
     "description": "依据线索排除非法解",
     "status": "active",
@@ -26,7 +26,10 @@
     "dimension": "genre",
     "tags": [
       "类型",
-      "推理解谜"
+      "益智解谜",
+      "推理解谜",
+      "Puzzle",
+      "益智"
     ],
     "difficulty": 2,
     "implementation_notes": "先制作唯一解小盘"
@@ -35,7 +38,7 @@
     "id": "gene.strategy",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "战术策略",
     "description": "比较多单位行动的后果",
     "status": "active",
@@ -47,7 +50,11 @@
     "dimension": "genre",
     "tags": [
       "类型",
-      "战术策略"
+      "策略战术",
+      "战术策略",
+      "Strategy",
+      "SLG",
+      "战术"
     ],
     "difficulty": 3,
     "implementation_notes": "单位队列逐个结算"
@@ -56,7 +63,7 @@
     "id": "gene.race",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "竞速",
     "description": "争取更短的完成时间",
     "status": "active",
@@ -68,7 +75,11 @@
     "dimension": "genre",
     "tags": [
       "类型",
-      "竞速"
+      "体育竞速",
+      "竞速",
+      "Racing",
+      "赛车",
+      "RAC"
     ],
     "difficulty": 2,
     "implementation_notes": "记录起终点时间差"
@@ -77,7 +88,7 @@
     "id": "gene.defense",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "据点防守",
     "description": "抵御多次进攻以保全设施",
     "status": "active",
@@ -89,7 +100,10 @@
     "dimension": "genre",
     "tags": [
       "类型",
-      "据点防守"
+      "策略战术",
+      "据点防守",
+      "Defense",
+      "防守"
     ],
     "difficulty": 3,
     "implementation_notes": "按批次生成威胁"
@@ -98,7 +112,7 @@
     "id": "gene.simulation",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "经营模拟",
     "description": "调整系统以维持运转",
     "status": "active",
@@ -110,7 +124,10 @@
     "dimension": "genre",
     "tags": [
       "类型",
-      "经营模拟"
+      "模拟经营",
+      "经营模拟",
+      "Management",
+      "SIM"
     ],
     "difficulty": 3,
     "implementation_notes": "每轮结算收支"
@@ -1637,5 +1654,2040 @@
     ],
     "difficulty": 3,
     "implementation_notes": "保存可恢复快照"
+  },
+  {
+    "id": "gene.fps",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "第一人称射击",
+    "description": "视野和准星同步，探头换取射击机会",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-730",
+      "source.steam-440",
+      "source.steam-578080",
+      "source.steam-1144200"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "射击竞技",
+      "第一人称射击",
+      "FPS",
+      "First Person Shooter",
+      "第一人称射击游戏",
+      "枪战",
+      "CS2"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "给两条射线不同的暴露时间"
+  },
+  {
+    "id": "gene.tps",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "第三人称射击",
+    "description": "从角色身后观察，权衡掩体与射界",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-632360",
+      "source.steam-1808500",
+      "source.steam-2050650"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "射击竞技",
+      "第三人称射击",
+      "TPS",
+      "Third Person Shooter",
+      "越肩射击"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "测试镜头能看见但枪口被挡的边界"
+  },
+  {
+    "id": "gene.tactical",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "战术射击",
+    "description": "侦察与协作决定交火时机",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-730",
+      "source.steam-1144200"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "射击竞技",
+      "战术射击",
+      "Tactical Shooter",
+      "硬核射击"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "让两条进入路线各有盲区"
+  },
+  {
+    "id": "gene.hero",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "英雄射击",
+    "description": "队伍用互补能力打开射击窗口",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-440"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "射击竞技",
+      "英雄射击",
+      "Hero Shooter",
+      "职业射击"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "做出侦察与掩护两种能力"
+  },
+  {
+    "id": "gene.extraction",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "撤离射击",
+    "description": "携带战利品安全撤出才有收益",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1808500"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "射击竞技",
+      "撤离射击",
+      "Extraction Shooter",
+      "搜打撤",
+      "撤离式射击",
+      "撤离类"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "让第二处补给远离撤离点"
+  },
+  {
+    "id": "gene.br",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "大逃杀",
+    "description": "不断淘汰对手，争取存活至最后",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-578080"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "射击竞技",
+      "大逃杀",
+      "BR",
+      "Battle Royale",
+      "吃鸡"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "让安全位置分阶段改变"
+  },
+  {
+    "id": "gene.topdown",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "俯视射击",
+    "description": "俯瞰场地，移动与瞄准各自独立",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-2452800"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "射击竞技",
+      "俯视射击",
+      "双摇杆射击",
+      "Top-Down Shooter",
+      "Twin Stick Shooter"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "设计一次后退中的侧向射击"
+  },
+  {
+    "id": "gene.bullet",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "弹幕射击",
+    "description": "在密集弹道中读出安全通道",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-2452800",
+      "source.steam-1794680"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "射击竞技",
+      "弹幕射击",
+      "STG",
+      "Bullet Hell",
+      "打飞机"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "调整两种弹速制造交错空隙"
+  },
+  {
+    "id": "gene.action",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "动作",
+    "description": "在短暂时机内选择出招或闪避",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-985890",
+      "source.steam-588650"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "动作冒险",
+      "动作",
+      "ACT",
+      "Action"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让重击后出现明显空当"
+  },
+  {
+    "id": "gene.adventure",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "冒险",
+    "description": "通过探索和解开阻碍推进旅程",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-367520",
+      "source.steam-225080",
+      "source.steam-1172620"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "动作冒险",
+      "冒险",
+      "AVG",
+      "Adventure"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让一条支路改变主路难度"
+  },
+  {
+    "id": "gene.platform",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "平台跳跃",
+    "description": "以移动和起跳时机跨越地形",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-588650",
+      "source.steam-253230"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "动作冒险",
+      "平台跳跃",
+      "Platformer",
+      "平台动作",
+      "跳台"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "用同一跳跃高度提供两条路线"
+  },
+  {
+    "id": "gene.metroid",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "类银河战士恶魔城",
+    "description": "新能力让旧区域出现新通道",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-367520",
+      "source.steam-588650"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "动作冒险",
+      "类银河战士恶魔城",
+      "Metroidvania",
+      "银河城",
+      "恶魔城"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "做一扇出发时就能看到的回程门"
+  },
+  {
+    "id": "gene.souls",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "类魂动作",
+    "description": "靠读招与克制进攻突破高压战斗",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-367520"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "动作冒险",
+      "类魂动作",
+      "Souls-like",
+      "魂类",
+      "魂系"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让同一起手动作有两种可辨后续"
+  },
+  {
+    "id": "gene.fight",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "格斗",
+    "description": "利用距离与出招空当攻防博弈",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1778820"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "动作冒险",
+      "格斗",
+      "FTG",
+      "Fighting",
+      "对战格斗"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "比较近身快招和远程慢招"
+  },
+  {
+    "id": "gene.beat",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "清版动作",
+    "description": "控制身位，应付多方向敌人后推进",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-985890"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "动作冒险",
+      "清版动作",
+      "Beat 'em up",
+      "横版过关",
+      "街机格斗"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让击退同时改变可用空间"
+  },
+  {
+    "id": "gene.slash",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "砍杀",
+    "description": "在连续近战中安排攻击顺序",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1145360"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "动作冒险",
+      "砍杀",
+      "Hack and Slash",
+      "割草动作",
+      "动作砍杀"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "试验连击中途闪避的代价"
+  },
+  {
+    "id": "gene.stealth",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "潜行",
+    "description": "操纵敌人的注意力，绕开监视",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-206190"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "动作冒险",
+      "潜行",
+      "Stealth",
+      "潜入",
+      "隐蔽"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "加入能主动制造的声响"
+  },
+  {
+    "id": "gene.rpg",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "角色扮演",
+    "description": "通过扮演角色作决定并改变后续经历",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-39210",
+      "source.steam-391540",
+      "source.steam-742120"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "角色扮演",
+      "RPG",
+      "Role Playing Game"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让一次选择改变后续可用能力"
+  },
+  {
+    "id": "gene.arpg",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "动作角色扮演",
+    "description": "操控战斗并通过装备塑造打法",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-238960",
+      "source.steam-250900"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "角色扮演",
+      "动作角色扮演",
+      "ARPG",
+      "Action RPG",
+      "刷宝"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "对比近战吸收与远距爆发"
+  },
+  {
+    "id": "gene.jrpg",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "日式角色扮演",
+    "description": "用队伍搭配与剧情推进角色旅程",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-742120"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "角色扮演",
+      "日式角色扮演",
+      "JRPG",
+      "日系RPG"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "用两名同伴测试互补技能"
+  },
+  {
+    "id": "gene.srpg",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "战棋",
+    "description": "让队员成长与棋盘上的位置决策相连",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-268500"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "角色扮演",
+      "战棋",
+      "SRPG",
+      "TRPG",
+      "策略角色扮演",
+      "回合战术"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "设计一格值得冒险占据的高地"
+  },
+  {
+    "id": "gene.mmorpg",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "大型多人在线角色扮演",
+    "description": "在持续世界里培养角色并与他人分工",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-39210"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "角色扮演",
+      "大型多人在线角色扮演",
+      "MMORPG",
+      "MMO",
+      "网游"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "先模拟共享任务的两种职责"
+  },
+  {
+    "id": "gene.dungeon",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "地牢探索",
+    "description": "逐层推进，判断何时消耗珍贵补给",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-238960",
+      "source.steam-1145360"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "角色扮演",
+      "地牢探索",
+      "Dungeon Crawler",
+      "地下城"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "在相邻房间放入互斥奖励"
+  },
+  {
+    "id": "gene.creature",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "宠物收集",
+    "description": "收集能力不同的伙伴，组织出战队伍",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1623730"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "角色扮演",
+      "宠物收集",
+      "Creature Collector",
+      "抓宠",
+      "怪物养成"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "限制同行位置制造取舍"
+  },
+  {
+    "id": "gene.rts",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "即时战略",
+    "description": "在战斗持续时分配生产和调兵时间",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-813780"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "策略战术",
+      "即时战略",
+      "RTS",
+      "即时策略",
+      "实时战略",
+      "Real Time Strategy"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "让出兵和扩建消耗同一种资源"
+  },
+  {
+    "id": "gene.tbs",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "回合制策略",
+    "description": "分轮规划攻守与发展",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-289070"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "策略战术",
+      "回合制策略",
+      "TBS",
+      "Turn Based Strategy",
+      "回合战略"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "每轮只允许一项长期投资"
+  },
+  {
+    "id": "gene.moba",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "多人在线战术竞技",
+    "description": "分线争夺资源，集中力量突破敌方防线",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-570"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "策略战术",
+      "多人在线战术竞技",
+      "MOBA",
+      "推塔",
+      "多人在线竞技"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "让支援行为造成原路线空缺"
+  },
+  {
+    "id": "gene.td",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "塔防",
+    "description": "布置防御设施，抵挡沿路推进的敌群",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-960090"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "策略战术",
+      "塔防",
+      "TD",
+      "Tower Defense",
+      "防御塔"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "以相同预算测试分散与集火"
+  },
+  {
+    "id": "gene.fourx",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "4X策略",
+    "description": "用探索、扩张、开发和征服形成优势",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-281990",
+      "source.steam-289070"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "策略战术",
+      "4X策略",
+      "4X",
+      "探索扩张开发征服"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "令新领地也增加治理负担"
+  },
+  {
+    "id": "gene.grand",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "大战略",
+    "description": "协调政治、经济和军事的长期目标",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-281990"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "策略战术",
+      "大战略",
+      "Grand Strategy",
+      "大战略模拟"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "用一次贸易限制测试连带影响"
+  },
+  {
+    "id": "gene.auto",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "自走棋",
+    "description": "先招募布阵，再观察自动交锋",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1046930"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "策略战术",
+      "自走棋",
+      "Auto Battler",
+      "自动战斗"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "调整前排站位改变后排输出时间"
+  },
+  {
+    "id": "gene.open",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "开放世界",
+    "description": "自选目的地与前往顺序",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1623730",
+      "source.steam-1172620"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "生存沙盒",
+      "开放世界",
+      "Open World",
+      "自由探索"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "做三处互相可见的地标"
+  },
+  {
+    "id": "gene.sandbox",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "沙盒",
+    "description": "通过组合工具自定目标",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1222670",
+      "source.steam-286160"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "生存沙盒",
+      "沙盒",
+      "Sandbox",
+      "自由建造"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "用三种组件测试不同用途"
+  },
+  {
+    "id": "gene.survival",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "生存",
+    "description": "管理持续消耗的资源以维持生命",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-578080",
+      "source.steam-648800",
+      "source.steam-1623730",
+      "source.steam-108600"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "生存沙盒",
+      "生存",
+      "Survival",
+      "求生"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让取水路线也消耗体温"
+  },
+  {
+    "id": "gene.craft",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "生存建造",
+    "description": "在即时求生和建造长期设施之间取舍",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-648800",
+      "source.steam-108600"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "生存沙盒",
+      "生存建造",
+      "生存制作",
+      "Survival Craft",
+      "合成"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让燃料也能充当建筑材料"
+  },
+  {
+    "id": "gene.rogue",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "肉鸽地牢",
+    "description": "每次重开面对不同布局与资源组合",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-632360",
+      "source.steam-1145360",
+      "source.steam-646570",
+      "source.steam-250900",
+      "source.steam-247080"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "生存沙盒",
+      "肉鸽地牢",
+      "Roguelike",
+      "肉鸽",
+      "随机地牢"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让同一资源在不同房间有不同价值"
+  },
+  {
+    "id": "gene.lite",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "轻度肉鸽",
+    "description": "在随机局内构筑之外保留部分成长",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1145360",
+      "source.steam-1794680",
+      "source.steam-588650"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "生存沙盒",
+      "轻度肉鸽",
+      "Roguelite",
+      "轻肉鸽",
+      "局外成长"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "测试只解锁新选择的成长线"
+  },
+  {
+    "id": "gene.survivors",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "幸存者类",
+    "description": "通过走位和升级抵挡不断逼近的敌群",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1794680"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "生存沙盒",
+      "幸存者类",
+      "Survivors-like",
+      "割草",
+      "吸血鬼幸存者",
+      "弹幕生存"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让经验落在危险区域"
+  },
+  {
+    "id": "gene.farm",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "农场模拟",
+    "description": "在季节与土地限制下规划种植",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-413150"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "模拟经营",
+      "农场模拟",
+      "Farming Sim",
+      "种田",
+      "牧场"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让两种作物的收获期重叠"
+  },
+  {
+    "id": "gene.life",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "生活模拟",
+    "description": "分配日常时间，建立关系和习惯",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-413150",
+      "source.steam-1222670"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "模拟经营",
+      "生活模拟",
+      "Life Sim",
+      "人生模拟"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让社交与收入机会发生冲突"
+  },
+  {
+    "id": "gene.city",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "城市建设",
+    "description": "规划用地与基础设施来满足居民需求",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-255710"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "模拟经营",
+      "城市建设",
+      "City Builder",
+      "城建",
+      "模拟城市"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "观察新住宅区对路网的压力"
+  },
+  {
+    "id": "gene.colony",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "殖民地模拟",
+    "description": "平衡群体生存与个体需求",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-294100",
+      "source.steam-457140"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "模拟经营",
+      "殖民地模拟",
+      "Colony Sim",
+      "基地建设"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "设置一次人手不足的突发事件"
+  },
+  {
+    "id": "gene.resource",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "资源管理",
+    "description": "分配稀缺物资，控制多个系统的消耗",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-457140"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "模拟经营",
+      "资源管理",
+      "Resource Management",
+      "资源调配"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让两条产线共用一个水源"
+  },
+  {
+    "id": "gene.automation",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "自动化工厂",
+    "description": "串联生产环节，找出吞吐瓶颈",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-427520"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "模拟经营",
+      "自动化工厂",
+      "Automation",
+      "流水线",
+      "工厂模拟"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "给两条生产线一个共用出口"
+  },
+  {
+    "id": "gene.transport",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "运输模拟",
+    "description": "为运输任务规划成本和时效",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-227300"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "模拟经营",
+      "运输模拟",
+      "Transportation",
+      "物流模拟",
+      "卡车模拟"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "给同一目的地两种路况"
+  },
+  {
+    "id": "gene.flight",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "飞行模拟",
+    "description": "同时管理飞行姿态、速度与航线",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1250410"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "模拟经营",
+      "飞行模拟",
+      "Flight Simulator",
+      "飞行驾驶"
+    ],
+    "difficulty": 3,
+    "implementation_notes": "先模拟有侧风的着陆"
+  },
+  {
+    "id": "gene.driving",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "驾驶模拟",
+    "description": "依据路况控制车辆姿态与速度",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-227300"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "模拟经营",
+      "驾驶模拟",
+      "Driving",
+      "模拟驾驶",
+      "汽车模拟"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "比较不同载重的制动距离"
+  },
+  {
+    "id": "gene.card",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "卡牌对战",
+    "description": "从手牌中分配本轮与下轮的应对手段",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-646570",
+      "source.steam-1449850"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "卡牌桌游",
+      "卡牌对战",
+      "Card Game",
+      "卡牌",
+      "Card Battler"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让一张牌同时可攻可守"
+  },
+  {
+    "id": "gene.deck",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "牌组构筑",
+    "description": "在对战间调整牌库，改变抽到关键牌的机会",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-646570"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "卡牌桌游",
+      "牌组构筑",
+      "Deckbuilding",
+      "DBG",
+      "卡组构筑",
+      "肉鸽卡牌"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让玩家可以跳过奖励"
+  },
+  {
+    "id": "gene.tcg",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "集换式卡牌",
+    "description": "用收集的卡牌组队应对不同对手",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1449850"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "卡牌桌游",
+      "集换式卡牌",
+      "TCG",
+      "CCG",
+      "Trading Card Game"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "用同一组基础牌构筑两种对策"
+  },
+  {
+    "id": "gene.tabletop",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "桌面游戏",
+    "description": "用共享组件按约定规则互动",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-286160"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "卡牌桌游",
+      "桌面游戏",
+      "Tabletop",
+      "桌游",
+      "Board Game"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让一枚棋子拥有两种用途"
+  },
+  {
+    "id": "gene.physics",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "物理解谜",
+    "description": "利用物体运动规律改变通路",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-620"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "益智解谜",
+      "物理解谜",
+      "Physics Puzzle",
+      "空间解谜"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让同一物体跨越两段间隙"
+  },
+  {
+    "id": "gene.point",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "点击解谜",
+    "description": "观察局部细节，寻找可操作机关",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-288160"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "益智解谜",
+      "点击解谜",
+      "Point and Click",
+      "机关解谜",
+      "密室"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让不同角度透露互补线索"
+  },
+  {
+    "id": "gene.match",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "三消",
+    "description": "交换位置组成匹配并规划连锁",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-78000"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "益智解谜",
+      "三消",
+      "Match 3",
+      "消消乐",
+      "消除"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "比较即时消除与保留组合"
+  },
+  {
+    "id": "gene.blocks",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "下落方块",
+    "description": "在有限空间预留后续方块的位置",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1003590"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "益智解谜",
+      "下落方块",
+      "Falling Blocks",
+      "方块消除"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让下一块预告影响当前选择"
+  },
+  {
+    "id": "gene.narrative",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "互动叙事",
+    "description": "通过选择改变人物关系与结局",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-391540"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "叙事悬疑",
+      "互动叙事",
+      "Interactive Fiction",
+      "剧情",
+      "多结局",
+      "互动电影"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "让同一场景随旧决定发生变化"
+  },
+  {
+    "id": "gene.vn",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "视觉小说",
+    "description": "通过阅读与对话选择推进情节",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-413410"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "叙事悬疑",
+      "视觉小说",
+      "Visual Novel",
+      "文字冒险",
+      "文字游戏"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "在两段证词间设置追问机会"
+  },
+  {
+    "id": "gene.detective",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "侦探推理",
+    "description": "交叉验证证词与证据，还原事件",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-413410"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "叙事悬疑",
+      "侦探推理",
+      "Detective",
+      "破案",
+      "悬疑"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "给一条线索设计两个初步解释"
+  },
+  {
+    "id": "gene.horror",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "生存恐怖",
+    "description": "以稀缺资源应对难以预测的威胁",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-2050650"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "叙事悬疑",
+      "生存恐怖",
+      "Survival Horror",
+      "恐怖",
+      "惊悚"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让照明和求救共用电量"
+  },
+  {
+    "id": "gene.psych",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "心理恐怖",
+    "description": "借不可靠的感知积累不安",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-739630"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "叙事悬疑",
+      "心理恐怖",
+      "Psychological Horror",
+      "灵异"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "给两位观察者不同线索"
+  },
+  {
+    "id": "gene.sport",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "体育竞技",
+    "description": "在固定比赛规则下寻找得分机会",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1665460"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "体育竞速",
+      "体育竞技",
+      "Sports",
+      "SPG",
+      "运动"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让主动进攻留下防守空当"
+  },
+  {
+    "id": "gene.football",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "足球",
+    "description": "通过传跑配合创造射门空间",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1665460"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "体育竞速",
+      "足球",
+      "Soccer",
+      "Football"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "限制触球次数测试跑位"
+  },
+  {
+    "id": "gene.vehicle",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "载具战斗",
+    "description": "依据转向和射界争取有利位置",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-236390"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "体育竞速",
+      "载具战斗",
+      "Vehicular Combat",
+      "空战",
+      "坦克"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "用不同转弯半径测试追击"
+  },
+  {
+    "id": "gene.rhythm",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "音乐节奏",
+    "description": "在节拍窗口内选择正确动作",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-774171",
+      "source.steam-247080"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "休闲社交",
+      "音乐节奏",
+      "Rhythm",
+      "音游",
+      "音乐游戏",
+      "MUG"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "用静音脉冲测试错拍恢复"
+  },
+  {
+    "id": "gene.runner",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "跑酷",
+    "description": "在持续推进中选择路径并越过障碍",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-774171"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "休闲社交",
+      "跑酷",
+      "Runner",
+      "Parkour"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让低风险路径绕开奖励"
+  },
+  {
+    "id": "gene.idle",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "放置增量",
+    "description": "把累积收益投入下一轮自动增长",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1891700"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "休闲社交",
+      "放置增量",
+      "Idler",
+      "Idle",
+      "Incremental",
+      "挂机",
+      "放置"
+    ],
+    "difficulty": 1,
+    "implementation_notes": "比较即时翻倍和持续增产"
+  },
+  {
+    "id": "gene.social",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "社交推理",
+    "description": "用发言和行为辨认隐藏阵营",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-945360"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "休闲社交",
+      "社交推理",
+      "Social Deduction",
+      "狼人杀",
+      "身份推理"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "给同一次行动两种动机"
+  },
+  {
+    "id": "gene.party",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "派对游戏",
+    "description": "通过简单规则让多人彼此干扰",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-945360",
+      "source.steam-1260320"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "休闲社交",
+      "派对游戏",
+      "Party Game",
+      "聚会",
+      "多人休闲"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "添加可反制的落后追赶途径"
+  },
+  {
+    "id": "gene.coop",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "多人合作",
+    "description": "分工处理单人无法兼顾的任务",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-739630",
+      "source.steam-620",
+      "source.steam-648800",
+      "source.steam-728880"
+    ],
+    "relations": [],
+    "dimension": "genre",
+    "tags": [
+      "类型",
+      "休闲社交",
+      "多人合作",
+      "Co-op",
+      "合作",
+      "联机合作",
+      "双人",
+      "合作闯关"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让一个人看线索，另一个人操作"
+  },
+  {
+    "id": "gene.aim",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "瞄准射击",
+    "description": "调整准星并选择开火时刻",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-730",
+      "source.steam-440",
+      "source.steam-578080",
+      "source.steam-632360",
+      "source.steam-1144200",
+      "source.steam-2452800",
+      "source.steam-2050650"
+    ],
+    "relations": [],
+    "dimension": "action",
+    "tags": [
+      "瞄准射击",
+      "action"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "对比移动与停下时的命中范围"
+  },
+  {
+    "id": "gene.sight",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "视线判定",
+    "description": "障碍与朝向决定能否发现目标",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-730",
+      "source.steam-1144200"
+    ],
+    "relations": [],
+    "dimension": "mechanism",
+    "tags": [
+      "视线判定",
+      "mechanism"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "用两个拐角测试可见范围"
+  },
+  {
+    "id": "gene.squad",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "小队协同",
+    "description": "共享战术目标，分配不同职责",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-730",
+      "source.steam-440",
+      "source.steam-1144200",
+      "source.steam-268500",
+      "source.steam-570",
+      "source.steam-1665460"
+    ],
+    "relations": [],
+    "dimension": "interaction",
+    "tags": [
+      "小队协同",
+      "interaction"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "允许一人侦察一人支援"
+  },
+  {
+    "id": "gene.arena",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "对战场地",
+    "description": "用入口与遮挡组织交锋",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-730",
+      "source.steam-1778820",
+      "source.steam-1260320"
+    ],
+    "relations": [],
+    "dimension": "scene",
+    "tags": [
+      "对战场地",
+      "scene"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "调整绕行路线的耗时"
+  },
+  {
+    "id": "gene.loot",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "搜集战利品",
+    "description": "挑选能带走的物资",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-632360",
+      "source.steam-1808500",
+      "source.steam-238960",
+      "source.steam-250900",
+      "source.steam-108600"
+    ],
+    "relations": [],
+    "dimension": "action",
+    "tags": [
+      "搜集战利品",
+      "action"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "加入容量上限"
+  },
+  {
+    "id": "gene.escape",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "安全撤离",
+    "description": "在风险失控前抵达出口",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1808500"
+    ],
+    "relations": [],
+    "dimension": "goal",
+    "tags": [
+      "安全撤离",
+      "goal"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "让撤离暴露位置"
+  },
+  {
+    "id": "gene.dodge",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "闪避",
+    "description": "预判攻击后移动到安全区域",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-2452800",
+      "source.steam-1145360",
+      "source.steam-1778820",
+      "source.steam-1794680"
+    ],
+    "relations": [],
+    "dimension": "action",
+    "tags": [
+      "闪避",
+      "action"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "设计不能连续闪避的间隔"
+  },
+  {
+    "id": "gene.explore",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "探索",
+    "description": "在未知分支之间选路",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-367520",
+      "source.steam-1172620",
+      "source.steam-253230"
+    ],
+    "relations": [],
+    "dimension": "action",
+    "tags": [
+      "探索",
+      "action"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "先显示局部线索"
+  },
+  {
+    "id": "gene.duel",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "一对一对抗",
+    "description": "观察对手并反制",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-1778820",
+      "source.steam-1449850"
+    ],
+    "relations": [],
+    "dimension": "interaction",
+    "tags": [
+      "一对一对抗",
+      "interaction"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "对比主动出手和伺机反击"
+  },
+  {
+    "id": "gene.draft",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "局内构筑",
+    "description": "从候选中选取组件并组合增益",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-646570",
+      "source.steam-1046930"
+    ],
+    "relations": [],
+    "dimension": "mechanism",
+    "tags": [
+      "局内构筑",
+      "mechanism"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "设置有取舍的三选一"
+  },
+  {
+    "id": "gene.beatclock",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "节拍窗口",
+    "description": "动作需要落在规定时段",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-774171",
+      "source.steam-247080"
+    ],
+    "relations": [],
+    "dimension": "constraint",
+    "tags": [
+      "节拍窗口",
+      "constraint"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "显示偏早与偏晚的反馈"
+  },
+  {
+    "id": "gene.build",
+    "kind": "gene",
+    "schema_version": 1,
+    "version": 1,
+    "title": "搭建",
+    "description": "消耗材料改变环境",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [
+      "source.steam-648800",
+      "source.steam-1222670",
+      "source.steam-427520",
+      "source.steam-255710",
+      "source.steam-1623730",
+      "source.steam-457140"
+    ],
+    "relations": [],
+    "dimension": "action",
+    "tags": [
+      "搭建",
+      "action"
+    ],
+    "difficulty": 2,
+    "implementation_notes": "区分临时与永久结构"
   }
 ]
