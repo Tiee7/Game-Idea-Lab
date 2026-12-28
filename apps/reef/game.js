@@ -71,6 +71,7 @@ function mutate(p, rng) {
 }
 
 function drawPiece(s) {
+  if (s.dive) return piece(s.dive.queue[s.cursor++ % s.dive.queue.length]);
   if (!s.bag.length) s.bag = Object.keys(forms);
   const kind = pick(s.bag, s.rng);
   s.bag.splice(s.bag.indexOf(kind), 1);
@@ -81,17 +82,19 @@ function spawn(s) {
   s.active = s.next.shift();
   s.next.push(drawPiece(s));
   s.x = Math.floor((WIDTH - s.active.w) / 2);
-  s.y = s.turn = s.fall = s.rest = s.resets = 0;
+  s.y = s.turn = s.fall = s.rest = s.resets = s.frozen = 0;
+  s.used = "";
   if (!fits(s, s.active, s.x, s.y)) s.over = true;
 }
 
-export function create(rng = Math.random) {
+export function create(rng = Math.random, dive = null) {
   const s = {
     board: Array.from({length: HEIGHT}, emptyRow),
     score: 0, lines: 0, count: 0, over: false, cleared: [],
+    energy: 6, items: 0, combo: 0, misses: 0, dive, cursor: 0, pearls: [], won: false, history: [],
     next: [piece("I"), piece("T"), piece("L")], bag: ["Z", "J", "S", "O"], rng,
   };
-  const reef = [".........J", "SS......JJ", "LSS....OOJ", "LTTT..ZOOO", "LLT...ZZII"];
+  const reef = dive ? dive.reef : [".........J", "SS......JJ", "LSS....OOJ", "LTTT..ZOOO", "LLT...ZZII"];
   reef.forEach((row, j) => {
     [...row].forEach((kind, i) => {
       if (kind === ".") return;
@@ -101,7 +104,14 @@ export function create(rng = Math.random) {
       }
     });
   });
+  if (dive) {
+    s.next = Array.from({length: 3}, () => drawPiece(s));
+    s.pearls = dive.pearls.map(([col, row]) => ({
+      x: col * UNIT + 3, y: HEIGHT - (reef.length - row) * UNIT + 3,
+    }));
+  }
   spawn(s);
+  if (dive) remember(s);
   return s;
 }
 
@@ -138,7 +148,7 @@ export function move(s, dx, dy) {
 
 export function transform(s) {
   if (s.over) return false;
-  const rare = s.rng() < 0.01;
+  const rare = !s.dive && s.rng() < 0.01;
   const p = rare ? mutate(s.active, s.rng) : rotate(s.active);
   const center = (v, oldSize, newSize, limit) =>
     Math.max(0, Math.min(limit - newSize, v + Math.floor(oldSize / 2) - Math.floor(newSize / 2)));
@@ -157,24 +167,135 @@ export function transform(s) {
 
 export const level = s => 1 + Math.floor(s.lines / 36);
 
-function lock(s) {
+export const costs = {swap: 2, freeze: 3, patch: 5, tide: 8};
+
+export function useItem(s, id) {
+  const cost = costs[id];
+  if (s.over || s.used || !Number.isInteger(cost) || s.energy < cost) return false;
+  if (id === "swap") {
+    const next = s.next[0];
+    const x = Math.max(0, Math.min(WIDTH - next.w, s.x + Math.floor((s.active.w - next.w) / 2)));
+    if (!fits(s, next, x, s.y)) return false;
+    s.next[0] = s.active;
+    s.active = next;
+    s.x = x;
+    s.turn = s.rest = 0;
+  }
+  if (id === "freeze") {
+    if (s.dive) return false;
+    s.frozen = 8000;
+  }
+  s.items++;
+  s.energy -= cost;
+  s.used = id;
+  return true;
+}
+
+// Snapshots are taken at the start of a dive turn, before spending energy.
+// Share immutable pieces and tiles but never mutable row, queue or pearl arrays.
+function remember(s) {
+  s.history.push({...s, history: null, board: s.board.map(r => r.slice()),
+    next: s.next.slice(), pearls: s.pearls.map(p => ({...p}))});
+}
+
+export function undo(s) {
+  if (!s.dive || s.won) return false;
+  const initial = s.history[0];
+  if (!s.count && !s.used && !s.turn && s.y === initial.y && s.x === initial.x) return false;
+  const index = Math.max(0, s.count - 1);
+  const snapshot = s.history[index];
+  s.history.length = index;
+  Object.assign(s, snapshot, {history: s.history});
+  remember(s);
+  return true;
+}
+
+function settle(s) {
+  for (let x = 0; x < WIDTH; x++) {
+    let end = HEIGHT;
+    for (let y = HEIGHT - 1; y >= 0; y--) {
+      const tile = s.board[y][x];
+      if (!tile) continue;
+      s.board[--end][x] = tile;
+      const pearl = s.pearls.find(p => p.x === x && p.y === y);
+      if (pearl) pearl.y = end;
+    }
+    while (end) s.board[--end][x] = null;
+  }
+}
+
+function clearRows(s, rows) {
+  s.cleared = rows;
+  const gone = new Set(rows);
+  s.board = s.board.filter((_, y) => !gone.has(y));
+  while (s.board.length < HEIGHT) s.board.unshift(emptyRow());
+  s.pearls = s.pearls.filter(p => !gone.has(p.y));
+  for (const p of s.pearls) p.y += rows.filter(y => y > p.y).length;
+}
+
+function place(s) {
   const tiles = [];
   for (const {x, y, tile} of s.active.cells) {
     if (!tiles[tile]) tiles[tile] = {kind: s.active.kind};
     s.board[s.y + y][s.x + x] = tiles[tile];
   }
-  s.cleared = [];
-  s.board = s.board.filter((row, y) => {
-    if (!row.every(Boolean)) return true;
-    s.cleared.push(y);
-    return false;
-  });
+  if (s.used === "tide") settle(s);
+  const rows = [];
+  let patches = s.used === "patch" ? 6 : 0;
+  let gap = WIDTH;
+  for (let y = HEIGHT - 1; y >= 0; y--) {
+    const row = s.board[y];
+    const holes = row.reduce((n, c) => c ? n : n + 1, 0);
+    gap = Math.min(gap, holes);
+    if (!holes) rows.push(y);
+    else if (patches && holes <= UNIT) {
+      rows.push(y);
+      patches--;
+    }
+  }
+  clearRows(s, rows.reverse());
+  return gap;
+}
+
+// Preview the exact effect at the ghost position, without advancing the queue.
+export function forecast(s, item = s.used) {
+  const trial = {...s, board: s.board.map(r => r.slice()), pearls: s.pearls.map(p => ({...p})),
+    used: item, y: landing(s)};
+  const gap = place(trial);
+  return {rows: trial.cleared, gap, pearls: s.pearls.length - trial.pearls.length};
+}
+
+function lock(s) {
+  place(s);
   const n = s.cleared.length;
-  while (s.board.length < HEIGHT) s.board.unshift(emptyRow());
-  s.score += 10 + 10 * n * (n + 1) * level(s);
+  s.combo = n ? s.combo + 1 : 0;
+  s.misses = n ? 0 : s.misses + 1;
+  s.energy = Math.min(12, s.energy + 1 + Math.floor(n / 3));
+  s.score += 10 + 10 * n * (n + 1) * level(s) + 50 * n * (s.combo - 1);
   s.lines += n;
   s.count++;
+  if (s.dive) {
+    s.won = s.pearls.length === 0;
+    if (s.won || s.count >= s.dive.limit) {
+      s.over = true;
+      return;
+    }
+  }
   spawn(s);
+  if (s.dive && !s.over) remember(s);
+}
+
+// A rescue earns neither score nor energy. Even a blocked spawn can try again.
+// Carry the active piece down with the rows below it, or retry from the surface.
+export function rescue(s, rows) {
+  if (s.dive || !rows.length) return false;
+  clearRows(s, rows);
+  s.combo = s.misses = s.rest = s.fall = 0;
+  const y = s.y + rows.filter(r => r >= s.y + s.active.h).length;
+  if (!s.over && fits(s, s.active, s.x, y)) s.y = y;
+  else if (s.over || !fits(s, s.active, s.x, s.y)) s.y = 0;
+  s.over = !fits(s, s.active, s.x, s.y);
+  return true;
 }
 
 export function drop(s) {
@@ -185,7 +306,13 @@ export function drop(s) {
 
 // Milliseconds. One gravity step is one cell even at high levels.
 export function tick(s, ms) {
-  if (s.over) return;
+  if (s.over || s.dive) return;
+  if (s.frozen) {
+    const frozen = Math.min(ms, s.frozen);
+    s.frozen -= frozen;
+    ms -= frozen;
+    if (!ms) return;
+  }
   const delay = Math.max(26, 116 - (level(s) - 1) * 8);
   s.fall += ms;
   while (s.fall >= delay) {

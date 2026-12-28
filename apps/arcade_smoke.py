@@ -166,8 +166,64 @@ def reef(p, root):
     assert p.get_attribute('#board', 'data-turn') == '5'
     p.click('a[href="../../#games"]')
     p.wait_for_selector('a.game[href="apps/reef/"]')
+    reef_challenge(p)
     assert not errors, errors
     print('PASS reef microsteps, repeat, six rows, pause, turns, portrait, tap, drag, return', flush=True)
+
+
+def reef_challenge(p):
+    p.click('a.game[href="apps/reef/"]')
+    p.click('#start')
+    assert p.inner_text('#power') == '6'
+    p.click('#items')
+    for item in ('swap', 'freeze', 'patch', 'tide'):
+        p.wait_for_selector(f'#kit #{item}')
+    assert p.is_disabled('#tide')
+    p.click('#freeze')
+    p.wait_for_selector('#kit', state='hidden')
+    assert p.inner_text('#power') == '3'
+
+    p.click('#recover')
+    p.wait_for_selector('#rescue')
+    assert p.is_disabled('#seal')
+    # The opening reef has one track, at most 15 steps right of a solution.
+    for _ in range(15):
+        p.click('#back')
+        if p.is_enabled('#seal'):
+            break
+    assert p.is_enabled('#seal')
+    p.click('#forward')
+    assert p.is_disabled('#seal')
+    p.click('#back')
+    p.click('#seal')
+    p.wait_for_selector('#rescue', state='hidden')
+    assert p.inner_text('#power') == '3' and int(p.inner_text('#lines')) == 0
+
+    p.click('#pause')
+    p.click('#choose')
+    p.locator('#stages button').first.click()
+    p.click('#start')
+    p.keyboard.press('Enter')
+    p.wait_for_selector('#board[data-x="24"]')
+    assert p.inner_text('#power') == '7'
+    p.click('#recover')
+    p.wait_for_selector('#board[data-x="18"]')
+    assert p.inner_text('#power') == '6'
+    for turns, target in [(1, 12), (0, 36), (0, 12), (0, 30)]:
+        for _ in range(turns):
+            p.keyboard.press('ArrowUp')
+        dx = target - int(p.get_attribute('#board', 'data-x'))
+        for _ in range(abs(dx)):
+            p.keyboard.press('ArrowRight' if dx > 0 else 'ArrowLeft')
+        p.wait_for_selector(f'#board[data-x="{target}"]')
+        p.keyboard.press('Enter')
+    p.wait_for_selector('#summary')
+    assert '通关' in p.inner_text('#summary')
+    p.click('#choose')
+    p.click('#endless')
+    p.click('#start')
+    assert int(p.inner_text('#lines')) == 0 and p.inner_text('#power') == '6'
+    print('PASS reef tools, manual rescue, undo, first dive, endless restart', flush=True)
 
 
 if __name__ == '__main__':

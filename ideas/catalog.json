@@ -396,9 +396,9 @@
     "id": "idea.reef",
     "kind": "idea",
     "schema_version": 1,
-    "version": 2,
+    "version": 3,
     "title": "白俄罗斯方块",
-    "description": "把下落的晶块逐小格嵌入珊瑚礁，填满整行得分。长条的宽度会变，留缝时要估量下一块能否放下。",
+    "description": "把晶块逐小格嵌入珊瑚礁。无尽模式靠连续消行冲分，遇到死角可拼补片破局。寻珠挑战按固定顺序出块，在有限步数内消掉三颗金珠所在的行。",
     "status": "active",
     "license": "reserved",
     "sources": [
@@ -407,12 +407,12 @@
     ],
     "relations": [],
     "custom": {
-      "constraint": "每行恰好填满 60 个小格才能消除",
-      "growth": "消行后逐级加速",
-      "failure": "晶块堆至顶部，无法放入新块",
+      "constraint": "每行 60 个小格，每块限用一次道具",
+      "growth": "消行积累能量，无尽模式逐级加速",
+      "failure": "触顶阻挡新块或寻珠步数耗尽，可破局或撤回",
       "world": "深海",
       "role": "晶块拼接师",
-      "theme": "填补礁石缝隙",
+      "theme": "修补珊瑚礁，收集金珠",
       "art": "海底像素画"
     },
     "gene_refs": [

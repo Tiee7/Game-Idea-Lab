@@ -279,14 +279,118 @@ dialog { max-height: 90vh; overflow-y: auto; overscroll-behavior: contain; }
   }
 }
 
+.dock {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 12px 8px;
+}
+.dock .tool {
+  font-size: 17px;
+  min-height: 44px;
+  width: 100%;
+  gap: 3px;
+  white-space: nowrap;
+  background-color: #0a355f;
+}
+.dock #items { border-color: #ffce6b; color: #fff5ca; }
+#power { color: #ffdd55; font-weight: normal; }
+#recover { color: #98ffdc; border-color: #35d4c9; }
+#recover.urgent { background: #00585f; box-shadow: 0 0 12px #70ffe7af; }
+.dock button:disabled, .dock .spent { opacity: .65; }
+#signal {
+  grid-area: 2 / 1 / 3 / 3;
+  color: #d4f7ff;
+  font-size: 16px;
+  white-space: nowrap;
+  text-shadow: 0 2px #011029, 1px 0 #011029, 0 0 4px #011029;
+}
+#choose {
+  font-size: 18px;
+  border-radius: 7px;
+  padding: 9px 13px;
+  color: #bdfbff;
+  border: 2px solid #549dd0;
+  background: #0a2c5a;
+  line-height: 1.1;
+}
+#choose::after { content: " ▾"; }
+#prompt #choose { margin-bottom: 5px; }
+#summary[hidden] ~ #hint { background: #031638eb; padding: 3px; border-radius: 4px; }
+#summary:not([hidden]) ~ #choose { font-size: 16px; }
+#prompt #hint { position: static; margin-top: 22px; }
+#summary:not([hidden]) ~ #hint { display: none; }
+#notice { left: 0; }
+#kit, #modes, #rescue { padding: 18px; }
+dialog p { font-size: 15px; }
+dialog .options {
+  display: grid;
+  gap: 9px;
+  margin: 14px auto;
+}
+.options button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  text-align: left;
+  padding: 10px 12px;
+  line-height: 1.4;
+  border-radius: 8px;
+  border: 2px solid #4585bd;
+  background: #0e3568;
+}
+.options strong { font: 18px Pixel, sans-serif; color: #a9f8ff; }
+.options small { grid-row: 2; color: #e2efff; font: 14px/1.4 system-ui, sans-serif; margin-top: 3px; }
+.options b { color: #ffdc65; font-size: 20px; grid-area: 1 / 2 / 3 / 3; align-self: center; }
+#kit .options strong { font-size: 16px; }
+.options button:not(:disabled):hover { border-color: #7fffee; }
+.options button:disabled { cursor: default; filter: saturate(.25); opacity: .72; }
+#kit .options button { border-left: 6px solid #70f8df; }
+#kit #patch { border-left-color: #ffce45; }
+#kit #tide { border-left-color: #f38cce; }
+#kit #freeze { border-left-color: #72c2ff; }
+#tip, #feedback { color: #ffd763; text-align: center; }
+#track { color: #99efff; font-size: 16px; }
+#strip { display: block; margin: 10px auto; width: 100%; touch-action: none; cursor: grab; }
+#arrows { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px; }
+#arrows button {
+  border: 2px solid #559fcd;
+  background: #1b4882;
+  height: 46px;
+  border-radius: 7px;
+  font-size: 22px;
+}
+#arrows #seal { font-size: 17px; color: #123244; border-color: #b6ffdb; background: #6ff5d7; }
+#arrows #seal:disabled { color: #b5c9df; background: #243554; border-color: #476383; cursor: default; }
+@media (max-height: 820px) {
+  .stats .sub { width: 46%; margin-top: 0; }
+}
+@media (max-height: 660px) {
+  .stats .sub { display: none; }
+}
+@media (max-height: 570px) and (min-width: 480px) and (orientation: landscape) {
+  .dock { gap: 6px 4px; grid-template-columns: 1fr 1fr; }
+  .dock .tool { font-size: 13px; min-height: 40px; }
+  .dock svg { display: none; }
+  #signal { font-size: 13px; }
+  #prompt { gap: 7px; }
+  #prompt #choose { padding: 7px; font-size: 13px; }
+  #restart { margin-top: 8px; }
+  .stats { gap: 8px; }
+  .stats .progress { gap: 2px; }
+  .stats .meter { display: none; }
+  .stats .best { margin-top: 0; padding-top: 0; }
+}
+
 /* Use the measured viewport in embedded browsers without dynamic viewport units. */
 @media (max-width: 870px) and (min-height: 571px), (max-width: 479px), (max-width: 870px) and (orientation: portrait), (orientation: portrait) and (pointer: coarse) {
   :root {
-    --head: 58px;
-    --hud: 60px;
-    --buttons: 64px;
-    --space: 16px;
-    --available: calc(var(--screen) - var(--top) - var(--bottom) - var(--head) - var(--hud) - var(--buttons) - 2 * var(--space) - 14px);
+    --head: 54px;
+    --tools: 44px;
+    --hud: 54px;
+    --buttons: 60px;
+    --space: 12px;
+    --available: calc(var(--screen) - var(--top) - var(--bottom) - var(--head) - var(--hud) - var(--buttons) - var(--tools) - 3 * var(--space) - 14px);
   }
   body {
     background-size: cover;
@@ -317,9 +421,10 @@ dialog { max-height: 90vh; overflow-y: auto; overscroll-behavior: contain; }
     text-shadow: 0 2px #1585be, 0 4px #031544, 0 0 6px #001a40;
   }
   .stage {
+    position: relative;
     height: calc(100% - var(--head));
     grid-template-columns: minmax(0, 1fr) 32%;
-    grid-template-rows: var(--hud) minmax(0, 1fr) var(--buttons);
+    grid-template-rows: var(--hud) minmax(0, 1fr) var(--tools) var(--buttons);
     grid-gap: var(--space) 8px;
     gap: var(--space) 8px;
     align-items: center;
@@ -378,8 +483,26 @@ dialog { max-height: 90vh; overflow-y: auto; overscroll-behavior: contain; }
     white-space: nowrap;
   }
   #restart { padding: 10px; }
+  .dock {
+    position: absolute;
+    bottom: calc(var(--buttons) + var(--space));
+    left: 0;
+    right: 0;
+    height: var(--tools);
+    display: grid;
+    grid-template-columns: 29% 1fr 25%;
+    gap: 4px;
+  }
+  .dock #items { grid-area: 1 / 1; }
+  .dock #recover { grid-area: 1 / 3; }
+  .dock .tool { font-size: 16px; height: 100%; }
+  #signal { grid-area: 1 / 2; font-size: 14px; padding: 6px 2px; border-radius: 5px; background: #03183bd9; width: 100%; }
+  #prompt #choose { font-size: 15px; margin-bottom: 18px; }
+  #prompt #summary:not([hidden]) + #choose { margin-bottom: 12px; }
+  #prompt #restart { margin-top: 12px; }
+  #prompt #hint { font-size: 12px; }
   .keys {
-    grid-area: 3 / 1 / 4 / 3;
+    grid-area: 4 / 1 / 5 / 3;
     height: 100%;
     grid-template-columns: repeat(3,1fr) 1.18fr 1.18fr;
     grid-gap: 7px;
@@ -410,10 +533,14 @@ dialog { max-height: 90vh; overflow-y: auto; overscroll-behavior: contain; }
   dialog p,dl { font-size: 14px; margin: 9px 0; }
 }
 @media (max-width: 359px), (max-height: 630px) and (max-width: 520px) {
-  :root { --pad: 8px; --head: 50px; --hud: 52px; --buttons: 54px; --space: 12px; }
+  :root { --pad: 8px; --head: 46px; --hud: 46px; --buttons: 48px; --space: 10px; }
   .tool, a.tool { width: 34px; height: 34px; }
   nav button + button { margin-left: 4px; }
-  #score { font-size: 18px; }
+  #score { font-size: 17px; }
+  #signal { font-size: 13px; }
+  #kit, #modes, #rescue { padding: 10px; }
+  .options button { padding: 7px 8px; }
+  .options strong { font-size: 16px; }
   .best,#size { font-size: 12px; }
   .stats h2,.preview h2 { font-size: 13px; }
   #summary[hidden] ~ #hint { font-size: 12px; letter-spacing: -.5px; }

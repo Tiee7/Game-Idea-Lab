@@ -35,6 +35,11 @@
         <div><h2>等级</h2><b id="level">1</b></div>
         <div class="meter" title="每消除 36 行升一级"><div id="fill"></div></div>
       </section>
+      <div class="dock">
+        <button id="items" class="tool"><svg viewBox="0 0 16 20" aria-hidden="true"><path fill="#ffdd55" d="M8 0h7L9 8h7L3 20l3-9H0z"/></svg>道具 <b id="power">6</b></button>
+        <div id="signal">无尽模式</div>
+        <button id="recover" class="tool">破局</button>
+      </div>
       <div class="sub" aria-hidden="true">
         <svg viewBox="0 0 60 41" shape-rendering="crispEdges">
           <path fill="#00173e" d="M23 3h4V1h9v8h-7v3h10v2h5v3h4v4h3v4h3v6h-5v3h-5v3H33v3H20v-3h-6v-3h-4v-4H7v3H2V16h5v3h4v-3h5v-3h7z"/>
@@ -57,6 +62,7 @@
       <div id="notice" role="status"></div>
       <div id="prompt">
         <div id="summary" hidden></div>
+        <button id="choose">无尽模式 · 选关</button>
         <button id="start" disabled><svg viewBox="0 0 16 16"><path d="M3 1v14h3v-2h3v-2h3V9h3V7h-3V5H9V3H6V1z"/></svg><span>请用浏览器打开</span></button>
         <p id="hint">轻点变形 · 横拖移动 · 下滑加速</p>
         <button id="restart" hidden>重新开始</button>
@@ -84,10 +90,40 @@
       <button id="drop" aria-label="落底"><span>Enter</span><svg viewBox="0 0 20 20"><path d="M8 1h4v7h5v2h-2v2h-2v2h-2v1H9v-1H7v-2H5v-2H3V8h5zM2 17h16v3H2z"/></svg><b>落底</b></button>
     </section>
   </main>
-  <dialog aria-labelledby="guide">
+  <dialog id="modes" aria-labelledby="selectTitle">
+    <h2 id="selectTitle">选择玩法</h2>
+    <div class="options">
+      <button id="endless"><strong>无尽模式</strong><small>连击冲分，触顶后可手动破局</small></button>
+    </div>
+    <p>寻珠挑战 · 消掉金珠所在的小行，集齐三颗。不限时、顺序固定，可撤回。通关得一星，不用道具、达到目标步数各加一星。</p>
+    <div class="options" id="stages"></div>
+    <form method="dialog"><button class="tool">返回</button></form>
+  </dialog>
+  <dialog id="kit" aria-labelledby="kitTitle">
+    <h2 id="kitTitle">潜水装备 · <span id="capacity"></span></h2>
+    <p>每块限用一次。落定回 1 点，每次消除每满 3 行再回 1 点，最多存 12 点。</p>
+    <div class="options">
+      <button id="swap"><strong>换块</strong><small>与下一块互换，保留当前高度。</small></button>
+      <button id="freeze"><strong>静止</strong><small>暂停自动下落和锁定 8 秒，仍可操作。</small></button>
+      <button id="patch"><strong>补缝</strong><small>落定后补齐只缺 1～6 格的行，优先最底下的 6 行。</small></button>
+      <button id="tide"><strong>沉降</strong><small>落定后让每列小格沉到底部，压实所有空洞。</small></button>
+    </div>
+    <p id="tip" role="status"></p>
+    <form method="dialog"><button class="tool">返回</button></form>
+  </dialog>
+  <dialog id="rescue" aria-labelledby="rescueTitle">
+    <h2 id="rescueTitle">手动破局</h2>
+    <p>左右滑动下方补片，对准上方蓝条的所有缺口，重叠处会变红。补片会从另一侧绕回，可用箭头微调。</p>
+    <div id="track"></div>
+    <canvas id="strip" width="600" height="140" aria-label="蓝色是已有方块，金色是可移动补片"></canvas>
+    <div id="arrows"><button id="back" aria-label="补片左移">←</button><button id="seal">确认对齐</button><button id="forward" aria-label="补片右移">→</button></div>
+    <p id="feedback" role="status"></p>
+    <form method="dialog"><button class="tool">取消</button></form>
+  </dialog>
+  <dialog id="instructions" aria-labelledby="guide">
     <h2 id="guide">玩法说明</h2>
-    <p>每个大格分成 6 × 6 小格。横向填满 60 小格就消一行，一次消得越多，得分越高。每消 36 行升一级，堆到无法放入新块时结束。</p>
-    <p>虚线框标出落点。第一根长条正好能填进中央缺口，点「落底」试试！</p>
+    <p>每个大格分成 6 × 6 小格。横向填满 60 小格就消一行，一次消得越多，得分越高。每消 36 行升一级，连续消行有额外得分。</p>
+    <p>虚线框标出落点。两侧亮线标出能消掉的小行。「差几格」表示直接落底后，最满的一行还有几个空格。</p>
     <p>轻点棋盘变形，左右拖动平移，下滑加速。方向键点一下移动一小格，长按连续移动。</p>
     <dl>
       <dt>← → ↓ / A D S</dt><dd>一步一小格，长按连移</dd>
@@ -95,7 +131,10 @@
       <dt>Enter</dt><dd>直接落底</dd>
       <dt>P</dt><dd>暂停或继续</dd>
     </dl>
-    <p>每次变形有 1% 概率变成异形，小格总数不变。留意长条的尺寸，短一格也会留下空隙。</p>
+    <p>无尽模式 · 点「破局」手动修复密集的行，触顶后仍可使用。不限次数，不耗能量，不计分和行数，会中断连击。</p>
+    <p>寻珠挑战 · 不自动下落，不出现随机异形。消掉金珠所在的小行，即可收集。可逐步撤回，包括最后一步失败后。</p>
+    <p>按 E 打开道具，R 破局或撤回。按 P 暂停后可以换关。</p>
+    <p>无尽模式每次变形有 1% 概率变成异形，小格总数不变。留意长条的尺寸，短一格也会留下空隙。</p>
     <p class="sizes">24×6　23×6　22×6　24×5　24×3　24×4　1×24　2×24</p>
     <form method="dialog"><button class="tool">知道了</button></form>
   </dialog>

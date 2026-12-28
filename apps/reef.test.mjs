@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { WIDTH, HEIGHT, UNIT, bars, create, piece, move, transform, landing, drop, tick, level } from "./reef/game.js";
+import { WIDTH, HEIGHT, UNIT, bars, create, piece, move, transform, landing, drop, tick, level, useItem, forecast } from "./reef/game.js";
 
 function emptyBoard() {
   const s = create(() => 0.5);
@@ -52,6 +52,7 @@ for (const width of [1, 2]) {
       s.board[y].fill({kind: "O"}).fill(null, 18, 42);
     drop(s);
     assert.equal(s.lines, width);
+    assert.equal(s.energy, 8, "two locks, fewer than three rows cleared");
     assert.deepEqual(s.cleared, width === 1 ? [base - 1] : [base - 2, base - 1]);
     assert.equal(s.board[base - 1].filter(Boolean).length, 36);
     assert.equal(s.board[base].filter(Boolean).length, 24);
@@ -122,8 +123,10 @@ test("reef: 59 cells survive, a full 60 clears, and only rows above compact down
     s.board[y].fill(marker, 42, y === HEIGHT - 1 ? 59 : 60);
   }
   s.board[HEIGHT - 3][0] = marker;
+  s.pearls = [{x: 0, y: HEIGHT - 3}, {x: 1, y: HEIGHT - 2}, {x: 2, y: HEIGHT - 1}];
   drop(s);
   assert.deepEqual(s.cleared, [HEIGHT - 2]);
+  assert.deepEqual(s.pearls.map(({x, y}) => [x, y]).sort(), [[0, HEIGHT - 2], [2, HEIGHT - 1]]);
   assert.equal(s.board.length, HEIGHT);
   assert.equal(s.board.at(-1).filter(Boolean).length, 59);
   assert.equal(s.board.at(-1)[59], null);
@@ -173,4 +176,147 @@ test("reef: blocked next spawn ends the run and freezes input and scoring", () =
   drop(s);
   tick(s, 2000);
   assert.deepEqual([s.score, s.count, s.y], [score, 1, 0]);
+});
+
+test("reef: unknown, unaffordable and post-game items cost nothing and leave the slot free", () => {
+  const s = emptyBoard();
+  assert.deepEqual([s.energy, s.used], [6, ""]);
+  for (const id of ["", "unknown", "toString"]) assert.equal(useItem(s, id), false);
+  assert.deepEqual([s.energy, s.used], [6, ""]);
+  for (const [id, cost] of Object.entries({swap: 2, freeze: 3, patch: 5, tide: 8})) {
+    s.energy = cost - 1;
+    assert.equal(useItem(s, id), false);
+    assert.deepEqual([s.energy, s.used], [cost - 1, ""]);
+  }
+  s.over = true;
+  s.energy = 12;
+  for (const id of ["swap", "freeze", "patch", "tide"]) assert.equal(useItem(s, id), false);
+  assert.deepEqual([s.energy, s.used], [12, ""]);
+});
+
+test("reef: swap rejects a blocked T, then exchanges just the first preview once per piece", () => {
+  const s = emptyBoard();
+  const original = s.active;
+  const [first, ...rest] = s.next;
+  s.board[6].fill({kind: "O"});
+  assert.equal(useItem(s, "swap"), false);
+  assert.deepEqual([s.active, ...s.next], [original, first, ...rest]);
+  assert.deepEqual([s.energy, s.used], [6, ""]);
+  s.board[6].fill(null);
+  assert.equal(useItem(s, "swap"), true);
+  assert.deepEqual([s.active, ...s.next], [first, original, ...rest]);
+  assert.equal(useItem(s, "swap"), false);
+  assert.equal(useItem(s, "freeze"), false);
+  assert.deepEqual([s.energy, s.used], [4, "swap"]);
+  drop(s);
+  assert.deepEqual([s.active, s.energy, s.used], [original, 5, ""]);
+  assert.equal(useItem(s, "freeze"), true);
+});
+
+test("reef: freeze suspends gravity for eight seconds but does not renew the item slot", () => {
+  const s = emptyBoard();
+  assert.equal(useItem(s, "freeze"), true);
+  assert.deepEqual([s.energy, s.used, s.frozen], [3, "freeze", 8000]);
+  tick(s, 7999);
+  assert.deepEqual([s.y, s.frozen], [0, 1]);
+  tick(s, 1);
+  assert.deepEqual([s.y, s.frozen], [0, 0]);
+  tick(s, 116);
+  assert.equal(s.y, 1);
+  assert.equal(useItem(s, "freeze"), false);
+});
+
+test("reef: frozen pieces can move, turn and drop, but never lock automatically", () => {
+  const s = emptyBoard();
+  assert.equal(useItem(s, "freeze"), true);
+  assert.equal(move(s, -1, 0), true);
+  assert.equal(move(s, 0, 1), true);
+  assert.equal(transform(s), "rotated");
+  s.y = landing(s);
+  tick(s, 1500);
+  assert.equal(s.count, 0);
+  drop(s);
+  assert.deepEqual([s.count, s.frozen, s.used], [1, 0, ""]);
+  tick(s, 116);
+  assert.equal(s.y, 1);
+});
+
+test("reef: patch selects the lowest six eligible rows and skips a seven-cell gap", () => {
+  const s = emptyBoard();
+  [7, 1, 2, 3, 4, 5, 6, 1].forEach((gap, i) => s.board.at(-1 - i).fill({kind: "O"}, gap));
+  assert.equal(useItem(s, "patch"), true);
+  assert.deepEqual([s.energy, s.used, s.lines], [1, "patch", 0]);
+  drop(s);
+  assert.deepEqual(s.cleared, [101, 102, 103, 104, 105, 106]);
+  assert.equal(s.board.at(-1).filter(Boolean).length, 53);
+  assert.equal(s.board.at(-2).filter(Boolean).length, 59);
+  assert.deepEqual([s.energy, s.used], [4, ""]);
+});
+
+test("reef: patch counts gaps after placement, including scattered holes", () => {
+  const s = emptyBoard();
+  const row = s.board.at(-1);
+  row.fill({kind: "J"}).fill(null, 18, 42);
+  for (const x of [0, 2, 7, 42, 54, 59]) row[x] = null;
+  assert.equal(useItem(s, "patch"), true);
+  assert.equal(row.filter(Boolean).length, 30);
+  drop(s);
+  assert.deepEqual(s.cleared, [HEIGHT - 1]);
+  assert.equal(s.board.at(-1).filter(Boolean).length, 24);
+});
+
+test("reef: tide settles each column including the new piece and carries pearls through the clear", () => {
+  const s = emptyBoard();
+  s.energy = 8;
+  s.board[70].fill({kind: "J"}).fill(null, 18, 42);
+  s.board[50][0] = {kind: "T"};
+  s.board[40][1] = {kind: "S"};
+  s.board[60][1] = {kind: "Z"};
+  s.board[90][25] = {kind: "O"};
+  s.pearls = [{x: 0, y: 50}, {x: 1, y: 40}, {x: 2, y: 70}];
+  assert.equal(useItem(s, "tide"), true);
+  assert.deepEqual([s.energy, s.used], [0, "tide"]);
+  assert.equal(landing(s), 84);
+  drop(s);
+  assert.deepEqual(s.cleared, [HEIGHT - 1]);
+  assert.deepEqual(s.pearls.map(({x, y}) => [x, y]).sort(), [[0, HEIGHT - 1], [1, HEIGHT - 2]]);
+  assert.equal(s.board.at(-1)[0].kind, "T");
+  assert.equal(s.board.at(-1)[1].kind, "Z");
+  assert.equal(s.board.at(-2)[1].kind, "S");
+  assert.equal(s.board.at(-6)[25].kind, "I");
+  assert.equal(s.board.at(-6)[24], null);
+  assert.equal(s.board.at(-5)[24].kind, "I");
+  assert.deepEqual([s.energy, s.used], [1, ""]);
+});
+
+test("reef: consecutive clears multiply the row bonus, energy caps at 12 and a miss breaks the combo", () => {
+  const s = emptyBoard();
+  for (const row of s.board.slice(-18)) row.fill({kind: "O"}).fill(null, 18, 42);
+  s.next = [piece("I"), piece("I"), piece("I")];
+  assert.equal(s.combo, 0);
+  for (const [combo, gain, energy] of [[1, 430, 9], [2, 730, 12], [3, 1030, 12]]) {
+    const before = s.score;
+    drop(s);
+    assert.deepEqual([s.combo, s.score - before, s.energy], [combo, gain, energy]);
+  }
+  const before = s.score;
+  drop(s);
+  assert.deepEqual([s.combo, s.score - before, s.energy], [0, 10, 12]);
+});
+
+test("reef: forecast highlights the actual rows and pearls without spending a piece", () => {
+  for (const item of ["", "patch", "tide"]) {
+    const s = create(() => 0.5);
+    s.energy = 12;
+    s.pearls = [{x: 0, y: 92}];
+    move(s, 1, 0);
+    const before = structuredClone({...s, rng: null});
+    const plan = forecast(s, item);
+    assert.deepEqual({...s, rng: null}, before);
+    if (item) useItem(s, item);
+    drop(s);
+    assert.deepEqual(plan.rows, s.cleared);
+    assert.equal(plan.pearls, 1 - s.pearls.length);
+    if (!item) assert.equal(plan.gap, 60 - Math.max(...s.board.map(row => row.filter(Boolean).length)));
+  }
 });

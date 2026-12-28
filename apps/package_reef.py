@@ -25,14 +25,17 @@ def data_url(path, mime):
 
 def script():
     # Keep each file's private helpers in its own scope. Only the named imports
-    # used by these three files are supported, so changes fail at packaging time.
+    # used by these files are supported, so changes fail at packaging time.
     drawing = "WIDTH, HEIGHT, UNIT, landing"
-    controls = "create, drop, level, move, tick, transform"
+    controls = "create, drop, level, move, tick, transform, costs, useItem, undo, rescue, forecast"
+    repair = "puzzle, aligned, shift"
     graphics = "preview, renderer"
     modules = [
         ("game", {}, f"{drawing}, {controls}"),
         ("art", {"game": drawing}, graphics),
-        ("play", {"game": controls, "art": graphics}, ""),
+        ("dives", {}, "dives"),
+        ("repair", {}, repair),
+        ("play", {"game": controls, "art": graphics, "dives": "dives", "repair": repair}, ""),
     ]
     parts = ['(function () {', '"use strict";']
     for name, imports, exports in modules:
