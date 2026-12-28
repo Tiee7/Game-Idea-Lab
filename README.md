@@ -2,7 +2,11 @@
 
 游戏创意实验室：持续积累、组合、评估和演化游戏设计知识，而非单一游戏项目。
 
-[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 50 款游戏与实机图](docs/ARCADE.md)　·　[创意实验室](https://tiee7.github.io/Game-Idea-Lab/apps/)
+[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 51 款游戏与实机图](docs/ARCADE.md)　·　[创意实验室](https://tiee7.github.io/Game-Idea-Lab/apps/)
+
+**本期精选 · [白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)**
+
+把每个大格细分成 6×6 小格，横向填满 60 格就消一行。在无尽模式里用八种长条和道具续上连击，触顶后还能拼补片破局。想慢慢推演，可以试试三关回合制寻珠挑战。[查看操作与离线玩法](apps/README.md#白俄罗斯方块)
 
 |首批六款游戏|玩法|内容|
 |---|---|---|
@@ -52,10 +56,10 @@
 
 ## 游戏厅与组合方案
 
-[游戏目录](docs/ARCADE.md)收录 50 款短游戏，含原有 6 款和新增 44 款。22 款使用 Three.js，13 款使用 Phaser，另外 15 款使用浏览器原生的 HTML、SVG 或 Canvas。在[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)可按标题、分类或玩法搜索。
+[游戏目录](docs/ARCADE.md)收录 51 款短游戏，包括首批 6 款、44 款抽签作品和本期精选《白俄罗斯方块》。22 款使用 Three.js，13 款使用 Phaser，另外 16 款使用浏览器原生的 HTML、SVG 或 Canvas。在[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)可按标题、分类或玩法搜索。
 
 已有离线版的玩家可直接在现代浏览器中打开 Game-Idea-Lab.html。构建和测试见[应用说明](apps/README.md)。
 
 - 《棱港突袭》《风痕剑庭》采用 Three.js，分别强化了港区材质、武器动作与剑庭的弹反、受击。Phaser 驱动《烬火回廊》的角色与地宫。
-- 新作按[原始抽签记录](ideas/draws.json)选取 16 个维度，登记先后与抽签编号无关。查阅[可执行策划](ideas/designs.json)可了解每款的规则和实机截图。[制作流程](skills/build-game/SKILL.md)列出试玩和验收步骤。
+- 44 款抽签作品按[原始抽签记录](ideas/draws.json)选取 16 个维度，登记先后与抽签编号无关。查阅[可执行策划](ideas/designs.json)可了解每款的规则和实机截图。[制作流程](skills/build-game/SKILL.md)列出试玩和验收步骤。
 - 试试《夜桥接力》的换道配对、《双星照影》的双舟引力、《停炉调查》的证物推理和《沉海测线》的海上追逐。44 款新作和 3 款重制动作游戏均可从游戏内返回组合台查看完整选择。最初三款保留原有创意档案。

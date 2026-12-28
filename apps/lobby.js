@@ -1,3 +1,5 @@
+import { arcadeOrder } from "./arcade-order.js";
+
 const $ = (s) => document.querySelector(s);
 const icon = (id) => `<svg aria-hidden="true" class="icon"><use href="#${id}"/></svg>`;
 const esc = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
@@ -48,11 +50,10 @@ function render() {
       "beforeend",
       `<a class="explore" href="apps/?genre=${encodeURIComponent(term)}#mix">在组合台查找「${esc(q)}」类型 ↗</a>`,
     );
-  const featured = games.find((g) => g.id === "gdd.beacon") || games.find((g) => g.arcade.banner);
+  const featured = games.find((g) => g.arcade.banner);
   if (featured) {
     $("#feature").hidden = false;
-    $("#feature").style.backgroundImage =
-      'url("apps/' + (featured.arcade.banner || featured.arcade.screens.at(-1).file) + '")';
+    $("#feature").style.backgroundImage = 'url("apps/' + featured.arcade.banner + '")';
     $("#feature").innerHTML =
       `<div><small>${icon("star")}本期精选</small><h1>${esc(featured.title)}</h1><p>${esc(featured.arcade.pitch)}</p><div class="actions">
   <a href="${url(featured)}" class="chip hot">${icon("play")}开始游戏</a>${favorite(featured, true)}</div></div>`;
@@ -139,12 +140,7 @@ try {
   const r = await fetch("ideas/designs.json");
   if (!r.ok) throw Error();
   games = (await r.json()).filter((g) => g.prototype && g.arcade);
-  const picks = ["beacon", "blade", "ember", "relay", "eclipse", "helios", "archivist", "citadel", "zenith"];
-  const priority = (g) => {
-    const rank = picks.indexOf(g.prototype.split("/")[0]);
-    return rank < 0 ? picks.length : rank;
-  };
-  games.sort((a, b) => priority(a) - priority(b));
+  games.sort(arcadeOrder);
   const primary = ["全部", "解谜", "动作", "策略", "射击"];
   const other = [...new Set(games.flatMap((g) => g.arcade.categories))]
     .filter((n) => !primary.includes(n))

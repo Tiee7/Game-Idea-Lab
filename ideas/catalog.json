@@ -1843,5 +1843,75 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.reef",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 3,
+    "title": "白俄罗斯方块",
+    "description": "把晶块逐小格嵌入珊瑚礁。无尽模式靠连续消行冲分，遇到死角可拼补片破局。寻珠挑战按固定顺序出块，在有限步数内消掉三颗金珠所在的行。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [
+      "source.steam-1003590",
+      "source.samegame"
+    ],
+    "relations": [],
+    "custom": {
+      "constraint": "每行 60 个小格，每块限用一次道具",
+      "growth": "消行积累能量，无尽模式逐级加速",
+      "failure": "触顶阻挡新块或寻珠步数耗尽，可破局或撤回",
+      "world": "深海",
+      "role": "晶块拼接师",
+      "theme": "修补珊瑚礁，收集金珠",
+      "art": "海底像素画"
+    },
+    "gene_refs": [
+      "gene.blocks",
+      "gene.rotate",
+      "gene.place",
+      "gene.solo",
+      "gene.record",
+      "gene.grid",
+      "gene.tension",
+      "gene.fast",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": {
+      "author": "ai",
+      "scores": [
+        74,
+        66,
+        80,
+        84,
+        58,
+        72
+      ],
+      "weights": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 73,
+      "reasons": [
+        "立即消行能降低堆高，保留缺口则有机会一次消掉更多行。若总是立即消行得分更高，留缝就缺少回报。",
+        "下落方块已有留空的取舍。这里长条可以相差一格，要观察玩家是否据此改变落点。",
+        "移动、旋转和消行共用小格尺度。若玩家只沿大格对齐，细分棋盘的作用就有限。",
+        "占位与消行可以逐格验证，仍需检查贴墙变形和连续移动是否精确。",
+        "同一缺口恰好填满和只差一格的结果方便比较，小屏上可能难以辨认。",
+        "不同的起始礁形可改变首轮策略，但若只有一种合理摆法，重复挑战的价值会下降。"
+      ],
+      "evidence": [
+        "case.steam-1003590",
+        "case.samegame",
+        "gene.grid",
+        "gene.place"
+      ]
+    }
   }
 ]

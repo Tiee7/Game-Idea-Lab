@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#031c4a">
+  <title>白俄罗斯方块 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="reef.css">
+</head>
+<body>
+  <header>
+    <a class="tool" href="../../#games" aria-label="返回游戏厅"><svg viewBox="0 0 16 16"><path d="M6 1h3v3H6v2h9v4H6v2h3v3H6v-2H4v-2H2V9H0V7h2V5h2V3h2z"/></svg><span>游戏厅</span></a>
+    <h1>白俄罗斯方块</h1>
+    <nav aria-label="游戏选项">
+      <button id="sound" class="tool" aria-label="音效" title="音效" aria-pressed="true">
+        <svg viewBox="0 0 20 20"><path d="M1 7h4V5h2V3h3v14H7v-2H5v-2H1z"/><path class="wave" d="M12 6h2v2h1v4h-1v2h-2v-2h1V8h-1zM15 3h2v2h1v2h1v6h-1v2h-1v2h-2v-2h1v-2h1V7h-1V5h-1z"/><path class="mute" d="M12 7h2v2h2V7h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2V9h-2z"/></svg>
+      </button>
+      <button id="help" class="tool" aria-label="玩法说明" title="玩法说明"><svg viewBox="0 0 16 16"><path d="M4 1h8v2h2v5h-3v2H9v1H6V8h2V6h3V4H5v2H2V3h2zM6 13h3v3H6z"/></svg></button>
+      <button id="pause" class="tool" aria-label="暂停" title="暂停 (P)" aria-pressed="false"><svg viewBox="0 0 16 16"><path class="bars" d="M2 2h4v12H2zM10 2h4v12h-4z"/><path class="play" d="M3 1v14h3v-2h3v-2h3V9h3V7h-3V5H9V3H6V1z"/></svg></button>
+    </nav>
+  </header>
+  <main class="stage">
+    <aside class="stats">
+      <section class="panel score">
+        <h2>得分</h2>
+        <strong id="score">000000</strong>
+        <div class="best">
+          <svg viewBox="0 0 20 18" role="img" aria-label="最高分"><path fill="#ffbe34" d="M4 1h12v1h4v6h-2v2h-4v1h-2v3h3v2h2v2H3v-2h2v-2h3v-3H6v-1H2V8H0V2h4z"/><path fill="#173966" d="M2 4h2v4H2zM16 4h2v4h-2z"/><path fill="#fff695" d="M5 1h10v2H5zM6 4h2v4H6zM5 14h10v2H5z"/></svg>
+          <span id="best" title="最高分">000000</span>
+        </div>
+      </section>
+      <section class="panel progress">
+        <div><h2>消行</h2><b id="lines">0</b></div>
+        <div><h2>等级</h2><b id="level">1</b></div>
+        <div class="meter" title="每消除 36 行升一级"><div id="fill"></div></div>
+      </section>
+      <div class="dock">
+        <button id="items" class="tool"><svg viewBox="0 0 16 20" aria-hidden="true"><path fill="#ffdd55" d="M8 0h7L9 8h7L3 20l3-9H0z"/></svg>道具 <b id="power">6</b></button>
+        <div id="signal">无尽模式</div>
+        <button id="recover" class="tool">破局</button>
+      </div>
+      <div class="sub" aria-hidden="true">
+        <svg viewBox="0 0 60 41" shape-rendering="crispEdges">
+          <path fill="#00173e" d="M23 3h4V1h9v8h-7v3h10v2h5v3h4v4h3v4h3v6h-5v3h-5v3H33v3H20v-3h-6v-3h-4v-4H7v3H2V16h5v3h4v-3h5v-3h7z"/>
+          <path fill="#f89726" d="M25 5h3V3h6v4h-7v6h-2zM4 19h2v4h7v4H6v4H4zM12 21h3v-3h4v-3h20v2h4v3h3v3h3v7h-3v2h-4v3H19v-2h-5v-4h-2z"/>
+          <path fill="#ffda49" d="M13 21h3v-3h4v-3h18v2h4v4h4v8H15v-3h-2zM4 19h2v4H4z"/>
+          <path fill="#fff9b3" d="M21 16h12v2H21zM17 19h5v2h-5zM31 3h3v4h-3z"/>
+          <path fill="#b05136" d="M18 32h25v2H18zM21 34h19v1H21z"/>
+          <path fill="#324c77" d="M21 23h-3v5h3zM24 23h-2v5h2zM22 36h9v2h-9zM33 16h9v2h3v3h2v8h-2v2h-3v2h-9v-2h-3v-2h-2v-8h2v-3h3z"/>
+          <path fill="#b6f4ff" d="M34 18h8v2h2v2h1v6h-2v2h-2v1h-7v-1h-2v-2h-2v-6h2v-2h2z"/>
+          <path fill="#2086ca" d="M35 20h6v2h2v5h-2v2h-7v-2h-2v-5h3z"/>
+          <path fill="#42efff" d="M35 20h6v2h2v3H32v-3h3z"/>
+          <path fill="white" d="M35 21h4v2h-4zM33 23h2v2h-2z"/>
+          <path fill="#ff5254" d="M48 25h4v4h-4z"/>
+          <path fill="#a9faff" d="M4 5h3v1H4zM7 6h1v3H7zM4 9h3v1H4zM3 6h1v3H3zM12 1h2v2h-2zM10 11h2v2h-2z"/>
+        </svg>
+      </div>
+    </aside>
+    <div class="frame">
+      <canvas id="board" tabindex="-1" width="600" height="1080" aria-label="白俄罗斯方块，宽 60 高 108 小格"></canvas>
+      <div id="notice" role="status"></div>
+      <div id="prompt">
+        <div id="summary" hidden></div>
+        <button id="choose">无尽模式 · 选关</button>
+        <button id="start" disabled><svg viewBox="0 0 16 16"><path d="M3 1v14h3v-2h3v-2h3V9h3V7h-3V5H9V3H6V1z"/></svg><span>请用浏览器打开</span></button>
+        <p id="hint">轻点变形 · 横拖移动 · 下滑加速</p>
+        <button id="restart" hidden>重新开始</button>
+      </div>
+    </div>
+    <section class="panel preview">
+      <h2>下一块</h2>
+      <canvas id="next" width="300" height="144" aria-label="下一块形状"></canvas>
+      <div id="size"></div>
+      <div class="queue">
+        <canvas id="second" width="180" height="100" aria-label="第二块"></canvas>
+        <canvas id="third" width="180" height="100" aria-label="第三块"></canvas>
+      </div>
+    </section>
+    <section class="panel keys" aria-label="操作">
+      <h2>操作</h2>
+      <span class="shift">移动</span>
+      <button id="left" aria-label="左移"><svg viewBox="0 0 20 20"><path d="M9 2h3v3H9v3h10v4H9v3h3v3H9v-2H6v-3H3v-2H1V9h2V7h3V4h3z"/></svg></button>
+      <button id="right" aria-label="右移"><svg viewBox="0 0 20 20"><path d="M9 2h3v3H9v3h10v4H9v3h3v3H9v-2H6v-3H3v-2H1V9h2V7h3V4h3z"/></svg></button>
+      <span>下移</span>
+      <button id="down" aria-label="下移"><svg viewBox="0 0 20 20"><path d="M9 2h3v3H9v3h10v4H9v3h3v3H9v-2H6v-3H3v-2H1V9h2V7h3V4h3z"/></svg></button>
+      <span>变形</span>
+      <button id="rotate" aria-label="变形"><span>↑</span><svg viewBox="0 0 20 20"><path d="M5 2h9v2h2v2h1V3h3v8h-8V8h3V6h-2V5H6v2H4v6h2v2h7v-2h4v3h-2v2H5v-2H3v-2H1V6h2V4h2z"/></svg><b>变形</b></button>
+      <span>落底</span>
+      <button id="drop" aria-label="落底"><span>Enter</span><svg viewBox="0 0 20 20"><path d="M8 1h4v7h5v2h-2v2h-2v2h-2v1H9v-1H7v-2H5v-2H3V8h5zM2 17h16v3H2z"/></svg><b>落底</b></button>
+    </section>
+  </main>
+  <dialog id="modes" aria-labelledby="selectTitle">
+    <h2 id="selectTitle">选择玩法</h2>
+    <div class="options">
+      <button id="endless"><strong>无尽模式</strong><small>连击冲分，触顶后可手动破局</small></button>
+    </div>
+    <p>寻珠挑战 · 消掉金珠所在的小行，集齐三颗。不限时、顺序固定，可撤回。通关得一星，不用道具、达到目标步数各加一星。</p>
+    <div class="options" id="stages"></div>
+    <form method="dialog"><button class="tool">返回</button></form>
+  </dialog>
+  <dialog id="kit" aria-labelledby="kitTitle">
+    <h2 id="kitTitle">潜水装备 · <span id="capacity"></span></h2>
+    <p>每块限用一次。落定回 1 点，每次消除每满 3 行再回 1 点，最多存 12 点。</p>
+    <div class="options">
+      <button id="swap"><strong>换块</strong><small>与下一块互换，保留当前高度。</small></button>
+      <button id="freeze"><strong>静止</strong><small>暂停自动下落和锁定 8 秒，仍可操作。</small></button>
+      <button id="patch"><strong>补缝</strong><small>落定后补齐只缺 1～6 格的行，优先最底下的 6 行。</small></button>
+      <button id="tide"><strong>沉降</strong><small>落定后让每列小格沉到底部，压实所有空洞。</small></button>
+    </div>
+    <p id="tip" role="status"></p>
+    <form method="dialog"><button class="tool">返回</button></form>
+  </dialog>
+  <dialog id="rescue" aria-labelledby="rescueTitle">
+    <h2 id="rescueTitle">手动破局</h2>
+    <p>左右滑动下方补片，对准上方蓝条的所有缺口，重叠处会变红。补片会从另一侧绕回，可用箭头微调。</p>
+    <div id="track"></div>
+    <canvas id="strip" width="600" height="140" aria-label="蓝色是已有方块，金色是可移动补片"></canvas>
+    <div id="arrows"><button id="back" aria-label="补片左移">←</button><button id="seal">确认对齐</button><button id="forward" aria-label="补片右移">→</button></div>
+    <p id="feedback" role="status"></p>
+    <form method="dialog"><button class="tool">取消</button></form>
+  </dialog>
+  <dialog id="instructions" aria-labelledby="guide">
+    <h2 id="guide">玩法说明</h2>
+    <p>每个大格分成 6 × 6 小格。横向填满 60 小格就消一行，一次消得越多，得分越高。每消 36 行升一级，连续消行有额外得分。</p>
+    <p>虚线框标出落点。两侧亮线标出能消掉的小行。「差几格」表示直接落底后，最满的一行还有几个空格。</p>
+    <p>轻点棋盘变形，左右拖动平移，下滑加速。方向键点一下移动一小格，长按连续移动。</p>
+    <dl>
+      <dt>← → ↓ / A D S</dt><dd>一步一小格，长按连移</dd>
+      <dt>↑ / W / 空格 / J</dt><dd>变形</dd>
+      <dt>Enter</dt><dd>直接落底</dd>
+      <dt>P</dt><dd>暂停或继续</dd>
+    </dl>
+    <p>无尽模式 · 点「破局」手动修复密集的行，触顶后仍可使用。不限次数，不耗能量，不计分和行数，会中断连击。</p>
+    <p>寻珠挑战 · 不自动下落，不出现随机异形。消掉金珠所在的小行，即可收集。可逐步撤回，包括最后一步失败后。</p>
+    <p>按 E 打开道具，R 破局或撤回。按 P 暂停后可以换关。</p>
+    <p>无尽模式每次变形有 1% 概率变成异形，小格总数不变。留意长条的尺寸，短一格也会留下空隙。</p>
+    <p class="sizes">24×6　23×6　22×6　24×5　24×3　24×4　1×24　2×24</p>
+    <form method="dialog"><button class="tool">知道了</button></form>
+  </dialog>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

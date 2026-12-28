@@ -129,7 +129,7 @@
         },
         "banner": {
           "type": "string",
-          "pattern": "^assets/[a-z0-9-]+[.]png$"
+          "pattern": "^assets/[a-z0-9-]+[.](png|webp)$"
         }
       },
       "required": [

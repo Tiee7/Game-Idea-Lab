@@ -1,5 +1,6 @@
 // Build a local, network-independent arcade. Only registered games are included.
 // Usage from repository root: node tools/engines/pack.mjs /tmp/game-lab.html
+import { arcadeOrder } from "../../apps/arcade-order.js";
 import { build } from "esbuild";
 import { gzipSync } from "node:zlib";
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
@@ -57,6 +58,14 @@ async function pack(slug, base) {
       (_, file) => "<style>" + css(join(base, file)) + "</style>",
     )
     .replace(/<script src="..\/vendor\/phaser.min.js"><\/script>/g, "__PHASER__");
+  if (slug === "reef") {
+    // Reef calls the shared Arcade font Pixel and uses the ocean only in CSS.
+    html = html
+      .replace(/@font-face\s*\{[^}]*\bPixel\b[^}]*\}/, "")
+      .replaceAll(/\bPixel\b/g, "Arcade")
+      .replace("url(ocean.png)", () => "url(" + assets["ocean.png"] + ")");
+    delete assets["ocean.png"];
+  }
   const entry = html.match(/<script type="module" src="(.*?)"><\/script>/);
   if (!entry) throw Error("Missing entry " + slug);
   const result = await build({
@@ -76,12 +85,7 @@ async function pack(slug, base) {
     .replace(entry[0], () => init + '__BRIDGE__<script type="module">' + code + "<\/script>");
   manifests[slug] = encode(html);
 }
-const picks = ["beacon", "blade", "ember", "relay", "eclipse", "helios", "archivist", "citadel", "zenith"];
-const priority = (g) => {
-  const i = picks.indexOf(g.prototype.split("/")[0]);
-  return i < 0 ? picks.length : i;
-};
-for (const item of [...games].sort((a, b) => priority(a) - priority(b))) {
+for (const item of [...games].sort(arcadeOrder)) {
   const slug = item.prototype.split("/")[0];
   const file = item.arcade.screens[0].file;
   const idea = data["ideas/catalog.json"].find((i) => i.id === item.idea_id);

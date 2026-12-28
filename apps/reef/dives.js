@@ -1,0 +1,50 @@
+// The reef is top to bottom. Pearl positions are [column, row] in this local grid.
+export const dives = [
+  {
+    name: "珊瑚浅湾",
+    limit: 8, par: 4,
+    reef: [
+      "Z........S",
+      "ZZ......SS",
+      "JL.LLT..SO",
+      "JL.TTT..OO",
+      "JS.SIIIZZO",
+      "SS.TTTZZJJ",
+    ],
+    pearls: [[1, 1], [4, 3], [8, 5]],
+    queue: "IOJLTSZILOT",
+  },
+  {
+    name: "双生水道",
+    limit: 12, par: 10,
+    reef: [
+      ".....J....",
+      "L...IJ...O",
+      "S...IT...O",
+      "S...ITT..Z",
+      "S..LLTT..Z",
+      "J..LLLSS.Z",
+    ],
+    pearls: [[5, 0], [9, 2], [3, 5]],
+    queue: "OTJSOTTOLLIZTIS",
+  },
+  {
+    name: "断层海沟",
+    limit: 16, par: 11,
+    reef: [
+      "JJ...Z....",
+      "JT...ZZ..L",
+      "TT...LL.OO",
+      "SS...TT.JJ",
+      "...SS.TT..",
+      "O.ISS.TT..",
+      "OIISS.TTLL",
+      "OOJJJ.IIII",
+      "....SS..ZZ",
+      "..T.SS.JZZ",
+      "SST.II.JJJ",
+    ],
+    pearls: [[6, 3], [2, 7], [8, 9]],
+    queue: "JOIOIITOLJOSLITZJOL",
+  },
+];
