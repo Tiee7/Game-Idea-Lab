@@ -4,7 +4,7 @@
 
 每消 15 行升一级，下落速度每级提高 5%，单格间隔最低 26 毫秒。更新经验条、帮助文案、策划与验收项；保留已有连击得分算法。
 
-Node 28 项规则与破局测试、`apps/check.py` 和 `apps/arcade_smoke.py` 通过。
+Node 28 项规则与破局测试、`apps/check.py`、本地 `apps/arcade_smoke.py` 与线上 `python apps/arcade_smoke.py --public` 均通过。
 
 ## 2026-12-29 · 白俄罗斯方块无尽模式与封面
 
