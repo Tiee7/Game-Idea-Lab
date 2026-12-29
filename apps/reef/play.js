@@ -1,6 +1,5 @@
-import { create, drop, level, move, tick, transform, costs, useItem, undo, rescue, forecast } from "./game.js";
+import { create, drop, level, move, tick, transform, costs, useItem, rescue, forecast } from "./game.js";
 import { preview, renderer } from "./art.js";
-import { dives } from "./dives.js";
 import { puzzle, aligned, shift } from "./repair.js";
 import "../fullscreen.js";
 
@@ -8,10 +7,6 @@ const $ = id => document.getElementById(id);
 const board = $("board");
 const draw = renderer(board);
 const guide = $("instructions");
-const medals = dives.map((d,i) => {
-  try { return Number(localStorage.getItem("reef-stars-" + i)) || 0; }
-  catch (error) { return 0; }
-});
 const names = {swap: "换块", freeze: "静止", patch: "补缝", tide: "沉降"};
 let modal = null;
 let repair, index;
@@ -61,17 +56,16 @@ function notice(text) {
 
 function stats() {
   projected = null;
-  if (!game.dive && game.score > best) {
+  if (game.score > best) {
     best = game.score;
     try { localStorage.setItem(recordKey, best); } catch (error) {}
   }
   $("score").textContent = digits(game.score);
-  $("best").textContent = game.dive ? "★ " + medals[dives.indexOf(game.dive)] + "/3" : digits(best);
+  $("best").textContent = digits(best);
   $("power").textContent = game.energy;
-  $("recover").textContent = game.dive ? "撤回" : "破局";
-  $("choose").textContent = game.dive ? game.dive.name + " · 选关" : "无尽 · 寻珠挑战";
-  if (!game.dive) $("recover").disabled = !game.board.some(r => r.some(Boolean));
-  $("recover").classList.toggle("urgent", !game.dive && (game.over || game.misses >= 4));
+  $("recover").textContent = "破局";
+  $("recover").disabled = !game.board.some(r => r.some(Boolean));
+  $("recover").classList.toggle("urgent", game.over || game.misses >= 4);
   $("items").disabled = game.over;
   $("items").classList.toggle("spent", !!game.used);
   $("lines").textContent = game.lines;
@@ -84,15 +78,11 @@ function stats() {
 
 function updateSignal() {
   const signal = $("signal");
-  const {dive, count, pearls, frozen, used, x, active, combo, over} = game;
+  const {frozen, used, x, active, combo, over} = game;
   if (!over && (!projected || projected.x !== x || projected.active !== active || projected.used !== used)) {
     projected = {x, active, used, ...forecast(game)};
   }
-  if (dive) {
-    signal.textContent = "珠 " + (3 - pearls.length) + "/3 · 余 " + (dive.limit - count) + " 步";
-    const initial = game.history[0];
-    $("recover").disabled = game.won || (!count && !used && !game.turn && !game.y && game.x === initial.x);
-  } else if (over) signal.textContent = "破局可续玩";
+  if (over) signal.textContent = "破局可续玩";
   else if (frozen) signal.textContent = "静止 " + Math.ceil(frozen / 1000) + " 秒";
   else {
     const rows = projected.rows.length;
@@ -122,36 +112,33 @@ function changeMode(next) {
   $("prompt").hidden = mode === "running";
   if (mode === "running") board.focus({preventScroll: true});
   $("summary").hidden = !paused && !game.over;
-  $("summary").textContent = paused ? "已暂停" : game.won ? "寻珠通关！" : game.dive ? (game.count === game.dive.limit ? "步数用尽" : "触顶了") : "触顶了";
-  $("hint").textContent = game.dive ? "消掉金珠所在行 · 不限时" : "轻点变形 · 横拖移动 · 下滑加速";
+  $("summary").textContent = paused ? "已暂停" : "触顶了";
+  $("hint").textContent = "轻点变形 · 横拖移动 · 下滑加速";
   if (game.over) {
     const result = document.createElement("small");
-    result.textContent = game.won ? "★".repeat(stars()) + " · " + game.count + " 步" :
-      game.dive ? "可撤回上一步" : "点「破局」继续本局";
+    result.textContent = "点「破局」继续本局";
     $("summary").append(result);
   }
   $("pause").setAttribute("aria-pressed", paused);
   $("pause").setAttribute("aria-label", paused ? "继续" : "暂停");
   $("pause").title = paused ? "继续 (P)" : "暂停 (P)";
-  $("start").querySelector("span").textContent = paused ? "继续游戏" : game.won && game.dive !== dives[dives.length - 1] ? "下一关" :
-    game.over ? "再来一局" : "开始游戏";
+  $("start").querySelector("span").textContent = paused ? "继续游戏" : game.over ? "再来一局" : "开始游戏";
   $("restart").hidden = !paused;
   $("notice").textContent = "";
   last = performance.now();
   paint();
 }
 
-function reset(next, dive = game && game.dive) {
-  game = create(Math.random, dive || null);
-  if (!dive) game.y = 18; // Stage the opening bar three tiles below the surface.
+function reset(next) {
+  game = create(Math.random);
+  game.y = 18; // Stage the opening bar three tiles below the surface.
   flash = 0;
   stats();
   changeMode(next);
 }
 
 function start() {
-  if (game.won && game.dive !== dives[dives.length - 1]) reset("running", dives[dives.indexOf(game.dive) + 1]);
-  else if (game.over) reset("running");
+  if (game.over) reset("running");
   else changeMode("running");
   effect(290, 740, 0.16);
 }
@@ -161,17 +148,8 @@ function pause() {
   else if (mode === "paused") start();
 }
 
-function stars() {
-  return 1 + Number(!game.items) + Number(game.count <= game.dive.par);
-}
-
 function landed() {
   gesture = null;
-  if (game.won) {
-    const i = dives.indexOf(game.dive);
-    medals[i] = Math.max(medals[i], stars());
-    try { localStorage.setItem("reef-stars-" + i, medals[i]); } catch (error) {}
-  }
   stats();
   flash = game.cleared.length ? 200 : 0;
   if (flash) {
@@ -336,41 +314,17 @@ function openPanel(id) {
   };
 }
 
-$("choose").onclick = () => {
-  $("stages").textContent = "";
-  dives.forEach((dive, i) => {
-    const button = document.createElement("button");
-    const title = document.createElement("strong");
-    title.textContent = "0" + (i + 1) + "  " + dive.name;
-    const info = document.createElement("small");
-    info.textContent = "限 " + dive.limit + " 步 · 目标 " + dive.par + " 步";
-    const rank = document.createElement("b");
-    rank.textContent = "★".repeat(medals[i]) + "☆".repeat(3 - medals[i]);
-    button.append(title, info, rank);
-    button.onclick = () => selectMode(dive);
-    $("stages").append(button);
-  });
-  openPanel("modes");
-};
-function selectMode(dive) {
-  $("modes").close();
-  reset("ready", dive);
-}
-$("endless").onclick = () => selectMode(null);
-
 $("items").onclick = () => {
   $("capacity").textContent = game.energy + " / 12";
   for (const id of Object.keys(costs)) {
     const button = $(id);
-    const unavailable = game.dive && id === "freeze";
-    button.disabled = !!game.used || game.energy < costs[id] || unavailable;
+    button.disabled = !!game.used || game.energy < costs[id];
     let preview = "";
     if (id === "patch" || id === "tide") {
       const plan = forecast(game, id);
-      preview = " · 可消 " + plan.rows.length + " 行" + (game.dive ? " 取 " + plan.pearls + " 珠" : "");
+      preview = " · 可消 " + plan.rows.length + " 行";
     }
-    button.querySelector("strong").textContent = names[id] + "  " + costs[id] + " 点" +
-      (unavailable ? " · 本关不限时" : preview);
+    button.querySelector("strong").textContent = names[id] + "  " + costs[id] + " 点" + preview;
   }
   $("tip").textContent = game.used ? "本块已使用「" + names[game.used] + "」" :
     "按当前落点估算。直接落底可消 " + forecast(game).rows.length + " 行。";
@@ -392,15 +346,6 @@ for (const id of Object.keys(costs)) {
 }
 
 $("recover").onclick = () => {
-  if (game.dive) {
-    if (undo(game)) {
-      flash = 0;
-      stats();
-      changeMode("running");
-      notice("回到第 " + (game.count + 1) + " 步");
-    }
-    return;
-  }
   repair = puzzle(game.board);
   if (!repair) return;
   index = 0;

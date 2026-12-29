@@ -216,13 +216,15 @@ def reef(p, root):
     p.click('a[href="../../#games"]')
     p.wait_for_url(root + '#games')
     p.wait_for_selector('a.game[href="apps/reef/"]')
-    reef_challenge(p)
+    reef_endless(p)
     assert not errors, errors
     print('PASS reef microsteps, repeat, six rows, pause, turns, portrait, tap, drag, return', flush=True)
 
 
-def reef_challenge(p):
+def reef_endless(p):
     p.click('a.game[href="apps/reef/"]')
+    p.wait_for_selector('#start:enabled')
+    assert p.locator('#choose').count() == 0 and p.locator('#modes').count() == 0
     p.click('#start')
     assert p.inner_text('#power') == '6'
     p.click('#items')
@@ -250,30 +252,13 @@ def reef_challenge(p):
     assert p.inner_text('#power') == '3' and int(p.inner_text('#lines')) == 0
 
     p.click('#pause')
-    p.click('#choose')
-    p.locator('#stages button').first.click()
-    p.click('#start')
+    p.wait_for_selector('#restart:visible')
+    p.click('#restart')
     p.keyboard.press('Enter')
-    p.wait_for_selector('#board[data-x="24"]')
-    assert p.inner_text('#power') == '7'
-    p.click('#recover')
-    p.wait_for_selector('#board[data-x="18"]')
-    assert p.inner_text('#power') == '6'
-    for turns, target in [(1, 12), (0, 36), (0, 12), (0, 30)]:
-        for _ in range(turns):
-            p.keyboard.press('ArrowUp')
-        dx = target - int(p.get_attribute('#board', 'data-x'))
-        for _ in range(abs(dx)):
-            p.keyboard.press('ArrowRight' if dx > 0 else 'ArrowLeft')
-        p.wait_for_selector(f'#board[data-x="{target}"]')
-        p.keyboard.press('Enter')
-    p.wait_for_selector('#summary')
-    assert '通关' in p.inner_text('#summary')
-    p.click('#choose')
-    p.click('#endless')
-    p.click('#start')
-    assert int(p.inner_text('#lines')) == 0 and p.inner_text('#power') == '6'
-    print('PASS reef tools, manual rescue, undo, first dive, endless restart', flush=True)
+    p.wait_for_function("Number(document.querySelector('#lines').textContent) === 6")
+    assert p.inner_text('#power') == '9'
+    assert '寻珠挑战' not in p.locator('body').inner_text()
+    print('PASS reef single endless mode, tools, manual rescue and restart', flush=True)
 
 
 if __name__ == '__main__':

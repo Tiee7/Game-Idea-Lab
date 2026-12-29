@@ -124,23 +124,6 @@ export function renderer(canvas) {
         ctx.fillRect(canvas.width - 7, y * cell, 7, cell);
       }
     }
-    // Mark the precise row containing each pearl, even after a partial clear.
-    for (const {x,y} of s.pearls) {
-      ctx.save();
-      ctx.translate(x * cell + 5, y * cell + 5);
-      ctx.fillStyle = "#fff6a880";
-      ctx.fillRect(-x * cell - 5, -2, canvas.width, 4);
-      ctx.shadowBlur = 15;
-      ctx.shadowColor = "#ffdb49";
-      for (const [r, color] of [[24,"#512768"], [20,"#ffc339"], [15,"#fff7ab"], [10,"white"]]) {
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, 2*Math.PI);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      }
-      ctx.restore();
-    }
     if (flash > 0) {
       ctx.fillStyle = 'rgba(179,255,250,' + flash * 0.8 + ')';
       for (const y of s.cleared) ctx.fillRect(0, y * cell, canvas.width, cell);

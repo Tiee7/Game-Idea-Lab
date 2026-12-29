@@ -53,7 +53,6 @@ function mutate(p, rng) {
 }
 
 function drawPiece(s) {
-  if (s.dive) return piece(s.dive.queue[s.cursor++ % s.dive.queue.length]);
   if (!s.bag.length) s.bag = Object.keys(forms);
   const kind = pick(s.bag, s.rng);
   s.bag.splice(s.bag.indexOf(kind), 1);
@@ -69,14 +68,14 @@ function spawn(s) {
   if (!fits(s, s.active, s.x, s.y)) s.over = true;
 }
 
-export function create(rng = Math.random, dive = null) {
+export function create(rng = Math.random) {
   const s = {
     board: Array.from({length: HEIGHT}, emptyRow),
     score: 0, lines: 0, count: 0, over: false, cleared: [],
-    energy: 6, items: 0, combo: 0, misses: 0, dive, cursor: 0, pearls: [], won: false, history: [],
+    energy: 6, items: 0, combo: 0, misses: 0,
     next: [piece("I"), piece("T"), piece("L")], bag: ["Z", "J", "S", "O"], rng,
   };
-  const reef = dive ? dive.reef : [".........J", "SS......JJ", "LSS....OOJ", "LTTT..ZOOO", "LLT...ZZII"];
+  const reef = [".........J", "SS......JJ", "LSS....OOJ", "LTTT..ZOOO", "LLT...ZZII"];
   reef.forEach((row, j) => {
     [...row].forEach((kind, i) => {
       if (kind === ".") return;
@@ -86,14 +85,7 @@ export function create(rng = Math.random, dive = null) {
       }
     });
   });
-  if (dive) {
-    s.next = Array.from({length: 3}, () => drawPiece(s));
-    s.pearls = dive.pearls.map(([col, row]) => ({
-      x: col * UNIT + 3, y: HEIGHT - (reef.length - row) * UNIT + 3,
-    }));
-  }
   spawn(s);
-  if (dive) remember(s);
   return s;
 }
 
@@ -130,7 +122,7 @@ export function move(s, dx, dy) {
 
 export function transform(s) {
   if (s.over) return false;
-  const rare = !s.dive && s.active.cells.length >= 2 * WIDTH && s.rng() < 0.01;
+  const rare = s.active.cells.length >= 2 * WIDTH && s.rng() < 0.01;
   const choices = rare ? [mutate(s.active, s.rng), rotate(s.active)] : [rotate(s.active)];
   const center = (v, oldSize, newSize, limit) =>
     Math.max(0, Math.min(limit - newSize, v + Math.floor(oldSize / 2) - Math.floor(newSize / 2)));
@@ -167,31 +159,11 @@ export function useItem(s, id) {
     s.turn = s.rest = 0;
   }
   if (id === "freeze") {
-    if (s.dive) return false;
     s.frozen = 8000;
   }
   s.items++;
   s.energy -= cost;
   s.used = id;
-  return true;
-}
-
-// Snapshots are taken at the start of a dive turn, before spending energy.
-// Share immutable pieces and tiles but never mutable row, queue or pearl arrays.
-function remember(s) {
-  s.history.push({...s, history: null, board: s.board.map(r => r.slice()),
-    next: s.next.slice(), pearls: s.pearls.map(p => ({...p}))});
-}
-
-export function undo(s) {
-  if (!s.dive || s.won) return false;
-  const initial = s.history[0];
-  if (!s.count && !s.used && !s.turn && s.y === initial.y && s.x === initial.x) return false;
-  const index = Math.max(0, s.count - 1);
-  const snapshot = s.history[index];
-  s.history.length = index;
-  Object.assign(s, snapshot, {history: s.history});
-  remember(s);
   return true;
 }
 
@@ -202,8 +174,6 @@ function settle(s) {
       const tile = s.board[y][x];
       if (!tile) continue;
       s.board[--end][x] = tile;
-      const pearl = s.pearls.find(p => p.x === x && p.y === y);
-      if (pearl) pearl.y = end;
     }
     while (end) s.board[--end][x] = null;
   }
@@ -214,8 +184,6 @@ function clearRows(s, rows) {
   const gone = new Set(rows);
   s.board = s.board.filter((_, y) => !gone.has(y));
   while (s.board.length < HEIGHT) s.board.unshift(emptyRow());
-  s.pearls = s.pearls.filter(p => !gone.has(p.y));
-  for (const p of s.pearls) p.y += rows.filter(y => y > p.y).length;
 }
 
 function place(s) {
@@ -244,10 +212,9 @@ function place(s) {
 
 // Preview the exact effect at the ghost position, without advancing the queue.
 export function forecast(s, item = s.used) {
-  const trial = {...s, board: s.board.map(r => r.slice()), pearls: s.pearls.map(p => ({...p})),
-    used: item, y: landing(s)};
+  const trial = {...s, board: s.board.map(r => r.slice()), used: item, y: landing(s)};
   const gap = place(trial);
-  return {rows: trial.cleared, gap, pearls: s.pearls.length - trial.pearls.length};
+  return {rows: trial.cleared, gap};
 }
 
 function lock(s) {
@@ -259,21 +226,13 @@ function lock(s) {
   s.score += 10 + 10 * n * (n + 1) * level(s) + 50 * n * (s.combo - 1);
   s.lines += n;
   s.count++;
-  if (s.dive) {
-    s.won = s.pearls.length === 0;
-    if (s.won || s.count >= s.dive.limit) {
-      s.over = true;
-      return;
-    }
-  }
   spawn(s);
-  if (s.dive && !s.over) remember(s);
 }
 
 // A rescue earns neither score nor energy. Even a blocked spawn can try again.
 // Carry the active piece down with the rows below it, or retry from the surface.
 export function rescue(s, rows) {
-  if (s.dive || !rows.length) return false;
+  if (!rows.length) return false;
   clearRows(s, rows);
   s.combo = s.misses = s.rest = s.fall = 0;
   const y = s.y + rows.filter(r => r >= s.y + s.active.h).length;
@@ -291,7 +250,7 @@ export function drop(s) {
 
 // Milliseconds. One gravity step is one cell even at high levels.
 export function tick(s, ms) {
-  if (s.over || s.dive) return;
+  if (s.over) return;
   if (s.frozen) {
     const frozen = Math.min(ms, s.frozen);
     s.frozen -= frozen;

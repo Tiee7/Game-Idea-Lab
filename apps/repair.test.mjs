@@ -2,7 +2,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { puzzle, shift, aligned } from "./reef/repair.js";
 import { create, drop, move, rescue, transform } from "./reef/game.js";
-import { dives } from "./reef/dives.js";
 
 const empty = () => Array(60).fill(null);
 const board = height => Array.from({length: height}, empty);
@@ -137,15 +136,4 @@ test("repair: seeded high stacks recover from blocked spawns and accept another 
     assert.equal(s.over, false);
   }
   assert.ok(repeated > 0, "exercise additional repairs while the spawn is still blocked");
-});
-
-test("repair: dive boards reject rescue even after solving all tracks", () => {
-  for (const dive of dives) {
-    const s = create(() => 0.5, dive);
-    const rows = solve(s.board);
-    const before = structuredClone(s.board);
-    assert.equal(rescue(s, rows), false);
-    assert.deepEqual(s.board, before);
-    assert.deepEqual([s.count, s.score, s.energy, s.lines], [0, 0, 6, 0]);
-  }
 });

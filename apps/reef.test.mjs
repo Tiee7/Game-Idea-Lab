@@ -151,10 +151,8 @@ test("reef: 59 cells survive, a full 60 clears, and only rows above compact down
     s.board[y].fill(marker, 42, y === HEIGHT - 1 ? 59 : 60);
   }
   s.board[HEIGHT - 3][0] = marker;
-  s.pearls = [{x: 0, y: HEIGHT - 3}, {x: 1, y: HEIGHT - 2}, {x: 2, y: HEIGHT - 1}];
   drop(s);
   assert.deepEqual(s.cleared, [HEIGHT - 2]);
-  assert.deepEqual(s.pearls.map(({x, y}) => [x, y]).sort(), [[0, HEIGHT - 2], [2, HEIGHT - 1]]);
   assert.equal(s.board.length, HEIGHT);
   assert.equal(s.board.at(-1).filter(Boolean).length, 59);
   assert.equal(s.board.at(-1)[59], null);
@@ -293,7 +291,7 @@ test("reef: patch counts gaps after placement, including scattered holes", () =>
   assert.equal(s.board.at(-1).filter(Boolean).length, 24);
 });
 
-test("reef: tide settles each column including the new piece and carries pearls through the clear", () => {
+test("reef: tide settles each column including the new piece before clearing", () => {
   const s = emptyBoard();
   s.energy = 8;
   s.board[70].fill({kind: "J"}).fill(null, 18, 42);
@@ -301,13 +299,11 @@ test("reef: tide settles each column including the new piece and carries pearls 
   s.board[40][1] = {kind: "S"};
   s.board[60][1] = {kind: "Z"};
   s.board[90][25] = {kind: "O"};
-  s.pearls = [{x: 0, y: 50}, {x: 1, y: 40}, {x: 2, y: 70}];
   assert.equal(useItem(s, "tide"), true);
   assert.deepEqual([s.energy, s.used], [0, "tide"]);
   assert.equal(landing(s), 84);
   drop(s);
   assert.deepEqual(s.cleared, [HEIGHT - 1]);
-  assert.deepEqual(s.pearls.map(({x, y}) => [x, y]).sort(), [[0, HEIGHT - 1], [1, HEIGHT - 2]]);
   assert.equal(s.board.at(-1)[0].kind, "T");
   assert.equal(s.board.at(-1)[1].kind, "Z");
   assert.equal(s.board.at(-2)[1].kind, "S");
@@ -332,11 +328,10 @@ test("reef: consecutive clears multiply the row bonus, energy caps at 12 and a m
   assert.deepEqual([s.combo, s.score - before, s.energy], [0, 10, 12]);
 });
 
-test("reef: forecast highlights the actual rows and pearls without spending a piece", () => {
+test("reef: forecast highlights the actual rows without spending a piece", () => {
   for (const item of ["", "patch", "tide"]) {
     const s = create(() => 0.5);
     s.energy = 12;
-    s.pearls = [{x: 0, y: 92}];
     move(s, 1, 0);
     const before = structuredClone({...s, rng: null});
     const plan = forecast(s, item);
@@ -344,7 +339,6 @@ test("reef: forecast highlights the actual rows and pearls without spending a pi
     if (item) useItem(s, item);
     drop(s);
     assert.deepEqual(plan.rows, s.cleared);
-    assert.equal(plan.pearls, 1 - s.pearls.length);
     if (!item) assert.equal(plan.gap, 60 - Math.max(...s.board.map(row => row.filter(Boolean).length)));
   }
 });
