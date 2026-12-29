@@ -148,6 +148,10 @@ def reef(p, root):
     p.wait_for_selector('#start:enabled')
     assert '白俄罗斯方块' in p.title()
     p.evaluate('document.fonts.ready')
+    p.click('#help')
+    p.wait_for_selector('#instructions[open]')
+    assert p.locator('#instructions p').first.evaluate("el => getComputedStyle(el).userSelect") == 'text'
+    p.click('#instructions form button')
     for width, height in ((360, 683), (375, 830), (320, 568)):
         p.set_viewport_size({'width': width, 'height': height})
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
@@ -166,6 +170,8 @@ def reef(p, root):
             text.selectNodeContents(label);
             return text.getClientRects().length === 1;
         }"""), width
+    assert p.evaluate("""() => [...document.querySelectorAll('header *, .stage *')]
+        .every(el => getComputedStyle(el).userSelect === 'none')""")
     p.set_viewport_size({'width': 1280, 'height': 720})
     p.click('#start')
     p.wait_for_selector('#board[data-x="18"]')
@@ -215,6 +221,7 @@ def reef(p, root):
     p.tap('#board')
     assert int(p.get_attribute('#board', 'data-x')) >= x + 3
     assert p.get_attribute('#board', 'data-turn') == '5'
+    assert p.evaluate('getSelection().toString() === ""')
     p.click('a[href="../../#games"]')
     p.wait_for_url(root + '#games')
     p.wait_for_selector('a.game[href="apps/reef/"]')
