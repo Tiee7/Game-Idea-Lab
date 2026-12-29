@@ -55,9 +55,11 @@ python apps/smoke.py
 
 游戏厅底栏可切换精选、游戏大厅、收藏和实验室。目录顶部可搜索和筛选，点「更多」展开全部类型。点「截图」后可左右滑动。通过目录试玩后，点游戏内的返回按钮可回到原先的筛选和列表位置。该状态仅保存在当前标签页。
 
+手机进入游戏后，点顶部「全屏」即可切换，点同一位置退出，当前对局会保留。浏览器不允许系统全屏时，游戏会用满网页可见区域，地址栏可能保留。普通和全屏模式下，在棋盘、摇杆和操作键上滑动不会带着页面滚动。需要阅读长内容时从说明文字或画面旁的留白上下滑动。
+
 多数游戏可点顶部「玩法」查看或收起规则。动作游戏的详细说明在操作区下方。《棱港突袭》《风痕剑庭》《烬火回廊》支持同时用两指控制摇杆与动作键。部分游戏可以点状态栏的关卡名选关。长篇故事、调查记录和配牌列表可上下滚动。
 
-运行 `python apps/portrait_smoke.py`，用 Chromium 模拟触屏检验目录操作和所有已登记游戏在 320×568、375×812、430×932 下的布局。命令后可加目录名，如 `python apps/portrait_smoke.py reef orbit`。运行 `python apps/action_smoke.py` 验证双指操作，`python apps/picker_smoke.py` 验证组合台和知识库的触控流程。
+运行 `python apps/portrait_smoke.py`，用 Chromium 模拟触屏检验目录操作和所有已登记游戏在 320×568、375×812、430×932 下的布局。命令后可加目录名，如 `python apps/portrait_smoke.py reef orbit`。运行 `python apps/fullscreen_smoke.py` 验证全屏切换、受限浏览器、滑动操作和说明滚动。运行 `python apps/action_smoke.py` 验证双指操作，`python apps/picker_smoke.py` 验证组合台和知识库的触控流程。
 
 ## 类型选择器
 

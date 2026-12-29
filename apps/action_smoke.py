@@ -51,6 +51,9 @@ def check_portrait(p, root):
             p.goto(root + 'apps/' + slug + '/')
             p.wait_for_selector(start + ':enabled')
             assert p.locator(start).bounding_box()['height'] >= 44
+            if width == 375:
+                p.tap('#fullscreen')
+                p.wait_for_function('document.fullscreenElement === document.documentElement')
             p.tap(start)
             p.wait_for_selector(action + ':enabled')
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth && scrollY === 0')

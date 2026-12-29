@@ -213,17 +213,6 @@ textarea {
     height: auto;
     gap: 4px;
   }
-  body > header .brand {
-    letter-spacing: 0;
-    font-size: 0;
-    gap: 0;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-  }
-  body > header .brand img {
-    width: 25px;
-  }
   body > header .nav {
     gap: clamp(6px, 3vw, 18px);
     font-size: 14px;
@@ -324,7 +313,7 @@ textarea {
   }
 }
 @media (max-width: 360px) and (orientation: portrait) {
-  body > header .nav {
+  body > header .top .nav {
     font-size: 13px;
     gap: 6px;
   }
@@ -350,5 +339,156 @@ textarea {
   body.has-guide:not(.playroom) .controls {
     gap: 8px;
     margin-top: 10px;
+  }
+}
+
+/* Stop a gesture where it starts, including gaps between adjacent controls.
+   The book, case notes, deck lists, forms and instructions still scroll. */
+.cabinet[data-action-controls] .deck,
+body .deck .stage:not(#investigation),
+#investigation .machine,
+.cabinet :is(.controls, .keys, .buttons, .actions),
+.cabinet :is(#bar, #seeds, #crew, #hand, #draft, #tracks, #routes, #blueprints),
+.cabinet :is(.hud, #collection) button {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#fullscreen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 5px;
+  margin-inline-start: auto;
+  padding: 0 10px;
+  min-height: 44px;
+  border: 1px solid #ffffff38;
+  border-radius: 7px;
+  color: var(--accent);
+  background: #ffffff09;
+  font: 650 14px/1 system-ui, sans-serif;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#fullscreen svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+#fullscreen[aria-pressed=false] path:last-child,
+#fullscreen[aria-pressed=true] path:first-child {
+  display: none;
+}
+#fullscreen[aria-pressed=true] {
+  border-color: currentColor;
+}
+@media (max-width: 820px) {
+  body > header .top .brand {
+    display: none;
+  }
+  #fullscreen {
+    margin-inline-start: 0;
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 360px) {
+  #fullscreen { gap: 3px; padding-inline: 4px; font-size: 13px; }
+}
+
+/* Keep the exit button outside the scrollable area. Longer games and
+   expanded rules can scroll inside main, never moving the viewport. */
+html.play-focus,
+html.play-focus body {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html.play-focus body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+html.play-focus body > header {
+  flex: none;
+}
+html.play-focus body > main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: none;
+  margin-block: 0;
+  padding-block: 10px max(16px, env(safe-area-inset-bottom));
+}
+@media (max-width: 820px) {
+  html.play-focus body > header .top {
+    height: 50px;
+  }
+  html.play-focus body > header .nav a ~ a {
+    display: none;
+  }
+  html.play-focus body > main {
+    width: 100%;
+    padding-inline: 3%;
+  }
+  html.play-focus main .cabinet {
+    margin: 0;
+    gap: 8px;
+  }
+}
+
+@media (max-height: 650px) and (orientation: portrait) {
+  html.play-focus .cabinet aside .lead:not(:has(~ .expanded)) {
+    display: none;
+  }
+}
+
+/* Make room for the controls below the field on short, wide phones. */
+@media (min-width: 540px) and (max-height: 520px) and (orientation: landscape) {
+  html.play-focus body > header .top {
+    height: 48px;
+  }
+  html.play-focus body > main {
+    padding-block-start: 6px;
+  }
+  html.play-focus main .cabinet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+    align-items: start;
+    margin: 0;
+    gap: 16px;
+  }
+  html.play-focus main .cabinet > aside {
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  html.play-focus .cabinet h1 {
+    font-size: 24px;
+    margin: 0 0 8px;
+  }
+  html.play-focus .cabinet .hud { margin-bottom: 6px; }
+  /* Reserve space for the header, HUD and controls. Joysticks need a taller row. */
+  html.play-focus [data-action-controls] { --control-space: 190px; }
+  html.play-focus .deck > .stage:not(#investigation) {
+    max-width: max(222px, (100dvh - var(--control-space, 180px)) * 1.45);
+    margin-inline: auto;
+  }
+  html.play-focus .deck > :is(.controls, .keys, .buttons, .actions) {
+    gap: 6px;
+    margin-top: 8px;
+  }
+  html.play-focus .deck .controls { justify-content: center; }
+  html.play-focus .deck .chip {
+    padding-inline: 8px;
+    font-size: 14px;
   }
 }

@@ -80,8 +80,10 @@ def games(page, root, selected):
         for width, height in [(320, 568), (375, 812), (430, 932)]:
             page.set_viewport_size(dict(width=width, height=height))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (name, width)
-            back = page.locator('a[href="../../#games"]').first.bounding_box()
-            assert back and min(back['width'], back['height']) >= 44, (name, width, back)
+            for target in ('a[href="../../#games"]', '#fullscreen'):
+                box = page.locator(target).first.bounding_box()
+                assert box and min(box['width'], box['height']) >= 44, (name, width, target, box)
+                assert 0 <= box['x'] <= width - box['width'] + 1, (name, width, target, box)
             rect = page.locator('.stage').first.bounding_box()
             assert rect and 0 <= rect['x'] <= width - rect['width'] + 1, (name, width, rect)
             assert 0 <= rect['y'] < height * .7, (name, width, rect)

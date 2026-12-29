@@ -6,6 +6,7 @@
 * { box-sizing: border-box; }
 :root {
   color-scheme: dark;
+  overscroll-behavior: none;
   --screen: 100vh;
   --top: 0px;
   --bottom: 0px;
@@ -76,7 +77,11 @@ header {
 }
 .tool svg { width: 19px; }
 a.tool { width: max-content; padding: 0 14px; }
-nav { display: flex; justify-content: end; gap: 10px; }
+nav,.shortcuts { display: flex; gap: 10px; }
+nav { justify-content: end; }
+#fullscreen { flex-direction: column; gap: 2px; font-size: 12px; line-height: 1; padding-bottom: 2px; }
+#fullscreen[aria-pressed=true] { border-color: var(--ice); color: var(--ice); }
+#fullscreen[aria-pressed=false] .shrink, #fullscreen[aria-pressed=true] .expand,
 #pause[aria-pressed=false] .play, #pause[aria-pressed=true] .bars,
 #sound[aria-pressed=true] .mute, #sound[aria-pressed=false] .wave { display: none; }
 #sound svg { width: 23px; }
@@ -106,6 +111,7 @@ h1::before, h1::after {
 }
 h1::after { left: auto; right: -.5em; transform: rotate(180deg); }
 .stage {
+  touch-action: none;
   display: grid;
   grid-template-columns: var(--side) auto var(--side);
   width: fit-content;
@@ -272,7 +278,7 @@ dialog .tool { width: 120px; }
 #start:disabled { font-size: 16px; }
 #start:disabled svg, #prompt #start:disabled ~ #hint { display: none; }
 dialog:not([open]) { display: none; }
-dialog { max-height: 90vh; overflow-y: auto; overscroll-behavior: contain; }
+dialog { max-height: calc(var(--screen) * .9); overflow-y: auto; overscroll-behavior: contain; }
 @supports (paint-order: stroke fill) {
   @media (min-width: 871px) {
     h1 { -webkit-text-stroke: .09em #04183b; }
@@ -401,6 +407,7 @@ dialog .options {
     padding: var(--top) var(--pad) calc(14px + var(--bottom));
     overscroll-behavior: none;
   }
+  :root.play-focus { overflow: hidden; }
   header, .stage { width: 100%; max-width: 570px; margin: 0 auto; }
   header {
     height: var(--head);
@@ -409,12 +416,12 @@ dialog .options {
     gap: 0;
   }
   .tool, a.tool { width: 44px; height: 44px; padding: 0; }
-  nav { gap: 0; }
-  nav button + button { margin-left: 6px; }
+  nav,.shortcuts { gap: 6px; }
   .tool svg,#sound svg { width: 18px; }
   header a span,h1::before,h1::after,.sub { display: none; }
   h1 {
-    font-size: 5.4vw;
+    /* Keep all five 44px targets while the six-character title scales. */
+    font-size: clamp(12px, (100vw - 2 * var(--pad) - 248px) / 6, 5.4vw);
     text-align: center;
     padding-bottom: 3px;
     letter-spacing: 0;
@@ -534,7 +541,7 @@ dialog .options {
 }
 @media (max-width: 359px), (max-height: 630px) and (max-width: 520px) {
   :root { --pad: 8px; --head: 52px; --hud: 46px; --buttons: 48px; --space: 8px; }
-  nav button + button { margin-left: 4px; }
+  nav,.shortcuts { gap: 2px; }
   #score { font-size: 17px; }
   #signal { font-size: 13px; }
   #kit, #modes, #rescue { padding: 10px; }
@@ -553,6 +560,8 @@ dialog .options {
   body { min-height: var(--screen); padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); }
   header { height: 50px; }
   .tool { height: 34px; width: 34px; }
+  header .tool { width: 44px; height: 44px; }
+  header a.tool { width: max-content; }
   .stats,.preview { margin-top: 0; }
   .preview #next { width: 80px; margin: auto; }
   .preview h2,#size { font-size: 14px; }
@@ -572,9 +581,9 @@ dialog .options {
 @media (max-height: 570px) and (min-width: 480px) and (max-width: 600px) and (orientation: landscape) {
   :root { --side: 110px; --gap: 8px; }
   #board { max-width: calc(100vw - 276px); }
-  .tool, a.tool { padding: 0; width: 34px; }
-  a.tool span { display: none; }
-  nav { gap: 5px; }
+  header a.tool { padding: 0; width: 44px; }
+  a.tool span, h1::before, h1::after { display: none; }
+  nav,.shortcuts { gap: 5px; }
   h1 { font-size: 20px; }
 }
 @media (max-height: 530px) and (max-width: 520px) {

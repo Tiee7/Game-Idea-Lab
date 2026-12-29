@@ -2,6 +2,7 @@ import { create, drop, level, move, tick, transform, costs, useItem, undo, rescu
 import { preview, renderer } from "./art.js";
 import { dives } from "./dives.js";
 import { puzzle, aligned, shift } from "./repair.js";
+import "../fullscreen.js";
 
 const $ = id => document.getElementById(id);
 const board = $("board");
@@ -227,6 +228,7 @@ window.addEventListener("keydown", e => {
   const key = e.code;
   if (!bindings[key] && key !== "KeyP" && key !== "Escape") return;
   if (key === "Enter" && e.target.matches("button, a")) return;
+  if (key === "Space" && e.target === $("fullscreen")) return;
   e.preventDefault();
   if (e.repeat) return;
   if (key === "KeyP" || key === "Escape") pause();
@@ -304,6 +306,9 @@ board.oncontextmenu = e => e.preventDefault();
 $("start").onclick = start;
 $("restart").onclick = () => reset("running");
 $("pause").onclick = pause;
+$("fullscreen").addEventListener("click", () => {
+  if (mode === "running") board.focus({preventScroll: true});
+});
 $("sound").onclick = () => {
   muted = !muted;
   if (mode === "running") board.focus({preventScroll: true});

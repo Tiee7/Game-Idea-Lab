@@ -24,7 +24,7 @@ def data_url(path, mime):
 
 
 def script():
-    # Keep each file's private helpers in its own scope. Only the named imports
+    # Keep each file's private helpers in its own scope. Only the imports
     # used by these files are supported, so changes fail at packaging time.
     drawing = "WIDTH, HEIGHT, UNIT, landing"
     controls = "create, drop, level, move, tick, transform, costs, useItem, undo, rescue, forecast"
@@ -40,6 +40,11 @@ def script():
     parts = ['(function () {', '"use strict";']
     for name, imports, exports in modules:
         source = (REEF / f"{name}.js").read_text(encoding="utf-8")
+        if name == "play":
+            source = replace_once(
+                source, 'import "../fullscreen.js";',
+                (APPS / "fullscreen.js").read_text(encoding="utf-8"),
+            )
         for dependency, names in imports.items():
             source = replace_once(
                 source, f'import {{ {names} }} from "./{dependency}.js";',

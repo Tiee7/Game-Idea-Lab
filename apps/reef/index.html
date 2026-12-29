@@ -10,7 +10,16 @@
 </head>
 <body>
   <header>
-    <a class="tool" href="../../#games" aria-label="返回游戏厅"><svg viewBox="0 0 16 16"><path d="M6 1h3v3H6v2h9v4H6v2h3v3H6v-2H4v-2H2V9H0V7h2V5h2V3h2z"/></svg><span>游戏厅</span></a>
+    <div class="shortcuts">
+      <a class="tool" href="../../#games" aria-label="返回游戏厅"><svg viewBox="0 0 16 16"><path d="M6 1h3v3H6v2h9v4H6v2h3v3H6v-2H4v-2H2V9H0V7h2V5h2V3h2z"/></svg><span>游戏厅</span></a>
+      <button id="fullscreen" class="tool" aria-label="全屏" title="全屏" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path class="expand" d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/>
+          <path class="shrink" d="M4 1h2v5H1V4h3zM10 1h2v3h3v2h-5zM1 10h5v5H4v-3H1zM10 10h5v2h-3v3h-2z"/>
+        </svg>
+        <span data-fullscreen-text>全屏</span>
+      </button>
+    </div>
     <h1>白俄罗斯方块</h1>
     <nav aria-label="游戏选项">
       <button id="sound" class="tool" aria-label="音效" title="音效" aria-pressed="true">
