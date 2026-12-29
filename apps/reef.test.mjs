@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { WIDTH, HEIGHT, UNIT, bars, create, piece, move, transform, landing, drop, tick, level, useItem, forecast } from "./reef/game.js";
+import { WIDTH, HEIGHT, UNIT, bars, create, piece, move, transform, landing, drop, tick, level, gravityDelay, useItem, forecast } from "./reef/game.js";
 
 function emptyBoard() {
   const s = create(() => 0.5);
@@ -172,15 +172,30 @@ test("reef: centered opening clears six rows for more than six single clears", (
   assert.ok(single.score > 0 && s.score > single.score * 6);
 });
 
-test("reef: gravity speeds up with level and a grounded piece locks after 500 ms", () => {
+test("reef: every 15 cleared rows adds a level and 5% gravity speed", () => {
+  const s = emptyBoard();
+  assert.equal(level(s), 1);
+  s.lines = 14;
+  assert.equal(level(s), 1);
+  s.lines = 15;
+  assert.equal(level(s), 2);
+  assert.equal(gravityDelay(s), 116 / 1.05);
+  s.lines = 30;
+  assert.equal(level(s), 3);
+  assert.equal(gravityDelay(s), 116 / 1.05 ** 2);
+  s.lines = 1000;
+  assert.equal(gravityDelay(s), 26);
+});
+
+test("reef: gravity uses the level delay and a grounded piece locks after 500 ms", () => {
   const s = emptyBoard();
   tick(s, 115);
   assert.equal(s.y, 0);
   tick(s, 1);
   assert.equal(s.y, 1);
-  s.lines = 36;
+  s.lines = 15;
   assert.equal(level(s), 2);
-  tick(s, 108);
+  tick(s, 116 / 1.05);
   assert.equal(s.y, 2);
   s.y = landing(s);
   tick(s, 499);

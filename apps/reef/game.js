@@ -142,7 +142,8 @@ export function transform(s) {
   return false;
 }
 
-export const level = s => 1 + Math.floor(s.lines / 36);
+export const level = s => 1 + Math.floor(s.lines / 15);
+export const gravityDelay = s => Math.max(26, 116 / 1.05 ** (level(s) - 1));
 
 export const costs = {swap: 2, freeze: 3, patch: 5, tide: 8};
 
@@ -257,7 +258,7 @@ export function tick(s, ms) {
     ms -= frozen;
     if (!ms) return;
   }
-  const delay = Math.max(26, 116 - (level(s) - 1) * 8);
+  const delay = gravityDelay(s);
   s.fall += ms;
   while (s.fall >= delay) {
     s.fall -= delay;

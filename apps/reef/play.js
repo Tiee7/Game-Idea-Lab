@@ -70,7 +70,7 @@ function stats() {
   $("items").classList.toggle("spent", !!game.used);
   $("lines").textContent = game.lines;
   $("level").textContent = level(game);
-  $("fill").style.width = (game.lines % 36) / 36 * 100 + "%";
+  $("fill").style.width = (game.lines % 15) / 15 * 100 + "%";
   game.next.forEach((p, i) => preview($(["next", "second", "third"][i]), p));
   const {w, h} = game.next[0];
   $("size").textContent = w + " × " + h;
