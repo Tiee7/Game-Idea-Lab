@@ -1,6 +1,7 @@
 // All positions, collisions and rows use individual cells. A tile is only a drawing aid.
 export const WIDTH = 60, HEIGHT = 108, UNIT = 6;
-export const bars = [[24, 6], [23, 6], [22, 6], [24, 5], [24, 3], [24, 4], [1, 24], [2, 24]];
+// Stored as [width, height]. UI dimensions are described as height × width.
+export const bars = [[24, 6], [24, 5], [24, 1], [25, 6], [23, 6]];
 const forms = {
   I: ["IIII"], O: ["OO", "OO"], T: ["TTT", ".T."],
   J: ["J..", "JJJ"], L: ["..L", "LLL"], S: [".SS", "SS."], Z: ["ZZ.", ".ZZ"],
@@ -34,39 +35,20 @@ function rotate(p) {
   return shape(p.kind, p.cells.map(({x, y, tile}) => ({x: p.h - 1 - y, y: x, tile})), p.rare);
 }
 
-// Grow a jellyfish or a zigzag ribbon from the exact area of the incoming piece.
-// Each new cell touches the previous row or an immediate neighbour.
+// Every large rare piece has a full-board bottom row, so landing clears one line.
+// The nested upper rows make the silhouette uneven without trapping holes.
 function mutate(p, rng) {
-  const cells = [];
   const area = p.cells.length;
-  const add = (x, y) => cells.push({ x, y, tile: 0 });
-  if (rng() < 0.5) {
-    // Reserve space for the arms even on the 24- and 48-cell bars.
-    const bell = area === 24 ? [4, 6, 6]
-      : area === 48 ? [4, 8, 10, 10]
-      : [6, 10, 14, 14, 14];
-    if (area >= 100) bell.push(14, 14);
-    const span = bell[bell.length - 1];
-    bell.forEach((width, y) => {
-      for (let i = 0; i < width; i++) add((span - width) / 2 + i, y);
-    });
-    const arms = [];
-    for (let x = 0; x < span; x += 4) arms.push(x, x + 1);
-    for (let i = 0; cells.length < area; i++) {
-      add(arms[i % arms.length], bell.length + Math.floor(i / arms.length));
-    }
-  } else {
-    const width = pick([7, 8, 9], rng);
-    for (let i = 0; i < area; i++) {
-      const y = Math.floor(i / width);
-      const offset = Math.abs(4 - y % 8);
-      const tail = i === area - 1 && i % width === 0;
-      add(tail ? Math.max(offset, Math.abs(4 - (y - 1) % 8)) : offset + i % width, y);
-    }
-    // Short ribbons may end before the first bend reaches x = 0.
-    const left = Math.min(...cells.map(c => c.x));
-    for (const c of cells) c.x -= left;
-  }
+  const extra = area - WIDTH;
+  const middle = Math.floor(extra * 0.6);
+  const cap = extra - middle;
+  const fromRight = rng() < 0.5;
+  const middleX = fromRight ? WIDTH - middle : 0;
+  const capX = fromRight ? middleX : middleX + middle - cap;
+  const cells = [];
+  for (let x = capX; x < capX + cap; x++) cells.push({x, y: 0, tile: 0});
+  for (let x = middleX; x < middleX + middle; x++) cells.push({x, y: 1, tile: 0});
+  for (let x = 0; x < WIDTH; x++) cells.push({x, y: 2, tile: 0});
   return shape(p.kind, cells, true);
 }
 
@@ -148,18 +130,21 @@ export function move(s, dx, dy) {
 
 export function transform(s) {
   if (s.over) return false;
-  const rare = !s.dive && s.rng() < 0.01;
-  const p = rare ? mutate(s.active, s.rng) : rotate(s.active);
+  const rare = !s.dive && s.active.cells.length >= 2 * WIDTH && s.rng() < 0.01;
+  const choices = rare ? [mutate(s.active, s.rng), rotate(s.active)] : [rotate(s.active)];
   const center = (v, oldSize, newSize, limit) =>
     Math.max(0, Math.min(limit - newSize, v + Math.floor(oldSize / 2) - Math.floor(newSize / 2)));
-  const x = center(s.x, s.active.w, p.w, WIDTH);
-  const y = center(s.y, s.active.h, p.h, HEIGHT);
-  // Allow small corrections along a wall or just before contact with the reef.
-  for (const [dx, dy] of [[0,0], [-1,0], [1,0], [0,-1], [-2,0], [2,0], [0,-2]]) {
-    if (fits(s, p, x + dx, y + dy)) {
-      adjust(s, p, x + dx, y + dy);
-      s.turn++;
-      return rare ? "mutated" : "rotated";
+  for (let i = 0; i < choices.length; i++) {
+    const p = choices[i];
+    const x = center(s.x, s.active.w, p.w, WIDTH);
+    const y = center(s.y, s.active.h, p.h, HEIGHT);
+    // Allow small corrections along a wall or just before contact with the reef.
+    for (const [dx, dy] of [[0,0], [-1,0], [1,0], [0,-1], [-2,0], [2,0], [0,-2]]) {
+      if (fits(s, p, x + dx, y + dy)) {
+        adjust(s, p, x + dx, y + dy);
+        s.turn++;
+        return rare && i === 0 ? "mutated" : "rotated";
+      }
     }
   }
   return false;

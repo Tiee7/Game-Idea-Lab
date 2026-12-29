@@ -25,8 +25,9 @@ test("reef: seven standard pieces each contain four complete 6×6 tiles", () => 
   }
 });
 
-test("reef: all eight bar sizes can enter the queue with their exact dimensions", () => {
-  assert.deepEqual(bars, [[24, 6], [23, 6], [22, 6], [24, 5], [24, 3], [24, 4], [1, 24], [2, 24]]);
+test("reef: the five approved bar sizes enter the queue with exact height × width", () => {
+  assert.deepEqual(bars, [[24, 6], [24, 5], [24, 1], [25, 6], [23, 6]]);
+  assert.deepEqual(bars.map(([w, h]) => [h, w]), [[6, 24], [5, 24], [1, 24], [6, 25], [6, 23]]);
   bars.forEach(([w, h], index) => {
     const s = emptyBoard();
     s.bag = ["I"];
@@ -37,8 +38,8 @@ test("reef: all eight bar sizes can enter the queue with their exact dimensions"
   });
 });
 
-for (const width of [1, 2]) {
-  test(`reef: rotating a vertical ${width}×24 bar clears exactly ${width} ${width === 1 ? "row" : "rows"}`, () => {
+for (const width of [1]) {
+  test(`reef: rotating the vertical ${width}×24 bar clears exactly ${width} row`, () => {
     const s = emptyBoard();
     s.next[0] = piece("I", [width, 24]);
     drop(s);
@@ -86,17 +87,44 @@ function assertConnected(p, area) {
   assert.equal(remaining.size, 0, `${area} cells, disconnected at ${[...remaining][0]}`);
 }
 
-test("reef: jellyfish and all three ribbon widths preserve area and edge connectivity", () => {
-  const shapes = [...bars.map(size => piece("I", size)), ...[..."OTJLSZ"].map(kind => piece(kind))];
+test("reef: rare silhouettes keep their area, stay connected, and clear a full landing row", () => {
+  const shapes = [...bars.filter(([w, h]) => w * h >= 2 * WIDTH).map(size => piece("I", size)),
+    ...[..."OTJLSZ"].map(kind => piece(kind))];
   for (const p of shapes) {
-    for (const rolls of [[0, 0], [0, 0.9, 0], [0, 0.9, 0.5], [0, 0.9, 0.99]]) {
+    for (const roll of [0, 0.99]) {
       const s = emptyBoard();
       s.active = p;
-      s.rng = () => rolls.shift();
+      let calls = 0;
+      s.rng = () => calls++ === 0 ? 0 : roll;
       assert.equal(transform(s), "mutated");
       assertConnected(s.active, p.cells.length);
+      assert.deepEqual([s.active.w, s.active.h], [WIDTH, 3]);
+      for (let y = 0; y < s.active.h; y++) {
+        const xs = s.active.cells.filter(c => c.y === y).map(c => c.x).sort((a, b) => a - b);
+        assert.equal(xs.at(-1) - xs[0] + 1, xs.length, `row ${y} has no enclosed gaps`);
+      }
+      assert.equal(s.active.cells.filter(c => c.y === s.active.h - 1).length, WIDTH,
+        "the bottom edge spans every board column");
+      s.rng = () => 0.5;
+      drop(s);
+      assert.equal(s.lines, 1);
+      assert.equal(s.over, false);
     }
   }
+});
+
+test("reef: the 1×24 bar stays ordinary and a blocked rare shape falls back to rotation", () => {
+  const small = emptyBoard();
+  small.active = piece("I", [24, 1]);
+  small.rng = () => 0;
+  assert.equal(transform(small), "rotated");
+  assert.deepEqual([small.active.w, small.active.h, small.active.rare], [1, 24, false]);
+
+  const blocked = emptyBoard();
+  for (let y = 2; y <= 4; y++) blocked.board[y][0] = {kind: "O"};
+  blocked.rng = () => 0;
+  assert.equal(transform(blocked), "rotated");
+  assert.deepEqual([blocked.active.w, blocked.active.h, blocked.active.rare], [6, 24, false]);
 });
 
 test("reef: one-cell moves respect both walls and a single occupied cell below", () => {

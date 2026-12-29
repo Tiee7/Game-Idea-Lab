@@ -1848,9 +1848,9 @@
     "id": "idea.reef",
     "kind": "idea",
     "schema_version": 1,
-    "version": 3,
+    "version": 4,
     "title": "白俄罗斯方块",
-    "description": "把晶块逐小格嵌入珊瑚礁。无尽模式靠连续消行冲分，遇到死角可拼补片破局。寻珠挑战按固定顺序出块，在有限步数内消掉三颗金珠所在的行。",
+    "description": "把晶块逐小格嵌入珊瑚礁。无尽模式用五种长条连续消行冲分；随机异形保留整行消除机会，遇到死角可拼补片破局。寻珠挑战按固定顺序出块，在有限步数内消掉三颗金珠所在的行。",
     "status": "active",
     "license": "reserved",
     "sources": [
