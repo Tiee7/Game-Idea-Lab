@@ -115,6 +115,7 @@ def reef(p, root):
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
     p.set_default_timeout(8000)
+    p.add_init_script('Math.random = () => 0.5')
     p.goto(root)
     p.wait_for_selector('#feature [data-keep="gdd.reef"]')
     assert '本期精选' in p.inner_text('#feature small')
