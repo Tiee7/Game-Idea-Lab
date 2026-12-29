@@ -101,14 +101,23 @@ export function renderer(canvas) {
   base.width = canvas.width;
   base.height = canvas.height;
   const bg = base.getContext("2d");
-  let lastBoard;
+  let lastBoard, danger = false;
   return (s, dim, flash, projected) => {
     if (lastBoard !== s.board) {
       water(bg);
       paint(bg, s.board);
+      const top = s.board.findIndex(r => r.some(Boolean));
+      danger = top >= 0 && top < UNIT * 4;
       lastBoard = s.board;
     }
     ctx.drawImage(base, 0, 0);
+    if (danger && !s.over) {
+      const lineY = UNIT * 4 * cell;
+      ctx.fillStyle = "rgba(255,96,118,0.12)";
+      ctx.fillRect(0, 0, canvas.width, lineY);
+      ctx.fillStyle = "rgba(255,126,142,0.85)";
+      for (let x = 0; x < canvas.width; x += 24) ctx.fillRect(x, lineY - 2, 14, 3);
+    }
     if (!s.over) {
       const bottom = landing(s);
       if (bottom > s.y) drawPiece(ctx, s.active, s.x, bottom, true);

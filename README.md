@@ -10,7 +10,7 @@
 
 |首批六款游戏|玩法|内容|
 |---|---|---|
-|[潮汐邮路](https://tiee7.github.io/Game-Idea-Lab/apps/tide/)|潮位轮换、急件、亲签岛|6 关|
+|[潮汐邮路](https://tiee7.github.io/Game-Idea-Lab/apps/tide/)|潮位轮换、急件、亲签岛（已冻结 · 历史反例）|6 关|
 |[折光阵列](https://tiee7.github.io/Game-Idea-Lab/apps/prism/)|双光束、联动镜片|6 关|
 |[星环突围](https://tiee7.github.io/Game-Idea-Lab/apps/orbit/)|切换轨道、蓄能或清场|两档无尽挑战|
 |[棱港突袭](https://tiee7.github.io/Game-Idea-Lab/apps/beacon/)|第一人称射击，借掩体摆脱锁定，探身射击|3 波巡逻机|
@@ -40,7 +40,7 @@
 
 ## 当前实验
 
-已收录 148 个基因（其中 76 个类型）、105 个案例（104 个外部案例与 1 个原型案例）、106 条来源和 8 个 Skill。进入「创意档案」可查看《潮汐邮路》的 AI 预测、策划和[本地试玩入口](http://127.0.0.1:3000/apps/tide/)。反馈需逐局自愿授权，仅保存在本机。进展和验证范围见[开发记录](docs/LOG.md)。
+已收录 148 个基因（其中 76 个类型）、106 个案例（104 个外部案例与 2 个原型案例 `case.reef` / `case.tide`）、107 条来源、54 份创意档案（含 3 份由 `idea.reef` 演化的提案）和 8 个 Skill。当前研发聚焦于[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)及同基因演化方向（[潮滑晶格](apps/)、[符印礁潮](apps/)、[金刃落锁](apps/)）；《潮汐邮路》已冻结不再投入，保留作历史基线与 AI 评分倒挂反例（详见 [决策 0010](decisions/0010-reef-focus.md)）。进展和验证范围见[开发记录](docs/LOG.md)。
 
 [从第一人称射击开始组合](https://tiee7.github.io/Game-Idea-Lab/apps/?genre=fps#mix) · [浏览类型目录](https://tiee7.github.io/Game-Idea-Lab/apps/?genre=#mix)
 

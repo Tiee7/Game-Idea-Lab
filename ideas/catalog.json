@@ -1848,14 +1848,15 @@
     "id": "idea.reef",
     "kind": "idea",
     "schema_version": 1,
-    "version": 6,
+    "version": 7,
     "title": "白俄罗斯方块",
-    "description": "把晶块逐小格嵌入珊瑚礁，在无尽模式中用五种长条连续消行冲分。每消 15 行升一级，下落速度每级提高 5%。随机异形保留整行消除机会；触顶后可拼补片手动破局，继续本局。",
+    "description": "旗舰验证方向。把晶块逐小格嵌入珊瑚礁，在无尽模式中用五种长条连续消行冲分。每消 15 行升一级，下落速度每级提高 5%。随机异形保留整行消除机会；触顶后可拼补片手动破局，继续本局。保留 v6 原始 AI 评估 73.0 作历史对照（见 decisions/0010-reef-focus.md）。",
     "status": "active",
     "license": "reserved",
     "sources": [
       "source.steam-1003590",
-      "source.samegame"
+      "source.samegame",
+      "source.reef"
     ],
     "relations": [],
     "custom": {
@@ -1910,7 +1911,227 @@
         "case.steam-1003590",
         "case.samegame",
         "gene.grid",
-        "gene.place"
+        "gene.place",
+        "case.reef"
+      ]
+    }
+  },
+  {
+    "id": "idea.reef-glide",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "潮滑晶格",
+    "description": "由 idea.reef 单维变异派生（apps/engine.js mutate，seed: reef-mut-1）：仅将 mechanism 从 gene.rotate（局部旋转）替换为 gene.glide（惯性滑行），其余 15 维保持不变。晶块取消原地旋转，改为沿珊瑚坡面与空隙惯性滑行至抵壁或碰邻格停住。成年玩家权衡：求稳平铺表层消一行，还是借坡面滑进深层暗槽拼多行连消。策略转折点：出现阶梯状礁面且能量足够用「静止」或「沉降」时，改走冒险切入路线。未实现可玩原型，待作者筛选后决定。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [
+      "source.reef"
+    ],
+    "relations": [],
+    "custom": {
+      "constraint": "每行 60 个小格，每块限用一次道具",
+      "growth": "每消 15 行升一级，下落速度每级提高 5%，消行获得道具能量",
+      "failure": "触顶阻挡新块时可手动破局，修复密集行后继续本局",
+      "world": "深海",
+      "role": "晶块拼接师",
+      "theme": "修补珊瑚礁，连续消行",
+      "art": "海底像素画"
+    },
+    "gene_refs": [
+      "gene.blocks",
+      "gene.glide",
+      "gene.place",
+      "gene.solo",
+      "gene.record",
+      "gene.grid",
+      "gene.tension",
+      "gene.fast",
+      "gene.short"
+    ],
+    "parent_ids": [
+      "idea.reef"
+    ],
+    "evaluation": {
+      "author": "ai",
+      "scores": [
+        76,
+        78,
+        74,
+        72,
+        68,
+        75
+      ],
+      "weights": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 74.7,
+      "reasons": [
+        "惯性滑行把“落点对齐”升级为“读坡面预判终点”，每次松手都有连锁期待；若滑行结果过于难预测，会退化为盲赌。",
+        "保留微格下落框架却去掉旋转改用滑行，在现有库内形成罕见的单维对照样本，利于验证机制替换效果。",
+        "滑行与 6×6 微格天然贴合，但五种长条失去旋转后狭窄竖缝的可达性会变差，需同步调坡面与落点虚线。",
+        "只需把下落后的自由度改为水平/斜向滑移结算，但贴墙止滑与预览轨迹需要精确回归测试。",
+        "一块晶块沿锯齿礁面一路滑到底的动态过程比静态对齐更有画面感，便于短屏演示。",
+        "可扩展出不同摩擦力礁层（滑冰层、黏着珊瑚）作为自然变数；未做真人试玩前不作乐趣定论。"
+      ],
+      "evidence": [
+        "case.reef",
+        "gene.blocks",
+        "gene.glide",
+        "gene.grid",
+        "gene.fast"
+      ]
+    }
+  },
+  {
+    "id": "idea.reef-draft",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "符印礁潮",
+    "description": "由 idea.reef × idea.ember 双亲杂交派生（apps/engine.js hybrid，seed: reef-draft-0）：idea.reef 继承 genre/action/interaction/goal/scene/mood/pace/duration 及 constraint/failure/role/art；idea.ember 继承 mechanism（gene.draft 局内构筑）、world（gene.fantasy 奇幻世界）及 growth（清场后三选一符印）/theme（绝境求生）。每升一级或达成阶段连消，在 3 个改写规则的符印中选择 1 个（如窄条频次翻倍、连消双倍充能、异形自带补缝但提速）。成年玩家权衡：选保命降速符印稳住高堆，还是拿高赔率贪心符印冲刺纪录。未实现可玩原型，待作者筛选后决定。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [
+      "source.reef"
+    ],
+    "relations": [],
+    "custom": {
+      "constraint": "每行 60 个小格，每块限用一次道具",
+      "growth": "清场后三选一符印",
+      "failure": "触顶阻挡新块时可手动破局，修复密集行后继续本局",
+      "role": "晶块拼接师",
+      "theme": "绝境求生",
+      "art": "海底像素画"
+    },
+    "gene_refs": [
+      "gene.blocks",
+      "gene.draft",
+      "gene.place",
+      "gene.solo",
+      "gene.record",
+      "gene.grid",
+      "gene.tension",
+      "gene.fast",
+      "gene.short",
+      "gene.fantasy"
+    ],
+    "parent_ids": [
+      "idea.reef",
+      "idea.ember"
+    ],
+    "evaluation": {
+      "author": "ai",
+      "scores": [
+        82,
+        76,
+        82,
+        70,
+        74,
+        88
+      ],
+      "weights": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 78.2,
+      "reasons": [
+        "把已验证的微格手感与“三选一改写规则”叠加，玩家每 15 行就要重评估打法，显著延长无尽模式的新鲜感。",
+        "下落方块结合肉鸽构筑虽非首创，但在 60 小格尺度下，“窄条流/补缝流/异形流”的分岔空间比大格方块更细。",
+        "符印直接挂在现有能量、长条权重、异形概率与升级曲线上，不需要再造第二套战斗系统。",
+        "核心难点在于平衡 9–12 个符印并避免组合出彻底失衡或无感选项；需在 prototype 阶段限制首批符印数量。",
+        "“这一局我凑出了 1×24 爆破流”本身具备清晰的复述与分享点。",
+        "极适合按赛季或新符印包持续演进，且能复用现有 apps/reef/ 规则底座；均为 AI 假设，未获真人验证。"
+      ],
+      "evidence": [
+        "case.reef",
+        "gene.blocks",
+        "gene.draft",
+        "gene.record",
+        "gene.tension",
+        "gene.fast"
+      ]
+    }
+  },
+  {
+    "id": "idea.reef-parry",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "金刃落锁",
+    "description": "由 idea.reef × idea.blade 双亲杂交派生（apps/engine.js hybrid，seed: reef-blade-1）：idea.reef 继承 genre/action/interaction/scene/mood/pace/duration 及 constraint/failure/role/art；idea.blade 继承 mechanism（gene.parry 精准弹反）及 goal（连破三名守卫）/growth（过关回复体力）/world（剑术门派）/theme（以守为攻）。方块触礁准备锁定的最后 0.25 秒闪现转金窗口，玩家精准按下确认键即可触发「振浪弹反」：震碎下方突出礁尖并返还能量；按早/按晚则普通落锁甚至失去返能。成年玩家权衡：提前安全落底保阵型，还是卡着转金瞬间搏一次削尖与回能。未实现可玩原型，待作者筛选后决定。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [
+      "source.reef"
+    ],
+    "relations": [],
+    "custom": {
+      "constraint": "每行 60 个小格，每块限用一次道具",
+      "goal": "连破三名守卫",
+      "growth": "过关回复体力",
+      "failure": "触顶阻挡新块时可手动破局，修复密集行后继续本局",
+      "world": "剑术门派",
+      "role": "晶块拼接师",
+      "theme": "以守为攻",
+      "art": "海底像素画"
+    },
+    "gene_refs": [
+      "gene.blocks",
+      "gene.parry",
+      "gene.place",
+      "gene.solo",
+      "gene.grid",
+      "gene.tension",
+      "gene.fast",
+      "gene.short"
+    ],
+    "parent_ids": [
+      "idea.reef",
+      "idea.blade"
+    ],
+    "evaluation": {
+      "author": "ai",
+      "scores": [
+        79,
+        84,
+        72,
+        66,
+        77,
+        74
+      ],
+      "weights": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 76.5,
+      "reasons": [
+        "把“空间摆块”和“0.25 秒转金弹反”揉在一起，每次落锁都自带高光搏击感，失误仍有手动破局兜底。",
+        "跨界度高：动作剑斗的黄金弹反窗很少落入微格下落方块中，形成了辨识度很强的风险回报节拍。",
+        "“连破三名守卫”与“海底像素画”之间叙事题材存在轻微割裂，落地原型时建议统一成深海守护兽或统一剑庭美学。",
+        "需要在浏览器不同帧率与触控延迟下稳定判定 0.25 秒窗口，否则会带来不公平误判，实现门槛高于前两者。",
+        "转金震碎礁尖的慢放/闪白反馈极有观赏性，适合做成 10 秒短视频对比“失误 vs 弹反”。",
+        "不同守卫可带来不同的下落干扰和弹反窗口宽度；仍属未实证 AI 预测。"
+      ],
+      "evidence": [
+        "case.reef",
+        "gene.blocks",
+        "gene.parry",
+        "gene.tension",
+        "gene.fast"
       ]
     }
   }

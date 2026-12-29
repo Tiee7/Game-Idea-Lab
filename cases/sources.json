@@ -1694,5 +1694,21 @@
     "rights": "页面及作品归各权利人所有，仅链接与概述",
     "license_url": "https://www.playstation.com/en-us/legal/",
     "checked": "2026-12-28"
+  },
+  {
+    "id": "source.reef",
+    "kind": "source",
+    "schema_version": 1,
+    "version": 1,
+    "title": "白俄罗斯方块",
+    "description": "Game Idea Lab · 无尽微格下落方块实现，另见同提交 apps/reef.test.mjs 与 docs/LOG.md",
+    "status": "active",
+    "license": "ODbL-1.0",
+    "sources": [],
+    "relations": [],
+    "url": "https://github.com/Tiee7/Game-Idea-Lab/blob/a38134eb331468e3a1dea6a5cff647a4de966c61/apps/reef/game.js",
+    "rights": "本仓库原型代码 Apache-2.0；项目插画保留权利",
+    "license_url": "https://github.com/Tiee7/Game-Idea-Lab/blob/a38134eb331468e3a1dea6a5cff647a4de966c61/LICENSE.md",
+    "checked": "2026-12-29"
   }
 ]

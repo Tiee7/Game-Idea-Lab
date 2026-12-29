@@ -16,7 +16,7 @@ const recordKey = "gil-reef-best-v1";
 const digits = n => String(n).padStart(6, "0");
 let best = 0;
 try { best = Number(localStorage.getItem(recordKey)) || 0; } catch (error) {}
-let game, mode, last, flash, audio, gesture, muted = false;
+let game, mode, last, flash, audio, gesture, muted = false, runBest = best, brokeBest = false, lastLevel = 1;
 
 // Older mobile WebViews report a taller 100vh while their toolbars are visible.
 if (!CSS.supports("height", "100dvh")) {
@@ -60,12 +60,17 @@ function stats() {
     best = game.score;
     try { localStorage.setItem(recordKey, best); } catch (error) {}
   }
+  const justBroke = !brokeBest && runBest > 0 && game.score > runBest;
+  if (justBroke) brokeBest = true;
+  $("best").closest(".best").classList.toggle("record", brokeBest);
   $("score").textContent = digits(game.score);
   $("best").textContent = digits(best);
   $("power").textContent = game.energy;
   $("recover").textContent = "破局";
-  $("recover").disabled = !game.board.some(r => r.some(Boolean));
+  const top = game.board.findIndex(r => r.some(Boolean));
+  $("recover").disabled = top < 0;
   $("recover").classList.toggle("urgent", game.over || game.misses >= 4);
+  board.closest(".frame").classList.toggle("danger", !game.over && top >= 0 && top < 24);
   $("items").disabled = game.over;
   $("items").classList.toggle("spent", !!game.used);
   $("lines").textContent = game.lines;
@@ -74,6 +79,7 @@ function stats() {
   game.next.forEach((p, i) => preview($(["next", "second", "third"][i]), p));
   const {w, h} = game.next[0];
   $("size").textContent = w + " × " + h;
+  return justBroke;
 }
 
 function updateSignal() {
@@ -133,6 +139,9 @@ function reset(next) {
   game = create(Math.random);
   game.y = 18; // Stage the opening bar three tiles below the surface.
   flash = 0;
+  runBest = best;
+  brokeBest = false;
+  lastLevel = level(game);
   stats();
   changeMode(next);
 }
@@ -150,12 +159,23 @@ function pause() {
 
 function landed() {
   gesture = null;
-  stats();
+  const justBroke = stats();
+  const nextLevel = level(game);
+  const leveledUp = nextLevel > lastLevel;
+  lastLevel = nextLevel;
   flash = game.cleared.length ? 200 : 0;
   if (flash) {
-    effect(360, 1400, 0.32);
-    notice((game.combo > 1 ? game.combo + " 连击 · " : "") + "消除 " + game.cleared.length + " 行！");
-  } else effect(155, 48);
+    effect(leveledUp ? 440 : 360, leveledUp ? 1680 : 1400, leveledUp ? 0.4 : 0.32);
+    const parts = [];
+    if (game.combo > 1) parts.push(game.combo + " 连击");
+    parts.push("消除 " + game.cleared.length + " 行！");
+    if (leveledUp) parts.push("升至 " + nextLevel + " 级");
+    if (justBroke) parts.push("新纪录！");
+    notice(parts.join(" · "));
+  } else {
+    effect(justBroke ? 420 : 155, justBroke ? 1100 : 48, justBroke ? 0.22 : 0.09);
+    if (justBroke) notice("新纪录！");
+  }
   if (game.over) changeMode("over");
 }
 

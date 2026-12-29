@@ -27,15 +27,14 @@ def script():
     # Keep each file's private helpers in its own scope. Only the imports
     # used by these files are supported, so changes fail at packaging time.
     drawing = "WIDTH, HEIGHT, UNIT, landing"
-    controls = "create, drop, level, move, tick, transform, costs, useItem, undo, rescue, forecast"
+    controls = "create, drop, level, move, tick, transform, costs, useItem, rescue, forecast"
     repair = "puzzle, aligned, shift"
     graphics = "preview, renderer"
     modules = [
         ("game", {}, f"{drawing}, {controls}"),
         ("art", {"game": drawing}, graphics),
-        ("dives", {}, "dives"),
         ("repair", {}, repair),
-        ("play", {"game": controls, "art": graphics, "dives": "dives", "repair": repair}, ""),
+        ("play", {"game": controls, "art": graphics, "repair": repair}, ""),
     ]
     parts = ['(function () {', '"use strict";']
     for name, imports, exports in modules:
@@ -67,7 +66,7 @@ def build():
     css = (REEF / "reef.css").read_text(encoding="utf-8")
     font = ASSETS / "font" / "fusion-pixel-12px-proportional-zh_hans.ttf.woff2"
     css = replace_once(css, f"../assets/font/{font.name}", data_url(font, "font/woff2"))
-    css = replace_once(css, "ocean.png", data_url(REEF / "ocean.png", "image/png"))
+    css = replace_once(css, "ocean.webp", data_url(REEF / "ocean.webp", "image/webp"))
     html = replace_once(html, "../assets/mark.svg", data_url(ASSETS / "mark.svg", "image/svg+xml"))
     html = replace_once(html, 'href="../../#games" aria-label="返回游戏厅"', 'href="" aria-label="返回开局画面"')
     html = replace_once(html, "<span>游戏厅</span>", "<span>重开</span>")

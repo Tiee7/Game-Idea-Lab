@@ -63,8 +63,8 @@ async function pack(slug, base) {
     html = html
       .replace(/@font-face\s*\{[^}]*\bPixel\b[^}]*\}/, "")
       .replaceAll(/\bPixel\b/g, "Arcade")
-      .replace("url(ocean.png)", () => "url(" + assets["ocean.png"] + ")");
-    delete assets["ocean.png"];
+      .replace("url(ocean.webp)", () => "url(" + assets["ocean.webp"] + ")");
+    delete assets["ocean.webp"];
   }
   const entry = html.match(/<script type="module" src="(.*?)"><\/script>/);
   if (!entry) throw Error("Missing entry " + slug);

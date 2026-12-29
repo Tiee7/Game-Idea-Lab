@@ -33,7 +33,7 @@ body {
   min-height: 100vh;
   color: #f5ffff;
   font: 18px/1.3 Pixel, monospace;
-  background: linear-gradient(#00245980, transparent 16%), #031342 url(ocean.png) center / 100% 100% fixed no-repeat;
+  background: linear-gradient(#00245980, transparent 16%), #031342 url(ocean.webp) center / 100% 100% fixed no-repeat;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-user-select: none;
@@ -186,6 +186,18 @@ h2 { font-size: clamp(18px, 2.45vh, 24px); color: var(--ice); font-weight: norma
 }
 .best { font-size: calc(var(--side) * .145); color: #ffda63; }
 .best svg { width: .85em; }
+.best.record { color: #fff8a8; text-shadow: 0 0 10px #ffd859b0, 0 2px #4a2a04; }
+.frame.danger {
+  border-color: #ff7c8f;
+  box-shadow: 0 0 0 3px #041738, 0 6px 0 3px #08265e, 0 9px 0 3px #001338,
+    inset 0 0 0 3px #7a2944, 0 0 28px #ff5c7880;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frame.danger { animation: alarm 1.4s ease-in-out infinite; }
+}
+@keyframes alarm {
+  50% { box-shadow: 0 0 0 3px #041738, 0 6px 0 3px #08265e, 0 9px 0 3px #001338, inset 0 0 0 3px #9d3050, 0 0 40px #ff5c78cc; }
+}
 .progress { display: grid; gap: 1vh; }
 .progress > div { display: flex; align-items: center; justify-content: space-between; }
 .progress b { font-weight: normal; font-size: calc(var(--side) * .16); }

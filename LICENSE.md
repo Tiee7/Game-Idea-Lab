@@ -13,7 +13,7 @@ Copyright © 2026 Game Idea Lab contributors。按照 [0001](decisions/0001-foun
 
 ## 网页美术
 
-apps/assets/font/ 随附 [缝合像素字体 12px 简中 2026.11.10](https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.11.10) 原始 WOFF2、OFL-1.1 正文及其上游声明，按该目录内许可使用。apps/assets/tide.png、apps/assets/reef.webp 和 apps/reef/ocean.png 为项目生成的像素插画，apps/shots/ 为实机截图，未单独开放授权。根入口 index.html 的源码与 apps/ 源码同按 Apache-2.0 授权。
+apps/assets/font/ 随附 [缝合像素字体 12px 简中 2026.11.10](https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.11.10) 原始 WOFF2、OFL-1.1 正文及其上游声明，按该目录内许可使用。apps/assets/tide.png、apps/assets/reef.webp 和 apps/reef/ocean.webp 为项目生成的像素插画，apps/shots/ 为实机截图，未单独开放授权。根入口 index.html 的源码与 apps/ 源码同按 Apache-2.0 授权。
 
 ## 游戏运行库及素材
 

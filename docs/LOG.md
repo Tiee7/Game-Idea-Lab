@@ -1,5 +1,15 @@
 # 开发与验收记录
 
+## 2026-12-29 · 冻结潮汐邮路、沉淀白俄罗斯方块并派生三份演化提案
+
+按作者真实试玩判断记录 [决策 0010](../decisions/0010-reef-focus.md)：冻结《潮汐邮路》（保留历史数据与反例），重心转向《白俄罗斯方块》。新增 `source.reef` 与 `case.reef`，为 9 个核心基因补充来源并新增 6 条 `fits`/`conflicts` 关系边。`idea.reef` 升至 v7、`gdd.reef` 升至 v9，保留原 AI 预测 73.0 对照《潮汐邮路》74.2。同步更新 README、路线图、方法论与游戏目录。
+
+基于 `idea.reef` 通过 `apps/engine.js` 的 `mutate` 与 `hybrid` 跑通首批带 `parent_ids` 的演化提案：`idea.reef-glide`（单维变异，seed `reef-mut-1`）、`idea.reef-draft`（与 `idea.ember` 杂交，seed `reef-draft-0`）、`idea.reef-parry`（与 `idea.blade` 杂交，seed `reef-blade-1`），仅录入 `ideas/catalog.json` 供挑选，未登记未实现游戏。
+
+打磨《白俄罗斯方块》本体：将 `apps/reef/ocean.png`（1.93 MB）转为 `ocean.webp`（205 KB，1672×941，缩小约 89.3%）并同步 `reef.css`、`package_reef.py`、`pack.mjs` 与 `LICENSE.md`；修复 `package_reef.py` 中残留的 `dives`/`undo` 引用，恢复离线单文件打包（约 1.6 MB）；新增顶部 24 行高堆警戒线与边框脉冲、升级提示与破个人纪录高亮提示。
+
+验证：`python3 apps/check.py`（`source: 107, gene: 148, case: 106, idea: 54`）、`python3 -m unittest discover -s apps`（4/4）、`node --test apps/reef.test.mjs apps/repair.test.mjs apps/engine.test.mjs`（34/34）、`python3 apps/smoke.py`、Chromium 实测桌面/375px 离线单文件/新纪录/警戒态截图均通过。三份演化提案尚属 AI 假设，未做真人试玩。
+
 ## 2026-12-29 · 白俄罗斯方块手机触控选择修正
 
 为标题栏、棋盘和游戏控件显式关闭文字选择与 iOS 长按呼出；玩法说明正文仍允许选择复制。增加移动端样式断言和触控后选区检查。28 项规则测试、数据校验和本地触屏 smoke 通过。
