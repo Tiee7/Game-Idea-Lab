@@ -1,0 +1,16 @@
+{
+  "slug": "factory-preview",
+  "title": "Echoes of the Drydock",
+  "perspective": "fps",
+  "mechanic": "echo",
+  "objective": "clear",
+  "world": "dock",
+  "palette": { "sky": "#12243a", "ground": "#243744", "accent": "#69ead4", "hazard": "#ff6a60" },
+  "seed": 731,
+  "enemyCount": 5,
+  "waves": 2,
+  "duration": 55,
+  "goalCount": 5,
+  "tradeoff": "Echo pulses expose threats, but the dock stays dangerous between scans.",
+  "gene_refs": ["gene.fps", "gene.aim", "gene.sight", "gene.arena", "gene.clear"]
+}
