@@ -1,0 +1,27 @@
+{
+  "slug": "tps-pressure-collect-dock",
+  "title": "肩后视角·盐港·压力阀控·收集",
+  "perspective": "tps",
+  "mechanic": "pressure",
+  "objective": "collect",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731241,
+  "enemyCount": 7,
+  "waves": 4,
+  "duration": 94,
+  "goalCount": 5,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
