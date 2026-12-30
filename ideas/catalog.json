@@ -5133,5 +5133,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.tps-wind-survive-temple",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "肩后视角·古庙·风偏射击·生存",
+    "description": "在古庙的肩后视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要在 47 秒倒计时中保住装甲。核心取舍是：The gust boosts traversal while making distant shots less reliable. Holding a defensible position is safer but reduces access to supplies.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.cover"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]

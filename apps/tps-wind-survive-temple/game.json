@@ -1,0 +1,27 @@
+{
+  "slug": "tps-wind-survive-temple",
+  "title": "肩后视角·古庙·风偏射击·生存",
+  "perspective": "tps",
+  "mechanic": "wind",
+  "objective": "survive",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731210,
+  "enemyCount": 7,
+  "waves": 5,
+  "duration": 47,
+  "goalCount": 47,
+  "tradeoff": "The gust boosts traversal while making distant shots less reliable. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
