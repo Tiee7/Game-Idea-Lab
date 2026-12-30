@@ -1120,5 +1120,11 @@
     "game_slug": "tps-phase-survive-foundry",
     "reason": "在铸炉的肩后视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要在 52 秒倒计时中保住装甲。核心取舍是：Phasing bypasses cover but briefly disables your weapon. Holding a defensible position is safer but reduces access to supplies.",
     "title": "肩后视角·铸炉·相位切换·生存"
+  },
+  {
+    "matrix_slug": "tps-phase-survive-ice",
+    "game_slug": "tps-phase-survive-ice",
+    "reason": "在冰原的肩后视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要在 53 秒倒计时中保住装甲。核心取舍是：Phasing bypasses cover but briefly disables your weapon. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "肩后视角·冰原·相位切换·生存"
   }
 ]
