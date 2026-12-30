@@ -1,0 +1,27 @@
+{
+  "slug": "tps-pressure-extract-temple",
+  "title": "肩后视角·古庙·压力阀控·撤离",
+  "perspective": "tps",
+  "mechanic": "pressure",
+  "objective": "extract",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731250,
+  "enemyCount": 7,
+  "waves": 5,
+  "duration": 72,
+  "goalCount": 1,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape"
+  ]
+}
