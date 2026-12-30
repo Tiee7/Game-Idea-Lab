@@ -1,0 +1,27 @@
+{
+  "slug": "fps-echo-protect-dock",
+  "title": "第一视角·盐港·回声扫描·守护",
+  "perspective": "fps",
+  "mechanic": "echo",
+  "objective": "protect",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731011,
+  "enemyCount": 9,
+  "waves": 6,
+  "duration": 106,
+  "goalCount": 76,
+  "tradeoff": "Firing marks your position; wait for the pulse to locate targets. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
