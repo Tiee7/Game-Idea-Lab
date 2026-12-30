@@ -1,0 +1,27 @@
+{
+  "slug": "tps-cover-protect-foundry",
+  "title": "肩后视角·铸炉·掩体推进·守护",
+  "perspective": "tps",
+  "mechanic": "cover",
+  "objective": "protect",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731263,
+  "enemyCount": 11,
+  "waves": 6,
+  "duration": 128,
+  "goalCount": 76,
+  "tradeoff": "Placed cover protects the objective but narrows your own firing lane. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
