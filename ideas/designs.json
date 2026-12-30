@@ -10932,5 +10932,46 @@
         }
       ]
     }
+  },
+  {
+    "id": "gdd.tps-cover-survive-temple",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.tps-cover-survive-temple",
+    "idea_version": 1,
+    "title": "肩后视角·古庙·掩体推进·生存",
+    "core": "在古庙肩后视角战场中运用掩体推进，完成生存目标：在 49 秒内维持装甲大于零即获胜。",
+    "loop": "读取透视场景和任务状态，移动并瞄准威胁或目标，决定何时使用掩体推进，观察敌人/资源/目标条变化，再调整路线与开火节奏。",
+    "rules": "肩后视角、古庙场景。躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准。在倒计时结束前维持自身装甲。每局有 7 名敌人；使用 12 发弹匣，R 换弹；清场波次之间自动补满弹匣。方向键或 WASD 移动，鼠标拖动调整横向准星，Space 开火，Q 使用特殊能力，P 暂停。",
+    "resources": "单人浏览器短局；7 名敌人，3 波配置，12 发弹匣，100 点玩家装甲；任务时长 49 秒，目标数 49。",
+    "outcome": "在 49 秒内维持装甲大于零即获胜。失败时可重新开始，并改变目标优先级、移动路线或特殊能力时机。",
+    "input": "WASD/方向键移动；鼠标拖动调整准星；Space 开火；R 换弹；Q 特殊能力；P 暂停；触屏可使用 FIRE、RELOAD、SPECIAL 按钮。",
+    "scope": "单人肩后视角伪 3D Canvas 射击原型，古庙主题由 CSS 和矢量绘制；无第三方素材。读取同目录 game.json 并共享 shooter-factory runtime。",
+    "risks": "容易忽略的选择是如何把特殊能力留给关键窗口：Placed cover protects the objective but narrows your own firing lane. Holding a defensible position is safer but reduces access to supplies.。准星、敌人数、装甲/资产条、弹药和 掩体推进 状态同时显示，让误判的代价可读；重试时可改变射击顺序、掩护时机或路线。",
+    "prototype": "tps-cover-survive-temple/index.html",
+    "acceptance": [
+      "启动后呈现肩后视角前向透视场景、古庙色彩环境、准星、武器/角色剪影与可读状态栏。",
+      "触发 掩体推进 后可见其状态变化和实际战斗后果；重新选择时能看到代价或收益改变。",
+      "在 49 秒内维持装甲大于零即获胜。",
+      "WASD 与方向键可移动，鼠标拖动可调整瞄准，Space 开火，R 换弹，Q 特殊动作，P 暂停；暂停期间模拟停止。"
+    ],
+    "arcade": {
+      "categories": [
+        "射击",
+        "动作"
+      ],
+      "mode": "单人 · 肩后视角 · 3 波配置",
+      "pitch": "在古庙的肩后视角战场中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准，再完成生存。",
+      "screens": [
+        {
+          "file": "shots/tps-cover-survive-temple-1.png",
+          "caption": "肩后视角·古庙·掩体推进·生存 · 特殊动作触发后的实机画面",
+          "steps": [
+            "#start",
+            "#special"
+          ]
+        }
+      ]
+    }
   }
 ]

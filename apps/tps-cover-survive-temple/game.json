@@ -1,0 +1,27 @@
+{
+  "slug": "tps-cover-survive-temple",
+  "title": "肩后视角·古庙·掩体推进·生存",
+  "perspective": "tps",
+  "mechanic": "cover",
+  "objective": "survive",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731260,
+  "enemyCount": 7,
+  "waves": 3,
+  "duration": 49,
+  "goalCount": 49,
+  "tradeoff": "Placed cover protects the objective but narrows your own firing lane. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
