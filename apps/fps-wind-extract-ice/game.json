@@ -1,0 +1,27 @@
+{
+  "slug": "fps-wind-extract-ice",
+  "title": "第一视角·冰原·风偏射击·撤离",
+  "perspective": "fps",
+  "mechanic": "wind",
+  "objective": "extract",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731074,
+  "enemyCount": 11,
+  "waves": 5,
+  "duration": 123,
+  "goalCount": 1,
+  "tradeoff": "The gust boosts traversal while making distant shots less reliable. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape"
+  ]
+}
