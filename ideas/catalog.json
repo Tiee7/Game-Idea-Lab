@@ -476,5 +476,32 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.phase-outpost",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "相位前哨",
+    "description": "在三波相位无人机围攻中切换弹色；相位广播可命中护盾，却会让最近的敌机锁定驾驶员旧位置。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.fps",
+      "gene.toggle",
+      "gene.aim",
+      "gene.solo",
+      "gene.budget",
+      "gene.clear",
+      "gene.protect",
+      "gene.tension",
+      "gene.wave",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]
