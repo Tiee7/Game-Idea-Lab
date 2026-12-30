@@ -4319,5 +4319,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.tps-echo-collect-temple",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "肩后视角·古庙·回声扫描·收集",
+    "description": "在古庙的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要沿左右与纵深路线穿过全部 6 个补给缓存。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Extra crates improve the payout but expose you to another patrol.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.collect"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
