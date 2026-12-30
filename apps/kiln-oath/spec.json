@@ -22,13 +22,13 @@
     "screens": [
       {
         "file": "shots/kiln-oath-1.png",
-        "caption": "三维铸铁炉场与首击预告",
-        "steps": []
+        "caption": "三维铸铁炉场与首击锁定",
+        "steps": ["#start"]
       },
       {
         "file": "shots/kiln-oath-2.png",
-        "caption": "移出穿轨矛后进入反击窗口",
-        "steps": ["#start", "key:ArrowLeft"]
+        "caption": "避开穿轨矛后进入反击窗口",
+        "steps": ["key:ArrowLeft"]
       }
     ]
   },

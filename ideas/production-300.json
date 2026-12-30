@@ -117,7 +117,8 @@
     "gdd.starward",
     "gdd.lonecoil",
     "gdd.spanward",
-    "gdd.iron-loop"
+    "gdd.iron-loop",
+    "gdd.kiln-oath"
   ],
   "reserved_slots": [
     {
@@ -171,6 +172,10 @@
     {
       "slot": 63,
       "game_id": "gdd.iron-loop"
+    },
+    {
+      "slot": 64,
+      "game_id": "gdd.kiln-oath"
     }
   ],
   "in_progress_ids": []

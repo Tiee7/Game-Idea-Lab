@@ -1,18 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildPlan, drawSlot } from "./production300.mjs";
+import { buildPlan, drawSlot, renderReport } from "./production300.mjs";
 
-test("production plan gives all 76 genres a stable quota totaling 300 with 63 accepted", () => {
+test("production plan gives all 76 genres a stable quota totaling 300 with 64 accepted", () => {
   const plan = buildPlan();
   assert.equal(plan.quota.size, 76);
   assert.equal([...plan.quota.values()].reduce((a, b) => a + b, 0), 300);
   assert.ok([...plan.quota.values()].every((n) => n === 3 || n === 4));
-  assert.equal(plan.completed.size, 63);
+  assert.equal(plan.completed.size, 64);
   assert.deepEqual([...plan.inProgress], []);
   assert.equal(plan.schedule.get(63), "gene.metroid");
   assert.equal(drawSlot(63, plan).game_id, "gdd.iron-loop");
   assert.equal(plan.schedule.get(64), "gene.souls");
   assert.equal(drawSlot(64, plan).genre_id, "gene.souls");
+  assert.equal(drawSlot(64, plan).game_id, "gdd.kiln-oath");
+  assert.equal(renderReport(plan).endsWith("\n"), false);
 });
 
 test("reserved games hold their slots and the next queued genre fills a gap", () => {

@@ -2800,5 +2800,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.kiln-oath",
+    "kind": "idea",
+    "title": "炉誓回环",
+    "description": "一台熔车被困在逐圈扩张的铸铁炉场，面对会逐步混合穿轨矛、扇面横扫和内圈压炉的炉卫。玩家每次输入都会让招式落地，需在移出红色预告、转动钢幕格挡、消耗冲刺芯和抢散热窗反击之间取舍。炉次扩大后安全路线会改变；有限补能阀和击破回芯奖励让早期的资源安排影响终局。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.souls",
+      "gene.rotate",
+      "gene.dodge",
+      "gene.solo",
+      "gene.budget",
+      "gene.cover",
+      "gene.expand",
+      "gene.stuck",
+      "gene.abstract",
+      "gene.driver",
+      "gene.arena",
+      "gene.industry",
+      "gene.insight",
+      "gene.diagram",
+      "gene.wave",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

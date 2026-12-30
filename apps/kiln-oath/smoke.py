@@ -57,8 +57,25 @@ def verify(page, base, flat=False):
     page.tap("#reset")
     assert page.inner_text("#status") == "待启动"
     assert page.locator("#startLayer").is_visible()
+    page.tap("#start")
+    page.keyboard.press("f")
+    assert "按 F" in page.inner_text("#event")
+    page.tap("#reset")
+    page.tap("#start")
+    campaign = [
+        "left", "strike", "left", "strike", "left", "left", "strike", "right", "strike", "left",
+        "left", "strike", "left", "strike", "left", "strike", "right", "strike", "left", "strike",
+    ]
+    for move in campaign:
+        page.tap(f'[data-action="{move}"]')
+    assert page.inner_text("#status") == "炉印击碎"
+    assert page.inner_text("#phase") == "3 / 3"
+    assert page.inner_text("#core") == "4 / 4"
+    assert int(page.inner_text("#score")) >= 2880
+    page.tap("#reset")
+    assert page.inner_text("#status") == "待启动"
     assert not errors, errors
-    print(f"PASS kiln-oath smoke ({engine}, 320–1280px, counter, scan, pause, touch, reset)", flush=True)
+    print(f"PASS kiln-oath smoke ({engine}, 320–1280px, counter, scan, pause, mobile touch, complete 3-wave campaign)", flush=True)
 
 
 if __name__ == "__main__":

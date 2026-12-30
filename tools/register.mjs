@@ -78,9 +78,12 @@ for (const slug of names) {
     genes: specGenes,
     gene_refs: specGeneRefs,
     custom: specCustom,
+    production_slot: productionSlot,
     ...spec
   } = raw;
   assert(!(specGenes && specGeneRefs), `${slug}: use either genes or gene_refs, not both`);
+  if (productionSlot !== undefined)
+    assert(Number.isInteger(productionSlot) && productionSlot >= 1 && productionSlot <= 300, `${slug}: invalid production_slot`);
 
   assert(spec.arcade?.screens?.length >= 2, `${slug}: need at least 2 screenshots`);
   for (const shot of spec.arcade.screens) {
