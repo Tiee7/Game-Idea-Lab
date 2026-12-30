@@ -6771,5 +6771,28 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.tps-salvage-protect-dock",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "肩后视角·盐港·战场回收·守护",
+    "description": "在盐港的肩后视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要防守任务资产直到 105 秒时限结束。核心取舍是：Salvaging improves damage but requires leaving safe cover. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.cover",
+      "gene.count"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]

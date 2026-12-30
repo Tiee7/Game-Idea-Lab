@@ -1,0 +1,28 @@
+{
+  "slug": "tps-salvage-protect-dock",
+  "title": "肩后视角·盐港·战场回收·守护",
+  "perspective": "tps",
+  "mechanic": "salvage",
+  "objective": "protect",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731286,
+  "enemyCount": 9,
+  "waves": 5,
+  "duration": 105,
+  "goalCount": 78,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover",
+    "gene.count"
+  ]
+}
