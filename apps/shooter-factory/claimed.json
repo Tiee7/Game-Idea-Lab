@@ -448,5 +448,11 @@
     "game_slug": "fps-wind-collect-dock",
     "reason": "在盐港的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要沿左右与纵深路线穿过全部 6 个补给缓存。核心取舍是：The gust boosts traversal while making distant shots less reliable. Extra crates improve the payout but expose you to another patrol.",
     "title": "第一视角·盐港·风偏射击·收集"
+  },
+  {
+    "matrix_slug": "fps-wind-collect-orbital",
+    "game_slug": "fps-wind-collect-orbital",
+    "reason": "在轨道站的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要沿左右与纵深路线穿过全部 7 个补给缓存。核心取舍是：The gust boosts traversal while making distant shots less reliable. Extra crates improve the payout but expose you to another patrol.",
+    "title": "第一视角·轨道站·风偏射击·收集"
   }
 ]
