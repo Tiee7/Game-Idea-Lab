@@ -1,0 +1,69 @@
+{
+  "idea": {
+    "id": "idea.phase-outpost",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "相位前哨",
+    "description": "在三波相位无人机围攻中切换弹色；相位广播可命中护盾，却会让最近的敌机锁定驾驶员旧位置。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.fps",
+      "gene.toggle",
+      "gene.aim",
+      "gene.solo",
+      "gene.budget",
+      "gene.clear",
+      "gene.protect",
+      "gene.tension",
+      "gene.wave",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
+  },
+  "design": {
+    "id": "gdd.phase-outpost",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.phase-outpost",
+    "idea_version": 1,
+    "title": "相位前哨",
+    "core": "用青色与琥珀弹清除三波无人机，守住相位中继站。",
+    "loop": "观察无人机护盾颜色，移动到掩体或维修区，选择等待目标变相或主动广播切相位，再瞄准射击并准备横移躲开锁定。",
+    "rules": "每架无人机需要同相位两发命中。错误弹色会消耗弹药但不伤敌。无人机周期性变相。主动切换会让最近的可见敌机锁定玩家切换时的位置，锁定后约 0.96 秒发射。",
+    "resources": "三波、每波三架；100 点装甲、8 发弹匣、1.3 秒换弹。港区有两处出生点和每波一次的中央维修机会。",
+    "outcome": "击落九架无人机获胜，装甲归零失败。重试会重置波次、弹药和敌机相位。",
+    "input": "WASD 移动，方向键或拖动画面转向，空格或鼠标左键开火，Q 或相位键切换，R 换弹，P 暂停。",
+    "scope": "单人第一人称港区射击，伪 3D 视景、两处入口、三波遭遇。",
+    "risks": "切相位能立即打开射击窗口，但会广播旧位置。玩家可先躲入货箱边缘再切换，或等敌机自行变相；观察警告线是否促使玩家在开火后及时横移。",
+    "prototype": "phase/index.html",
+    "acceptance": [
+      "错误相位射击消耗一发弹药并记录失配，目标生命不变。",
+      "切相位后最近的可见敌机锁定旧位置；玩家及时横移可躲开攻击。",
+      "同相位两次命中可击落目标，清除三波获胜，暂停时模拟冻结。"
+    ],
+    "arcade": {
+      "categories": [
+        "射击",
+        "FPS"
+      ],
+      "mode": "3 波 · 9 架无人机",
+      "pitch": "等敌机换色，还是切相位抢先开火并冒险暴露位置？",
+      "screens": [
+        {
+          "file": "shots/phase-1.png",
+          "caption": "相位前哨 · 首波无人机接近",
+          "steps": [
+            "#start",
+            "wait:.stage[data-status='running']"
+          ]
+        }
+      ]
+    }
+  }
+}

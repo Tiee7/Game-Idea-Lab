@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>相位前哨 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="port.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?genre=fps#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">07 / PHASE OUTPOST</div>
+        <h1>相位前哨</h1>
+        <div class="gates" role="group" aria-label="选择入口并重新部署">
+          <button id="south" aria-pressed="true" disabled>南港货道</button>
+          <button id="east" aria-pressed="false" disabled>东侧栈桥</button>
+        </div>
+        <p class="lead">切换弹色，守住三波相位无人机。</p>
+        <div class="how">
+          青色或琥珀弹只能伤害同色护盾。敌机每隔数秒变相。<strong>切相位会广播位置</strong>，最近的可见敌机立即锁定旧位置；可以等它先转色，也可以冒险切换后横移避开射线。
+        </div>
+        <p id="tip">WASD 移动，拖动画面瞄准。Q 切换相位，空格开火，R 换弹，P 暂停。</p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span>中继 <span id="kills">0 / 9</span></span>
+          <span id="ammo">弹药 8 / 8</span>
+          <button id="pause" class="chip" disabled>暂停</button>
+        </div>
+        <div class="stage" data-status="loading">
+          <canvas id="port" aria-label="第一人称港区。拖动画面水平瞄准，青色与琥珀无人机需要同相弹命中。"></canvas>
+          <div id="banner">
+            <div id="result" role="status"></div>
+            <button class="chip hot" id="start" disabled>加载中…</button>
+          </div>
+        </div>
+        <div class="controls">
+          <div id="joystick" aria-label="移动摇杆"><i></i></div>
+          <button class="chip" id="restart" disabled>重置</button>
+          <button class="chip" id="phase" data-phase="cyan" disabled>青相位 Q</button>
+          <button class="chip" id="reload" disabled>换弹</button>
+          <button class="chip hot" id="fire" disabled>开火</button>
+        </div>
+        <p id="log" role="status">正在加载港区…</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>
