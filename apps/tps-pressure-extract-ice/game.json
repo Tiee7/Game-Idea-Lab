@@ -1,0 +1,27 @@
+{
+  "slug": "tps-pressure-extract-ice",
+  "title": "肩后视角·冰原·压力阀控·撤离",
+  "perspective": "tps",
+  "mechanic": "pressure",
+  "objective": "extract",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731249,
+  "enemyCount": 11,
+  "waves": 4,
+  "duration": 71,
+  "goalCount": 1,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape"
+  ]
+}
