@@ -1,0 +1,27 @@
+{
+  "slug": "tps-pressure-extract-foundry",
+  "title": "肩后视角·铸炉·压力阀控·撤离",
+  "perspective": "tps",
+  "mechanic": "pressure",
+  "objective": "extract",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731248,
+  "enemyCount": 10,
+  "waves": 3,
+  "duration": 70,
+  "goalCount": 1,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape"
+  ]
+}
