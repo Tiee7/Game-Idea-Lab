@@ -1,0 +1,27 @@
+{
+  "slug": "fps-echo-extract-ice",
+  "title": "第一视角·冰原·回声扫描·撤离",
+  "perspective": "fps",
+  "mechanic": "echo",
+  "objective": "extract",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731024,
+  "enemyCount": 11,
+  "waves": 3,
+  "duration": 119,
+  "goalCount": 1,
+  "tradeoff": "Firing marks your position; wait for the pulse to locate targets. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape"
+  ]
+}
