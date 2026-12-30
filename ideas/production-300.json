@@ -390,9 +390,14 @@
     {
       "slot": 107,
       "game_id": "gdd.glowrail"
+    },
+    {
+      "slot": 108,
+      "game_id": "gdd.furnacewhisper"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.furnacewhisper"
   ]
 }

@@ -4252,5 +4252,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.furnacewhisper",
+    "kind": "idea",
+    "title": "炉心暗线",
+    "description": "一名工厂操作员在暗中改写冷却管路。玩家调度双人焊接班组，逐段接通三座扩大的熔炉区；施工、维修和调查都会消耗有限熔压。四人证词中恰有一份谎言，场上变化会揭出说法，玩家必须把施工策略和可信度推理结合起来，在停机线到来前找出暗线。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.social",
+      "gene.group",
+      "gene.reveal",
+      "gene.squad",
+      "gene.planar",
+      "gene.loop",
+      "gene.campaign",
+      "gene.stuck",
+      "gene.factoryworld",
+      "gene.operator",
+      "gene.arena",
+      "gene.industry",
+      "gene.insight",
+      "gene.volume",
+      "gene.fast",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

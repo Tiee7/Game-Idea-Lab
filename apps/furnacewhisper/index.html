@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101718" />
+  <meta name="description" content="在炉区断电前闭合冷却环，调查四名工厂操作员中的暗线。" />
+  <title>炉心暗线 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="furnace-whisper">
+  <header class="site-header">
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <div class="header-tag">GAME IDEA LAB <i></i> NIGHT SHIFT 08</div>
+      <nav class="nav" aria-label="游戏导航">
+        <a class="back-link" href="../?preset=furnacewhisper#mix">组合方案 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="intro-title">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> 社交推理 · 工业战役 · THREE-D SHIFT</p>
+        <h1>炉心暗线</h1>
+        <p class="subtitle">一名操作员在改写冷却管路。把熔环接通，读懂互相矛盾的证词，在压力压垮工位前找出暗线。</p>
+      </div>
+      <div class="brief-stamp" aria-label="战役概要">
+        <span>炉区序列</span><strong>01 <i>—</i> 03</strong>
+        <span>值班档案 / FW-108</span>
+      </div>
+    </section>
+
+    <section class="workbench" aria-label="炉心暗线游戏工作台">
+      <section class="machine-panel" aria-label="熔炉与冷却环">
+        <div class="machine-head">
+          <div class="status-line"><span id="statusLamp" class="status-lamp"></span><strong id="status">待值守</strong><span class="divider">/</span><span id="shiftLabel">夜班 · 第 1 炉区</span></div>
+          <div class="head-actions">
+            <button id="pause" class="small-button" type="button" aria-pressed="false">暂停</button>
+            <button id="reset" class="small-button" type="button">重开</button>
+          </div>
+        </div>
+
+        <div class="scene-wrap stage" id="stage" aria-label="点击管段选择施工目标">
+          <canvas id="world" aria-label="Three.js 工厂熔炉与冷却环"></canvas>
+          <canvas id="fallback" aria-label="冷却环战术图" hidden></canvas>
+          <div class="scene-vignette" aria-hidden="true"></div>
+          <div class="scene-readout">
+            <span class="readout-tag"><i></i> LIVE SCHEMATIC</span>
+            <span id="sceneHint">选择两个空管段，再派遣两人同步施工</span>
+          </div>
+          <div id="startLayer" class="start-layer">
+            <div class="start-card">
+              <p class="start-code">OUTER FURNACE / 03:17</p>
+              <h2 id="overlayTitle">冷却环失压</h2>
+              <p id="overlayText">三座炉区逐步扩建。四名操作员都带着一份说法，只有一人能被所有证据锁定。</p>
+              <button id="start" class="primary-button" type="button">进入夜班 <span>→</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="telemetry">
+          <div class="telemetry-item"><span>当前炉区</span><strong id="chapterMetric">01 <small>/ 03</small></strong></div>
+          <div class="telemetry-item"><span>冷却管段</span><strong id="ringMetric">00 <small>/ 06</small></strong></div>
+          <div class="telemetry-item pressure-item"><span>熔压负载</span><strong id="pressureMetric">00 <small>/ 07</small></strong><div class="pressure-track"><i id="pressureFill"></i></div></div>
+          <div class="telemetry-item"><span>产线积分</span><strong id="score">0000</strong></div>
+        </div>
+        <p id="message" class="machine-message" aria-live="polite">四名操作员中有一人暗中改线。先检查工位，再启动第一班。</p>
+      </section>
+
+      <aside class="control-panel" aria-label="施工与调查控制">
+        <div class="panel-section crew-section">
+          <div class="section-heading"><div><p class="section-kicker">SHIFT ROSTER</p><h2>操作员</h2></div><span id="crewCount" class="section-count">04 在岗</span></div>
+          <p class="microcopy">点卡片派施工组；查问和指认直接点对应按钮。</p>
+          <div id="crewList" class="crew-list"></div>
+        </div>
+
+        <div class="panel-section pipe-section">
+          <div class="section-heading"><div><p class="section-kicker">COOLANT CIRCUIT</p><h2>管段工位</h2></div><span id="edgeCount" class="section-count">0 / 6 闭合</span></div>
+          <p class="microcopy">选两段空管线进行同步焊接。橙红色管线需要校正。</p>
+          <div id="edgeGrid" class="edge-grid" aria-label="冷却环管段"></div>
+          <div class="selected-summary"><span>已选工位</span><strong id="selectionSummary">管段 0 / 操作员 0</strong></div>
+          <div class="work-actions">
+            <button id="weld" class="action-button action-primary" type="button">同步焊接 <span>2 段</span></button>
+            <button id="brace" class="action-button" type="button">封护管段 <span>1 段</span></button>
+            <button id="repair" class="action-button" type="button">校正逆流 <span>维修组</span></button>
+          </div>
+          <button id="nextChapter" class="next-button" type="button" hidden>进入下一炉区 <span>→</span></button>
+        </div>
+
+        <div class="panel-section evidence-section">
+          <div class="section-heading"><div><p class="section-kicker">INCIDENT LOG</p><h2>证词记录</h2></div><span id="candidateCount" class="section-count">线索待核</span></div>
+          <p class="microcopy">从已核证的说法中找出唯一说谎者。调查要消耗熔压。</p>
+          <div id="evidenceList" class="evidence-list" aria-live="polite"></div>
+          <div id="inference" class="inference" hidden></div>
+        </div>
+      </aside>
+    </section>
+
+    <details class="rules-panel" id="rules">
+      <summary><span>值班手册</span><span class="rules-subtitle">完整规则与操作方式</span></summary>
+      <div class="rules-copy">
+        <article><h3>目标</h3><p>三座炉区依次包含 6、8、10 段管线。每次派两名不同操作员焊接两个空段，闭合当前冷却环。暗线被抓获并且三座环路全部闭合，即完成战役；熔压越过上限或可用操作员不足两人，班次失败。</p></article>
+        <article><h3>施工与维修</h3><p>每个施工批次增加 1 点熔压。第二批施工会出现一次逆流事故，现场两名操作员的证词都会记录。选中故障段和两名维修工可以校正；也可以提前封护一段，挡住该段上的一次暗线操作。错误指认会让一名无辜操作员离岗并增加熔压。</p></article>
+        <article><h3>调查与推理</h3><p>每位操作员会报告暗线可能在谁当中。四人里恰有一人说谎；结合已核实的说法，找出使“恰好一人说谎”成立的候选人。巡检员首次查问不增加熔压，之后每次查问增加 1 点。施工过的操作员证词会自动进入记录。</p></article>
+        <article><h3>操作</h3><p>点击 3D 管段或工位按钮选择目标。点击操作员卡片组成施工组；同步焊接和维修都需要两段或两名操作员。数字 1–9、0 选择对应管段；Tab 巡览控件，Enter 执行；P 暂停，R 重开。触屏点击与键盘均可使用。</p></article>
+      </div>
+    </details>
+    <footer class="footer-note"><span>FIELD REPORT / NIGHT SHIFT 08</span><span>关闭全部冷却环 · 移除暗线 · 保住工位</span></footer>
+  </main>
+  <script src="../fullscreen.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>
