@@ -1288,5 +1288,11 @@
     "game_slug": "tps-wind-protect-orbital",
     "reason": "在轨道站的肩后视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要防守任务资产直到 123 秒时限结束。核心取舍是：The gust boosts traversal while making distant shots less reliable. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
     "title": "肩后视角·轨道站·风偏射击·守护"
+  },
+  {
+    "matrix_slug": "tps-wind-protect-foundry",
+    "game_slug": "tps-wind-protect-foundry",
+    "reason": "在铸炉的肩后视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要防守任务资产直到 124 秒时限结束。核心取舍是：The gust boosts traversal while making distant shots less reliable. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "title": "肩后视角·铸炉·风偏射击·守护"
   }
 ]

@@ -1,0 +1,27 @@
+{
+  "slug": "tps-wind-protect-foundry",
+  "title": "肩后视角·铸炉·风偏射击·守护",
+  "perspective": "tps",
+  "mechanic": "wind",
+  "objective": "protect",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731213,
+  "enemyCount": 11,
+  "waves": 4,
+  "duration": 124,
+  "goalCount": 68,
+  "tradeoff": "The gust boosts traversal while making distant shots less reliable. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
