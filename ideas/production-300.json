@@ -181,7 +181,13 @@
     {
       "slot": 65,
       "game_id": "gdd.kite-brawl"
+    },
+    {
+      "slot": 66,
+      "game_id": "gdd.dualforge"
     }
   ],
-  "in_progress_ids": []
+  "in_progress_ids": [
+    "gdd.dualforge"
+  ]
 }

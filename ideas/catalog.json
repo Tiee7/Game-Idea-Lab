@@ -2866,5 +2866,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.dualforge",
+    "kind": "idea",
+    "title": "黑白熔线",
+    "description": "黑白熔线是一款格内连续推进的工业清版动作游戏。玩家指挥黑手与白手两名近战队员，按 Tab 切换出击者；对应颜色的武器能快速破开敌人外甲。每次步进、攻击、守护或旋转 3×3 炉台都会让敌群行动。玩家要救出炉工、清理堵路的守卫、改写厂区局部地形，并带着小队从外墙撤离。三次出勤扩张战场边界，间歇升级会在额外炉压与队员护甲之间取舍。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.beat",
+      "gene.rotate",
+      "gene.step",
+      "gene.squad",
+      "gene.unique",
+      "gene.escape",
+      "gene.expand",
+      "gene.hazard",
+      "gene.factoryworld",
+      "gene.commander",
+      "gene.grid",
+      "gene.protect",
+      "gene.tension",
+      "gene.binary",
+      "gene.fast",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]
