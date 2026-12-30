@@ -712,5 +712,11 @@
     "game_slug": "fps-cover-protect-orbital",
     "reason": "在轨道站的第一视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要防守任务资产直到 115 秒时限结束。核心取舍是：Placed cover protects the objective but narrows your own firing lane. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
     "title": "第一视角·轨道站·掩体推进·守护"
+  },
+  {
+    "matrix_slug": "fps-cover-protect-foundry",
+    "game_slug": "fps-cover-protect-foundry",
+    "reason": "在铸炉的第一视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要防守任务资产直到 116 秒时限结束。核心取舍是：Placed cover protects the objective but narrows your own firing lane. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "title": "第一视角·铸炉·掩体推进·守护"
   }
 ]
