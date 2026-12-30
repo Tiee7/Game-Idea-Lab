@@ -1,0 +1,27 @@
+{
+  "slug": "fps-cover-collect-ice",
+  "title": "第一视角·冰原·掩体推进·收集",
+  "perspective": "fps",
+  "mechanic": "cover",
+  "objective": "collect",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731119,
+  "enemyCount": 10,
+  "waves": 6,
+  "duration": 122,
+  "goalCount": 7,
+  "tradeoff": "Placed cover protects the objective but narrows your own firing lane. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
