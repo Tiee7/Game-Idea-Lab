@@ -581,5 +581,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.slipstream",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Slipstream",
+    "description": "Build kinetic heat through movement, then risk an exposed slide across a cooling lane to convert it into a precision charge before enemies close in.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.glide",
+      "gene.aim",
+      "gene.wave",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
