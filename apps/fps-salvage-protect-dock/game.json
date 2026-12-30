@@ -1,0 +1,28 @@
+{
+  "slug": "fps-salvage-protect-dock",
+  "title": "第一视角·盐港·战场回收·守护",
+  "perspective": "fps",
+  "mechanic": "salvage",
+  "objective": "protect",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731136,
+  "enemyCount": 9,
+  "waves": 3,
+  "duration": 139,
+  "goalCount": 75,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover",
+    "gene.count"
+  ]
+}
