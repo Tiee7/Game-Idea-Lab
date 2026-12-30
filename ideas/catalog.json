@@ -3889,5 +3889,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.foldrail",
+    "kind": "idea",
+    "title": "折轨断锋",
+    "description": "折轨断锋是一款回合制近战动作游戏。玩家独自驾驶装有弧刃的检修车，在被切断的货运环线上逐个旋转道岔，把闯线机器从炉芯入口导回外圈；然后绕完整圈并斩杀规定配额。每次移动、修线、射击或挥刃都会让所有来袭者推进一步，玩家需在修路救货心、绕后破盾与节省铆钉弹之间调换优先级。三段不断扩张的工业前线战役可保存续玩。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.slash",
+      "gene.rotate",
+      "gene.aim",
+      "gene.solo",
+      "gene.count",
+      "gene.loop",
+      "gene.campaign",
+      "gene.stuck",
+      "gene.factoryworld",
+      "gene.driver",
+      "gene.network",
+      "gene.protect",
+      "gene.tension",
+      "gene.binary",
+      "gene.turns",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

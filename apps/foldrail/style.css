@@ -12,6 +12,7 @@ body.foldrail {
     #090d0f;
 }
 body.foldrail main { width: min(1440px, 95%); margin: 24px auto 48px; }
+.foldrail .brand { min-height: 44px; }
 .cabinet {
   display: grid;
   grid-template-columns: minmax(260px, 318px) minmax(0, 1fr);

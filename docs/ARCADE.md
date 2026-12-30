@@ -1,8 +1,8 @@
 # 游戏目录
 
-共收录 100 款可玩原型；其中 96 款已计入 300 款制作验收数。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
+共收录 101 款可玩原型；其中 96 款已计入 300 款制作验收数，#97《折轨断锋》仍在制作中。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
 
-本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 3 款独立实现的射击原型，以及 #63–65 三款新作。下方的[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)收录 #66–95，按视角分别列出 15 款单人即时战斗。游戏厅采用多种分类标签，便于查找。
+本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 3 款独立实现的射击原型，以及 #63–65 三款新作。下方的[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)收录 #66–95，按视角分别列出 15 款单人即时战斗；#96–97 列在末尾，#97 为制作中入口。游戏厅采用多种分类标签，便于查找。
 
 |抽签号|作品|分类|技术|模式|玩法|实机图|
 |---|---|---|---|---|---|---|
@@ -129,3 +129,4 @@
 |94|[云鲸护航](https://tiee7.github.io/Game-Idea-Lab/apps/whaleguard/)|天鲸护送|猎艇的钩索正在拖慢云鲸。扫射快艇，或从空中掠过，用翼刃斩断成束的钩索。|[策划](../apps/whaleguard/spec.json) · [验收](../apps/whaleguard/acceptance.md)|[1](../apps/shots/whaleguard-1.png) · [2](../apps/shots/whaleguard-2.png)|
 |95|[鸦巷夜巡](https://tiee7.github.io/Game-Idea-Lab/apps/nightpack/)|霰弹狩猎|雨夜追猎机械狼。双管霰弹在近处能轰穿整群，换弹的空当留下诱饵让狼扑空。|[策划](../apps/nightpack/spec.json) · [验收](../apps/nightpack/acceptance.md)|[1](../apps/shots/nightpack-1.png) · [2](../apps/shots/nightpack-2.png)|
 |96|[风链群岛](https://tiee7.github.io/Game-Idea-Lab/apps/windchain/)|[清版动作](../apps/windchain/spec.json)|Phaser|单人 · 三波|滑行到断桥边铺风链，切换黑白帆截击来袭船队，守住群岛灯塔。|[1](../apps/shots/windchain-1.png) · [2](../apps/shots/windchain-2.png)|
+|97|[折轨断锋](https://tiee7.github.io/Game-Idea-Lab/apps/foldrail/)|[砍杀](../apps/foldrail/spec.json)|Three.js|制作中 · [本地验收记录](../apps/foldrail/acceptance.md) · 三章回合制|修复断轨、封闭炉芯进线，再用弧刃与铆钉枪保护货运闭环。|[1](../apps/shots/foldrail-1.png) · [2](../apps/shots/foldrail-2.png)|

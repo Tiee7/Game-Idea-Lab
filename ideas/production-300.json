@@ -336,7 +336,13 @@
     {
       "slot": 96,
       "game_id": "gdd.windchain"
+    },
+    {
+      "slot": 97,
+      "game_id": "gdd.foldrail"
     }
   ],
-  "in_progress_ids": []
+  "in_progress_ids": [
+    "gdd.foldrail"
+  ]
 }

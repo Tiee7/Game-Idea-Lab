@@ -2,7 +2,7 @@
 
 游戏创意实验室：持续积累、组合、评估和演化游戏设计知识，而非单一游戏项目。
 
-[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 100 款原型与实机图](docs/ARCADE.md)　·　[灵感老虎机](https://tiee7.github.io/Game-Idea-Lab/apps/)　·　[进阶组合台](https://tiee7.github.io/Game-Idea-Lab/apps/#mix)
+[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 101 款原型与实机图](docs/ARCADE.md)　·　[灵感老虎机](https://tiee7.github.io/Game-Idea-Lab/apps/)　·　[进阶组合台](https://tiee7.github.io/Game-Idea-Lab/apps/#mix)
 
 **[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)**　[第一人称 15 款](https://tiee7.github.io/Game-Idea-Lab/?set=fps#games)　·　[第三人称 15 款](https://tiee7.github.io/Game-Idea-Lab/?set=tps#games)
 
@@ -62,7 +62,7 @@
 
 ## 游戏厅与组合方案
 
-[游戏目录](docs/ARCADE.md)收录 100 款可玩原型，包括首批 6 款、44 款抽签作品、本期精选《白俄罗斯方块》、独立射击原型和 #51–96 新制作批次。各游戏从[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)进入，可按标题、分类或玩法搜索。
+[游戏目录](docs/ARCADE.md)收录 101 款可玩原型，包括首批 6 款、44 款抽签作品、本期精选《白俄罗斯方块》、独立射击原型和 #51–97 新制作批次；其中 #97《折轨断锋》正在继续打磨，当前已验收 96 款。各游戏从[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)进入，可按标题、分类或玩法搜索。
 
 已有离线版的玩家可直接在现代浏览器中打开 Game-Idea-Lab.html。构建和测试见[应用说明](apps/README.md)。
 

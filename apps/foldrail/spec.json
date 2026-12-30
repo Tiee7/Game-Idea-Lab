@@ -56,7 +56,6 @@
         "file": "shots/foldrail-2.png",
         "caption": "断轨接回后用铆钉枪打断迫近机器",
         "steps": [
-          "#start",
           "#drive-forward",
           "#switch-list [data-gate='1']",
           "#fire"
