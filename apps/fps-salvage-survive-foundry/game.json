@@ -1,0 +1,28 @@
+{
+  "slug": "fps-salvage-survive-foundry",
+  "title": "第一视角·铸炉·战场回收·生存",
+  "perspective": "fps",
+  "mechanic": "salvage",
+  "objective": "survive",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731133,
+  "enemyCount": 10,
+  "waves": 4,
+  "duration": 50,
+  "goalCount": 50,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover",
+    "gene.count"
+  ]
+}
