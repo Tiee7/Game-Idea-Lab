@@ -159,7 +159,8 @@
     "gdd.starcable",
     "gdd.forgeguild",
     "gdd.ringweld",
-    "gdd.mistcrown"
+    "gdd.mistcrown",
+    "gdd.glowrail"
   ],
   "reserved_slots": [
     {
@@ -392,7 +393,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.glowrail"
+    "gdd.bipolar"
   ]
 }

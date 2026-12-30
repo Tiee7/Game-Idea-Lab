@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [111 款原型](../docs/ARCADE.md)，其中 105 款已计入 300 款验收，#106《双极环域》和 #107《星渡驿网》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 105 款，覆盖 72/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [111 款原型](../docs/ARCADE.md)，其中 106 款已计入 300 款验收，#106《双极环域》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 106 款，覆盖 73/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -70,13 +70,13 @@ python apps/reel_smoke.py
 
 公开 Pages 双浏览器测试未在当前 Cloud 浏览器环境中取得 ICE candidate；本机房间服务测试不等于跨公网联机通过。该限制和未完成项记在[验收记录](bipolar/acceptance.md)。
 
-## 星渡驿网 · #107 制作中
+## 星渡驿网 · #107 已验收
 
 从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/glowrail/)进入，或本地服务打开 `apps/glowrail/`。接通相邻星点后，星井每次巡航自动产生辉光；观测灵使杳星可辨认三格内的未知产量，守护灵使烛心每层能布下一枚护灯结界。把两位灵使派往不同目的站，再手动推进或开启自动巡航。地图上会标出裂隙当前格与下一格；南线花费多但较稳，北线产出高且可能撞上裂隙。三次星门往返逐层扩大星图并保存星图记忆，累计两点可购买下一趟开局辉光或额外结界。
 
 触屏点按调度。桌面按方向键移动地图焦点、Enter 执行，P 暂停；所有线路、站点收益、灵使岗位、资源和裂隙预测均在界面上显示。
 
-`node --test apps/glowrail.test.mjs` 检查 12 项线路、产出、派遣、裂隙、守护、扩张和持久升级规则。`python apps/glowrail/smoke.py` 检查触屏铺线、观测、派遣、自动巡航、暂停、失败重开、五档屏宽及完整三层通关。发布后运行 `python apps/glowrail/smoke.py --public` 复查公开大厅入口和完整流程；`python apps/series_smoke.py glowrail`、`python apps/portrait_smoke.py glowrail` 与 `python tools/offline_smoke.py /tmp/Game-Idea-Lab.html glowrail` 检查游戏厅、组合台、竖屏和断网试玩。阶段证据见[验收记录](glowrail/acceptance.md)。
+`node --test apps/glowrail.test.mjs` 检查 12 项线路、产出、派遣、裂隙、守护、扩张和持久升级规则。`python apps/glowrail/smoke.py` 和 `python apps/glowrail/smoke.py --public` 分别检查本地与公开大厅入口、触屏操作、完整三层通关、失败重开和五档屏宽。`python apps/series_smoke.py glowrail`、`python apps/portrait_smoke.py glowrail` 与 `python tools/offline_smoke.py /tmp/Game-Idea-Lab.html glowrail` 检查大厅、组合台、竖屏和断网试玩。完整证据见[验收记录](glowrail/acceptance.md)。
 
 ## 动作射击专场
 
