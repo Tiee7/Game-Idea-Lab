@@ -1060,5 +1060,11 @@
     "game_slug": "tps-echo-extract-dock",
     "reason": "在盐港的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要削减巡逻队并在 128 秒窗口内进入撤离门。核心取舍是：Firing marks your position; wait for the pulse to locate targets. The direct route is exposed; the longer flank costs time and ammunition.",
     "title": "肩后视角·盐港·回声扫描·撤离"
+  },
+  {
+    "matrix_slug": "tps-echo-extract-orbital",
+    "game_slug": "tps-echo-extract-orbital",
+    "reason": "在轨道站的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要削减巡逻队并在 129 秒窗口内进入撤离门。核心取舍是：Firing marks your position; wait for the pulse to locate targets. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "肩后视角·轨道站·回声扫描·撤离"
   }
 ]
