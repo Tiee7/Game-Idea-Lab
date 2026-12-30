@@ -1,0 +1,27 @@
+{
+  "slug": "tps-wind-collect-foundry",
+  "title": "肩后视角·铸炉·风偏射击·收集",
+  "perspective": "tps",
+  "mechanic": "wind",
+  "objective": "collect",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731218,
+  "enemyCount": 9,
+  "waves": 5,
+  "duration": 129,
+  "goalCount": 6,
+  "tradeoff": "The gust boosts traversal while making distant shots less reliable. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
