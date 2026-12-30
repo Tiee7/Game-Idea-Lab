@@ -1132,5 +1132,11 @@
     "game_slug": "tps-phase-survive-temple",
     "reason": "在古庙的肩后视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要在 54 秒倒计时中保住装甲。核心取舍是：Phasing bypasses cover but briefly disables your weapon. Holding a defensible position is safer but reduces access to supplies.",
     "title": "肩后视角·古庙·相位切换·生存"
+  },
+  {
+    "matrix_slug": "tps-phase-protect-dock",
+    "game_slug": "tps-phase-protect-dock",
+    "reason": "在盐港的肩后视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要防守任务资产直到 97 秒时限结束。核心取舍是：Phasing bypasses cover but briefly disables your weapon. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "title": "肩后视角·盐港·相位切换·守护"
   }
 ]
