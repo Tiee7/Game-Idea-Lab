@@ -1,0 +1,27 @@
+{
+  "slug": "tps-wind-extract-orbital",
+  "title": "肩后视角·轨道站·风偏射击·撤离",
+  "perspective": "tps",
+  "mechanic": "wind",
+  "objective": "extract",
+  "world": "orbital",
+  "palette": {
+    "sky": "#10132e",
+    "ground": "#343967",
+    "accent": "#8be9fd",
+    "hazard": "#ff4d8d"
+  },
+  "seed": 731222,
+  "enemyCount": 9,
+  "waves": 5,
+  "duration": 133,
+  "goalCount": 1,
+  "tradeoff": "The gust boosts traversal while making distant shots less reliable. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape"
+  ]
+}
