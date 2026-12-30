@@ -1,0 +1,28 @@
+{
+  "slug": "fps-salvage-protect-orbital",
+  "title": "第一视角·轨道站·战场回收·守护",
+  "perspective": "fps",
+  "mechanic": "salvage",
+  "objective": "protect",
+  "world": "orbital",
+  "palette": {
+    "sky": "#10132e",
+    "ground": "#343967",
+    "accent": "#8be9fd",
+    "hazard": "#ff4d8d"
+  },
+  "seed": 731137,
+  "enemyCount": 10,
+  "waves": 4,
+  "duration": 140,
+  "goalCount": 76,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover",
+    "gene.count"
+  ]
+}
