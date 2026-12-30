@@ -958,5 +958,11 @@
     "game_slug": "tps-echo-clear-ice",
     "reason": "在冰原的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要在 5 波中逐波清除每名敌人。核心取舍是：Firing marks your position; wait for the pulse to locate targets. A fast clear earns the bonus cache but leaves less time to recover.",
     "title": "肩后视角·冰原·回声扫描·清场"
+  },
+  {
+    "matrix_slug": "tps-echo-clear-temple",
+    "game_slug": "tps-echo-clear-temple",
+    "reason": "在古庙的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要在 6 波中逐波清除每名敌人。核心取舍是：Firing marks your position; wait for the pulse to locate targets. A fast clear earns the bonus cache but leaves less time to recover.",
+    "title": "肩后视角·古庙·回声扫描·清场"
   }
 ]
