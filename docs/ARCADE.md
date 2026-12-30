@@ -1,8 +1,8 @@
 # 游戏目录
 
-共收录 64 款原型。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
+共收录 60 款原型。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
 
-本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 13 款独立实现的射击原型。编号 7 至 50 来自同一随机种子，每组抽取 16 个维度，各组的游戏类型互不重复。游戏厅采用多种分类标签，便于查找。
+本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 9 款独立实现的射击原型。编号 7 至 50 来自同一随机种子，每组抽取 16 个维度，各组的游戏类型互不重复。游戏厅采用多种分类标签，便于查找。
 
 |抽签号|作品|分类|技术|模式|玩法|实机图|
 |---|---|---|---|---|---|---|
@@ -66,7 +66,3 @@
 |射击原型|[窑炉疾行](https://tiee7.github.io/Game-Idea-Lab/apps/kiln-runner/)|[射击](../apps/kiln-runner/)|原生网页|第三人称|把电芯运回炉心，或把手中的货物当作一发重弹。|[1](../apps/shots/kiln-runner-1.png) · [2](../apps/shots/kiln-runner-2.png)|
 |射击原型|[Slipstream](https://tiee7.github.io/Game-Idea-Lab/apps/slipstream/)|[射击](../apps/slipstream/)|原生网页|第三人称|滑进冷却通道为下一枪蓄能，再离开中线找射界。|[1](../apps/shots/slipstream-1.png) · [2](../apps/shots/slipstream-2.png)|
 |射击原型|[PRESSURE VAULT](https://tiee7.github.io/Game-Idea-Lab/apps/pressure-vault/)|[射击](../apps/pressure-vault/)|原生网页|第一人称|射击阀门推开敌人，留意低压时加快的耗氧速度。|[1](../apps/shots/pressure-vault-1.png) · [2](../apps/shots/pressure-vault-2.png)|
-|射击原型|[墙火线圈](https://tiee7.github.io/Game-Idea-Lab/apps/wallspark/)|[射击](../apps/wallspark/)|原生网页|第三人称|提前耗掉电池破甲，或等守卫开火后还击。|[1](../apps/shots/wallspark-1.png) · [2](../apps/shots/wallspark-2.png)|
-|射击原型|[碎链回路 · SHARD CIRCUIT](https://tiee7.github.io/Game-Idea-Lab/apps/shard-circuit/)|[射击](../apps/shard-circuit/)|原生网页|第三人称|射断能量链，抢在回路重连前击碎核心。|[1](../apps/shots/shard-circuit-1.png) · [2](../apps/shots/shard-circuit-2.png)|
-|射击原型|[静默子午线](https://tiee7.github.io/Game-Idea-Lab/apps/quiet-meridian/)|[射击](../apps/quiet-meridian/)|原生网页|第一人称|用长干扰给车队争取时间，也要算好步枪被锁住的时间。|[1](../apps/shots/quiet-meridian-1.png) · [2](../apps/shots/quiet-meridian-2.png)|
-|射击原型|[诱饵网格 · DECOY LATTICE](https://tiee7.github.io/Game-Idea-Lab/apps/decoy-lattice/)|[射击](../apps/decoy-lattice/)|原生网页|第一人称|诱使哨兵对着诱饵齐射，趁护甲打开时还击。|[1](../apps/shots/decoy-lattice-1.png) · [2](../apps/shots/decoy-lattice-2.png)|

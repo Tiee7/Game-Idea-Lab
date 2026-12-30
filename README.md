@@ -2,7 +2,7 @@
 
 游戏创意实验室：持续积累、组合、评估和演化游戏设计知识，而非单一游戏项目。
 
-[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 64 款原型与实机图](docs/ARCADE.md)　·　[创意实验室](https://tiee7.github.io/Game-Idea-Lab/apps/)
+[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 60 款原型与实机图](docs/ARCADE.md)　·　[创意实验室](https://tiee7.github.io/Game-Idea-Lab/apps/)
 
 **本期精选 · [白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)**
 
@@ -56,7 +56,7 @@
 
 ## 游戏厅与组合方案
 
-[游戏目录](docs/ARCADE.md)收录 64 款原型，包括首批 6 款、44 款抽签作品、本期精选《白俄罗斯方块》和 13 款独立实现的射击原型。22 款使用 Three.js，13 款使用 Phaser，另外 29 款使用浏览器原生的 HTML、SVG 或 Canvas。在[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)可按标题、分类或玩法搜索。
+[游戏目录](docs/ARCADE.md)收录 60 款原型，包括首批 6 款、44 款抽签作品、本期精选《白俄罗斯方块》和 9 款独立实现的射击原型。22 款使用 Three.js，13 款使用 Phaser，另外 25 款使用浏览器原生的 HTML、SVG 或 Canvas。在[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)可按标题、分类或玩法搜索。
 
 已有离线版的玩家可直接在现代浏览器中打开 Game-Idea-Lab.html。构建和测试见[应用说明](apps/README.md)。
 
