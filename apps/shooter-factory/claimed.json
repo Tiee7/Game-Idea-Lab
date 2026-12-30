@@ -1546,5 +1546,11 @@
     "game_slug": "tps-cover-survive-orbital",
     "reason": "在轨道站的肩后视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要在 46 秒倒计时中保住装甲。核心取舍是：Placed cover protects the objective but narrows your own firing lane. Holding a defensible position is safer but reduces access to supplies.",
     "title": "肩后视角·轨道站·掩体推进·生存"
+  },
+  {
+    "matrix_slug": "tps-cover-survive-foundry",
+    "game_slug": "tps-cover-survive-foundry",
+    "reason": "在铸炉的肩后视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要在 47 秒倒计时中保住装甲。核心取舍是：Placed cover protects the objective but narrows your own firing lane. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "肩后视角·铸炉·掩体推进·生存"
   }
 ]
