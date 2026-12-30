@@ -1636,5 +1636,11 @@
     "game_slug": "tps-cover-extract-orbital",
     "reason": "在轨道站的肩后视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要削减巡逻队并在 137 秒窗口内进入撤离门。核心取舍是：Placed cover protects the objective but narrows your own firing lane. The direct route is exposed; the longer flank costs time and ammunition.",
     "title": "肩后视角·轨道站·掩体推进·撤离"
+  },
+  {
+    "matrix_slug": "tps-cover-extract-foundry",
+    "game_slug": "tps-cover-extract-foundry",
+    "reason": "在铸炉的肩后视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要削减巡逻队并在 138 秒窗口内进入撤离门。核心取舍是：Placed cover protects the objective but narrows your own firing lane. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "肩后视角·铸炉·掩体推进·撤离"
   }
 ]
