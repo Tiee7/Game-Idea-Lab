@@ -27,6 +27,7 @@ def schema(name):
 
 def check(data, dimensions):
     schema('dimensions').validate(dimensions)
+    schema('reels').validate(read('taxonomy/reels'))
     dims = {d['id'] for d in dimensions}
     require(len(dims) == 16 and set(Counter(d['layer'] for d in dimensions).values()) == {4}, 'layers')
     validator = schema('object')

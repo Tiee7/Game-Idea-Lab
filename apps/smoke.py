@@ -22,7 +22,7 @@ def smoke(p):
     p.goto(root + '#library')
     p.wait_for_selector('#catalog summary')
     assert p.url == root + 'apps/#library'
-    p.goto(root + 'apps/')
+    p.goto(root + 'apps/#mix')
     p.wait_for_selector('#board article')
     assert p.locator('#mix [data-id]').count() == 16
     p.check('[data-id=genre] [data-op=lock]')

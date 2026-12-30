@@ -68,7 +68,7 @@ iframe,#load{position:fixed;inset:0;width:100%;height:100%;border:0;background:#
 }
 </style>
 <main id="home">
-<header><div class="brand"><img src="%%MARK%%" alt="">GAME IDEA LAB</div><a class="lab" href="#mix">创意组合台 ↗</a></header>
+<header><div class="brand"><img src="%%MARK%%" alt="">GAME IDEA LAB</div><a class="lab" href="#mix">灵感老虎机 ↗</a></header>
 <div class="browse">
   <div class="heading"><div><h1>游戏厅</h1><small>离线版 · <span id="count" role="status">%%COUNT%% 款</span></small></div><input type="search" placeholder="搜索游戏、类型或玩法" aria-label="搜索游戏"></div>
   <nav class="nav" aria-label="按游戏类型筛选">
@@ -136,7 +136,7 @@ function bridge(){
  if(game==='mix') {
    for(const [file,slug] of Object.entries(topics))gameAssets[file]=parent.document.getElementById('pic-'+slug).src;
    if(starter==='archive')location.hash='#archive';
-   else globalThis.gamePreset=starter;
+   else if(starter){globalThis.gamePreset=starter;location.hash='#mix';}
  }
  if(records)window.fetch=async url=>{
    const key=String(url).replace(/^(\.\.\/)+/,'');
@@ -149,7 +149,7 @@ function bridge(){
    const ref=link.getAttribute('href');
    if(/^(blob:|https?:)/.test(ref)){link.target='_blank';link.rel='noopener';return}
    e.preventDefault();
-   if(['#library','#archive','#mix'].includes(ref)){location.hash=ref;return}
+   if(['#library','#archive','#mix','#studio'].includes(ref)){location.hash=ref;return}
    const match=ref.match(/\?preset=([\w-]+)/);
    if(match)parent.location.hash='mix-'+match[1];
    else if(ref==='../#archive')parent.location.hash='mix-archive';

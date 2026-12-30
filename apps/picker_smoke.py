@@ -13,7 +13,7 @@ def portrait(browser, root):
     p = browser.new_page(viewport={'width': 320, 'height': 640},
                          has_touch=True, is_mobile=True)
     p.set_default_timeout(8000)
-    p.goto(root + 'apps/')
+    p.goto(root + 'apps/#mix')
     p.wait_for_selector('#pick-genre')
 
     def touch_targets():
@@ -68,8 +68,16 @@ def verify(p, root):
         p.fill('#search', term)
         assert p.locator(f'.game[href="apps/{slug}/"]').count() == 1
     p.fill('#search', 'FPS')
-    assert p.locator('.game').count() == 1
-    assert p.locator('.game').get_attribute('href') == 'apps/beacon/'
+    expected = set()
+    for game in read('ideas/designs'):
+        if not game.get('prototype'):
+            continue
+        arcade = game['arcade']
+        fields = [game['title'], *arcade['categories'], arcade['pitch'], arcade['mode']]
+        if any('fps' in field.lower() for field in fields):
+            expected.add('apps/' + game['prototype'].removesuffix('index.html'))
+    found = p.locator('.game').evaluate_all('links => links.map(a => a.getAttribute("href"))')
+    assert expected and len(found) == len(expected) and set(found) == expected
     p.click('.explore')
     p.wait_for_selector('#pick-genre')
     fps = 'gene.fps'

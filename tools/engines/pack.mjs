@@ -17,6 +17,7 @@ const collections = [
   "ideas/catalog",
   "ideas/designs",
   "taxonomy/dimensions",
+  "taxonomy/reels",
   "genes/catalog",
   "cases/catalog",
   "cases/sources",

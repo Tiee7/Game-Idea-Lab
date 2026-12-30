@@ -1,3 +1,5 @@
+import { createStudio } from "./studio.js";
+import { fromValues, pitch } from "./reel-engine.js";
 import {asset} from "./assets.js";
 import { picker } from "./picker.js";
 import { metrics, defaults, weightKey } from "./feedback.js";
@@ -32,8 +34,9 @@ const paths = [
   "cases/sources",
   "ideas/catalog",
   "ideas/designs",
+  "taxonomy/reels",
 ];
-const [dims, genes, cases, sources, examples, designs] = await Promise.all(
+const [dims, genes, cases, sources, examples, designs, reels] = await Promise.all(
   paths.map(async (p) => {
     const r = await fetch("../" + p + ".json");
     if (!r.ok) throw Error(p);
@@ -41,6 +44,7 @@ const [dims, genes, cases, sources, examples, designs] = await Promise.all(
   }),
 ).catch((e) => {
   $("#genreBox").hidden = true;
+  $("#mix").hidden = false;
   $("#summary").textContent = "知识库加载失败，请从仓库根目录启动 HTTP 服务。";
   throw e;
 });
@@ -143,10 +147,10 @@ function dimension({ id, title }) {
       <button data-op="again" ${locked || !v ? "disabled" : ""}>重抽</button></div>
       ${
         v
-          ? `<select aria-label="${title}" data-op="pick" ${locked && id !== "genre" ? "disabled" : ""}>
+          ? `<select aria-label="${title}" data-op="pick">
       ${pools[id].map((x) => `<option value="${x}" ${x === v ? "selected" : ""}>${label(x)}</option>`).join("")}
       <option value="+" ${v.startsWith("+") ? "selected" : ""}>自定义…</option></select>
-      ${v.startsWith("+") ? `<input data-op="custom" type="text" maxlength="80" aria-label="自定义${title}" value="${esc(label(v))}" ${locked && id !== "genre" ? "disabled" : ""}>` : `<p>${esc(index[v].description)}</p>`}`
+      ${v.startsWith("+") ? `<input data-op="custom" type="text" maxlength="80" aria-label="自定义${title}" value="${esc(label(v))}">` : `<p>${esc(index[v].description)}</p>`}`
           : "<p>已停用</p>"
       }
       `;
@@ -186,10 +190,14 @@ $("#presets").hidden = !presets.size;
 $("#presetSelect").onchange=event=>{
   if(event.target.value)loadPreset(event.target.value);
 };
+// A full roll cannot recreate handwritten rules from a gene pool.
+function protectedFields(build) {
+  return Object.keys(build).filter(key => key === "genre" || build[key]?.startsWith("+"));
+}
 function loadPreset(slug) {
   const preset = presets.get(slug);
   if (!preset) return say("找不到这套组合");
-  update(preset.build, ["genre"], [preset.idea.id]);
+  update(preset.build, protectedFields(preset.build), [preset.idea.id]);
 }
 $("#presetList").onclick = (event) => {
   const button = event.target.closest("[data-preset]");
@@ -248,7 +256,7 @@ function render() {
       signature(values) === signature(preset.build);
     button.setAttribute("aria-current", String(current));
     if (current) selected=button.dataset.preset;
-    if (current) presetStatus = `已载入《${preset.idea.title}》· 可撤销`;
+    if (current) presetStatus = `已载入《${preset.idea.title}》· 已锁定 ${locks.length} 项`;
   }
   $("#presetSelect").value=selected;
   const start=Math.max(0,Math.floor(buttons.findIndex(b=>b.dataset.preset===selected)/3)*3);
@@ -298,7 +306,11 @@ function roll(count, only) {
     (k) => index[values[k]]?.difficulty > +$("#max").value,
   );
   if (over)
-    return say(label(values[over]) + " 已锁定且超出难度上限，请解锁或调整上限");
+    return say(label(values[over]) + " 已锁定且超出实现成本上限，请解锁或调整上限");
+  const missing = dims.filter(({id}) => values[id] && !locks.includes(id) &&
+    (!only || id === only) && !pools[id].some(x => index[x].difficulty <= +$("#max").value));
+  if (missing.length && (only || ["random", "direct", "mix", "limit"].includes(mode)))
+    return say(missing.map(d => d.title).join("、") + "没有符合成本的选项，请停用这些维度或调高上限");
   const other = lookup($("#partner").value);
   let results;
   try {
@@ -405,24 +417,59 @@ $("#copy").onclick = async () => {
     window.prompt("手动复制", describe(values));
   }
 };
+function findSaved(build) {
+  const key = signature(build);
+  return saved.find(i => signature(restore(i)) === key);
+}
+function collect(build, title, parentIds, summary) {
+  if (findSaved(build)) return say("组合已收藏");
+  const item = toIdea(build, title, "idea.local-" + Date.now());
+  item.parent_ids = parentIds;
+  if (summary) item.description = summary;
+  if (!persist([item, ...saved])) return;
+  say("已保存到创意档案");
+  return item.id;
+}
 $("#save").onclick = () => {
   if (!Object.keys(values).length) return say("请启用维度");
-  if (saved.some((i) => signature(restore(i)) === signature(values)))
-    return say("组合已收藏");
-  const item = toIdea(
-    values,
-    $("#title").value.trim() || describe(values).slice(0, 26),
-    "idea.local-" + Date.now(),
-  );
-  item.parent_ids = parents;
-  if (persist([item, ...saved])) {
-    parents = [item.id];
+  const title = $("#title").value.trim() || describe(values).slice(0, 26);
+  const id = collect(values, title, parents);
+  if (id) {
+    parents = [id];
     render();
-    say("已收藏");
     $("#title").value = "";
-    archive();
   }
 };
+const studio = createStudio(reels, {
+  say,
+  saved: findSaved,
+  save: (idea, parent) => collect(idea.values, idea.title, parent ? [parent] : [], idea.summary),
+  edit(idea, held, parent) {
+    const build = idea.values;
+    const source = findSaved(build)?.id || parent;
+    const keep = protectedFields(build);
+    if (held.includes("action")) keep.push("pace");
+    update(build, keep, source ? [source] : []);
+    $("#title").value = idea.title;
+    location.hash = "mix";
+  },
+});
+function designDraft(i) {
+  const build = restore(i);
+  const doc = draft(i, build, label, index);
+  const state = fromValues(reels, build);
+  if (state) {
+    const idea = pitch(reels, state);
+    doc.core = idea.summary;
+    doc.loop = idea.choice + " " + idea.recovery;
+    doc.rules = label(build.mechanism) + "。" + label(build.constraint) + "。";
+    doc.resources = idea.growth + "。记录初始数量、消耗和上限。";
+    doc.scope = "单人短局，支持手机竖屏触控。场景为" + idea.scenery + "。" + idea.mood + "。";
+    doc.outcome = label(build.goal) + "。" + idea.loss + "。";
+    doc.acceptance.push("演示一次错误判断，再主动补救并继续本局");
+  }
+  return doc;
+}
 function evaluation(i) {
   const ev = i.evaluation;
   let current = "权重无效";
@@ -448,7 +495,7 @@ function designPanel(i) {
   const published = designs.find(
     (d) => d.idea_id === i.id && d.idea_version === i.version,
   );
-  const doc = published ?? draft(i, restore(i), label, index);
+  const doc = published ?? designDraft(i);
   return `<details class="gdd"><summary>策划文档 · ${published ? "v" + doc.version : "可编辑草案"}</summary>
  ${Object.entries(sections)
    .map(
@@ -491,7 +538,7 @@ $("#saved").onclick = (e) => {
   if (selected) {
     const doc = {
       ...(designs.find((d) => d.idea_id === selected.id) ??
-        draft(selected, restore(selected), label, index)),
+        designDraft(selected)),
     };
     for (const field of e.target
       .closest("details")
@@ -507,8 +554,15 @@ $("#saved").onclick = (e) => {
   }
   const item = lookup(e.target.dataset.open);
   if (item) {
-    update(restore(item), [], [item.id]);
-    location.hash = "mix";
+    const build = restore(item);
+    const state = fromValues(reels, build);
+    if (state) {
+      studio.restore(state, item.id);
+      location.hash = "studio";
+    } else {
+      update(build, protectedFields(build), [item.id]);
+      location.hash = "mix";
+    }
   }
   const target = lookup(e.target.dataset.review);
   if (target) {
@@ -596,7 +650,7 @@ function route() {
   const page =
     [...document.querySelectorAll("section")].find(
       (s) => "#" + s.id === location.hash,
-    )?.id || "mix";
+    )?.id || (request.has("preset") || request.has("genre") ? "mix" : "studio");
   for (const s of document.querySelectorAll("section"))
     s.hidden = s.id !== page;
   for (const a of document.querySelectorAll("nav a")) {
@@ -605,6 +659,9 @@ function route() {
     if (active) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
+  document.body.classList.toggle("in-studio", page === "studio");
+  if (page === "studio") studio.render();
+  else studio.leave();
   if (page === "archive") archive();
   if (page === "library") {
     library();
@@ -619,9 +676,9 @@ function route() {
   scrollTo(0, 0);
 }
 window.onhashchange = route;
+const request = new URLSearchParams(globalThis.gamePreset ? {preset:globalThis.gamePreset} : location.search);
 render();
 route();
-const request = new URLSearchParams(globalThis.gamePreset ? {preset:globalThis.gamePreset} : location.search);
 if (request.has("preset") && !$("#mix").hidden) {
   loadPreset(request.get("preset"));
 } else if (request.has("genre") && !$("#mix").hidden) {

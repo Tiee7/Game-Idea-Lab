@@ -105,7 +105,7 @@ def arcade(p, root):
     p.click('#pause')
     p.click('a[href="../../#games"]')
     p.click('a[href="apps/"]')
-    p.wait_for_selector('#board article')
+    p.wait_for_selector('#studio #spin')
     assert not errors, errors
     print('PASS orbit switch, score, pause, loss, retry, lab entry', flush=True)
 

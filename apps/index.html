@@ -3,23 +3,88 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>游戏创意实验室 · Game Idea Lab</title>
+  <meta name="theme-color" content="#0d1025">
+  <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="studio.css" />
   <header>
     <div class="bar">
       <a href="../" class="brand"
         ><img src="assets/mark.svg" alt="" />GAME IDEA LAB</a
       >
       <nav aria-label="实验室导航">
-        <a href="../#games">游戏厅</a><a href="#mix">组合台</a
-        ><a href="#library">知识库</a><a href="#archive">创意档案</a>
+        <a href="../#games">游戏厅</a><a href="#studio">灵感机</a><a href="#mix">进阶<span>编辑</span></a>
+        <a href="#library">知识库</a><a href="#archive"><span>创意</span>档案</a>
       </nav>
     </div>
   </header>
   <main>
-    <section id="mix">
+    <section id="studio" hidden aria-labelledby="studioName">
+      <div class="sky" aria-hidden="true"><canvas></canvas></div>
+      <div class="intro">
+        <h1 id="studioName"><span>灵感</span>老虎机</h1>
+        <p>点图标锁定，点名称换选项。摇一摇，拼出你的游戏。</p>
+      </div>
+      <div class="cabinetShell">
+        <button id="lever" aria-label="拉动摇杆生成创意" title="拉动摇杆" type="button">
+          <span class="leverBase"></span><span class="shaft"><i></i></span>
+        </button>
+        <div class="machine">
+          <div class="lamps" aria-hidden="true"></div>
+          <div id="reels"></div>
+          <div class="console">
+            <button id="reelUndo" disabled>
+              <svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3"/></svg>撤销
+            </button>
+            <button id="spin">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-15 12 12)"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/><path stroke="#ffda61" stroke-width="3" stroke-linecap="square" d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></g></svg>
+              <span>ROLL</span>摇一摇
+            </button>
+            <button id="reelUnlock" disabled>
+              <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0M12 14v3"/></svg>全解锁
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="slip">
+        <div class="paper">
+          <div class="ticketHeader">
+            <span>游戏构想</span><span id="reelNumber"></span>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="ticketTitle">
+              <h2 id="reelTitle"></h2>
+              <button id="reelLink" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .5l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.5l-4 4a5 5 0 0 0 7 7l2-2"/></svg>复制链接
+              </button>
+            </div>
+            <p id="reelPitch"></p>
+          </div>
+          <dl>
+            <dt>关键选择</dt><dd id="reelChoice"></dd>
+            <dt>失误补救</dt><dd id="reelRecovery"></dd>
+          </dl>
+          <div class="ticketActions">
+            <button id="reelSave">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5Z"/></svg><span>收藏</span>
+            </button>
+            <button id="reelCopy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>复制提示词</span>
+            </button>
+            <button id="reelEdit">进阶编辑 <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <dialog id="reelPicker" aria-labelledby="reelPickName">
+        <div class="pickTop"><h2 id="reelPickName"></h2><button aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+        <p id="reelHelp"></p>
+        <div id="reelItems"></div>
+      </dialog>
+    </section>
+    <section id="mix" hidden>
       <small>01 / COMPOSE</small>
       <div class="composeHead">
-        <h1>游戏创意组合台</h1>
+        <h1>进阶组合台</h1>
         <button class="jump" data-jump="settings">跳至生成 ↓</button>
       </div>
       <div id="presets" hidden>
@@ -31,6 +96,7 @@
         </div>
         <div id="presetList"></div>
       </div>
+      <p class="lockHelp">锁定可防止随机重抽，仍可手动修改。</p>
       <article id="genreBox" data-id="genre"></article>
       <div id="settings" class="row">
         <select id="mode" aria-label="生成模式">
@@ -43,10 +109,10 @@
           <option value="hybrid">基因杂交 · 双亲</option>
         </select>
         <select id="partner" aria-label="合并来源"></select>
-        <select id="max" aria-label="最高难度">
-          <option value="3">不限难度</option>
-          <option value="2">难度 ≤ 2</option>
-          <option value="1">难度 ≤ 1</option>
+        <select id="max" aria-label="最高实现成本">
+          <option value="3">不限实现成本</option>
+          <option value="2">实现成本 ≤ 2</option>
+          <option value="1">实现成本 ≤ 1</option>
         </select>
         <label><input type="checkbox" id="strict" />过滤冲突</label>
       </div>

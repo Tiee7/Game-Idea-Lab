@@ -53,6 +53,22 @@ def verify(p,file,slugs):
         p.wait_for_selector('#home')
         assert not errors,errors
         print('PASS offline',key,flush=True)
+    p.set_viewport_size(dict(width=375, height=812))
+    p.tap('.lab')
+    lab = p.frame_locator('#play')
+    lab.locator('#studio #spin').wait_for()
+    genre = lab.locator('[data-reel="genre"] [data-value]')
+    initial = genre.inner_text()
+    lab.locator('[data-lock="genre"]').tap()
+    before = lab.locator('#reels').inner_text()
+    lab.locator('#spin').tap()
+    lab.locator('#studio[aria-busy=false]').wait_for()
+    assert genre.inner_text() == initial and lab.locator('#reels').inner_text() != before
+    lab.locator('#reelEdit').tap()
+    lab.locator('#mix #pick-genre').wait_for()
+    lab.locator('nav a[href="../#games"]').tap()
+    p.wait_for_selector('#home')
+    print('PASS offline studio, spin, lock, edit and return', flush=True)
     for w in [1280,375,320]:
         p.set_viewport_size(dict(width=w,height=850))
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')

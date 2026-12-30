@@ -1,0 +1,949 @@
+[
+  {
+    "id": "genre",
+    "title": "类型",
+    "layer": "玩法",
+    "items": [
+      {
+        "id": "action",
+        "title": "动作闯关",
+        "description": "看准空隙，一口气突破机关或敌阵",
+        "gene": "gene.action",
+        "actions": [
+          "dash",
+          "hook",
+          "parry"
+        ]
+      },
+      {
+        "id": "adventure",
+        "title": "探索冒险",
+        "description": "记下地形，探索回程时能用的捷径",
+        "gene": "gene.adventure",
+        "actions": [
+          "hook",
+          "lantern",
+          "dash"
+        ]
+      },
+      {
+        "id": "shooter",
+        "title": "俯视射击",
+        "description": "在俯视战场上寻找同时命中多个目标的角度",
+        "gene": "gene.topdown",
+        "actions": [
+          "bounce",
+          "charge",
+          "orbit"
+        ]
+      },
+      {
+        "id": "rpg",
+        "title": "角色扮演",
+        "description": "运用角色招式，决定谁来承受下一击",
+        "gene": "gene.rpg",
+        "actions": [
+          "shift",
+          "parry",
+          "summon"
+        ]
+      },
+      {
+        "id": "strategy",
+        "title": "战术策略",
+        "description": "根据敌方预告，调配有限兵力守住防线",
+        "gene": "gene.strategy",
+        "actions": [
+          "deploy",
+          "towers",
+          "gate"
+        ]
+      },
+      {
+        "id": "sim",
+        "title": "模拟经营",
+        "description": "安排生产与交付，追求更高的周转效率",
+        "gene": "gene.simulation",
+        "actions": [
+          "route",
+          "workshop",
+          "market"
+        ]
+      },
+      {
+        "id": "puzzle",
+        "title": "益智解谜",
+        "description": "在有限空间里推演连锁反应",
+        "gene": "gene.puzzle",
+        "actions": [
+          "prism",
+          "stack",
+          "slide"
+        ]
+      },
+      {
+        "id": "race",
+        "title": "竞速",
+        "description": "在转弯、加速和抄近道之间争取时间",
+        "gene": "gene.race",
+        "actions": [
+          "drift",
+          "sail",
+          "boost"
+        ]
+      },
+      {
+        "id": "music",
+        "title": "音乐节奏",
+        "description": "听拍子，在乐句的起落间积攒连击",
+        "gene": "gene.rhythm",
+        "actions": [
+          "drum",
+          "chorus"
+        ]
+      },
+      {
+        "id": "card",
+        "title": "卡牌构筑",
+        "description": "调整牌组和出牌顺序，让招式相互增幅",
+        "gene": "gene.deck",
+        "actions": [
+          "summon",
+          "deck",
+          "fuse"
+        ]
+      },
+      {
+        "id": "survival",
+        "title": "生存建造",
+        "description": "抢在夜幕落下前，搭建能撑过袭击的营地",
+        "gene": "gene.craft",
+        "actions": [
+          "towers",
+          "gate"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "action",
+    "title": "核心动作",
+    "layer": "玩法",
+    "items": [
+      {
+        "id": "dash",
+        "title": "折返冲刺",
+        "description": "朝锚点冲刺，松手便沿原路折返",
+        "stem": "折跃",
+        "role": "追风客",
+        "pace": "gene.fast",
+        "goals": [
+          "cores",
+          "rescue",
+          "lights"
+        ],
+        "twists": [
+          "echo",
+          "load",
+          "shift"
+        ]
+      },
+      {
+        "id": "hook",
+        "title": "飞钩摆荡",
+        "description": "抛钩抓住支点，借惯性荡过裂谷",
+        "stem": "飞索",
+        "role": "飞索手",
+        "pace": "gene.fast",
+        "goals": [
+          "cores",
+          "rescue",
+          "lights"
+        ],
+        "twists": [
+          "echo",
+          "load",
+          "shift"
+        ]
+      },
+      {
+        "id": "lantern",
+        "title": "提灯探路",
+        "description": "转动提灯，让光束照出隐藏的小径",
+        "stem": "寻灯",
+        "role": "守灯人",
+        "pace": "gene.fast",
+        "goals": [
+          "cores",
+          "rescue",
+          "lights"
+        ],
+        "twists": [
+          "load",
+          "shift"
+        ]
+      },
+      {
+        "id": "parry",
+        "title": "借力弹反",
+        "description": "迎着闪光格挡，把敌人的攻击弹回去",
+        "stem": "回刃",
+        "role": "持盾剑客",
+        "pace": "gene.fast",
+        "goals": [
+          "boss",
+          "waves",
+          "escort"
+        ],
+        "twists": [
+          "heat",
+          "shield",
+          "focus"
+        ]
+      },
+      {
+        "id": "bounce",
+        "title": "折射弹道",
+        "description": "瞄准墙面开火，让弹丸拐弯攻击盲区",
+        "stem": "跳弹",
+        "role": "弹道专家",
+        "pace": "gene.fast",
+        "goals": [
+          "boss",
+          "waves",
+          "escort"
+        ],
+        "twists": [
+          "heat",
+          "shield",
+          "focus"
+        ]
+      },
+      {
+        "id": "charge",
+        "title": "蓄力贯穿",
+        "description": "按住蓄力，松手射穿排成一线的敌人",
+        "stem": "贯星",
+        "role": "重炮手",
+        "pace": "gene.fast",
+        "goals": [
+          "boss",
+          "waves",
+          "escort"
+        ],
+        "twists": [
+          "heat",
+          "shield",
+          "focus"
+        ]
+      },
+      {
+        "id": "orbit",
+        "title": "回旋飞刃",
+        "description": "掷出自动回收的飞刃，移动改变回程轨迹",
+        "stem": "回旋",
+        "role": "飞刃猎人",
+        "pace": "gene.fast",
+        "goals": [
+          "boss",
+          "waves",
+          "escort"
+        ],
+        "twists": [
+          "heat",
+          "shield",
+          "focus"
+        ]
+      },
+      {
+        "id": "shift",
+        "title": "切换形态",
+        "description": "在人形弓手与兽形近战之间切换",
+        "stem": "双生",
+        "role": "化形猎人",
+        "pace": "gene.fast",
+        "goals": [
+          "boss",
+          "waves",
+          "escort"
+        ],
+        "twists": [
+          "heat",
+          "shield",
+          "focus"
+        ]
+      },
+      {
+        "id": "summon",
+        "title": "唤灵出战",
+        "description": "打出契约牌，让守护灵接替你挡刀或出击",
+        "stem": "契灵",
+        "role": "唤灵师",
+        "pace": "gene.turns",
+        "goals": [
+          "boss",
+          "waves",
+          "escort"
+        ],
+        "twists": [
+          "hand",
+          "omen"
+        ]
+      },
+      {
+        "id": "deploy",
+        "title": "调兵换防",
+        "description": "拖动小队换防，夹击进入包围圈的敌人",
+        "stem": "列阵",
+        "role": "守城将领",
+        "pace": "gene.wave",
+        "goals": [
+          "waves",
+          "boss",
+          "gate"
+        ],
+        "twists": [
+          "fort",
+          "omen"
+        ]
+      },
+      {
+        "id": "towers",
+        "title": "搭建炮塔",
+        "description": "回收旧塔的零件，在来袭路线上搭新塔",
+        "stem": "守望",
+        "role": "营地工匠",
+        "pace": "gene.wave",
+        "goals": [
+          "waves",
+          "gate"
+        ],
+        "twists": [
+          "fort",
+          "omen"
+        ]
+      },
+      {
+        "id": "gate",
+        "title": "改筑路障",
+        "description": "挪动路障，把袭击者引向营地陷阱",
+        "stem": "围城",
+        "role": "营地守卫",
+        "pace": "gene.wave",
+        "goals": [
+          "waves",
+          "gate"
+        ],
+        "twists": [
+          "fort",
+          "omen"
+        ]
+      },
+      {
+        "id": "route",
+        "title": "调度货车",
+        "description": "拖动道岔，让原料车到站加工并送出成品",
+        "stem": "驿路",
+        "role": "货运调度员",
+        "pace": "gene.deliberate",
+        "goals": [
+          "orders",
+          "stock",
+          "trade"
+        ],
+        "twists": [
+          "rush",
+          "loan"
+        ]
+      },
+      {
+        "id": "workshop",
+        "title": "拼装产线",
+        "description": "旋转传送带，让原料依次经过加工站",
+        "stem": "工坊",
+        "role": "机械师",
+        "pace": "gene.deliberate",
+        "goals": [
+          "orders",
+          "stock",
+          "trade"
+        ],
+        "twists": [
+          "rush",
+          "loan"
+        ]
+      },
+      {
+        "id": "market",
+        "title": "交换货物",
+        "description": "用多余货物向邻摊换取订单所缺的商品",
+        "stem": "商会",
+        "role": "集市摊主",
+        "pace": "gene.deliberate",
+        "goals": [
+          "orders",
+          "stock",
+          "trade"
+        ],
+        "twists": [
+          "rush",
+          "loan"
+        ]
+      },
+      {
+        "id": "prism",
+        "title": "旋转镜片",
+        "description": "转动镜片，让光线穿过晶石并消去它们",
+        "stem": "折光",
+        "role": "调光师",
+        "pace": "gene.deliberate",
+        "goals": [
+          "gems",
+          "keys",
+          "clear"
+        ],
+        "twists": [
+          "mirror",
+          "vault",
+          "fuse"
+        ]
+      },
+      {
+        "id": "stack",
+        "title": "拼块消行",
+        "description": "旋转并放置拼块，填满一行就消去行内晶石",
+        "stem": "叠影",
+        "role": "拼图匠",
+        "pace": "gene.deliberate",
+        "goals": [
+          "gems",
+          "keys",
+          "clear"
+        ],
+        "twists": [
+          "mirror",
+          "vault",
+          "fuse"
+        ]
+      },
+      {
+        "id": "slide",
+        "title": "推移消除",
+        "description": "整排滑动晶石，让同色的三颗相连消除",
+        "stem": "连珠",
+        "role": "晶石学徒",
+        "pace": "gene.deliberate",
+        "goals": [
+          "gems",
+          "keys",
+          "clear"
+        ],
+        "twists": [
+          "mirror",
+          "vault",
+          "fuse"
+        ]
+      },
+      {
+        "id": "drift",
+        "title": "压弯漂移",
+        "description": "按住漂移蓄力，出弯时松手提速",
+        "stem": "追风",
+        "role": "赛车手",
+        "pace": "gene.fast",
+        "goals": [
+          "race",
+          "flags",
+          "relay"
+        ],
+        "twists": [
+          "slip",
+          "shift"
+        ]
+      },
+      {
+        "id": "sail",
+        "title": "乘风转帆",
+        "description": "调整帆面角度，借风穿过连续弯道",
+        "stem": "竞帆",
+        "role": "风帆舵手",
+        "pace": "gene.fast",
+        "goals": [
+          "race",
+          "flags",
+          "relay"
+        ],
+        "twists": [
+          "slip",
+          "shift"
+        ]
+      },
+      {
+        "id": "boost",
+        "title": "贴地飞行",
+        "description": "操纵飞梭贴地滑行，为腾空冲刺充能",
+        "stem": "疾驰",
+        "role": "飞梭驾驶员",
+        "pace": "gene.fast",
+        "goals": [
+          "race",
+          "flags",
+          "relay"
+        ],
+        "twists": [
+          "slip",
+          "shift"
+        ]
+      },
+      {
+        "id": "drum",
+        "title": "落拍敲击",
+        "description": "跟随鼓点敲击亮起的鼓面，长音按住不放",
+        "stem": "鼓点",
+        "role": "鼓手",
+        "pace": "gene.fast",
+        "goals": [
+          "song",
+          "combo"
+        ],
+        "twists": [
+          "tempo",
+          "solo"
+        ]
+      },
+      {
+        "id": "chorus",
+        "title": "切换声部",
+        "description": "在高低声部间滑动，接住落下的音符",
+        "stem": "和声",
+        "role": "领唱",
+        "pace": "gene.fast",
+        "goals": [
+          "song",
+          "combo"
+        ],
+        "twists": [
+          "tempo",
+          "solo"
+        ]
+      },
+      {
+        "id": "deck",
+        "title": "排序出牌",
+        "description": "排列攻防牌，连续同色牌会升阶",
+        "stem": "牌阵",
+        "role": "战术牌手",
+        "pace": "gene.turns",
+        "goals": [
+          "boss",
+          "waves",
+          "escort"
+        ],
+        "twists": [
+          "hand",
+          "omen"
+        ]
+      },
+      {
+        "id": "fuse",
+        "title": "合成卡牌",
+        "description": "合并同点数的牌，打出强化招式",
+        "stem": "铸牌",
+        "role": "铸牌师",
+        "pace": "gene.turns",
+        "goals": [
+          "boss",
+          "waves",
+          "escort"
+        ],
+        "twists": [
+          "hand",
+          "omen"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goal",
+    "title": "目标",
+    "layer": "规则",
+    "items": [
+      {
+        "id": "cores",
+        "title": "夺回星核",
+        "description": "带回三枚星核，在起点交付"
+      },
+      {
+        "id": "rescue",
+        "title": "解救旅人",
+        "description": "找到两位迷路的旅人并护送他们到出口"
+      },
+      {
+        "id": "lights",
+        "title": "点亮信标",
+        "description": "按地图标记的顺序点亮四座信标"
+      },
+      {
+        "id": "boss",
+        "title": "击破首领",
+        "description": "打碎首领的三层护甲，再击破核心"
+      },
+      {
+        "id": "waves",
+        "title": "守过三波",
+        "description": "消灭连续三波来敌"
+      },
+      {
+        "id": "escort",
+        "title": "护送车队",
+        "description": "保住至少一辆货车，护送它穿过三道关卡"
+      },
+      {
+        "id": "gate",
+        "title": "保卫城门",
+        "description": "守到天亮，让两座城门中至少一座完好"
+      },
+      {
+        "id": "orders",
+        "title": "交付订单",
+        "description": "在十轮内按顺序完成四张订单"
+      },
+      {
+        "id": "stock",
+        "title": "集齐货物",
+        "description": "在八轮内集齐三种商品，各交付两件"
+      },
+      {
+        "id": "trade",
+        "title": "赚取利润",
+        "description": "在十轮内靠交付订单赚到一百枚金币"
+      },
+      {
+        "id": "gems",
+        "title": "收集宝石",
+        "description": "消去带星标的三颗晶石"
+      },
+      {
+        "id": "keys",
+        "title": "取回钥匙",
+        "description": "消去包裹两把钥匙的晶石，打开出口"
+      },
+      {
+        "id": "clear",
+        "title": "清除障碍",
+        "description": "消去四块冰层上的晶石，解冻整块场地"
+      },
+      {
+        "id": "race",
+        "title": "抢先冲线",
+        "description": "连续跑完两圈，抢在领跑者之前冲线"
+      },
+      {
+        "id": "flags",
+        "title": "穿越旗门",
+        "description": "穿过五座旗门，在九十秒内抵达终点"
+      },
+      {
+        "id": "relay",
+        "title": "分段挑战",
+        "description": "在三段赛道上分别跑进标记的目标时间"
+      },
+      {
+        "id": "song",
+        "title": "完成演出",
+        "description": "完成三段演奏，每段命中率达到八成"
+      },
+      {
+        "id": "combo",
+        "title": "挑战连击",
+        "description": "在曲终前达成两次十连击"
+      }
+    ]
+  },
+  {
+    "id": "twist",
+    "title": "变化",
+    "layer": "规则",
+    "items": [
+      {
+        "id": "echo",
+        "title": "残影重演",
+        "description": "残影会重走你的上一段路线，既能压住机关也会撞伤你",
+        "choice": "先绕路让残影替你踩住开关，还是趁机关合拢前直接冲过去？",
+        "recovery": "虚线会预告残影路线。撞到它之前可消耗一格能量让它静止。",
+        "growth": "无伤经过机关可补充一格能量",
+        "loss": "护甲归零时从上一个安全点重来"
+      },
+      {
+        "id": "load",
+        "title": "负重提速",
+        "description": "拾取加速石能提速，但转向会变慢",
+        "choice": "带着石头抢在闸门关闭前通过，还是减轻负重慢慢绕行？",
+        "recovery": "转向轨迹会提前显示。入弯太急时可抛掉石头，恢复正常转向。",
+        "growth": "每块加速石额外提高一成速度",
+        "loss": "坠落后回到上一个安全平台"
+      },
+      {
+        "id": "shift",
+        "title": "岔路轮换",
+        "description": "每隔十秒，主路和近道会交换通行权",
+        "choice": "赶在切换前冲进近道，还是在岔口等下一轮安全通行？",
+        "recovery": "路标会提前三秒闪烁。走错时可花一枚通行券强行开路。",
+        "growth": "穿过近道可补回一枚通行券",
+        "loss": "撞上封锁线会退回岔口并损失三秒"
+      },
+      {
+        "id": "heat",
+        "title": "过热爆发",
+        "description": "连续命中会提升伤害，过热时暂时无法攻击",
+        "choice": "趁对手露出破绽打满伤害，还是提前停手，留一击应付下一轮？",
+        "recovery": "热量条变红时可以主动泄压，放弃伤害加成换一次护盾。",
+        "growth": "连续命中叠加伤害，最多三层",
+        "loss": "生命耗尽时从本场战斗开始重试"
+      },
+      {
+        "id": "shield",
+        "title": "拆盾反击",
+        "description": "消耗一层护盾能让下一击造成双倍伤害",
+        "choice": "拆盾抢攻可以提前解决威胁，保住护盾则能硬扛下一次重击。",
+        "recovery": "红圈标出即将落下的攻击。及时离开红圈可补回一层护盾。",
+        "growth": "及时躲开重击可恢复一层护盾",
+        "loss": "盾破后再受两次伤就要重试本段"
+      },
+      {
+        "id": "focus",
+        "title": "标记弱点",
+        "description": "盯住一个目标两秒能标记弱点，但移动速度减半",
+        "choice": "站稳脚跟锁定精英，还是放弃标记先避开成群的小怪？",
+        "recovery": "敌方瞄准线收紧前可以取消锁定，立即恢复移速并短暂免伤。",
+        "growth": "击破弱点会让下次标记快半秒",
+        "loss": "生命归零时从最近的检查点重来"
+      },
+      {
+        "id": "hand",
+        "title": "保留底牌",
+        "description": "回合末能留下两张牌，每留一张下轮少抽一张",
+        "choice": "留下防御牌应付已预告的重击，还是全部换新赌一次连招？",
+        "recovery": "敌人的下一招始终可见。每场可撤回一次出牌，恢复出牌前的手牌。",
+        "growth": "首次打出连招可额外抽一张牌",
+        "loss": "生命耗尽后可用原牌序重试"
+      },
+      {
+        "id": "omen",
+        "title": "意图预报",
+        "description": "敌人会预告下一次攻击，提前拦截能缴获补给",
+        "choice": "现在拦截先拿补给，还是留足防守力量，应付下一次强攻？",
+        "recovery": "箭头显示下一击的路线。确认前可以免费改动部署，补给还能抵一次伤害。",
+        "growth": "成功拦截会累积补给，最多两份",
+        "loss": "防线耐久归零时重试本场"
+      },
+      {
+        "id": "fort",
+        "title": "诱敌深入",
+        "description": "敌人离据点越近，击败后留下的建材越多",
+        "choice": "把第一批敌人放进内圈赚足材料，还是在外围拦下他们保住耐久？",
+        "recovery": "警戒圈会标出下一批敌人的路线。消耗两份建材可临时封住一个路口。",
+        "growth": "用缴获的建材加固据点",
+        "loss": "据点耐久耗尽时回到本波开头"
+      },
+      {
+        "id": "rush",
+        "title": "加急委托",
+        "description": "每轮可接一份加急单，当轮交付能多获得一次操作",
+        "choice": "抢做急单换额外操作，还是留住手里的货物，保证按时交付？",
+        "recovery": "接单前会标出缺货品类。确认本轮前可以撤单并取回货物。",
+        "growth": "加急单可换来额外操作，不能连续触发",
+        "loss": "轮数耗尽仍未达标则保留盘面复盘"
+      },
+      {
+        "id": "loan",
+        "title": "预支行动",
+        "description": "可以预支下一轮的一次操作，换来本轮连做两次",
+        "choice": "现在连做两次赶上订单，还是保留下一轮调整货物的机会？",
+        "recovery": "日历会显示下轮余量。每局一次，可以交还一件货物抵消预支。",
+        "growth": "完成连续两笔交付可多获一次操作",
+        "loss": "最后一轮结算后仍未达标则可退回该轮"
+      },
+      {
+        "id": "mirror",
+        "title": "镜面联动",
+        "description": "每次操作都会在对侧同步触发镜像操作",
+        "choice": "借镜像一次消两处，还是先关闭联动，保护已经摆好的布局？",
+        "recovery": "落手前可预览两侧的变化。消耗一枚镜片就能暂停联动一步。",
+        "growth": "一次消去两颗以上晶石可补充镜片",
+        "loss": "十二步用完未达标时允许逐步撤回"
+      },
+      {
+        "id": "vault",
+        "title": "暂存一步",
+        "description": "每局可以暂存一次操作，稍后在原位置再次执行",
+        "choice": "先存一个稳定的开局，还是留到最后复制一次大范围消除？",
+        "recovery": "落子前会显示剩余步数。回放位置失效时可免费改存另一步。",
+        "growth": "连续消除可补回一步，最多两次",
+        "loss": "十步用尽未达标时可退回任意一步"
+      },
+      {
+        "id": "fuse",
+        "title": "倒数晶石",
+        "description": "带数字的晶石会在倒数结束时冻结相邻位置",
+        "choice": "抢先消除倒数晶石，还是趁冻结前先完成一次关键布局？",
+        "recovery": "冻结范围始终可见。连消两次即可解冻一处，也可以撤回上一步。",
+        "growth": "连续两步消除可解除一次冻结",
+        "loss": "棋盘被锁死时可撤回到冻结前"
+      },
+      {
+        "id": "slip",
+        "title": "尾流超车",
+        "description": "跟在对手身后能蓄满加速，但会挡住前方视野",
+        "choice": "在尾流里多待一秒攒满加速，还是提前变线，抢占下一个弯口？",
+        "recovery": "提前亮起的路标会提示急弯。错过弯口时可以消耗加速槽快速掉头。",
+        "growth": "尾流蓄满后可获得一次冲刺",
+        "loss": "未达到目标时间或名次时可重跑本段"
+      },
+      {
+        "id": "tempo",
+        "title": "即兴加花",
+        "description": "两拍之间可以插入加花音，成功后下一拍得分翻倍",
+        "choice": "插入加花音争取高分，还是保住原有节奏，稳稳完成乐句？",
+        "recovery": "加花位置会提前亮起。漏接时可以消耗一格能量补回这一拍。",
+        "growth": "连续命中五拍会补回一格能量",
+        "loss": "曲终未达标可以从上一乐句重试"
+      },
+      {
+        "id": "solo",
+        "title": "双轨独奏",
+        "description": "亮起的副轨可以额外接拍，连续命中能储存一次免错",
+        "choice": "同时兼顾两轨攒下容错，还是只跟主轨保证节拍稳定？",
+        "recovery": "副轨会提前一小节亮起。随时松开副轨即可专注主轨，已有免错保留。",
+        "growth": "副轨连中三拍可抵消主轨一次失误",
+        "loss": "曲终未达标可保留原谱重试"
+      }
+    ]
+  },
+  {
+    "id": "world",
+    "title": "世界",
+    "layer": "内容",
+    "items": [
+      {
+        "id": "sky",
+        "title": "云端群岛",
+        "description": "飘在云海上的岛链与悬空栈桥",
+        "stem": "云海"
+      },
+      {
+        "id": "reef",
+        "title": "深海遗迹",
+        "description": "发光珊瑚环抱的海底遗址",
+        "stem": "深蓝"
+      },
+      {
+        "id": "station",
+        "title": "环月空间站",
+        "description": "背靠月面的旋转舱与星港",
+        "stem": "环月"
+      },
+      {
+        "id": "forest",
+        "title": "萤火森林",
+        "description": "藏在巨树根系间的萤光村落",
+        "stem": "萤森"
+      },
+      {
+        "id": "sand",
+        "title": "沙海驿站",
+        "description": "跟随沙丘移动的商队营地",
+        "stem": "流沙"
+      },
+      {
+        "id": "neon",
+        "title": "霓虹街区",
+        "description": "高架桥纵横的雨夜街头",
+        "stem": "霓虹"
+      },
+      {
+        "id": "snow",
+        "title": "冰封港湾",
+        "description": "浮冰之间的灯塔和旧船坞",
+        "stem": "霜港"
+      },
+      {
+        "id": "temple",
+        "title": "古蜀秘境",
+        "description": "金箔与青铜神树掩映的古城",
+        "stem": "金乌"
+      },
+      {
+        "id": "gear",
+        "title": "蒸汽工坊",
+        "description": "巨型齿轮环绕的机械之城",
+        "stem": "蒸汽"
+      },
+      {
+        "id": "book",
+        "title": "纸上王国",
+        "description": "摊开的立体书与折纸城堡",
+        "stem": "纸境"
+      },
+      {
+        "id": "lava",
+        "title": "熔岩矿脉",
+        "description": "岩浆河上的地下采矿城",
+        "stem": "赤岩"
+      },
+      {
+        "id": "clock",
+        "title": "钟楼小镇",
+        "description": "挂满钟摆的山间小镇",
+        "stem": "暮钟"
+      }
+    ]
+  },
+  {
+    "id": "feel",
+    "title": "风格",
+    "layer": "体验",
+    "items": [
+      {
+        "id": "pixel",
+        "title": "绚彩像素",
+        "description": "高饱和像素，成功时爆开一簇亮点"
+      },
+      {
+        "id": "ink",
+        "title": "水墨写意",
+        "description": "留白的水墨画面，动作收尾如落笔"
+      },
+      {
+        "id": "synth",
+        "title": "霓虹电音",
+        "description": "霓虹轮廓随节拍明灭，气氛渐强"
+      },
+      {
+        "id": "paper",
+        "title": "手工剪纸",
+        "description": "分层剪纸轻轻起伏，亮色突出关键线索"
+      },
+      {
+        "id": "comic",
+        "title": "热血漫画",
+        "description": "粗墨线配合夸张特写，命中瞬间定格"
+      },
+      {
+        "id": "oil",
+        "title": "奇幻油画",
+        "description": "厚涂色块与暖光交织，场景如梦境展开"
+      },
+      {
+        "id": "mono",
+        "title": "黑白悬疑",
+        "description": "黑白剪影与锐利光束，危险逼近时反白"
+      },
+      {
+        "id": "clay",
+        "title": "黏土童话",
+        "description": "软陶质感的物件受力回弹，轻快俏皮"
+      }
+    ]
+  }
+]

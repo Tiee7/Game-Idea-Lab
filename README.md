@@ -2,7 +2,9 @@
 
 游戏创意实验室：持续积累、组合、评估和演化游戏设计知识，而非单一游戏项目。
 
-[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 60 款原型与实机图](docs/ARCADE.md)　·　[创意实验室](https://tiee7.github.io/Game-Idea-Lab/apps/)
+[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 60 款原型与实机图](docs/ARCADE.md)　·　[灵感老虎机](https://tiee7.github.io/Game-Idea-Lab/apps/)　·　[进阶组合台](https://tiee7.github.io/Game-Idea-Lab/apps/#mix)
+
+**摇一个游戏构想**　[试试《深蓝叠影》](https://tiee7.github.io/Game-Idea-Lab/apps/?roll=puzzle.stack.keys.fuse.reef.pixel&hold=genre.action#studio)，已锁定益智解谜和拼块消行。按「摇一摇」换目标、规则变化、世界和风格，点图标锁定，点名称手选。结果会说明玩家要做的选择和失误后的补救方法。可以复制链接、收藏或导出开发提示词。[查看分类对比](decisions/0012-reels.md)
 
 **本期精选 · [白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)**
 
@@ -40,13 +42,13 @@
 
 ## 当前实验
 
-已收录 148 个基因（其中 76 个类型）、106 个案例（104 个外部案例与 2 个原型案例 `case.reef` / `case.tide`）、107 条来源、54 份创意档案（含 3 份由 `idea.reef` 演化的提案）和 8 个 Skill。当前研发聚焦于[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)及同基因演化方向（[潮滑晶格](apps/)、[符印礁潮](apps/)、[金刃落锁](apps/)）；《潮汐邮路》已冻结不再投入，保留作历史基线与 AI 评分倒挂反例（详见 [决策 0010](decisions/0010-reef-focus.md)）。进展和验证范围见[开发记录](docs/LOG.md)。
+已收录 148 个基因（其中 76 个类型）、106 个案例（104 个外部案例与 2 个原型案例 `case.reef` / `case.tide`）、107 条来源、63 份创意档案（含 3 份由 `idea.reef` 演化的提案）和 8 个 Skill。当前研发聚焦于[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)及同基因演化方向（[潮滑晶格](apps/)、[符印礁潮](apps/)、[金刃落锁](apps/)）；《潮汐邮路》已冻结不再投入，保留作历史基线与 AI 评分倒挂反例（详见 [决策 0010](decisions/0010-reef-focus.md)）。进展和验证范围见[开发记录](docs/LOG.md)。
 
 [从第一人称射击开始组合](https://tiee7.github.io/Game-Idea-Lab/apps/?genre=fps#mix) · [浏览类型目录](https://tiee7.github.io/Game-Idea-Lab/apps/?genre=#mix)
 
-组合台提供 11 组设计方向，支持中文名、缩写、别名和案例名检索。游戏厅仅收录可直接运行的作品。
+进阶组合台提供 11 组设计方向，支持中文名、缩写、别名和案例名检索。游戏厅仅收录可直接运行的作品。
 
-「组合台」顶部的「游戏示例」可一次填入 16 维并锁定类型。点「试玩」直接体验该组合。手动填写时，可按下表选择前四维。
+「进阶组合台」顶部的「游戏示例」可一次填入 16 维并锁定类型和自定义内容。点「试玩」直接体验该组合。手动填写时，可按下表选择前四维。
 
 |类型分组|类型|机制|行为|交互|
 |---|---|---|---|---|

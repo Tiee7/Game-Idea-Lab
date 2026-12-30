@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "minItems": 6,
+  "items": false,
+  "prefixItems": [
+    {
+      "$ref": "#/$defs/reel",
+      "properties": {
+        "id": { "const": "genre" },
+        "layer": { "const": "玩法" },
+        "items": { "items": { "$ref": "#/$defs/genre" } }
+      }
+    },
+    {
+      "$ref": "#/$defs/reel",
+      "properties": {
+        "id": { "const": "action" },
+        "layer": { "const": "玩法" },
+        "items": { "items": { "$ref": "#/$defs/action" } }
+      }
+    },
+    {
+      "$ref": "#/$defs/reel",
+      "properties": {
+        "id": { "const": "goal" },
+        "layer": { "const": "规则" },
+        "items": { "items": { "$ref": "#/$defs/simple" } }
+      }
+    },
+    {
+      "$ref": "#/$defs/reel",
+      "properties": {
+        "id": { "const": "twist" },
+        "layer": { "const": "规则" },
+        "items": { "items": { "$ref": "#/$defs/twist" } }
+      }
+    },
+    {
+      "$ref": "#/$defs/reel",
+      "properties": {
+        "id": { "const": "world" },
+        "layer": { "const": "内容" },
+        "items": { "items": { "$ref": "#/$defs/world" } }
+      }
+    },
+    {
+      "$ref": "#/$defs/reel",
+      "properties": {
+        "id": { "const": "feel" },
+        "layer": { "const": "体验" },
+        "items": { "items": { "$ref": "#/$defs/simple" } }
+      }
+    }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "title": { "type": "string", "pattern": "\\S", "maxLength": 6 },
+    "short": { "type": "string", "pattern": "\\S", "maxLength": 25 },
+    "line": { "type": "string", "pattern": "\\S", "maxLength": 52 },
+    "gene": { "type": "string", "pattern": "^gene\\.[a-z][a-z0-9-]*$" },
+    "refs": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/id" }
+    },
+    "reel": {
+      "type": "object",
+      "required": ["id", "title", "layer", "items"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/title" },
+        "layer": { "type": "string" },
+        "items": { "type": "array", "minItems": 2, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "title", "description"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/title" },
+        "description": { "$ref": "#/$defs/short" }
+      }
+    },
+    "simple": {
+      "$ref": "#/$defs/item",
+      "unevaluatedProperties": false
+    },
+    "genre": {
+      "$ref": "#/$defs/item",
+      "required": ["gene", "actions"],
+      "properties": {
+        "gene": { "$ref": "#/$defs/gene" },
+        "actions": { "$ref": "#/$defs/refs" }
+      },
+      "unevaluatedProperties": false
+    },
+    "action": {
+      "$ref": "#/$defs/item",
+      "required": ["stem", "role", "pace", "goals", "twists"],
+      "properties": {
+        "stem": { "$ref": "#/$defs/title" },
+        "role": { "$ref": "#/$defs/title" },
+        "pace": { "$ref": "#/$defs/gene" },
+        "goals": { "$ref": "#/$defs/refs" },
+        "twists": { "$ref": "#/$defs/refs" }
+      },
+      "unevaluatedProperties": false
+    },
+    "twist": {
+      "$ref": "#/$defs/item",
+      "required": ["choice", "recovery", "growth", "loss"],
+      "properties": {
+        "choice": { "$ref": "#/$defs/line" },
+        "recovery": { "$ref": "#/$defs/line" },
+        "growth": { "$ref": "#/$defs/short" },
+        "loss": { "$ref": "#/$defs/short" }
+      },
+      "unevaluatedProperties": false
+    },
+    "world": {
+      "$ref": "#/$defs/item",
+      "required": ["stem"],
+      "properties": { "stem": { "$ref": "#/$defs/title" } },
+      "unevaluatedProperties": false
+    }
+  }
+}
