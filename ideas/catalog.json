@@ -2028,5 +2028,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.fps-wind-protect-ice",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "第一视角·冰原·风偏射击·守护",
+    "description": "在冰原的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要防守任务资产直到 113 秒时限结束。核心取舍是：The gust boosts traversal while making distant shots less reliable. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.cover"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
