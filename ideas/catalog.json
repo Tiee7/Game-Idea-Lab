@@ -7047,5 +7047,28 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.tps-salvage-extract-ice",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "肩后视角·冰原·战场回收·撤离",
+    "description": "在冰原的肩后视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要削减巡逻队并在 118 秒窗口内进入撤离门。核心取舍是：Salvaging improves damage but requires leaving safe cover. The direct route is exposed; the longer flank costs time and ammunition.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.escape",
+      "gene.count"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]

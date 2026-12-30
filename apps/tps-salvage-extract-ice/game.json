@@ -1,0 +1,28 @@
+{
+  "slug": "tps-salvage-extract-ice",
+  "title": "肩后视角·冰原·战场回收·撤离",
+  "perspective": "tps",
+  "mechanic": "salvage",
+  "objective": "extract",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731299,
+  "enemyCount": 11,
+  "waves": 6,
+  "duration": 118,
+  "goalCount": 1,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape",
+    "gene.count"
+  ]
+}
