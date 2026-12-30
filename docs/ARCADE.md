@@ -1,6 +1,6 @@
 # 游戏目录
 
-共收录 102 款可玩原型；其中 98 款已计入 300 款制作验收数，分类覆盖 65/76。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
+共收录 104 款可玩原型；其中 99 款已计入 300 款制作验收数，分类覆盖 66/76，另有 #100《云砧远征》制作中。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
 
 本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 3 款独立实现的射击原型，以及 #63–65 三款新作。下方的[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)收录 #66–95，按视角分别列出 15 款单人即时战斗；#96–97 列在末尾。游戏厅采用多种分类标签，便于查找。
 
@@ -142,3 +142,9 @@
 |编号|试玩|分类与策划|模式|玩法|实机图|
 |---:|---|---|---|---|---|
 |99|[雾砦誓约](https://tiee7.github.io/Game-Idea-Lab/apps/fogpledge/)|[角色扮演](../apps/fogpledge/spec.json) · [验收](../apps/fogpledge/acceptance.md)|Three.js|已验收 · 单人 · 三轮战役|选两位不同专长的誓约者，亲自守住中央雾心；战间挑选一项设施，补上敌军进线的覆盖盲区。|[1](../apps/shots/fogpledge-1.png) · [2](../apps/shots/fogpledge-2.png)|
+
+## #100 · 云砧远征（制作中，可试玩）
+
+|编号|试玩|分类与策划|模式|玩法|实机图|
+|---:|---|---|---|---|---|
+|100|[云砧远征](https://tiee7.github.io/Game-Idea-Lab/apps/sky-anvil/)|[动作角色扮演](../apps/sky-anvil/spec.json) · 制作中|Three.js|单人 · 3 座浮岛|实时操控一名队员，闪避预警攻击并带队清敌；两名同伴自动协战。停下采矿会暴露位置，先清敌还是先取资源由玩家决定。|[1](../apps/shots/sky-anvil-1.png) · [2](../apps/shots/sky-anvil-2.png)|

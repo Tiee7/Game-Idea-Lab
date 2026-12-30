@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111e2b">
+  <meta name="description" content="组建三人云砧远征队，逐回合闪避浮岛炮火、采集合金并建造下一段空中航路。">
+  <title>云砧远征 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="skyanvil">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <nav class="nav" aria-label="游戏导航"><a href="../?preset=sky-anvil#mix">组合方案</a><button id="fullscreen" type="button" aria-label="切换全屏">全屏</button></nav>
+    </div>
+  </header>
+  <main>
+    <section class="masthead">
+      <div>
+        <p class="eyebrow">SKY ANVIL / FLIGHT CREW 06</p>
+        <h1>云砧远征</h1>
+        <p class="lead">亲自穿过浮岛战线，带领两名队员协同作战。闪开红色落点、采回晶脉，再决定何时撤离。</p>
+      </div>
+      <div class="expedition-mark"><span>ROUTE</span><strong>03 ISLES</strong><i>队伍指挥 · 回合演算</i></div>
+    </section>
+
+    <section class="expedition-shell" aria-label="云砧远征小队战役">
+      <div class="battle-column">
+        <div class="battle-hud">
+          <div class="hud-stat"><small>当前浮岛</small><strong id="island">01 <i>/ 03</i></strong></div>
+          <div class="hud-stat"><small>风暴倒计时</small><strong><span id="round">01:55</span></strong></div>
+          <div class="hud-stat alloy-stat"><small>远征合金</small><strong id="alloy">00</strong></div>
+          <div class="hud-stat score-stat"><small>本次战功</small><strong id="score">00000</strong></div>
+          <button id="pause" class="hud-button" type="button" disabled aria-pressed="false">暂停</button>
+          <button id="reset" class="hud-button" type="button">重开</button>
+        </div>
+        <div id="stage" class="stage" data-engine="loading" aria-label="Three.js 云砧浮岛战场">
+          <canvas id="world" aria-label="可操作的三维浮岛战场"></canvas>
+          <canvas id="fallback" aria-label="可操作的浮岛战术地图" hidden></canvas>
+          <div class="stage-rail"><span><i class="route-dot"></i><b id="island-name">铜帆栈岛</b></span><span id="engine-status">THREE.JS / SKY ISLANDS</span></div>
+          <div class="stage-message" id="message" aria-live="polite">选三名云砧队员，带他们穿过三座浮岛。</div>
+          <div class="aim-readout" id="aim-readout"><span class="aim-pulse"></span><span id="aim-count">敌方蓄势 0</span><b id="aim-copy">等候部署</b></div>
+          <div id="overlay" class="stage-overlay">
+            <div class="overlay-card">
+              <p class="signal" id="overlay-kicker">FLIGHT CREW / 00 · 03</p>
+              <h2 id="overlay-title">远征队待命</h2>
+              <p id="overlay-copy">选三名有不同专长的队员。亲自走位、闪避和攻击，两名同伴会跟进并压制附近敌人。</p>
+              <button id="deploy" class="primary" type="button" disabled>队员就绪后起航　→</button>
+              <button id="continue" class="primary" type="button" hidden>装配完成 · 进入下一座岛　→</button>
+              <button id="again" class="primary" type="button" hidden>重新编队　↻</button>
+            </div>
+          </div>
+          <div id="toast" class="placement-toast" hidden></div>
+        </div>
+        <div class="battle-footer">
+          <div class="legend"><span><i class="legend-node"></i>晶脉</span><span><i class="legend-warning"></i>即将攻击</span><span><i class="legend-exit"></i>航路闸</span><span><i class="legend-crew"></i>云砧队员</span></div>
+          <div class="touch-controls" aria-label="手机移动快捷键">
+            <button type="button" data-step="up" aria-label="向上移动">↑</button>
+            <button type="button" data-step="left" aria-label="向左移动">←</button>
+            <button type="button" data-step="down" aria-label="向下移动">↓</button>
+            <button type="button" data-step="right" aria-label="向右移动">→</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="command-column">
+        <section class="panel roster-panel">
+          <div class="panel-kicker"><span>01 / FLIGHT CREW</span><span id="crew-count">00 / 03</span></div>
+          <h2>编队签名</h2>
+          <p class="panel-copy">三人小队各有一条命令。重选队员可改阵容，重复选择无效。</p>
+          <div id="roster" class="roster" aria-label="选择远征队员"></div>
+          <div id="crew-line" class="crew-line">尚未编队 · 选择三名队员</div>
+        </section>
+        <section class="panel orders-panel" id="action-panel">
+          <div class="panel-kicker"><span>02 / ACTIVE OPERATOR</span><span id="active-order">待起航</span></div>
+          <h2 id="operator-name">下一条命令</h2>
+          <p id="operator-trait" class="panel-copy">点队员头像切换操控角色；其余队员会自动跟随和攻击。</p>
+          <div id="crew-status" class="crew-status"></div>
+          <div class="action-grid">
+            <button type="button" data-action="attack">攻击<small>朝面向出手 · 空格</small></button>
+            <button type="button" data-action="dash">闪步<small>脱离红色落点 · Shift</small></button>
+            <button type="button" data-action="mine" data-hold="mine">采矿<small>按住直到完成 · E</small></button>
+            <button type="button" data-action="guard">护阵<small>托尔可挡下一击 · Q</small></button>
+            <button type="button" data-action="heal">急救<small>涅弥娅恢复 2 点 · H</small></button>
+            <button type="button" data-action="extract">撤离<small>晶脉和敌人处理完</small></button>
+          </div>
+          <div id="targets" class="targets" hidden></div>
+          <p class="order-hint" id="order-hint">先点一条命令，再在战场点格或目标。</p>
+        </section>
+        <section class="panel manifest-panel">
+          <div class="panel-kicker">ISLAND MANIFEST</div>
+          <div class="manifest-line"><span>晶脉回收</span><b id="relics">00 / 02</b></div>
+          <div class="manifest-line"><span>敌方构件</span><b id="enemies">00</b></div>
+          <div class="manifest-line"><span>队员状态</span><b id="health">00 / 09</b></div>
+          <div class="manifest-line"><span>纪录</span><b id="record">00000</b></div>
+          <div class="round-track"><i id="round-progress"></i></div>
+        </section>
+        <section class="panel notes-panel">
+          <div class="panel-kicker">FIELD PROTOCOL</div>
+          <p><b>实时战斗。</b>WASD 或方向键走位，空格按朝向攻击；点击战场可让小队向落点移动。</p>
+          <p><b>看准蓄力。</b>敌人会显示红色攻击落点。及时闪步可躲开；托尔护阵可挡一次冲击。</p>
+          <p><b>采矿取舍。</b>靠近晶脉按住 E；采矿会让你停留在原地。清敌和采矿顺序由你决定。</p>
+          <p><b>远征成长。</b>回收两处晶脉、清除敌人后撤离。岛间选择炉芯、护层或冲刺改装。</p>
+        </section>
+      </aside>
+    </section>
+
+    <details class="manual">
+      <summary>完整规则与队员能力</summary>
+      <div class="manual-copy">
+        <p><strong>编队与实时操控。</strong>从米拉、托尔、奥林、雅拉和涅弥娅中选三位。点击队员可随时切换主控对象；另外两位会跟随并自动攻击射程内敌人。队员可倒下，但全队倒下会结束远征。</p>
+        <p><strong>移动与攻击。</strong>WASD 或方向键连续移动，最后移动方向就是攻击朝向。空格或「攻击」按钮出手；托尔近战更重，雅拉能穿过空地远射。闪步按 Shift 或「闪步」，可穿过攻击落点，冷却结束后再次使用。</p>
+        <p><strong>敌人和采矿。</strong>追行者会逼近并用红圈预告冲击；弩台远距锁定落点；破界者生命更高。玩家离开红色落点即可躲过攻击。靠近晶脉后按住 E 或「采矿」直到进度完成；奥林更快且多采一份合金。采矿时被击中会失去位置优势。</p>
+        <p><strong>急救和目标。</strong>托尔按 Q 展开短时护阵，可挡一次伤害；涅弥娅按 H 为附近受伤队员恢复 2 点生命。每座岛需带回两处晶脉、击败所有敌人，再靠近航路闸撤离。风暴倒计时归零会导致撤退失败。</p>
+        <p><strong>锻造和按键。</strong>岛间可选恒燃炉芯（晶脉产量）、风铠护层（全队生命）或云索回卷（闪步距离）。点击场景移动；手机用屏幕方向键和动作按钮。P 暂停，X 重开。</p>
+      </div>
+    </details>
+  </main>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

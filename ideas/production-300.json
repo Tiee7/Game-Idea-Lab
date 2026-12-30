@@ -351,7 +351,13 @@
     {
       "slot": 99,
       "game_id": "gdd.fogpledge"
+    },
+    {
+      "slot": 100,
+      "game_id": "gdd.sky-anvil"
     }
   ],
-  "in_progress_ids": []
+  "in_progress_ids": [
+    "gdd.sky-anvil"
+  ]
 }

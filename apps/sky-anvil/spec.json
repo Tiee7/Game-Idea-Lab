@@ -1,0 +1,24 @@
+{
+  "title": "云砧远征",
+  "gene_refs": [
+    "gene.arpg",
+    "gene.group",
+    "gene.dodge",
+    "gene.squad",
+    "gene.unique",
+    "gene.record",
+    "gene.production",
+    "gene.stuck",
+    "gene.fantasy",
+    "gene.operator",
+    "gene.islands",
+    "gene.protect",
+    "gene.insight",
+    "gene.volume",
+    "gene.turns",
+    "gene.short"
+  ],
+  "parent_ids": [],
+  "description": "组建三人云砧远征队，亲自指挥一名队员实时走位、闪避和攻击；同伴自动跟进协战。玩家要在敌人逼近与风暴倒计时之间，决定先清敌还是冒险停留采矿，再用晶脉合金锻造下一段空中航路。",
+  "production_slot": 100
+}

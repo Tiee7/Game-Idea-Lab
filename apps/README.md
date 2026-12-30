@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [103 款原型](../docs/ARCADE.md)，其中 99 款已计入 300 款验收。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；新作《盲区工序》和《雾砦誓约》均有可玩入口。运行 `python apps/fogpledge/smoke.py` 检查 Three.js、手机操作、首轮建设与 WebGL 降级；追加 `--public` 验证 GitHub Pages 入口、游戏厅卡片与返回路径。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 99 款、覆盖 66/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [104 款原型](../docs/ARCADE.md)，其中 99 款已计入 300 款验收，#100《云砧远征》仍在制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；《盲区工序》《雾砦誓约》和《云砧远征》均有可玩入口。运行 `python apps/sky-anvil/smoke.py` 检查 Three.js、实时触控操作和 WebGL 降级；追加 `--public` 验证 GitHub Pages 入口、游戏厅卡片与返回路径。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 99 款、覆盖 66/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
