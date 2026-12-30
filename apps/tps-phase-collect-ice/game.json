@@ -1,0 +1,27 @@
+{
+  "slug": "tps-phase-collect-ice",
+  "title": "肩后视角·冰原·相位切换·收集",
+  "perspective": "tps",
+  "mechanic": "phase",
+  "objective": "collect",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731194,
+  "enemyCount": 10,
+  "waves": 5,
+  "duration": 105,
+  "goalCount": 6,
+  "tradeoff": "Phasing bypasses cover but briefly disables your weapon. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
