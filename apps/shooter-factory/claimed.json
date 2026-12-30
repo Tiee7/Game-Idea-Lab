@@ -1384,5 +1384,11 @@
     "game_slug": "tps-pressure-clear-foundry",
     "reason": "在铸炉的肩后视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要在 3 波中逐波清除每名敌人。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. A fast clear earns the bonus cache but leaves less time to recover.",
     "title": "肩后视角·铸炉·压力阀控·清场"
+  },
+  {
+    "matrix_slug": "tps-pressure-clear-ice",
+    "game_slug": "tps-pressure-clear-ice",
+    "reason": "在冰原的肩后视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要在 4 波中逐波清除每名敌人。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. A fast clear earns the bonus cache but leaves less time to recover.",
+    "title": "肩后视角·冰原·压力阀控·清场"
   }
 ]
