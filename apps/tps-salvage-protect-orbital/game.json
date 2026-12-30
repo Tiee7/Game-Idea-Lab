@@ -1,0 +1,28 @@
+{
+  "slug": "tps-salvage-protect-orbital",
+  "title": "肩后视角·轨道站·战场回收·守护",
+  "perspective": "tps",
+  "mechanic": "salvage",
+  "objective": "protect",
+  "world": "orbital",
+  "palette": {
+    "sky": "#10132e",
+    "ground": "#343967",
+    "accent": "#8be9fd",
+    "hazard": "#ff4d8d"
+  },
+  "seed": 731287,
+  "enemyCount": 10,
+  "waves": 6,
+  "duration": 106,
+  "goalCount": 79,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover",
+    "gene.count"
+  ]
+}
