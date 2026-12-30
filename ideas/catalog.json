@@ -2204,5 +2204,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.fps-wind-extract-orbital",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "第一视角·轨道站·风偏射击·撤离",
+    "description": "在轨道站的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要削减巡逻队并在 121 秒窗口内进入撤离门。核心取舍是：The gust boosts traversal while making distant shots less reliable. The direct route is exposed; the longer flank costs time and ammunition.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.escape"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
