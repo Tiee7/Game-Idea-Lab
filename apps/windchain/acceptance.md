@@ -11,10 +11,14 @@
 ## 已执行检查
 
 - node --test apps/windchain.test.mjs：7 项规则测试通过，覆盖滑行、放链、黑白伤害、风障、波间升级、保存与重开；固定三波均通过预算内获胜路径搜索。
-- python apps/windchain/smoke.py：Chromium 桌面和 320、375、430、768 像素视口通过风链、战斗、升级、暂停、续存、重开和横向溢出检查。
+- python apps/windchain/smoke.py：Chromium 在桌面与 320、375、430、768、1280px 视口通过；768px 和 1280px 操作完整三波获胜，触屏视口验证桥接、战斗、升级、暂停、续存、重开和横向溢出。
+- python apps/portrait_smoke.py windchain：返回、全屏触控面积、画面位置与 320、375、430px 横向溢出检查通过。
+- python apps/capture.py windchain：两张游戏厅图由实际运行画面和指定操作捕获，未合成；封面从第一张实机图生成。
+- python apps/series_smoke.py windchain：游戏厅记录、16 维回填、两张截图、撤销、筛选与档案检查通过。
+- python apps/arcade_smoke.py：100 款游戏厅目录、白俄罗斯方块商店流程和返回路径通过。
+- 全仓 node --test apps/*.test.mjs：427 项通过；python -m unittest discover -s apps：4 项通过；python apps/check.py 与 node tools/production300.mjs 通过。
 
 ## 尚未完成
 
-- 尚未登记进游戏厅，截图和封面仍需由实际运行画面重新捕获。
-- 尚未执行游戏厅返回路径、整仓校验、离线包检查和线上复验。
+- 代码已登记在本地游戏厅，真实截图和封面已生成；离线包运行检查与 GitHub Pages 公网复验仍待完成。
 - 本记录是开发进度，不代表逐款验收完成，也不计入 300 款已验收数量。

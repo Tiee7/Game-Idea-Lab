@@ -34,18 +34,17 @@ def test_page(page, root, width, height, touch=False):
 
     activate("#start")
     assert page.locator("#arena").get_attribute("data-phase") == "playing"
-    activate("[data-action='link']")
+    for action in ("link", "strike", "move-up", "switch", "strike"):
+        activate("[data-action='" + action + "']")
     assert len(__import__("json").loads(page.locator("#arena").get_attribute("data-links"))) == 1
-    assert page.locator("#arena").get_attribute("data-turn") == "1"
-    activate("[data-action='strike']")
-    activate("[data-action='move-up']")
-    activate("[data-action='switch']")
-    activate("[data-action='strike']")
+    assert page.locator("#arena").get_attribute("data-turn") == "4"
     assert page.locator("#arena").get_attribute("data-phase") == "intermission"
     assert not page.locator("#draft").is_hidden()
-    activate("#upgrade-repair")
+    activate("#upgrade-chain")
     assert page.locator("#arena").get_attribute("data-stage") == "1"
     assert page.locator("#arena").get_attribute("data-phase") == "playing"
+    for action in ("move-up", "move-right"):
+        activate("[data-action='" + action + "']")
     phase_before = page.locator("#arena").get_attribute("data-phase")
     turn_before = page.locator("#arena").get_attribute("data-turn")
     activate("#pause")
@@ -55,6 +54,14 @@ def test_page(page, root, width, height, touch=False):
     assert page.locator("#arena").get_attribute("data-turn") == turn_before
     activate("#start")
     assert page.locator("#arena").get_attribute("data-phase") == phase_before
+    if width >= 768:
+        for action in ("strike", "move-down", "switch", "strike"):
+            activate("[data-action='" + action + "']")
+        assert page.locator("#arena").get_attribute("data-phase") == "intermission"
+        activate("#upgrade-repair")
+        for action in ("move-up", "move-up", "move-down", "move-up", "strike", "move-down", "strike", "strike", "strike"):
+            activate("[data-action='" + action + "']")
+        assert page.locator("#arena").get_attribute("data-phase") == "won"
     activate("[data-action='restart']")
     assert page.locator("#arena").get_attribute("data-phase") == "ready"
     assert page.get_attribute("#fullscreen", "aria-pressed") == "false"
