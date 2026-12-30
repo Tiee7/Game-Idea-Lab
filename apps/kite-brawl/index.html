@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c18">
+  <title>风楔斗界 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="kite-brawl">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span>游戏厅</a>
+      <nav class="nav" aria-label="游戏导航"><a href="../?preset=kite-brawl#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="cabinet">
+      <aside class="briefing">
+        <p class="eyebrow">格斗 · Three.js</p>
+        <h1>风楔斗界</h1>
+        <p class="lead">把滑车刹在能出拳的距离。你的护阵同伴每回合也能织线或挡招，但护核就少一次出手。</p>
+        <div class="meters" aria-label="战役资源">
+          <div><span>斗场</span><b id="stageCount">1 / 5</b></div>
+          <div><span>对手</span><b id="enemyHp">3 / 3</b></div>
+          <div><span>车手</span><b id="pilotHp">3 / 3</b></div>
+          <div><span>核心</span><b id="coreHp">3 / 3</b></div>
+          <div><span>风芯</span><b id="charge">3 / 3</b></div>
+          <div><span>结界</span><b id="coverage">0 / 3</b></div>
+        </div>
+        <p id="objective" class="objective">第 1 场 · 首招将锁定一条入口</p>
+        <details id="manual">
+          <summary>操作与完整规则</summary>
+          <div class="manual-copy">
+            <p>每回合车手与护阵者各行动一次，然后对手执行已经公开的招式。五场之间选择安全旧栈桥或高风险风暴捷径，再花风屑制作一次升级。</p>
+            <p>方向键或 WASD 让车手沿格线滑到墙、对手或边界；刹车接合后只滑一格。J 是同线相邻快拳，K 是同线相隔 2–3 格的蓄力枪，消耗 1 枚风芯并造成 2 点伤害。掩体挡住滑行和枪线。</p>
+            <p>G 让护阵者封住当前预告的入口，能挡一次招式。也可用锚点选择器和 L 织结界，结界消耗 1 枚风芯、能挡一次冲门；线段内部不许交叉。最终场必须让三条入口各有结界再获胜。</p>
+            <p>红色熔风格会让车手立即坠场。悬停方向按钮可先查看轨迹；手机上可切换刹车后点方向，避免滑过危险格。P 暂停，R 重开；五场进度保存在本机。</p>
+          </div>
+        </details>
+      </aside>
+      <section class="deck" aria-label="风楔斗界对战场">
+        <div class="hud">
+          <span class="hud-title"><i></i><strong id="status">待启动</strong></span>
+          <span class="hud-score">得分 <b id="score">0</b></span>
+          <button id="pause" class="chip" type="button" aria-pressed="false">暂停</button>
+          <button id="reset" class="chip" type="button">重开</button>
+        </div>
+        <div id="stage" class="stage" aria-label="三维风轨擂台">
+          <canvas id="world" aria-label="风楔斗界三维战场"></canvas>
+          <canvas id="fallback" aria-label="风楔斗界战术场地" hidden></canvas>
+          <div class="stage-top" aria-live="polite">
+            <span id="intent">首招预告</span>
+            <span id="arenaName">云骨初庭</span>
+          </div>
+          <div class="stage-bottom">
+            <span id="event">风灵将从三条入口之一进攻。</span>
+            <span id="position">车手 · 第 2 格 / 中线</span>
+          </div>
+          <div id="startLayer" class="overlay">
+            <div class="overlay-card">
+              <p class="signal">KITE DUEL // FLOATING ARENA</p>
+              <h2 id="overlayTitle">守住三条风轨</h2>
+              <p id="overlayText">滑到合适距离出拳，让护阵者挡下通往核心的下一击。</p>
+              <button id="start" class="primary" type="button">开始首场　▶</button>
+              <button id="resume" class="secondary" type="button" hidden>继续本机存档</button>
+            </div>
+          </div>
+        </div>
+        <div class="command-row" aria-label="车手命令">
+          <strong>车手</strong>
+          <button data-action="left" type="button">← <span>左滑</span></button>
+          <button data-action="up" type="button">↑ <span>上轨</span></button>
+          <button data-action="down" type="button">↓ <span>下轨</span></button>
+          <button data-action="right" type="button">→ <span>右滑</span></button>
+          <button id="brake" class="toggle" type="button" aria-pressed="false">刹车：松</button>
+        </div>
+        <div class="command-row" aria-label="格斗命令">
+          <strong>出招</strong>
+          <button id="jab" class="strike" type="button">J <span>近身快拳</span></button>
+          <button id="lance" class="strike heavy" type="button">K <span>蓄力枪</span></button>
+        </div>
+        <div class="command-row warden-row" aria-label="护阵者命令">
+          <strong>护阵者</strong>
+          <button id="guard" class="ward" type="button">G <span>护住预告线</span></button>
+          <label>西锚<select id="fromAnchor" aria-label="结界起点"><option value="0">北</option><option value="1" selected>中</option><option value="2">南</option></select></label>
+          <label>东锚<select id="toAnchor" aria-label="结界终点"><option value="0">北</option><option value="1" selected>中</option><option value="2">南</option></select></label>
+          <button id="weave" class="ward" type="button">L <span>织结界</span></button>
+          <button id="hold" class="toggle" type="button" hidden>稳住车位</button>
+        </div>
+        <section id="intermission" class="intermission" hidden aria-label="赛间路线与工坊">
+          <div><h2>选下一条路</h2><p id="routeNote">安全旧栈桥更稳，风暴捷径带回更多风屑。</p></div>
+          <button id="safeRoute" type="button">旧栈桥 · +1 风屑</button>
+          <button id="stormRoute" type="button">风暴捷径 · +3 风屑</button>
+          <button id="forgeBattery" type="button">扩容风芯 · 2 风屑</button>
+          <button id="forgeGuard" type="button">加固护阵扣 · 2 风屑</button>
+          <button id="continue" class="primary" type="button" disabled>进入下一场　▶</button>
+        </section>
+        <p class="assist">悬停方向键会预览整条滑行路线；红色格会让本场立即失败。两名队员都下令后，风灵才会行动。</p>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="play.js"></script>
+</body>
+</html>
