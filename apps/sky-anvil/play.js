@@ -103,6 +103,7 @@ window.addEventListener("keydown",event=>{
   if(event.target instanceof HTMLElement&&["INPUT","TEXTAREA","SELECT"].includes(event.target.tagName))return;const key=event.key.toLowerCase();
   if(keyMap[key]){setDirection(...keyMap[key]);event.preventDefault();return;}
   if(key==="p"){ $("pause").click();event.preventDefault();return;}if(key==="x"){reset();event.preventDefault();return;}
+  if(key==="tab"&&run.phase==="live"&&!paused){const aliveCrew=run.crew.filter(hero=>hero.hp>0);const currentIndex=aliveCrew.findIndex(hero=>hero.id===run.activeId);const next=aliveCrew[(currentIndex+1)%aliveCrew.length];if(next)run=setActive(run,next.id);targetPoint=null;render();event.preventDefault();return;}
   if(key===" "){held.attack=true;event.preventDefault();return;}if(key==="shift"&&!event.repeat){doAction("dash");event.preventDefault();return;}
   if(key==="e"){held.mine=true;event.preventDefault();return;}if(key==="q"&&!event.repeat){doAction("guard");event.preventDefault();return;}if(key==="h"&&!event.repeat){doAction("heal");event.preventDefault();return;}
   if(key==="enter"&&!event.repeat){doAction("extract");event.preventDefault();}

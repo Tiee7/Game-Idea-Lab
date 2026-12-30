@@ -51,6 +51,9 @@ def main():
                 assert page.is_enabled("#deploy")
                 page.click("#deploy")
                 assert page.get_attribute("#stage", "data-phase") == "live"
+                first_operator = page.inner_text("#operator-name")
+                page.keyboard.press("Tab")
+                assert page.inner_text("#operator-name") != first_operator
                 page.keyboard.down("ArrowUp"); page.wait_for_timeout(250); page.keyboard.up("ArrowUp")
                 attack = page.locator('[data-action="attack"]'); attack.hover(); page.mouse.down()
                 assert attack.get_attribute("aria-pressed") == "true"
