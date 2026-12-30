@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1522" />
+    <title>风链群岛 · Game Idea Lab</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../game.css" />
+    <link rel="stylesheet" href="windchain.css" />
+  </head>
+  <body class="windchain">
+    <header>
+      <div class="top">
+        <a class="brand" href="../../#games"><span aria-hidden="true">◒</span>游戏厅</a>
+        <nav class="nav">
+          <a href="../?preset=windchain#mix">组合方案</a>
+          <a href="#manual">完整规则</a>
+          <button id="fullscreen" type="button" aria-pressed="false" aria-label="全屏"><span data-fullscreen-text="退出全屏">全屏</span></button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="masthead">
+        <div>
+          <div class="eyebrow">WINDCHAIN ISLES · THREE-WAVE DEFENSE</div>
+          <h1>风链群岛 <span>让风帆追上来袭的黑白船影</span></h1>
+          <p>浮岛之间的桥已经断了。你只有几次航令：铺链截击、切换帆色破甲，或留下一步为灯塔升起风障。</p>
+        </div>
+        <div class="status-pill"><i></i><span id="phase-status">船长待命</span><b id="stage-status">第一波 / 三波</b></div>
+      </section>
+
+      <div class="play-layout">
+        <section class="world-column" aria-label="风链群岛战场">
+          <div id="arena" class="stage" data-phase="ready" data-engine="phaser" data-stage="0">
+            <div id="world" role="img" aria-label="夜色中的浮岛、风链、风帆艇、来袭劫掠船和灯塔"></div>
+            <div class="world-hud" aria-live="polite">
+              <span><small>航令</small><b id="budget-label">08</b></span>
+              <span><small>灯火</small><b id="beacon-label">4 / 4</b></span>
+              <span><small>风链</small><b id="link-label">02</b></span>
+              <span><small>敌船</small><b id="enemy-label">01</b></span>
+            </div>
+            <div id="veil" class="veil">
+              <article class="mission-card">
+                <small id="veil-kicker">WAVE 01 · THE BROKEN BRIDGE</small>
+                <h2 id="veil-title">灯塔被盯上了</h2>
+                <p id="veil-copy">滑到断桥边缘，按 L 铺风链接岛。黑帆打黑甲、白帆打白甲伤害更高。每次有效动作后，敌船沿虚线航路向灯塔推进。</p>
+                <button id="start" class="launch-button" type="button">起航守灯　↗</button>
+              </article>
+            </div>
+            <div id="draft" class="draft" hidden>
+              <article class="draft-card">
+                <small>INTERMISSION · CHOOSE ONE</small>
+                <h2>下一波前补给</h2>
+                <p>边界会扩大，敌船从更远的航路进入。选择多带一段风链，或修复灯塔一格。</p>
+                <div class="offers">
+                  <button id="upgrade-chain" class="offer" type="button"><b>多带一段风链</b><span>下一波增加一段连接材料，方便打开截击线。</span></button>
+                  <button id="upgrade-repair" class="offer" type="button"><b>修复灯塔</b><span>灯火恢复一格，最多回到四格。</span></button>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="world-footer">
+            <b id="status-title">先读航路，再决定第一步</b>
+            <span id="event">灯塔外的浮岛断开了。铺链、截击与守护都会推进敌船。</span>
+            <span id="preview" class="preview">方向键可预览滑行落点。</span>
+          </div>
+          <section class="command-deck" aria-label="触屏操作">
+            <div class="touch-pad">
+              <div class="touch-move" aria-label="方向">
+                <span></span>
+                <button class="move-control" data-action="move-up" type="button" aria-label="向北滑行">↑</button>
+                <span></span>
+                <button class="move-control" data-action="move-left" type="button" aria-label="向西滑行">←</button>
+                <button class="move-control" data-action="move-down" type="button" aria-label="向南滑行">↓</button>
+                <button class="move-control" data-action="move-right" type="button" aria-label="向东滑行">→</button>
+              </div>
+              <div class="touch-actions">
+                <button data-action="link" type="button"><b>放风链</b><small>L</small></button>
+                <button data-action="strike" type="button"><b>艇首攻击</b><small>J / Space</small></button>
+                <button data-action="switch" type="button"><b>切换帆色</b><small>C / Tab</small></button>
+                <button data-action="guard" type="button"><b>守护灯塔</b><small>G</small></button>
+                <button id="pause" data-action="pause" type="button"><b>暂停</b><small>P</small></button>
+                <button data-action="restart" type="button"><b>重新起航</b><small>R</small></button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="command-column" aria-label="船长、灯塔和航路">
+          <section class="panel pilot-panel">
+            <div class="panel-kicker">ONE PILOT · TWO SAIL POLARITIES</div>
+            <h2>风帆状态</h2>
+            <div id="pilot-card" class="pilot-card" data-polarity="black">
+              <span id="pilot-mark" class="pilot-mark">黑</span>
+              <div><b id="pilot-name">黑帆 · 破甲</b><small>同色命中造成 2 点伤害</small></div>
+              <strong id="facing-label">东向</strong>
+            </div>
+            <div class="beacon-meter">
+              <div class="meter-head"><span>灯塔灯火</span><b id="beacon-copy">4 / 4</b></div>
+              <div class="meter-track"><i id="beacon-fill"></i></div>
+              <small id="ward-label">风障未升起</small>
+            </div>
+            <div class="resource-grid">
+              <div><small>本波剩余航令</small><b id="turn-label">08</b></div>
+              <div><small>当前地图</small><b id="grid-label">7 × 7</b></div>
+            </div>
+          </section>
+          <section class="panel route-panel">
+            <div class="panel-kicker">ENEMY ROUTES · PUBLIC INFORMATION</div>
+            <h2>来袭航路</h2>
+            <div id="enemy-list" class="enemy-list"></div>
+            <p class="strategy-note">虚线显示每艘敌船的预定路线。它们只在有效行动后前进；黑白符号和帆面纹样同时表示护甲类型。</p>
+          </section>
+          <section class="panel control-panel">
+            <div class="panel-kicker">READ · LINK · INTERCEPT</div>
+            <h2>操作提示</h2>
+            <p id="enemy-intent">切帆不耗航令。无法放链、攻击或移动时，不会让敌船前进。</p>
+            <div class="instruction-strip"><kbd>WASD</kbd> 滑行 <kbd>L</kbd> 放链 <kbd>J</kbd> 攻击 <kbd>G</kbd> 守护</div>
+          </section>
+        </aside>
+      </div>
+
+      <details id="manual" class="manual">
+        <summary>完整规则、风链放置与三波流程</summary>
+        <div class="manual-grid">
+          <p><b>浮岛滑行</b>方向输入沿连续岛面滑行，最多经过两段，遇到断口便停下。移动预览显示最终停靠点；只有真正移动才消耗航令并推进敌船。</p>
+          <p><b>风链连接</b>从当前岛沿艇首方向选择两格外的岛，中间必须是水面。按 L / 点击「放风链」架桥。桥会永久留到本波结束，并让后续滑行跨过该断口。</p>
+          <p><b>双极攻击</b>四周相邻的敌船都可攻击；两格外的攻击必须沿艇首方向，并且中间有岛面或风链连通。黑帆打黑甲或白帆打白甲造成两点伤害，异色命中造成一点。C / Tab 免费切换帆色；攻击会消耗一次航令。</p>
+          <p><b>灯塔守护</b>当有敌船下一步正要抵达灯塔时，可以按 G 升起一次风障。风障挡住下一名撞上灯塔的敌船，但仍会消耗一次航令；多个敌人同时抵达时只挡住其中一名。</p>
+          <p><b>预算与失败</b>每波航令有限，只有移动、放链、攻击和守护会推进敌方。航令用尽仍有敌人、灯火归零或船长无合法行动时失败。读清敌船距离与剩余航令再选路线。</p>
+          <p><b>三波战役</b>浮岛范围由 7×7 扩到 9×7，再扩到 9×9。清波后在多带一段风链和修复一格灯火之间选择。三波全部守住后获胜；局面会自动保存在当前浏览器，P 暂停，R 重新起航。</p>
+        </div>
+      </details>
+    </main>
+    <script src="../vendor/phaser.min.js"></script>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>

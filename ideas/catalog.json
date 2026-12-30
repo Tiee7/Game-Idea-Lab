@@ -3856,5 +3856,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.windchain",
+    "kind": "idea",
+    "title": "风链群岛",
+    "description": "风链群岛是一款奇幻浮岛上的单人清版动作游戏。玩家驾驶一叶黑白双极风帆艇，在断开的岛链间惯性滑行，按有限航令放置风链桥梁，把返航路和截击线接起来。三波劫掠者沿公开航路逼近灯塔；玩家需要切换帆极性、近身破甲或架起一次守护结界，并赶在灯火熄灭前清场。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.beat",
+      "gene.glide",
+      "gene.place",
+      "gene.solo",
+      "gene.budget",
+      "gene.link",
+      "gene.expand",
+      "gene.stuck",
+      "gene.fantasy",
+      "gene.driver",
+      "gene.islands",
+      "gene.protect",
+      "gene.tension",
+      "gene.binary",
+      "gene.wave",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

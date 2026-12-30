@@ -1,0 +1,149 @@
+:root {
+  --sky: #0b1522;
+  --panel: #13212e;
+  --panel-soft: #172a37;
+  --line: #314957;
+  --muted: #9fb2bd;
+  --ink: #edf5f1;
+  --gold: #e5bd76;
+  --mint: #78d3c5;
+  --danger: #ff8b79;
+}
+
+body.windchain {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 76% 8%, #18344a 0, transparent 43%),
+    radial-gradient(ellipse at 9% 28%, #142a39 0, transparent 40%),
+    linear-gradient(165deg, #0b1522, #09121a 72%);
+}
+
+.windchain main { width: min(1360px, 95%); margin: 18px auto 54px; }
+.windchain .masthead { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 24px 0; }
+.windchain .masthead h1 { margin: 8px 0 12px; color: #f4f4e9; font-size: clamp(36px, 4.5vw, 58px); line-height: 1.08; letter-spacing: -.04em; }
+.windchain .masthead h1 span { display: block; margin-top: 12px; color: #91c6bf; font-size: clamp(14px, 1.7vw, 18px); font-weight: 600; letter-spacing: .015em; }
+.windchain .masthead p { max-width: 760px; margin: 0; color: #afbec5; line-height: 1.75; }
+.windchain .eyebrow { color: var(--gold); font: 11px/1.5 var(--pixel); letter-spacing: .12em; }
+.windchain .status-pill { min-width: 184px; padding: 12px 15px; display: grid; grid-template-columns: 10px 1fr; gap: 2px 10px; align-items: center; border: 1px solid #45616d; border-radius: 14px; color: #d7e4e1; background: #13232ddd; box-shadow: 0 10px 28px #0003; }
+.windchain .status-pill i { width: 8px; height: 8px; grid-row: span 2; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px #78d3c599; }
+.windchain .status-pill b { color: var(--gold); font-size: 12px; }
+
+.windchain .play-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(290px, .75fr); gap: 22px; align-items: start; }
+.windchain .world-column { min-width: 0; }
+.windchain .stage { position: relative; width: 100%; aspect-ratio: 1.49; min-height: 440px; max-height: 720px; overflow: hidden; isolation: isolate; border: 1px solid #36596a; border-radius: 18px; background: #0b1420; box-shadow: 0 0 0 5px #071018, 0 25px 58px #0007; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.windchain #world { position: absolute; inset: 0; }
+.windchain #world canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.windchain .world-hud { position: absolute; inset: 13px 14px auto; display: flex; align-items: start; gap: 8px; pointer-events: none; z-index: 1; }
+.windchain .world-hud span { min-width: 65px; display: grid; gap: 4px; padding: 7px 9px; border: 1px solid #6f918f55; border-radius: 9px; background: #09131bdc; box-shadow: 0 4px 16px #0005; }
+.windchain .world-hud small { color: #a9c2c5; font-size: 10px; letter-spacing: .06em; }
+.windchain .world-hud b { color: #f0eee2; font: 13px var(--pixel); }
+.windchain .veil, .windchain .draft { position: absolute; inset: 0; display: grid; place-items: center; padding: 18px; z-index: 2; background: linear-gradient(115deg, #061019df, #07111bcc); backdrop-filter: blur(6px); }
+.windchain .veil[hidden], .windchain .draft[hidden] { display: none; }
+.windchain .mission-card, .windchain .draft-card { width: min(560px, 95%); padding: clamp(21px, 4vw, 38px); border: 1px solid #789b98; border-radius: 16px; background: linear-gradient(145deg, #1d3540f5, #101c28f7 74%); box-shadow: 0 20px 72px #0009; }
+.windchain .mission-card > small, .windchain .draft-card > small { color: var(--gold); font: 10px var(--pixel); letter-spacing: .1em; }
+.windchain .mission-card h2, .windchain .draft-card h2 { margin: 17px 0 10px; color: #f0f4e8; font-size: clamp(23px, 3vw, 32px); line-height: 1.35; }
+.windchain .mission-card p, .windchain .draft-card p { margin: 0 0 20px; color: #c1d1d2; line-height: 1.75; }
+.windchain .launch-button, .windchain .offer { width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid #e9cc8a; border-radius: 10px; background: linear-gradient(100deg, #e8c57c, #d9b66b); color: #17252a; font-weight: 850; cursor: pointer; }
+.windchain .launch-button:hover, .windchain .offer:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.windchain .offers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.windchain .offer { display: grid; align-content: start; gap: 8px; min-height: 112px; text-align: left; background: #18303b; color: #eaf3ef; border-color: #52727a; }
+.windchain .offer span { color: #b4c7c8; line-height: 1.55; font-size: 13px; }
+
+.windchain .world-footer { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.5fr); gap: 5px 15px; align-items: baseline; margin: 14px 0 16px; padding: 0 3px; }
+.windchain .world-footer > b { color: var(--gold); font-size: 14px; }
+.windchain .world-footer > span { color: #b8c9ca; font-size: 13px; line-height: 1.65; }
+.windchain .world-footer .preview { grid-column: 1 / -1; min-height: 20px; color: #8ed5cc; }
+.windchain .command-deck { padding: 12px; border: 1px solid #29414c; border-radius: 14px; background: linear-gradient(135deg, #14232d, #101c26); }
+.windchain .touch-pad { display: grid; grid-template-columns: 176px 1fr; gap: 13px; align-items: center; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.windchain .touch-move { display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(2, 48px); justify-content: center; gap: 5px; }
+.windchain .move-control { min-width: 44px; min-height: 44px; border: 1px solid #48656e; border-radius: 11px; background: #1d3540; color: #e6f3ee; font-size: 22px; font-weight: 800; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.windchain .move-control:hover:not(:disabled) { background: #274a53; border-color: #7bc7bc; }
+.windchain .touch-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.windchain .touch-actions button { min-height: 50px; padding: 7px 8px; display: grid; align-content: center; gap: 3px; border: 1px solid #3a5963; border-radius: 10px; background: #172c36; color: #edf5f1; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.windchain .touch-actions button[data-action="strike"] { border-color: #a77f56; background: #392c27; }
+.windchain .touch-actions button[data-action="link"] { border-color: #598b85; background: #173431; }
+.windchain .touch-actions button:hover:not(:disabled) { filter: brightness(1.15); }
+.windchain .touch-actions b { font-size: 12px; }
+.windchain .touch-actions small { color: #9db7b8; font: 10px var(--pixel); }
+.windchain button:disabled { opacity: .44; cursor: not-allowed; filter: grayscale(.3); }
+
+.windchain .command-column { display: grid; gap: 12px; min-width: 0; }
+.windchain .panel { padding: 16px; border: 1px solid #2e4853; border-radius: 14px; background: linear-gradient(145deg, #162731, #111e28); box-shadow: 0 9px 25px #0002; }
+.windchain .panel-kicker { color: #8bc8bf; font: 9px/1.5 var(--pixel); letter-spacing: .07em; }
+.windchain .panel h2 { margin: 8px 0 12px; color: #f0f3e8; font-size: 18px; }
+.windchain .pilot-card { display: grid; grid-template-columns: 42px 1fr auto; gap: 10px; align-items: center; padding: 11px; border: 1px solid #3d5860; border-radius: 11px; background: #0e1b25; }
+.windchain .pilot-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; color: #16232a; background: #d8d9ce; font-weight: 900; box-shadow: 0 0 16px #d7e8df44; }
+.windchain .pilot-card[data-polarity="white"] .pilot-mark { color: #e5ece8; background: #263c43; border: 1px solid #a9c4c3; }
+.windchain .pilot-card b, .windchain .pilot-card small { display: block; }
+.windchain .pilot-card b { font-size: 13px; }
+.windchain .pilot-card small { margin-top: 4px; color: #9eb2b6; font-size: 11px; }
+.windchain .pilot-card strong { color: var(--gold); font-size: 11px; }
+.windchain .beacon-meter { margin-top: 14px; padding: 12px; border: 1px solid #344f58; border-radius: 11px; background: #0e1b24; }
+.windchain .meter-head { display: flex; justify-content: space-between; gap: 10px; color: #c0d0cf; font-size: 12px; }
+.windchain .meter-head b { color: #f1d28d; font: 12px var(--pixel); }
+.windchain .meter-track { height: 8px; margin: 9px 0 7px; overflow: hidden; border-radius: 8px; background: #293a3c; }
+.windchain .meter-track i { display: block; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #5bbfae, #f0cf82); transition: width .25s ease; }
+.windchain .beacon-meter > small { color: #96aaab; font-size: 11px; }
+.windchain .resource-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.windchain .resource-grid > div { display: grid; gap: 4px; padding: 9px 10px; border: 1px solid #304a54; border-radius: 9px; background: #12222b; }
+.windchain .resource-grid small { color: #9db1b5; font-size: 10px; }
+.windchain .resource-grid b { color: #e4e8dd; font: 12px var(--pixel); }
+.windchain .enemy-list { display: grid; gap: 7px; }
+.windchain .enemy-card { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; padding: 9px 10px; border: 1px solid #314b54; border-radius: 9px; background: #0f1d26; }
+.windchain .enemy-card[data-polarity="white"] { border-color: #526b6b; }
+.windchain .enemy-symbol { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 7px; color: #e8d398; background: #272e2c; font-size: 11px; font-weight: 900; }
+.windchain .enemy-card[data-polarity="white"] .enemy-symbol { color: #17252b; background: #c8d2ca; }
+.windchain .enemy-card b, .windchain .enemy-card small { display: block; }
+.windchain .enemy-card b { font-size: 12px; }
+.windchain .enemy-card small { margin-top: 3px; color: #a1b5b5; font-size: 10px; }
+.windchain .enemy-hp { color: #f1d38c; font: 11px var(--pixel); white-space: nowrap; }
+.windchain .strategy-note, .windchain .control-panel p { margin: 11px 0 0; color: #aebfc0; font-size: 12px; line-height: 1.7; }
+.windchain .instruction-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; color: #a9bcbd; font-size: 11px; }
+.windchain kbd { padding: 3px 5px; border: 1px solid #48636a; border-radius: 5px; color: #ebdbad; background: #172d36; font: 10px var(--pixel); }
+.windchain .manual { margin-top: 20px; overflow: hidden; border: 1px solid #2f4b56; border-radius: 14px; background: #12212b; }
+.windchain .manual summary { padding: 14px 17px; color: #d9d8bc; cursor: pointer; font-weight: 700; }
+.windchain .manual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 18px; padding: 2px 17px 17px; }
+.windchain .manual-grid p { margin: 0; padding: 12px; border: 1px solid #2e4750; border-radius: 9px; color: #b7c7c7; font-size: 13px; line-height: 1.7; background: #10202a; }
+.windchain .manual-grid b { display: block; margin-bottom: 4px; color: #e8c982; }
+.windchain button, .windchain .stage, .windchain .touch-pad, .windchain .manual summary { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+@media (max-width: 980px) {
+  .windchain .play-layout { grid-template-columns: minmax(0, 1fr); }
+  .windchain .command-column { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .windchain .control-panel { grid-column: 1 / -1; }
+  .windchain .stage { min-height: min(65vw, 580px); }
+}
+@media (max-width: 600px) {
+  .windchain main { width: min(100% - 24px, 540px); margin-top: 10px; }
+  .windchain .masthead { align-items: start; flex-direction: column; gap: 12px; margin: 15px 0; }
+  .windchain .masthead h1 { font-size: 37px; }
+  .windchain .masthead h1 span { margin-top: 8px; font-size: 14px; }
+  .windchain .masthead p { font-size: 13px; }
+  .windchain .status-pill { min-width: 0; width: 100%; grid-template-columns: 10px 1fr auto; }
+  .windchain .status-pill i { grid-row: auto; }
+  .windchain .stage { aspect-ratio: .94; min-height: 420px; max-height: 68vh; border-radius: 13px; }
+  .windchain .world-hud { inset: 8px 8px auto; gap: 5px; }
+  .windchain .world-hud span { min-width: 0; flex: 1; padding: 5px 6px; }
+  .windchain .world-hud small { font-size: 9px; }
+  .windchain .world-hud b { font-size: 11px; }
+  .windchain .mission-card, .windchain .draft-card { padding: 19px; }
+  .windchain .offers { grid-template-columns: 1fr; gap: 8px; }
+  .windchain .offer { min-height: 74px; }
+  .windchain .world-footer { grid-template-columns: 1fr; gap: 5px; }
+  .windchain .touch-pad { grid-template-columns: 132px 1fr; gap: 8px; padding: 0; }
+  .windchain .touch-move { grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(2, 42px); gap: 4px; }
+  .windchain .move-control { min-width: 40px; min-height: 40px; border-radius: 9px; }
+  .windchain .touch-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .windchain .touch-actions button { min-height: 43px; padding: 5px; }
+  .windchain .touch-actions b { font-size: 11px; }
+  .windchain .touch-actions small { font-size: 9px; }
+  .windchain .command-column { grid-template-columns: 1fr; }
+  .windchain .control-panel { grid-column: auto; }
+  .windchain .manual-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 365px) {
+  .windchain main { width: calc(100% - 16px); }
+  .windchain .touch-pad { grid-template-columns: 122px 1fr; }
+  .windchain .touch-move { grid-template-columns: repeat(3, 37px); }
+}

@@ -331,7 +331,13 @@
     {
       "slot": 95,
       "game_id": "gdd.nightpack"
+    },
+    {
+      "slot": 96,
+      "game_id": "gdd.windchain"
     }
   ],
-  "in_progress_ids": []
+  "in_progress_ids": [
+    "gdd.windchain"
+  ]
 }
