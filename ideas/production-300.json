@@ -154,7 +154,8 @@
     "gdd.foldrail",
     "gdd.blindshift",
     "gdd.fogpledge",
-    "gdd.sky-anvil"
+    "gdd.sky-anvil",
+    "gdd.blackrail"
   ],
   "reserved_slots": [
     {
@@ -362,7 +363,5 @@
       "game_id": "gdd.blackrail"
     }
   ],
-  "in_progress_ids": [
-    "gdd.blackrail"
-  ]
+  "in_progress_ids": []
 }

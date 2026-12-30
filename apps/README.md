@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [105 款原型](../docs/ARCADE.md)，其中 100 款已计入 300 款验收，另有 #101《黑炉白轨》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；《盲区工序》《雾砦誓约》《云砧远征》和《黑炉白轨》均有可玩入口。运行 `python apps/blackrail/smoke.py` 检查 Phaser、三角色命令、岔口、暂停续战与五种视口；每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 100 款、另有 1 款制作中，覆盖 67/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [105 款原型](../docs/ARCADE.md)，其中 101 款已计入 300 款验收。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；《盲区工序》《雾砦誓约》《云砧远征》和《黑炉白轨》均有可玩入口。运行 `python apps/blackrail/smoke.py` 检查三角色命令、岔口、暂停续战、五种视口和四章通关；追加 `--public` 验证 GitHub Pages 游戏厅入口与线上整场流程。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 101 款、覆盖 68/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -118,7 +118,7 @@ python tools/offline_smoke.py /tmp/动作射击专场.html
 
 使用炸弹会移除棋盘底部 18 行，上方晶块随之下移。即使部分行原本有空格，也会按 18 行计入分数和升级进度。触顶后仍可进入商店并使用炸弹；若新块因此有合法落点，本局继续。点屏幕炸弹按钮或按 B 使用。
 
-## 黑炉白轨 · 制作中
+## 黑炉白轨 · 已验收
 
 从游戏厅进入[黑炉白轨](https://tiee7.github.io/Game-Idea-Lab/apps/blackrail/)，或在本地服务打开 `apps/blackrail/`。四章路线中，岚先步进或跳过相邻敌影，澄接着护炉或在岔站补压，律最后驾驶一站。固定岔站允许机车选择白轨或黑轨；敌影随后按标出的速度靠近。旅程会保存在当前浏览器。
 
@@ -135,7 +135,7 @@ python tools/offline_smoke.py /tmp/动作射击专场.html
 
 手机可以点相邻轨道节点和敌影，也可使用下方方向键、行动键与岔口线路按钮。轨道只在亮起的固定节点连接。岚、澄、律按顺序行动，三条命令用完后敌群推进一次。
 
-当前已登记并可玩，尚未计入完成数。运行 `node --test apps/blackrail.test.mjs` 和 `python apps/blackrail/smoke.py` 检查规则与浏览器操作。
+逐款验收记录见 [acceptance.md](blackrail/acceptance.md)。运行 `node --test apps/blackrail.test.mjs`、`python apps/blackrail/smoke.py` 和 `python apps/blackrail/smoke.py --public`，分别检查规则、本机操作与线上游戏厅入口，并用实际页面控件通关四章。
 
 ## 锈环回声
 

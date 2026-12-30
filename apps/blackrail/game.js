@@ -33,7 +33,7 @@ export const CHAPTERS = [
     prologue: "峡谷里的传送带把拆轨手送向列车。白轨设有冷却补片，黑轨储着煤箱和合金。",
     clue: "快攻手每次敌方行动移动两格；靠近后红色折线会标出它的下一步。",
     enemies: [
-      { id: "c2-e1", kind: "raider", lane: 1, x: 6, speed: 1 },
+      { id: "c2-e1", kind: "runner", lane: 1, x: 6, speed: 2 },
       { id: "c2-e2", kind: "runner", lane: 0, x: 8, speed: 2 },
       { id: "c2-e3", kind: "raider", lane: 1, x: 9, speed: 1 },
       { id: "c2-e4", kind: "raider", lane: 0, x: 9, speed: 1 },
