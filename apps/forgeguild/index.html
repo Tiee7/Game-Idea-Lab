@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111716">
+  <meta name="description" content="拖动炉盟队员安排行动，在扩张的分区熔炉里护住炉心，击败敌会铸星师。">
+  <title>炉盟远征 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="forgeguild.css">
+</head>
+<body class="forgeguild">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=forgeguild#mix">组合方案</a>
+        <button id="fullscreen" type="button" aria-label="切换全屏">全屏</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="masthead">
+      <div>
+        <p class="eyebrow">FORGEGUILD EXPEDITION / SQUAD RAID 103</p>
+        <h1>炉盟<span>远征</span></h1>
+        <p class="lead">三人三处。每轮重排行动序，在铸星师击穿炉心前夺回熔炉。</p>
+      </div>
+      <div class="masthead-mark"><span>THE FOUNDRY FRONT</span><strong>十二轮战役</strong><i>分区突袭 · 三段扩场</i></div>
+    </section>
+
+    <section class="game-shell" aria-label="炉盟远征战役">
+      <div class="board-column">
+        <div class="battle-hud">
+          <div class="hud-stat"><small>战役 / 阶段</small><strong id="stage-label">01 <i>/ 03</i></strong></div>
+          <div class="hud-stat"><small>轮次</small><strong id="round-label">01 <i>/ 12</i></strong></div>
+          <div class="hud-stat core-stat"><small>炉心</small><strong id="core-label">06 <i>/ 06</i></strong></div>
+          <div class="hud-stat boss-stat"><small>铸星师</small><strong id="boss-label">12 <i>+ 02</i></strong></div>
+          <div class="hud-stat charge-stat"><small>辉流</small><strong id="charge-label">02 <i>/ 04</i></strong></div>
+          <button id="pause" class="hud-button" type="button" aria-pressed="false">暂停</button>
+          <button id="reset" class="hud-button" type="button">重开</button>
+        </div>
+
+        <div id="board" class="stage" data-phase="opening" aria-label="分区熔炉竞技场">
+          <div id="world" class="world" aria-hidden="true"></div>
+          <div id="cell-grid" class="cell-grid" role="grid" aria-label="战术竞技场格点"></div>
+          <div class="stage-topline"><span><i class="signal-dot"></i><b id="sector-label">第七铸区</b></span><span id="stage-code">THE FURNACE / 7 × 7</span></div>
+          <div class="stage-bottomline"><span id="scene-message">敌方红线将指向本轮推进位置</span><span id="hazard-status" class="hazard-status">熔口预警</span></div>
+          <div id="overlay" class="stage-overlay">
+            <section class="overlay-card" role="dialog" aria-labelledby="overlay-title">
+              <p id="overlay-kicker" class="signal">FORGEGUILD / 103</p>
+              <h2 id="overlay-title">铸星师围住炉心</h2>
+              <p id="overlay-copy">三名队员各占一格，每轮各行动一次。拖动队员卡决定先后，让驾驶穿门、斩手突击、护卫续住炉心。</p>
+              <button id="start" class="primary" type="button">整备完成 · 进入铸区　→</button>
+              <div id="upgrade-cards" class="upgrade-cards" hidden></div>
+              <div class="overlay-actions">
+                <button id="resume" class="primary" type="button" hidden>继续远征　→</button>
+                <button id="again" class="primary" type="button" hidden>再打一轮　↻</button>
+                <button id="shuffle" class="quiet-button" type="button" hidden>更换铸区种子</button>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="board-footer">
+          <div class="legend">
+            <span><i class="legend-driver">驾</i>动力车</span>
+            <span><i class="legend-striker">斩</i>斩手</span>
+            <span><i class="legend-warden">护</i>护卫</span>
+            <span><i class="legend-enemy">!</i>突击手</span>
+            <span><i class="legend-vent">×</i>亮红即败</span>
+          </div>
+          <div class="round-status"><span id="shield-label" class="shield-label">穹顶 00</span><div class="mission-pips" aria-label="本轮已行动队员"><span id="pip-1"></span><span id="pip-2"></span><span id="pip-3"></span></div></div>
+        </div>
+      </div>
+
+      <aside class="command-column">
+        <section class="panel signal-panel">
+          <div class="panel-head"><span class="panel-kicker">CURRENT SIGNAL</span><span id="actions-left" class="action-count">3 / 3 行动</span></div>
+          <h2 id="status-title">炉盟整备完毕</h2>
+          <p id="status-copy" class="panel-copy">读清下一格红线，调整三名队员的行动顺序。</p>
+          <div id="target-help" class="target-help">每轮三人各行动一次；行动结算后，敌方才推进。</div>
+        </section>
+
+        <section class="panel crew-panel">
+          <div class="panel-kicker"><span>01 / CREW ORDER</span><span>拖动编排</span></div>
+          <p class="micro-hint">拖动卡片排顺序，也可用两侧箭头；行动开始后本轮锁定。</p>
+          <div id="crew-list" class="crew-list" aria-label="本轮行动顺序">
+            <article class="crew-card driver" draggable="true" data-role="driver" tabindex="0" aria-label="车手，按住拖动调整位置">
+              <span class="crew-grip" aria-hidden="true">⠿</span><span class="crew-mark">驾</span><span class="crew-copy"><strong>车手 · 顾燃</strong><small>直线驾驶两格，撞开突击手</small></span><span class="crew-reorder"><button type="button" data-shift="-1" aria-label="车手上移">↑</button><button type="button" data-shift="1" aria-label="车手下移">↓</button></span><b class="crew-state">待命</b>
+            </article>
+            <article class="crew-card striker" draggable="true" data-role="striker" tabindex="0" aria-label="斩手，按住拖动调整位置">
+              <span class="crew-grip" aria-hidden="true">⠿</span><span class="crew-mark">斩</span><span class="crew-copy"><strong>斩手 · 闻铮</strong><small>走一格，或两格内突击</small></span><span class="crew-reorder"><button type="button" data-shift="-1" aria-label="斩手上移">↑</button><button type="button" data-shift="1" aria-label="斩手下移">↓</button></span><b class="crew-state">待命</b>
+            </article>
+            <article class="crew-card warden" draggable="true" data-role="warden" tabindex="0" aria-label="护卫，按住拖动调整位置">
+              <span class="crew-grip" aria-hidden="true">⠿</span><span class="crew-mark">护</span><span class="crew-copy"><strong>护卫 · 林栖</strong><small>占位、架盾、修复炉心</small></span><span class="crew-reorder"><button type="button" data-shift="-1" aria-label="护卫上移">↑</button><button type="button" data-shift="1" aria-label="护卫下移">↓</button></span><b class="crew-state">待命</b>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel action-panel">
+          <div class="panel-head"><span class="panel-kicker">02 / COMMAND DECK</span><span id="acting-role" class="acting-role">等候开战</span></div>
+          <div class="beat-row">
+            <div id="beat-meter" class="beat-meter" role="img" aria-label="节拍计时器"><span id="beat-dot"></span></div>
+            <div><strong id="beat-label">金拍充能</strong><small id="beat-copy">亮窗时执行动作，可获得额外增幅</small></div>
+            <span id="beat-state" class="beat-state">节拍中</span>
+          </div>
+          <div id="action-grid" class="action-grid">
+            <button id="drive-button" class="action-button" type="button" data-role="driver" data-action="drive"><b>驾驶</b><small>同一直线 1–2 格</small></button>
+            <button id="boost-button" class="action-button boost-button" type="button" aria-pressed="false"><b>增压　辉流 1</b><small>驾驶再越一格</small></button>
+            <button id="striker-move" class="action-button" type="button" data-role="striker" data-action="move"><b>移动</b><small>安全通道一格</small></button>
+            <button id="striker-attack" class="action-button" type="button" data-role="striker" data-action="strike"><b>斩击</b><small>两格内突击或首领</small></button>
+            <button id="warden-move" class="action-button" type="button" data-role="warden" data-action="move"><b>移动</b><small>安全通道一格</small></button>
+            <button id="guard-button" class="action-button brace" type="button"><b>护住炉心</b><small>加盾 / 修复 / 回流</small></button>
+            <button id="cancel-target" class="action-button cancel-button" type="button"><b>取消选格</b><small>结束当前命令选择</small></button>
+          </div>
+        </section>
+
+        <section class="panel forecast-panel">
+          <div class="panel-head"><span class="panel-kicker">03 / ENEMY FORECAST</span><span id="threat-count" class="action-count">0 条红线</span></div>
+          <div id="forecast-list" class="forecast-list" aria-live="polite"></div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-kicker">04 / FLIGHT RECORDER</div>
+          <div id="event-log" class="event-log" aria-live="polite"></div>
+        </section>
+      </aside>
+    </section>
+
+    <details class="manual">
+      <summary>完整规则与操作</summary>
+      <div class="manual-copy">
+        <p><strong>行动序。</strong>每轮拖动三名队员卡重新排顺序，每人行动一次。行动开始后不能再改本轮顺序。敌方在第三次行动结算后推进。</p>
+        <p><strong>穿越分区。</strong>竞技场从 7×7 开始，横纵隔墙各有两个门位。动力车只能沿直线最多驶两格；增压消耗一点辉流，驶程增加一格。撞中突击手会停在它之前；撞散后可驶入空出的格子。</p>
+        <p><strong>斩击与护卫。</strong>斩手可移动一格，或攻击两格内且未被隔墙挡住的敌人和铸星师。护卫可移动一格，或为炉心加盾；护盾已满时会修复炉心，炉心和辉流都充足时回流一点辉流。三人可在行动前后交错，站位会改变目标范围。</p>
+        <p><strong>金拍与敌方。</strong>节拍环每 1.8 秒经过一次金色亮窗。亮窗里执行动作，攻击多一点伤害、驾驶多一格、护盾多一层；错过不消耗额外资源，基础动作照常执行。突击手每轮沿图中红线向炉心推进一格，每两轮增援一名；抵达炉心时先消耗护盾，再伤害炉心。铸星师每三轮攻击一次炉心。</p>
+        <p><strong>熔口与扩场。</strong>熔口首轮显示预警，第一轮结束后亮红，队员驶入或踏入亮红格会立即失败。第 4、8 轮结算后扩张至 9×9、11×11，换门位和熔口，并选择一项永久改装。击败铸星师且炉心未熄灭获胜；炉心归零、踏入熔口或第 12 轮仍未击败铸星师则失败。</p>
+        <p><strong>保存。</strong>远征进度自动保存在此浏览器中。暂停、关闭页面后可继续当前种子；重开会清除当前战役并抽取新种子。方向键和 WASD 可移动格点焦点，回车执行选中格的命令；触屏可直接点按队员卡、操作按钮和地图格。</p>
+      </div>
+    </details>
+  </main>
+
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

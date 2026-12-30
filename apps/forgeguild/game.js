@@ -36,7 +36,7 @@ function makeStage(seed, stage, size) {
     center,
     gates: { verticalY: [low, high], horizontalX: [lowAcross, highAcross] },
     hazard: { x: stage === 1 ? 0 : size - 1, y: 1 + Math.floor(rng() * (size - 2)), warning: true },
-    powerSite: stage % 2 ? { x: 1, y: center } : { x: size - 2, y: center },
+    powerSite: stage % 2 ? { x: 1, y: center + 1 } : { x: size - 2, y: center },
   };
 }
 
@@ -165,7 +165,11 @@ function enemyStep(run, enemy) {
     ...Object.values(run.units).map(key), key(run.core), ...run.enemies.filter((item) => item.id !== enemy.id).map(key),
   ]);
   const path = route(run, enemy, run.core, occupied);
-  if (!path || path.length <= 2) {
+  if (!path) {
+    note(run, "突击手前路被堵，停在当前格等待下一轮。");
+    return false;
+  }
+  if (path.length <= 2) {
     if (run.core.shield > 0) {
       run.core.shield--;
       note(run, "穹顶挡下一次炉心冲击。");
@@ -297,6 +301,7 @@ export function act(run, role, action, target = null, perfect = false, boost = f
     for (let step = 0; step < distance; step++) {
       const cell = { x: point.x + dx, y: point.y + dy };
       if (!openStep(next, point, cell) || occupiedByUnit(next, cell, role)) return run;
+      if (same(next.core, cell)) return run;
       if (isHazard(next, cell)) {
         next.phase = "lost";
         next.message = "动力车驶入已亮红的熔口，炉盟远征立即结束。";
@@ -332,7 +337,7 @@ export function act(run, role, action, target = null, perfect = false, boost = f
   if (role === "striker" && action === "move") {
     const origin = next.units.striker;
     if (!target || !openStep(next, origin, target) || occupiedByUnit(next, target, role)
-      || next.enemies.some((enemy) => same(enemy, target)) || same(next.boss, target)) return run;
+      || next.enemies.some((enemy) => same(enemy, target)) || same(next.boss, target) || same(next.core, target)) return run;
     if (isHazard(next, target)) {
       next.phase = "lost";
       next.message = "斩手踏入已亮红的熔口，炉盟远征立即结束。";
@@ -360,7 +365,7 @@ export function act(run, role, action, target = null, perfect = false, boost = f
   if (role === "warden" && action === "move") {
     const origin = next.units.warden;
     if (!target || !openStep(next, origin, target) || occupiedByUnit(next, target, role)
-      || next.enemies.some((enemy) => same(enemy, target)) || same(next.boss, target)) return run;
+      || next.enemies.some((enemy) => same(enemy, target)) || same(next.boss, target) || same(next.core, target)) return run;
     if (isHazard(next, target)) {
       next.phase = "lost";
       next.message = "护卫踏入已亮红的熔口，炉盟远征立即结束。";

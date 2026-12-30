@@ -37,19 +37,25 @@
     "从公开游戏厅进入后可完整通关固定种子；两张真实截图、封面、组合台往返与断网入口齐备"
   ],
   "arcade": {
-    "categories": ["策略", "合作"],
+    "categories": ["策略"],
     "mode": "单人 · 公会副本 · 三阶段战役",
     "pitch": "把三位公会成员拖进不同的行动顺序，让动力车过门、斩手追击、护卫守住炉心；亮窗能强化动作，外圈扩张也会打开新的熔口。",
     "screens": [
       {
         "file": "shots/forgeguild-1.png",
-        "caption": "三位队员分处独立分区，熔口和敌方红线已提前预告",
-        "steps": ["#start", "#order-driver", "#order-striker", "#order-warden"]
+        "caption": "三名队员分守熔炉分区，敌会突击手已出现，熔口预警亮起",
+        "steps": ["#start", "delay:250"]
       },
       {
         "file": "shots/forgeguild-2.png",
-        "caption": "竞技场扩张后，车队穿门接近铸星师，护卫仍守炉心",
-        "steps": ["#reset", "#start", "#action-drive", "[data-cell='4,3']"]
+        "caption": "外圈扩张至九乘九，首个公会改装已装配",
+        "steps": [
+          "#drive-button", "[data-cell='1,1']", "#striker-move", "[data-cell='5,3']", "#guard-button",
+          "#drive-button", "[data-cell='3,1']", "#striker-move", "[data-cell='6,3']", "#guard-button",
+          "#drive-button", "[data-cell='3,0']", "#striker-move", "[data-cell='5,3']", "#guard-button",
+          "#drive-button", "[data-cell='3,0']", "#striker-move", "[data-cell='6,3']", "#guard-button",
+          "[data-upgrade='ram']"
+        ]
       }
     ]
   }
