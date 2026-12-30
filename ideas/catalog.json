@@ -503,5 +503,34 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.crosscurrent",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "横流",
+    "description": "在货运堤岸抵挡四名突击者，利用平静窗口稳定射击，或让阵风推送弹道绕过掩体。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.sight",
+      "gene.aim",
+      "gene.solo",
+      "gene.budget",
+      "gene.clear",
+      "gene.exhausted",
+      "gene.arena",
+      "gene.protect",
+      "gene.tension",
+      "gene.deliberate",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]

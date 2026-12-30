@@ -1,4 +1,70 @@
 {
-  "idea": {"id":"idea.crosscurrent","kind":"idea","schema_version":1,"version":1,"title":"横流","description":"在货运堤岸抵挡四名突击者，利用平静窗口稳定射击，或让阵风推送弹道绕过掩体。","status":"active","license":"reserved","sources":[],"relations":[],"gene_refs":["gene.fps","gene.sight","gene.position","gene.tension","gene.deliberate","gene.short"],"parent_ids":[],"evaluation":null,"custom":{}},
-  "design": {"id":"gdd.crosscurrent","schema_version":1,"version":1,"idea_id":"idea.crosscurrent","idea_version":1,"title":"横流","core":"在随时间变向的风流中击退四名突击者：等待平静可获得稳定弹道，阵风则能把射击偏向掩体边缘。","loop":"观察风向与相位，决定保持角度等待、抵消风漂移动，或在阵风中向掩体侧边开火；承受敌人逼近后再调整路线。","rules":"WASD移动，左右方向键或拖动画面转向，空格或开火按钮射击，P暂停。风流持续推动玩家和子弹；阵风提高偏移，射线遇到掩体边缘会折返一次。每名突击者需两发命中。","resources":"单人短局，四名双命中敌人，18发弹药，100点护甲。","outcome":"清除四名突击者获胜；护甲归零失败；可立即重置重试。","input":"WASD移动，左右方向键转向，空格或开火按钮射击，鼠标拖动转向，P暂停。","scope":"浏览器Canvas伪3D第一人称短局；全部场景与角色由矢量绘制，无第三方素材。","risks":"平静期精确射击会让敌人继续逼近，阵风银行射击可能节省绕路时间但难以控制；易错判断是等待到敌人逼近才开火，风向箭头、相位文字与弹道提示帮助玩家改变时机。","prototype":"crosscurrent/index.html","acceptance":["开始后持续观察平静/阵风及风向箭头，WASD移动会随风偏移。","在平静期瞄准敌人射击获得稳定命中；重置后在阵风时对着箱体边缘开火，可验证银行路径命中与banked计数。","击退四名敌人获胜，护甲归零失败；暂停冻结模拟，可重置再试并改变开火时机。"],"arcade":{"categories":["射击","动作"],"mode":"单人 · 4个目标","pitch":"等风能打准，借风能绕过掩体。","screens":[{"file":"shots/crosscurrent-1.png","caption":"阵风航道 · 实机画面","steps":["#start"]}]}}
+  "idea": {
+    "id": "idea.crosscurrent",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "横流",
+    "description": "在货运堤岸抵挡四名突击者，利用平静窗口稳定射击，或让阵风推送弹道绕过掩体。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.sight",
+      "gene.aim",
+      "gene.solo",
+      "gene.budget",
+      "gene.clear",
+      "gene.exhausted",
+      "gene.arena",
+      "gene.protect",
+      "gene.tension",
+      "gene.deliberate",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
+  },
+  "design": {
+    "id": "gdd.crosscurrent",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.crosscurrent",
+    "idea_version": 1,
+    "title": "横流",
+    "core": "在随时间变向的风流中击退四名突击者：等待平静可获得稳定弹道，阵风则能把射击偏向掩体边缘。",
+    "loop": "观察风向与相位，决定保持角度等待、抵消风漂移动，或在阵风中向掩体侧边开火；承受敌人逼近后再调整路线。",
+    "rules": "WASD移动，左右方向键或拖动画面转向，空格或开火按钮射击，P暂停。风流持续推动玩家和子弹；阵风提高偏移，射线遇到掩体边缘会折返一次。每名突击者需两发命中。",
+    "resources": "单人短局，四名双命中敌人，18发弹药，100点护甲。",
+    "outcome": "清除四名突击者获胜；护甲归零失败；可立即重置重试。",
+    "input": "WASD移动，左右方向键转向，空格或开火按钮射击，鼠标拖动转向，P暂停。",
+    "scope": "浏览器Canvas伪3D第一人称短局；全部场景与角色由矢量绘制，无第三方素材。",
+    "risks": "平静期精确射击会让敌人继续逼近，阵风银行射击可能节省绕路时间但难以控制；易错判断是等待到敌人逼近才开火，风向箭头、相位文字与弹道提示帮助玩家改变时机。",
+    "prototype": "crosscurrent/index.html",
+    "acceptance": [
+      "开始后持续观察平静/阵风及风向箭头，WASD移动会随风偏移。",
+      "在平静期瞄准敌人射击获得稳定命中；重置后在阵风时对着箱体边缘开火，可验证银行路径命中与banked计数。",
+      "击退四名敌人获胜，护甲归零失败；暂停冻结模拟，可重置再试并改变开火时机。"
+    ],
+    "arcade": {
+      "categories": [
+        "射击",
+        "动作"
+      ],
+      "mode": "单人 · 4个目标",
+      "pitch": "等风能打准，借风能绕过掩体。",
+      "screens": [
+        {
+          "file": "shots/crosscurrent-1.png",
+          "caption": "阵风航道 · 实机画面",
+          "steps": [
+            "#start"
+          ]
+        }
+      ]
+    }
+  }
 }
