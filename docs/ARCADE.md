@@ -1,8 +1,8 @@
 # 游戏目录
 
-共收录 51 款游戏。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
+共收录 64 款原型。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
 
-本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。编号 7 至 50 来自同一随机种子，每组抽取 16 个维度，各组的游戏类型互不重复。游戏厅采用多种分类标签，便于查找。
+本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 13 款独立实现的射击原型。编号 7 至 50 来自同一随机种子，每组抽取 16 个维度，各组的游戏类型互不重复。游戏厅采用多种分类标签，便于查找。
 
 |抽签号|作品|分类|技术|模式|玩法|实机图|
 |---|---|---|---|---|---|---|
@@ -57,3 +57,16 @@
 |48|[云桥双翼](https://tiee7.github.io/Game-Idea-Lab/apps/skyrun/)|[多人合作](../apps/skyrun/spec.json)|原生网页|双人轮流|你退一步，搭档顺势前进。轮流转动两座云港的环轨，收齐晶核建起空中长桥。|[1](../apps/shots/skyrun-1.png) · [2](../apps/shots/skyrun-2.png)|
 |49|[极昼防线](https://tiee7.github.io/Game-Idea-Lab/apps/citadel/)|[塔防](../apps/citadel/spec.json)|Three.js|单人 · 五座阵地|一步翻转五座炮塔，接通雪原防空网，在金色警报亮起时救下指挥车。|[1](../apps/shots/citadel-1.png) · [2](../apps/shots/citadel-2.png)|
 |50|[霜环撤离](https://tiee7.github.io/Game-Idea-Lab/apps/expanse/)|[4X策略](../apps/expanse/spec.json)|Three.js|3 片星区|探索冰封星区，翻转前线据点，赶在撤离窗口关闭前带生舱返港。|[1](../apps/shots/expanse-1.png) · [2](../apps/shots/expanse-2.png)|
+|射击原型|[回声破口](https://tiee7.github.io/Game-Idea-Lab/apps/echo-breach/)|[射击](../apps/echo-breach/)|原生网页|第一人称|扫描可以看清暗处的敌人，也会引来追击。|[1](../apps/shots/echo-breach-1.png) · [2](../apps/shots/echo-breach-2.png)|
+|射击原型|[坠索](https://tiee7.github.io/Game-Idea-Lab/apps/tetherfall/)|[射击](../apps/tetherfall/)|原生网页|第一人称|借钩索升空提高伤害，敌人还击前落地保护核心。|[1](../apps/shots/tetherfall-1.png) · [2](../apps/shots/tetherfall-2.png)|
+|射击原型|[玻璃潮汐](https://tiee7.github.io/Game-Idea-Lab/apps/glasswake/)|[射击](../apps/glasswake/)|原生网页|第三人称|旋转棱镜切换暴露的目标，在敌方回击前选择出手时机。|[1](../apps/shots/glasswake-1.png) · [2](../apps/shots/glasswake-2.png)|
+|射击原型|[相位前哨](https://tiee7.github.io/Game-Idea-Lab/apps/phase/)|[射击](../apps/phase/)|原生网页|第一人称|换色能击穿同色装甲，也会让敌机锁定你的旧位置。|[1](../apps/shots/phase-1.png) · [2](../apps/shots/phase-2.png)|
+|射击原型|[横流](https://tiee7.github.io/Game-Idea-Lab/apps/crosscurrent/)|[射击](../apps/crosscurrent/)|原生网页|第一人称|等风变弱再直射，或借障碍反弹命中目标。|[1](../apps/shots/crosscurrent-1.png) · [2](../apps/shots/crosscurrent-2.png)|
+|射击原型|[BREAKWALL](https://tiee7.github.io/Game-Idea-Lab/apps/breakwall/)|[射击](../apps/breakwall/)|原生网页|第三人称|两枪打穿掩体。新打开的射界也让敌人可以还击。|[1](../apps/shots/breakwall-1.png) · [2](../apps/shots/breakwall-2.png)|
+|射击原型|[窑炉疾行](https://tiee7.github.io/Game-Idea-Lab/apps/kiln-runner/)|[射击](../apps/kiln-runner/)|原生网页|第三人称|把电芯运回炉心，或把手中的货物当作一发重弹。|[1](../apps/shots/kiln-runner-1.png) · [2](../apps/shots/kiln-runner-2.png)|
+|射击原型|[Slipstream](https://tiee7.github.io/Game-Idea-Lab/apps/slipstream/)|[射击](../apps/slipstream/)|原生网页|第三人称|滑进冷却通道为下一枪蓄能，再离开中线找射界。|[1](../apps/shots/slipstream-1.png) · [2](../apps/shots/slipstream-2.png)|
+|射击原型|[PRESSURE VAULT](https://tiee7.github.io/Game-Idea-Lab/apps/pressure-vault/)|[射击](../apps/pressure-vault/)|原生网页|第一人称|射击阀门推开敌人，留意低压时加快的耗氧速度。|[1](../apps/shots/pressure-vault-1.png) · [2](../apps/shots/pressure-vault-2.png)|
+|射击原型|[墙火线圈](https://tiee7.github.io/Game-Idea-Lab/apps/wallspark/)|[射击](../apps/wallspark/)|原生网页|第三人称|提前耗掉电池破甲，或等守卫开火后还击。|[1](../apps/shots/wallspark-1.png) · [2](../apps/shots/wallspark-2.png)|
+|射击原型|[碎链回路 · SHARD CIRCUIT](https://tiee7.github.io/Game-Idea-Lab/apps/shard-circuit/)|[射击](../apps/shard-circuit/)|原生网页|第三人称|射断能量链，抢在回路重连前击碎核心。|[1](../apps/shots/shard-circuit-1.png) · [2](../apps/shots/shard-circuit-2.png)|
+|射击原型|[静默子午线](https://tiee7.github.io/Game-Idea-Lab/apps/quiet-meridian/)|[射击](../apps/quiet-meridian/)|原生网页|第一人称|用长干扰给车队争取时间，也要算好步枪被锁住的时间。|[1](../apps/shots/quiet-meridian-1.png) · [2](../apps/shots/quiet-meridian-2.png)|
+|射击原型|[诱饵网格 · DECOY LATTICE](https://tiee7.github.io/Game-Idea-Lab/apps/decoy-lattice/)|[射击](../apps/decoy-lattice/)|原生网页|第一人称|诱使哨兵对着诱饵齐射，趁护甲打开时还击。|[1](../apps/shots/decoy-lattice-1.png) · [2](../apps/shots/decoy-lattice-2.png)|
