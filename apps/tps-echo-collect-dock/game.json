@@ -1,0 +1,27 @@
+{
+  "slug": "tps-echo-collect-dock",
+  "title": "肩后视角·盐港·回声扫描·收集",
+  "perspective": "tps",
+  "mechanic": "echo",
+  "objective": "collect",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731166,
+  "enemyCount": 7,
+  "waves": 5,
+  "duration": 123,
+  "goalCount": 6,
+  "tradeoff": "Firing marks your position; wait for the pulse to locate targets. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}

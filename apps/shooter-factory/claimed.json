@@ -1024,5 +1024,11 @@
     "game_slug": "tps-echo-protect-temple",
     "reason": "在古庙的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要防守任务资产直到 122 秒时限结束。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
     "title": "肩后视角·古庙·回声扫描·守护"
+  },
+  {
+    "matrix_slug": "tps-echo-collect-dock",
+    "game_slug": "tps-echo-collect-dock",
+    "reason": "在盐港的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要沿左右与纵深路线穿过全部 6 个补给缓存。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Extra crates improve the payout but expose you to another patrol.",
+    "title": "肩后视角·盐港·回声扫描·收集"
   }
 ]
