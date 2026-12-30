@@ -820,5 +820,11 @@
     "game_slug": "fps-salvage-survive-dock",
     "reason": "在盐港的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要在 48 秒倒计时中保住装甲。核心取舍是：Salvaging improves damage but requires leaving safe cover. Holding a defensible position is safer but reduces access to supplies.",
     "title": "第一视角·盐港·战场回收·生存"
+  },
+  {
+    "matrix_slug": "fps-salvage-survive-orbital",
+    "game_slug": "fps-salvage-survive-orbital",
+    "reason": "在轨道站的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要在 49 秒倒计时中保住装甲。核心取舍是：Salvaging improves damage but requires leaving safe cover. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "第一视角·轨道站·战场回收·生存"
   }
 ]
