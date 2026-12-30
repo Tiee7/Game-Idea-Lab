@@ -16,8 +16,9 @@ body.fogpledge {
 }
 .fogpledge > header { border-bottom: 1px solid #29333c; background: #111821cc; }
 .fogpledge .top { max-width: 1360px; }
-.fogpledge .brand { color: #e1d8c4; }
+.fogpledge .brand { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: #e1d8c4; }
 .fogpledge .nav a { color: #b9c6c5; }
+.fogpledge .nav button { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 8px; }
 .fogpledge main { width: min(1360px, 94%); margin: 0 auto 56px; }
 .masthead { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 32px 0 24px; }
 .eyebrow { margin: 0 0 9px; color: var(--teal); font-size: 11px; font-weight: 750; letter-spacing: .27em; }
