@@ -1,1 +1,64 @@
-{"idea":{"id":"idea.slipstream","kind":"idea","schema_version":1,"version":1,"title":"Slipstream","description":"Build kinetic heat through movement, then risk an exposed slide across a cooling lane to convert it into a precision charge before enemies close in.","status":"active","license":"reserved","sources":[],"relations":[],"gene_refs":["gene.tps","gene.glide","gene.aim","gene.dodge","gene.wave","gene.short"],"parent_ids":[],"evaluation":null,"custom":{}},"design":{"id":"gdd.slipstream","schema_version":1,"version":1,"idea_id":"idea.slipstream","idea_version":1,"title":"Slipstream","core":"Clear two enemy waves by managing movement heat, lane-crossing slides, and precision charge.","loop":"Choose whether to stop and cool, keep moving to build heat, or commit to a slide through the exposed cyan lane; spend charge on a precision shot before the enemy line closes.","rules":"WASD or the touch pad moves; hold Space or Slide to slide; F or Fire shoots; P pauses; Enter launches. Moving builds heat, sliding builds it faster and reduces incoming damage. Crossing the cyan center lane while sliding dissipates heat and banks charge. A shot with at least 55 charge deals two damage. Heat at 100 drains suit integrity. Clear wave one to open wave two; clear both to extract.","resources":"One player suit, heat and charge meters, two waves with 2 then 3 hostiles. The arena is bounded; each run uses vector-only art and no external assets.","outcome":"Clear both waves to extract; suit integrity reaching zero loses. Reset restarts with a changed seed; each run allows different lane timing and charge spending.","input":"WASD or touch directional pad to move; hold Space or Slide to slide; F or Fire to shoot; P to pause; Enter to launch.","scope":"Browser-based third-person arena presented as an overhead vector playfield, short replayable rounds, no external assets.","risks":"The easy-to-miss choice is staying in the lane too long to charge while enemies advance. Heat, charge, the bright lane, and the hostile count show the timing cost; stopping cools safely but gives enemies room to approach.","prototype":"slipstream/index.html","acceptance":["From the game directory, launch the run, move, slide through the cyan lane, and observe heat fall as charge rises.","Compare standing still (safe cooling while enemies close) with moving and sliding (faster route and dodge, higher heat); a charged shot removes a two-health hostile in one hit.","Clear wave one to reveal wave two, extract after clearing both, or reset to replay; pause freezes simulation."],"arcade":{"categories":["射击","动作"],"mode":"单人 · 2波遭遇","pitch":"Build heat on the move, then risk the cooling lane for one decisive shot.","screens":[{"file":"shots/slipstream-1.png","caption":"Cooling lane and first wave · live playfield","steps":["#start"]}]}}}
+{
+  "idea": {
+    "id": "idea.slipstream",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "Slipstream",
+    "description": "Build kinetic heat through movement, then risk an exposed slide across a cooling lane to convert it into a precision charge before enemies close in.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.glide",
+      "gene.aim",
+      "gene.wave",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
+  },
+  "design": {
+    "id": "gdd.slipstream",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.slipstream",
+    "idea_version": 1,
+    "title": "Slipstream",
+    "core": "Clear two enemy waves by managing movement heat, lane-crossing slides, and precision charge.",
+    "loop": "Choose whether to stop and cool, keep moving to build heat, or commit to a slide through the exposed cyan lane; spend charge on a precision shot before the enemy line closes.",
+    "rules": "WASD or the touch pad moves; hold Space or Slide to slide; F or Fire shoots along the center reticle; mouse or Left/Right arrows aim; P pauses; Enter launches. Moving builds heat, sliding builds it faster and reduces incoming damage. Crossing the cyan center lane while sliding dissipates heat and banks charge. A shot with at least 55 charge deals two damage. Heat at 100 drains suit integrity. Clear wave one to open wave two; clear both to extract.",
+    "resources": "One player suit, heat and charge meters, two waves with 2 then 3 hostiles. The arena is bounded; each run uses vector-only art and no external assets.",
+    "outcome": "Clear both waves to extract; suit integrity reaching zero loses. Reset restarts with a changed seed; each run allows different lane timing and charge spending.",
+    "input": "WASD or touch directional pad moves; mouse or Left/Right arrows adjust the center reticle; hold Space or Slide to slide; F or Fire shoots along the reticle; P pauses; Enter launches.",
+    "scope": "Browser-based third-person over-shoulder arena with visible runner silhouette, perspective depth, center-reticle aiming, short replayable rounds, no external assets.",
+    "risks": "The easy-to-miss choice is staying in the lane too long to charge while enemies advance. Heat, charge, the bright lane, and the hostile count show the timing cost; stopping cools safely but gives enemies room to approach.",
+    "prototype": "slipstream/index.html",
+    "acceptance": [
+      "From the game directory, launch the run and verify the visible behind-character perspective, depth grid, hostiles ahead, and center reticle.",
+      "Move the reticle onto a hostile and fire; shots aligned with the forward firing lane damage it, while misaligned shots do not.",
+      "Slide through the cyan lane and observe heat fall as charge rises; compare stopping to cool with moving and sliding while enemies close.",
+      "Clear wave one to reveal wave two, extract after clearing both, or reset to replay; pause freezes simulation."
+    ],
+    "arcade": {
+      "categories": [
+        "射击",
+        "动作"
+      ],
+      "mode": "单人 · 2波遭遇",
+      "pitch": "Build heat on the move, then risk the cooling lane for one decisive shot.",
+      "screens": [
+        {
+          "file": "shots/slipstream-1.png",
+          "caption": "Over-shoulder perspective, center reticle, cooling lane, and first wave · live playfield",
+          "steps": [
+            "#start"
+          ]
+        }
+      ]
+    }
+  }
+}
