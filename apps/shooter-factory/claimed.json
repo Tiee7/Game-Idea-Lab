@@ -58,5 +58,11 @@
     "game_slug": "wallspark",
     "reason": "A shoulder-view coil rifle uses conductive cover routes and careful charges to clear a foundry reactor corridor.",
     "title": "墙火线圈"
+  },
+  {
+    "matrix_slug": "tps-phase-clear-orbital",
+    "game_slug": "shard-circuit",
+    "reason": "A shoulder-view shooter breaks linked shields and times exposed-core damage in an orbital arena.",
+    "title": "碎链回路"
   }
 ]

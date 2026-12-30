@@ -653,5 +653,32 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.shard-circuit",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "碎链回路",
+    "description": "在肩后视角中射断两名守卫与核心之间的能量链，利用短暂暴露窗口攻击核心；连续失准会蓄积反击脉冲。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.clear",
+      "gene.solo",
+      "gene.budget",
+      "gene.tension",
+      "gene.deliberate",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]

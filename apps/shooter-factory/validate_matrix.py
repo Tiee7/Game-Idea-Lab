@@ -77,7 +77,7 @@ def main():
         require('gene.' + perspective in idea['gene_refs'], f"claimed game {entry['game_slug']} is not {perspective.upper()}")
         claimed_matrix.add(entry['matrix_slug'])
         claimed_games.add(entry['game_slug'])
-    require(len(claimed) == 10, f'expected 10 completed shooters to count toward the 300-game target, found {len(claimed)}')
+    require(len(claimed) == 11, f'expected 11 completed shooters to count toward the 300-game target, found {len(claimed)}')
     print(f'OK: {len(rows)} unique matrix combinations; {len(claimed)} earlier shooters claimed, {len(rows)-len(claimed)} remaining games to build')
 
 if __name__ == '__main__':
