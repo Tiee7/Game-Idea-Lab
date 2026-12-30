@@ -6453,5 +6453,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.tps-cover-extract-orbital",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "肩后视角·轨道站·掩体推进·撤离",
+    "description": "在轨道站的肩后视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要削减巡逻队并在 137 秒窗口内进入撤离门。核心取舍是：Placed cover protects the objective but narrows your own firing lane. The direct route is exposed; the longer flank costs time and ammunition.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.escape"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
