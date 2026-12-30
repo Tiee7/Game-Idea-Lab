@@ -1,0 +1,28 @@
+{
+  "slug": "tps-salvage-survive-temple",
+  "title": "肩后视角·古庙·战场回收·生存",
+  "perspective": "tps",
+  "mechanic": "salvage",
+  "objective": "survive",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731285,
+  "enemyCount": 7,
+  "waves": 4,
+  "duration": 58,
+  "goalCount": 58,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover",
+    "gene.count"
+  ]
+}
