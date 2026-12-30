@@ -556,5 +556,11 @@
     "game_slug": "fps-pressure-survive-ice",
     "reason": "在冰原的第一视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要在 92 秒倒计时中保住装甲。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. Holding a defensible position is safer but reduces access to supplies.",
     "title": "第一视角·冰原·压力阀控·生存"
+  },
+  {
+    "matrix_slug": "fps-pressure-survive-temple",
+    "game_slug": "fps-pressure-survive-temple",
+    "reason": "在古庙的第一视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要在 93 秒倒计时中保住装甲。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "第一视角·古庙·压力阀控·生存"
   }
 ]
