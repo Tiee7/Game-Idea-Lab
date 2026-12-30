@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1016" />
+    <title>双极环域 · Game Idea Lab</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../game.css" />
+    <link rel="stylesheet" href="bipolar.css" />
+  </head>
+  <body class="bipolar">
+    <header>
+      <div class="top">
+        <a class="brand" href="../../#games"><span aria-hidden="true">↗</span>游戏厅</a>
+        <nav class="nav">
+          <a href="../?preset=bipolar#mix">组合方案</a>
+          <button id="together" type="button">双人联机</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">ARENA PROTOCOL · 106</div>
+          <h1>双极环域 <span>POLARITY CIRCUIT</span></h1>
+          <p>轮流调度三名操作员，在封闭环场争夺相位信标。每三轮扩张战区，七点压力击穿核心。</p>
+        </div>
+        <div class="chapter-box"><span>战区</span><b id="chapter-name">引潮环</b><small id="chapter-count">01 / 03 · 08 节</small></div>
+      </section>
+
+      <section class="match-layout" aria-label="双极环域战场">
+        <div class="field-column">
+          <div class="game-frame">
+            <div class="frame-top">
+              <span><i class="live-dot"></i><b id="round-label">演习准备</b></span>
+              <span id="online-label">单人演习 · 极夜由战术核心代打</span>
+            </div>
+            <div id="arena" class="stage" data-phase="ready">
+              <div id="board" aria-label="闭环战场，可点选操作员与节点"></div>
+              <div id="veil" class="veil">
+                <div class="brief-card">
+                  <span class="eyebrow">THREE BEACONS · ONE CIRCUIT</span>
+                  <h2 id="veil-title">夺取环域控制权</h2>
+                  <p id="veil-copy">两队各三名操作员。站上与己方同相的信标，结算时控制两座即可对敌方核心造成一点压力。</p>
+                  <button id="start" class="primary" type="button">开始演习</button>
+                </div>
+              </div>
+            </div>
+            <div class="frame-bottom">
+              <span><i class="phase-chip dawn"></i>极昼 · 先手</span>
+              <span><i class="phase-chip dusk"></i>极夜 · 后手</span>
+              <span><i class="phase-chip beacon"></i>需站位与相位匹配才计入控制</span>
+            </div>
+          </div>
+          <div class="footer-controls">
+            <span id="status" role="status">点选己方操作员，再选择移动、冲刺、攻击或调相。</span>
+            <div class="global-buttons">
+              <button id="pause" type="button" disabled>暂停</button>
+              <button id="restart" type="button">重开</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="command-column">
+          <section class="core-card">
+            <div class="panel-label">CORE PRESSURE</div>
+            <div class="core-teams">
+              <div class="core-team dawn-team"><span>极昼核心</span><strong id="core-dawn">07</strong><small>受压 <b id="pressure-dawn">0</b></small></div>
+              <div class="core-divider">VS</div>
+              <div class="core-team dusk-team"><span>极夜核心</span><strong id="core-dusk">07</strong><small>受压 <b id="pressure-dusk">0</b></small></div>
+            </div>
+            <div class="beacon-score" id="beacon-score">信标控制　极昼 1　·　极夜 1　·　中立 1</div>
+          </section>
+
+          <section class="operator-card">
+            <div class="panel-heading"><div><div class="panel-label">ACTIVE SQUAD</div><h2 id="turn-title">极昼行动</h2></div><span id="turn-order">先手 · 轮 00</span></div>
+            <div id="operators" class="operators" role="group" aria-label="选择操作员"></div>
+            <p id="unit-note" class="unit-note">每名队员每次行动回合可被选中。体力会在轮次结算时回复一点。</p>
+          </section>
+
+          <section class="actions-card">
+            <div class="panel-heading"><div><div class="panel-label">COMMAND DECK</div><h2>下达一条指令</h2></div><span id="command-hint">先选操作员</span></div>
+            <div class="action-grid">
+              <button data-command="move" type="button"><b>步进</b><small>相邻空节点 · 免费</small></button>
+              <button data-command="dash" type="button"><b>闪避</b><small>跨两节 · 消耗 1 体力</small></button>
+              <button data-command="strike" type="button"><b>推击</b><small>邻接敌人 · 消耗 1 体力</small></button>
+              <button data-command="tune" type="button"><b>调相</b><small>邻接信标 · 消耗 1 体力</small></button>
+              <button data-command="guard" type="button"><b>架盾</b><small>挡下一次推击</small></button>
+              <button data-command="rest" type="button"><b>整备</b><small>恢复 2 点体力</small></button>
+            </div>
+            <p id="action-detail" class="action-detail">移动、闪避与攻击沿闭环进行，队员不能越过占位者。轮到对方时，三座信标的当前相位与控制归属始终可见。</p>
+          </section>
+
+          <section class="turn-card">
+            <span class="turn-mark">NEXT RESOLUTION</span>
+            <p id="resolution">每边行动一次后结算信标多数。控制两座或三座的一方，对敌方核心施加一点压力。</p>
+            <div class="threat-line"><i></i><span id="threat-copy">攻击推击只会沿环道向远离攻击者的一节发生。</span></div>
+          </section>
+        </aside>
+      </section>
+
+      <details id="rules">
+        <summary>完整规则与触屏操作</summary>
+        <div class="rules-grid">
+          <p><b>目标与三章</b>极昼先手，双方轮流下达一条指令。双方核心各有 7 点耐压；每轮结算时，站在同相信标上的队员才计入控制，控制两座或更多的一方使敌方核心 −1。第 3、6 轮后闭环由 8 节扩至 10 节、再扩至 12 节。第 9 轮仍未击穿核心时，耐压较高的一方获胜；若相同，进入决胜脉冲。</p>
+          <p><b>六种指令</b>步进到相邻空节免费；闪避跨过一节并落到第二节，需 1 体力且不能越过队员；推击邻接敌人，需 1 体力，把目标推离攻击者一节，若目标架盾则只消耗盾；调相翻转相邻信标的黑白相位，需 1 体力；架盾挡下一次推击；整备恢复 2 点体力。每次完整轮次所有队员恢复 1 点，最高 3 点。</p>
+          <p><b>联机与练习</b>练习模式由固定策略对手接管极夜。双人模式通过点对点数据通道传输回合命令；邀请和回执由玩家手动交换。房主为极昼并负责开始或重开，加入者为极夜。断开后本机可以继续练习。</p>
+          <p><b>点击操作</b>先点当前行动方的一名队员，再点指令。步进、闪避、推击和调相会高亮合法目标；点亮节点即可执行。手机和电脑都可直接点队员、信标与目标节点。操作不依赖拖拽。</p>
+        </div>
+      </details>
+    </main>
+    <script src="../vendor/phaser.min.js"></script>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>
