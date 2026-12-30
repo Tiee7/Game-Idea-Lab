@@ -1,0 +1,28 @@
+{
+  "slug": "tps-salvage-extract-dock",
+  "title": "肩后视角·盐港·战场回收·撤离",
+  "perspective": "tps",
+  "mechanic": "salvage",
+  "objective": "extract",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731296,
+  "enemyCount": 8,
+  "waves": 3,
+  "duration": 115,
+  "goalCount": 1,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape",
+    "gene.count"
+  ]
+}
