@@ -208,5 +208,11 @@
     "game_slug": "fps-echo-extract-ice",
     "reason": "在冰原的第一视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要削减巡逻队并在 119 秒窗口内进入撤离门。核心取舍是：Firing marks your position; wait for the pulse to locate targets. The direct route is exposed; the longer flank costs time and ammunition.",
     "title": "第一视角·冰原·回声扫描·撤离"
+  },
+  {
+    "matrix_slug": "fps-echo-extract-temple",
+    "game_slug": "fps-echo-extract-temple",
+    "reason": "在古庙的第一视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要削减巡逻队并在 120 秒窗口内进入撤离门。核心取舍是：Firing marks your position; wait for the pulse to locate targets. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "第一视角·古庙·回声扫描·撤离"
   }
 ]
