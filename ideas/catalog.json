@@ -5991,5 +5991,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.tps-pressure-extract-ice",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "肩后视角·冰原·压力阀控·撤离",
+    "description": "在冰原的肩后视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要削减巡逻队并在 71 秒窗口内进入撤离门。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. The direct route is exposed; the longer flank costs time and ammunition.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.escape"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
