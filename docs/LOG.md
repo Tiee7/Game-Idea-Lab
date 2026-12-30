@@ -1,5 +1,14 @@
 # 开发与验收记录
 
+## 2026-12-29 · 升级登记脚本与收敛游戏厅 13 个规范主分类
+
+按 [决策 0011](../decisions/0011-registry-and-categories.md) 完成两项开发体验与维护收口：
+
+- 升级 [tools/register.mjs](../tools/register.mjs)：支持复用已有 `idea_id` 演化提案、基于 `parent_ids`（及可选 `genes`/`custom`）创建新原型、保留旧 `draw` 兼容模式，并新增 `--dry-run` 预演与规范主类校验；[tools/scaffold.mjs](../tools/scaffold.mjs) 默认分类同步改为 `动作`。
+- 将 51 款作品的 60 个分散 `arcade.categories` 标签收敛为 **13 个规范主类**（策略、解谜、动作、经营、竞速体育、射击、肉鸽、卡牌、节奏、合作、生存、叙事、消除，每类至少 3 款），通过 [taxonomy/design.schema.json](../taxonomy/design.schema.json) `enum` 持续约束。同步更新 `ideas/designs.json`、39 份有变动的 `apps/*/spec.json`、[arcade_smoke.py](../apps/arcade_smoke.py)、[portrait_smoke.py](../apps/portrait_smoke.py)、[CONTRIBUTING.md](../CONTRIBUTING.md) 与 [ROADMAP.md](ROADMAP.md)。
+
+验证：`register.mjs --dry-run` 三条路径（`parent_ids` 继承、已有 `idea_id`、非法分类拦截）、`python3 apps/check.py`、`python3 -m unittest discover -s apps`（4/4）、`node --test apps/*.test.mjs`（200/200，含 `series.test.mjs` 对 `spec.json` 的一致性校验）、`python3 apps/arcade_smoke.py` 及 `python3 apps/portrait_smoke.py reef` 全部通过。
+
 ## 2026-12-29 · 经验复盘、社区贡献规范、CI 与脚手架
 
 提交并推送前一批改动（`1cc4be2`）后，补齐面向后续开发与社区协作的基础设施：

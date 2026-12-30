@@ -17,19 +17,29 @@
     "五份终章都有可回放的合法路线"
   ],
   "arcade": {
-    "categories": ["视觉小说", "经营"],
+    "categories": [
+      "叙事",
+      "经营"
+    ],
     "mode": "6 幕",
     "pitch": "六班潮，五份终章。你来决定灰鸥号带回多少人，留下多少个名字。",
     "screens": [
       {
         "file": "shots/archivist-1.png",
         "caption": "盐岛 · 一本空白名册，两条靠岸航线",
-        "steps": ["wait:#route-0:enabled"]
+        "steps": [
+          "wait:#route-0:enabled"
+        ]
       },
       {
         "file": "shots/archivist-2.png",
         "caption": "灰鸥号 · 吊架先于灯室，配置余下的一个工位",
-        "steps": ["#route-0", "#crew-2", "#crew-1", "wait:#crew-3:enabled"]
+        "steps": [
+          "#route-0",
+          "#crew-2",
+          "#crew-1",
+          "wait:#crew-3:enabled"
+        ]
       }
     ]
   }

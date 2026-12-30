@@ -16,12 +16,28 @@
     "走完十二门，检查单人和双人分别记录最佳成绩，最后一次变道仍可过关。"
   ],
   "arcade": {
-    "categories": ["驾驶模拟", "竞速", "协作"],
+    "categories": [
+      "竞速体育",
+      "合作"
+    ],
     "mode": "单人 / 双人接力",
     "pitch": "在暮色中穿过配对信标，用十二次变道接通六段高架桥。",
     "screens": [
-      {"file":"shots/relay-1.png","caption":"夕阳落向港区，首组双线门和菱形门都可通行。","steps":["wait:#launch:enabled"]},
-      {"file":"shots/relay-2.png","caption":"驶近第一组信标，门柱之间的通道逐渐清晰。","steps":["#launch","frame:#track[data-turn='0'][data-approach='true']"]}
+      {
+        "file": "shots/relay-1.png",
+        "caption": "夕阳落向港区，首组双线门和菱形门都可通行。",
+        "steps": [
+          "wait:#launch:enabled"
+        ]
+      },
+      {
+        "file": "shots/relay-2.png",
+        "caption": "驶近第一组信标，门柱之间的通道逐渐清晰。",
+        "steps": [
+          "#launch",
+          "frame:#track[data-turn='0'][data-approach='true']"
+        ]
+      }
     ]
   }
 }

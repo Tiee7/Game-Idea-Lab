@@ -27,7 +27,7 @@ node tools/scaffold.mjs my-game --title "我的游戏" --parent idea.reef --cate
 ```
 
    - 实现规则与界面后，补齐单元测试 `apps/<slug>.test.mjs` 和浏览器回归 `apps/<slug>/smoke.py`。
-   - 准备上架游戏厅时，按 [apps/README.md](apps/README.md) 写入 `ideas/catalog.json` / `ideas/designs.json`、运行 `python apps/capture.py <slug>` 生成真实截图、`node tools/covers.mjs` 生成封面。
+   - 准备上架游戏厅时，按 [apps/README.md](apps/README.md) 使用 `node tools/register.mjs --dry-run <slug>` 预检（支持 `idea_id` 复用演化提案、`parent_ids` 新建分支与旧 `draw` 模式），分类须从 `taxonomy/design.schema.json` 的 13 个主类中选择；随后运行 `python apps/capture.py <slug>` 生成真实截图、`node tools/covers.mjs` 生成封面。
 
 4. **工程、无障碍与工具改进**
    - 欢迎修复移动端触控、读屏、软键盘、Firefox/WebKit 兼容性、离线打包体积与游戏厅标签收敛问题。

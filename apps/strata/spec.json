@@ -16,12 +16,31 @@
     "漏接三次让本章中断，重飞可恢复初始脉冲。以最后一次脉冲完成全域覆盖时仍判成功。"
   ],
   "arcade": {
-    "categories": ["飞行模拟", "动作", "节奏"],
+    "categories": [
+      "竞速体育",
+      "动作",
+      "节奏"
+    ],
     "mode": "单人 · 六章",
     "pitch": "在浮岛间变向，等橙圈转金再弹反，接通云城的守护网。",
     "screens": [
-      {"file":"shots/strata-1.png","caption":"晨界航线，首个信标与机头对齐。","steps":["wait:#launch:enabled"]},
-      {"file":"shots/strata-2.png","caption":"完成第一次弹反，下一处信标在右翼方向。","steps":["#launch","wait:#realm[data-ready='yes']","key:Space","frame:#realm[data-lit='1']"]}
+      {
+        "file": "shots/strata-1.png",
+        "caption": "晨界航线，首个信标与机头对齐。",
+        "steps": [
+          "wait:#launch:enabled"
+        ]
+      },
+      {
+        "file": "shots/strata-2.png",
+        "caption": "完成第一次弹反，下一处信标在右翼方向。",
+        "steps": [
+          "#launch",
+          "wait:#realm[data-ready='yes']",
+          "key:Space",
+          "frame:#realm[data-lit='1']"
+        ]
+      }
     ]
   }
 }

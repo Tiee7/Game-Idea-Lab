@@ -16,12 +16,30 @@
     "过殿领取镜砂并刷新，保留新殿堂、镜砂数量和舒缓节奏设置"
   ],
   "arcade": {
-    "categories": ["地牢探索", "策略", "动作"],
+    "categories": [
+      "肉鸽",
+      "策略",
+      "动作"
+    ],
     "mode": "3 章 · 6 殿",
     "pitch": "算好三座浮岛的符文顺序，在法球转金时举盾弹反。",
     "screens": [
-      {"file":"shots/vault-1.png","caption":"雾岸 · 为来袭符文分配镜阵","steps":["wait:#vault[data-phase=plan]","[data-shrine='0']"]},
-      {"file":"shots/vault-2.png","caption":"金色窗口开启，举盾反击","steps":["#cast","frame:#vault[data-lit=true]"]}
+      {
+        "file": "shots/vault-1.png",
+        "caption": "雾岸 · 为来袭符文分配镜阵",
+        "steps": [
+          "wait:#vault[data-phase=plan]",
+          "[data-shrine='0']"
+        ]
+      },
+      {
+        "file": "shots/vault-2.png",
+        "caption": "金色窗口开启，举盾反击",
+        "steps": [
+          "#cast",
+          "frame:#vault[data-lit=true]"
+        ]
+      }
     ]
   }
 }

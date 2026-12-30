@@ -23,8 +23,9 @@ def catalog(page, root):
             'els => els.every(el => el.offsetWidth >= 44 && el.offsetHeight >= 44)')
     page.set_viewport_size(dict(width=320, height=568))
     page.tap('#more')
-    page.tap('#kinds [data-kind="集换式卡牌"]')
-    assert page.locator('.game').count() == 1
+    page.tap('#kinds [data-kind="卡牌"]')
+    assert page.locator('.game[href="apps/skein/"]').is_visible()
+    assert page.locator('.game').count() >= 1
     page.tap('#home')
     page.tap('#find')
     assert page.evaluate('document.activeElement.id') == 'search'

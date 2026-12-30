@@ -44,7 +44,7 @@ def arcade(p, root):
         assert p.evaluate('document.body.scrollWidth <= innerWidth'), width
     p.set_viewport_size({'width': 375, 'height': 830})
     p.click('#more')
-    p.click('#kinds button:text-is("集换式卡牌")')
+    p.click('#kinds button:text-is("卡牌")')
     assert p.locator('.game[href="apps/skein/"]').is_visible()
     assert p.is_hidden('#kinds')
     p.click('#more')

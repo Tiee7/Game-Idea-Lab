@@ -17,19 +17,27 @@
     "五波均可完成且扩建保留，过早、过晚、准时干扰有不同反馈"
   ],
   "arcade": {
-    "categories": ["探索", "经营"],
+    "categories": [
+      "生存",
+      "经营"
+    ],
     "mode": "5 波",
     "pitch": "航行在猎舰的视野之外，将机芯送进最后一座还在运作的母港。",
     "screens": [
       {
         "file": "shots/horizon-1.png",
         "caption": "群岛初探 · 选择下一处港口",
-        "steps": ["wait:#port-1:enabled"]
+        "steps": [
+          "wait:#port-1:enabled"
+        ]
       },
       {
         "file": "shots/horizon-2.png",
         "caption": "盐碱湾航线 · 猎舰导弹逼近",
-        "steps": ["#port-3", "frame:#chart[data-cue=hit]"]
+        "steps": [
+          "#port-3",
+          "frame:#chart[data-cue=hit]"
+        ]
       }
     ]
   }

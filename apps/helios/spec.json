@@ -15,13 +15,31 @@
     "第一轮左转一格，换色再撤销。确认迎战，异色命中后应中断。重新开局后检查颜料恢复为两份。",
     "两次同色成功反射后检查外环扩张，左右均可再走第二格。"
   ],
-  "arcade":{
-    "categories":["弹幕射击","策略","动作"],
-    "mode":"单人 · 八轮决斗",
-    "pitch":"与蚀日鸮决斗，转环换色，在金光亮起时反射弹幕。",
-    "screens":[
-      {"file":"shots/helios-1.png","caption":"战术阶段暂停计时，先观察环段颜色和双倍星标。","steps":["wait:#action:enabled"]},
-      {"file":"shots/helios-2.png","caption":"右转至日金星标，等待螺旋弹幕进入回击窗口。","steps":["#right","#action","frame:#arena[data-gate='yes']"]}
+  "arcade": {
+    "categories": [
+      "射击",
+      "策略",
+      "动作"
+    ],
+    "mode": "单人 · 八轮决斗",
+    "pitch": "与蚀日鸮决斗，转环换色，在金光亮起时反射弹幕。",
+    "screens": [
+      {
+        "file": "shots/helios-1.png",
+        "caption": "战术阶段暂停计时，先观察环段颜色和双倍星标。",
+        "steps": [
+          "wait:#action:enabled"
+        ]
+      },
+      {
+        "file": "shots/helios-2.png",
+        "caption": "右转至日金星标，等待螺旋弹幕进入回击窗口。",
+        "steps": [
+          "#right",
+          "#action",
+          "frame:#arena[data-gate='yes']"
+        ]
+      }
     ]
   }
 }

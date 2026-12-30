@@ -17,15 +17,29 @@
     "余额不足进门也没有其他合法行动时会失败"
   ],
   "arcade": {
-    "categories": ["桌游", "动作"],
+    "categories": [
+      "卡牌",
+      "动作"
+    ],
     "mode": "5 段",
     "pitch": "一块煤该拿来移动轨道，还是留给最后一道城门？",
     "screens": [
-      { "file": "shots/slate-1.png", "caption": "桥头 · 转向双煤格", "steps": ["#track-2"] },
+      {
+        "file": "shots/slate-1.png",
+        "caption": "桥头 · 转向双煤格",
+        "steps": [
+          "#track-2"
+        ]
+      },
       {
         "file": "shots/slate-2.png",
         "caption": "北境 · 冰矛正进入弹反窗口",
-        "steps": ["#map-5", "#track-0", "#parry", "frame:#board[data-signal=live]"]
+        "steps": [
+          "#map-5",
+          "#track-0",
+          "#parry",
+          "frame:#board[data-signal=live]"
+        ]
       }
     ]
   }

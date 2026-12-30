@@ -17,19 +17,26 @@
     "机会耗尽可原地重试，恢复本关初始状态"
   ],
   "arcade": {
-    "categories": ["解谜", "物理"],
+    "categories": [
+      "解谜"
+    ],
     "mode": "5 关",
     "pitch": "借月引力画出航道，两位驾驶者共用一次闪避，穿过星眼的封锁。",
     "screens": [
       {
         "file": "shots/eclipse-1.png",
         "caption": "初弦 · 白鹤沿月弧点星",
-        "steps": ["wait:#launch:enabled"]
+        "steps": [
+          "wait:#launch:enabled"
+        ]
       },
       {
         "file": "shots/eclipse-2.png",
         "caption": "双蚀 · 两道星眼视线被黑月截断",
-        "steps": ["#map-4", "wait:#field[data-level='4']"]
+        "steps": [
+          "#map-4",
+          "wait:#field[data-level='4']"
+        ]
       }
     ]
   }

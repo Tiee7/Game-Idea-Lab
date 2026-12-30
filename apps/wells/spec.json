@@ -16,19 +16,34 @@
     "最后一步接通灵泉仍获胜，无可支付桥价时可以原局重试"
   ],
   "arcade": {
-    "categories": ["策略", "解谜", "轻度肉鸽"],
+    "categories": [
+      "策略",
+      "解谜",
+      "肉鸽"
+    ],
     "mode": "单人 / 同机合作",
     "pitch": "先探雾再架桥，轮班经营浮岛航线，让灵泉汇入星塔。",
     "screens": [
       {
         "file": "shots/wells-1.png",
         "caption": "晨湾 · 选一座邻岛探雾",
-        "steps": ["wait:#board[data-phase=play]"]
+        "steps": [
+          "wait:#board[data-phase=play]"
+        ]
       },
       {
         "file": "shots/wells-2.png",
         "caption": "连通首座灵泉，选取遗物后向北延伸桥网",
-        "steps": ["[data-id=\"1,0\"]","#build","[data-id=\"1,1\"]","#build","#options button:first-child","[data-id=\"1,-1\"]","#build","wait:#board[data-linked=\"3\"]"]
+        "steps": [
+          "[data-id=\"1,0\"]",
+          "#build",
+          "[data-id=\"1,1\"]",
+          "#build",
+          "#options button:first-child",
+          "[data-id=\"1,-1\"]",
+          "#build",
+          "wait:#board[data-linked=\"3\"]"
+        ]
       }
     ]
   }

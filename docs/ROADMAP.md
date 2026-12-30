@@ -45,7 +45,8 @@
 - [ ] 从 3 份 `idea.reef` 演化提案中挑选 1 份制作可玩原型，用真实对照验证哪一种规则变化最值得留下来。
 - [ ] 在参与者自愿授权后开展真人试玩，对照预测和人工评价；未经另行授权不公开个人反馈。用独立样本复核权重，保留不支持原假设的结果。
 - [ ] 扩充叙事、合作与无障碍案例，补强 `mechanism`/`growth`/`failure`/`mood`/`duration` 等薄弱维度，减少对 Steam（58）与 Simon Tatham 合集（41）的来源依赖。
-- [ ] 补 Firefox、WebKit 和实体手机触控、软键盘、读屏测试；收敛游戏厅 60 个分散分类标签。
+- [x] 收敛游戏厅 60 个分散分类标签为 13 个规范主类，并升级 `tools/register.mjs` 支持 `parent_ids` 与已有 `idea_id` 登记（见 [决策 0011](../decisions/0011-registry-and-categories.md)）。
+- [ ] 补 Firefox、WebKit 和实体手机触控、软键盘、读屏测试。
 
 ## 持续建设
 - docs：个人思考、原创方法论、研究笔记。

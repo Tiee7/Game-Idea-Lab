@@ -17,15 +17,27 @@
     "最后一弹仍能接通出口，刷新可恢复通过的章节"
   ],
   "arcade": {
-    "categories": ["解谜", "恐怖"],
+    "categories": [
+      "解谜",
+      "叙事"
+    ],
     "mode": "8 章",
     "pitch": "一张裂开的面具，两份矛盾的证词。你能把镜子里的人带出来吗？",
     "screens": [
-      { "file": "shots/mirror-1.png", "caption": "应门 · 甲的十字翻转范围", "steps": ["#glass-12"] },
+      {
+        "file": "shots/mirror-1.png",
+        "caption": "应门 · 甲的十字翻转范围",
+        "steps": [
+          "#glass-12"
+        ]
+      },
       {
         "file": "shots/mirror-2.png",
         "caption": "开镜 · 等准星经过射击窗口",
-        "steps": ["#fire", "frame:#room[data-cue=hit]"]
+        "steps": [
+          "#fire",
+          "frame:#room[data-cue=hit]"
+        ]
       }
     ]
   }

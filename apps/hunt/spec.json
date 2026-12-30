@@ -17,19 +17,28 @@
     "有装甲但无站可配对时判负，震荡波冷却期间不能重复发动"
   ],
   "arcade": {
-    "categories": ["动作", "竞速"],
+    "categories": [
+      "动作",
+      "竞速体育"
+    ],
     "mode": "5 厂区",
     "pitch": "用两圈接通六站，躲开逆行黑车和涌向炉心的无人机。",
     "screens": [
       {
         "file": "shots/hunt-1.png",
         "caption": "盐场 · 开始巡猎",
-        "steps": ["#launch", "frame:#arena[data-station='1']"]
+        "steps": [
+          "#launch",
+          "frame:#arena[data-station='1']"
+        ]
       },
       {
         "file": "shots/hunt-2.png",
         "caption": "双环路 · 收回第三枚导芯",
-        "steps": ["#out", "frame:#arena[data-station='3']"]
+        "steps": [
+          "#out",
+          "frame:#arena[data-station='3']"
+        ]
       }
     ]
   }

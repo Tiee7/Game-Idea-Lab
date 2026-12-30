@@ -16,12 +16,39 @@
     "对同一快照多次索取建议不会消耗回合，也不会改变物证"
   ],
   "arcade": {
-    "categories": ["侦探推理", "解谜", "策略"],
+    "categories": [
+      "解谜",
+      "策略"
+    ],
     "mode": "3 宗案件",
     "pitch": "在封锁前抢下关键机位，修复冷却环路，核对纸带与证物后指认责任人。",
     "screens": [
-      {"file":"shots/cipher-1.png","caption":"午夜冷却 · 首回合勘查两枚封条","steps":["wait:#investigation[data-phase=build]"]},
-      {"file":"shots/cipher-2.png","caption":"冷却回路恢复，交叉核对两份物证","steps":["[data-cell=D1]","[data-cell=B5]","[data-cell=C1]","[data-cell=A2]","[data-cell=B2]","[data-cell=D2]","[data-cell=E2]","[data-cell=A4]","[data-cell=B4]","[data-cell=D4]","[data-cell=E4]","[data-cell=C5]","wait:#investigation[data-phase=deduce]"]}
+      {
+        "file": "shots/cipher-1.png",
+        "caption": "午夜冷却 · 首回合勘查两枚封条",
+        "steps": [
+          "wait:#investigation[data-phase=build]"
+        ]
+      },
+      {
+        "file": "shots/cipher-2.png",
+        "caption": "冷却回路恢复，交叉核对两份物证",
+        "steps": [
+          "[data-cell=D1]",
+          "[data-cell=B5]",
+          "[data-cell=C1]",
+          "[data-cell=A2]",
+          "[data-cell=B2]",
+          "[data-cell=D2]",
+          "[data-cell=E2]",
+          "[data-cell=A4]",
+          "[data-cell=B4]",
+          "[data-cell=D4]",
+          "[data-cell=E4]",
+          "[data-cell=C5]",
+          "wait:#investigation[data-phase=deduce]"
+        ]
+      }
     ]
   }
 }

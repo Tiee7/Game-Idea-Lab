@@ -7,12 +7,12 @@ import { fileURLToPath } from "node:url";
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 
 function parseArgs(argv) {
-  const opts = { slug: "", title: "", parent: "", category: "街机", dryRun: false };
+  const opts = { slug: "", title: "", parent: "", category: "动作", dryRun: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--title") opts.title = argv[++i] ?? "";
     else if (a === "--parent") opts.parent = argv[++i] ?? "";
-    else if (a === "--category") opts.category = argv[++i] ?? "街机";
+    else if (a === "--category") opts.category = argv[++i] ?? "动作";
     else if (a === "--dry-run") opts.dryRun = true;
     else if (!a.startsWith("-") && !opts.slug) opts.slug = a;
     else throw new Error(`未知参数: ${a}`);
