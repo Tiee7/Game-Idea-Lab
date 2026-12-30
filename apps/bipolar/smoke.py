@@ -30,14 +30,22 @@ def board_click(page, pos, nodes, radius):
                      rect["y"] + y * rect["height"] / 700)
 
 
-def solo_flow(browser, base):
+def solo_flow(browser, base, from_hall=False):
     context = browser.new_context(viewport={"width": 375, "height": 812}, has_touch=True)
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda response: errors.append(f"{response.status} {response.url}") if response.status >= 400 else None)
     page.set_default_timeout(15000)
-    page.goto(base + "apps/bipolar/", wait_until="networkidle")
+    if from_hall:
+        page.goto(base, wait_until="networkidle")
+        card = page.locator('#cards a.game[href="apps/bipolar/"]')
+        assert card.count() == 1
+        assert card.locator("img").get_attribute("src") == "apps/covers/bipolar.webp"
+        card.click()
+        page.wait_for_url("**/apps/bipolar/")
+    else:
+        page.goto(base + "apps/bipolar/", wait_until="networkidle")
     page.wait_for_selector("#board canvas")
     assert page.title().startswith("双极环域")
     assert page.locator("#board canvas").count() == 1
@@ -122,8 +130,20 @@ def paired_flow(browser, base):
 
 
 if __name__ == "__main__":
-    if "--public" in sys.argv[1:]:
-        raise SystemExit("Public smoke is enabled after this game is published.")
+    public = "--public" in sys.argv[1:]
+    base = "https://tiee7.github.io/Game-Idea-Lab/" if public else None
+    if public:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(
+                executable_path=shutil.which("chromium"),
+                args=["--disable-background-timer-throttling", "--disable-renderer-backgrounding"],
+            )
+            try:
+                solo_flow(browser, base, from_hall=True)
+            finally:
+                browser.close()
+        print("PASS public gamehall entry, bipolar touch practice, move, pause/restart")
+        raise SystemExit(0)
     with sync_playwright() as playwright, local_room() as root:
         browser = playwright.chromium.launch(
             executable_path=shutil.which("chromium"),

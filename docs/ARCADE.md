@@ -193,6 +193,6 @@
 
 |编号|试玩|分类与策划|模式|玩法|实机图|
 |---:|---|---|---|---|---|
-|106|[双极环域](../apps/bipolar/)|[多人在线战术竞技](../apps/bipolar/spec.json) · [抽签复盘](../ideas/production-106.md)|Phaser|单人练习 / 双人轮替 · 三章战役|指挥飞步手、调相师和守环者，在 8→10→12 节闭环上争夺相位信标多数。|[1](../apps/shots/bipolar-1.png) · [2](../apps/shots/bipolar-2.png)|
+|106|[双极环域](../apps/bipolar/)|[多人在线战术竞技](../apps/bipolar/spec.json) · [抽签复盘](../ideas/production-106.md) · [阶段验收](../apps/bipolar/acceptance.md)|Phaser|单人练习 / 双人轮替 · 三章战役|指挥飞步手、调相师和守环者，在 8→10→12 节闭环上争夺相位信标多数。|[1](../apps/shots/bipolar-1.png) · [2](../apps/shots/bipolar-2.png)|
 
-12 项规则测试和本机双浏览器联机、375px 触屏操作、暂停 / 重开 / 断线回退已通过。公网双端连通性、组合台往返、离线包和最终验收仍待检查，故仍为 105/300；逐项边界见[抽签复盘](../ideas/production-106.md)。
+12 项规则测试、本机双浏览器联机、375px 触屏操作、公开大厅入口、组合台往返和离线包检查已通过。当前 Cloud 浏览器测试没能在公开页面建立双端直连，故仍为 105/300；范围见[阶段验收记录](../apps/bipolar/acceptance.md)。

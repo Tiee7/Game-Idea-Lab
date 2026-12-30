@@ -66,7 +66,9 @@ python apps/reel_smoke.py
 
 电脑按 1/2/3 选队员、←/→步进、↑/↓闪避、J 推击、F 调相、G 架盾、R 整备、P 暂停。手机点队员、指令与高亮目标。飞步手每轮首闪免费，调相师可隔一节翻相，守环者可护住自身或相邻队员。
 
-`node --test apps/bipolar.test.mjs` 检查体力、岗位特长、推击与护盾、信标多数、三章扩环和决胜脉冲；`python apps/bipolar/smoke.py` 检查 375px 触屏、本机双浏览器六轮同步、暂停 / 继续和断线转练习。`python apps/series_smoke.py bipolar` 检查游戏厅、组合台、截图和档案返回；`python apps/portrait_smoke.py bipolar` 检查 320、375、430px 竖屏。
+`node --test apps/bipolar.test.mjs` 检查体力、岗位特长、推击与护盾、信标多数、三章扩环和决胜脉冲；`python apps/bipolar/smoke.py` 检查 375px 触屏、本机双浏览器六轮同步、暂停 / 继续和断线转练习。发布后 `python apps/bipolar/smoke.py --public` 从线上游戏厅验证公开入口和触屏流程。`python apps/series_smoke.py bipolar` 检查游戏厅、组合台、截图和档案返回；`python apps/portrait_smoke.py bipolar` 检查 320、375、430px 竖屏。逐项结果见[验收记录](bipolar/acceptance.md)。
+
+公开 Pages 双浏览器测试未在当前 Cloud 浏览器环境中取得 ICE candidate；本机房间服务测试不等于跨公网联机通过。该限制和未完成项记在[验收记录](bipolar/acceptance.md)。
 
 ## 动作射击专场
 
