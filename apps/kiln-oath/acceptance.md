@@ -20,5 +20,7 @@
 - `node --test tools/production300.test.mjs`：3 项配额回归通过；`node tools/production300.mjs`：64/300、60/76、总配额 300。
 - `python apps/arcade_smoke.py`：本地游戏厅筛选、收藏、镜像关卡、手机导航及白俄罗斯方块商店流程通过。
 - `node tools/engines/pack.mjs /tmp/Game-Idea-Lab-300-kiln-oath.html` 与 `python tools/offline_smoke.py /tmp/Game-Idea-Lab-300-kiln-oath.html`：离线包收录 74 款，全部游戏入口和工作室流程逐项通过。
+- `python apps/arcade_smoke.py --public`：发布后的游戏厅目录、分类、截图和白俄罗斯方块流程通过；公网 375px 实测 Three.js 页面加载、触控移动和反击、返回入口与无报错通过。
+- GitHub Actions：CI `52738811292` 与 Pages 部署 `52738808628` 均成功。
 
-当前记录基于本地 Chromium、软件 WebGL 和规则自动检查。实体手机、实体显卡帧率与真人试玩体验尚未验证。
+当前记录基于本地与公网 Chromium、软件 WebGL 和规则自动检查。实体手机、实体显卡帧率与真人试玩体验尚未验证。
