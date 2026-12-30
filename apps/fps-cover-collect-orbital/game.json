@@ -1,0 +1,27 @@
+{
+  "slug": "fps-cover-collect-orbital",
+  "title": "第一视角·轨道站·掩体推进·收集",
+  "perspective": "fps",
+  "mechanic": "cover",
+  "objective": "collect",
+  "world": "orbital",
+  "palette": {
+    "sky": "#10132e",
+    "ground": "#343967",
+    "accent": "#8be9fd",
+    "hazard": "#ff4d8d"
+  },
+  "seed": 731117,
+  "enemyCount": 8,
+  "waves": 4,
+  "duration": 120,
+  "goalCount": 5,
+  "tradeoff": "Placed cover protects the objective but narrows your own firing lane. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
