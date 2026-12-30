@@ -1,4 +1,4 @@
-"""Verify the entry, gallery, mixer and return path for each registered draw."""
+"""Verify the entry, gallery, mixer and return path for each registered design."""
 import shutil
 import sys
 from http.server import ThreadingHTTPServer
@@ -31,7 +31,7 @@ def verify(page, base, names):
             continue
         verified.add(slug)
         spec = read('apps/' + slug + '/spec')
-        genes_drawn = draws[spec['draw']]['genes']
+        genes_drawn = draws[spec['draw']]['genes'] if 'draw' in spec else spec['genes']
         assert genes_drawn == registered[doc['idea_id']]['gene_refs']
         assert spec['title'] == doc['title']
         page.fill('#search', doc['title'])
@@ -71,7 +71,8 @@ def verify(page, base, names):
         page.click('a[href="../../#games"]')
         page.wait_for_selector('.game')
         assert not errors,errors
-        print('PASS',spec['draw'],slug,'catalog, screenshots, dimensions, undo, selection and archive',flush=True)
+        label = f"draw {spec['draw']}" if 'draw' in spec else 'custom genes'
+        print('PASS',label,slug,'catalog, screenshots, dimensions, undo, selection and archive',flush=True)
     assert not names or verified==set(names), set(names)-verified
 
 

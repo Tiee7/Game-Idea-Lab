@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [60 款原型](../docs/ARCADE.md)。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [61 款原型](../docs/ARCADE.md)。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -102,6 +102,22 @@ python apps/reel_smoke.py
 开局有 6 点能量，最多存 12 点。每块落定回 1 点，本次消除每满 3 行再回 1 点。商店每枚炸弹售价 6 点能量，可以攒能量购买多枚。
 
 使用炸弹会移除棋盘底部 18 行，上方晶块随之下移。即使部分行原本有空格，也会按 18 行计入分数和升级进度。触顶后仍可进入商店并使用炸弹；若新块因此有合法落点，本局继续。点屏幕炸弹按钮或按 B 使用。
+
+## 锈环回声
+
+试玩入口：[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/iron-loop/)；本地服务打开 `apps/iron-loop/`。方向键或 A / D 沿八站椭圆轨道持续驾驶。靠近节点 2、6（环港与铸造区）或 1、3、5（反应堆）后按 E 安装继电器；环港 3 号门、铸造区 0 号返程门、环港 7 号闸门都用 E 操作。
+
+|按键|操作|
+|---|---|
+|A / D 或 ← / →|沿环轨逆时针 / 顺时针驾驶|
+|E / Enter|安装继电器或操作当前闸门|
+|空格|驶到脉冲标记节点，在命中前最后 0.58 秒弹反|
+|Q|部署护卫，拦下当前脉冲的一次冲击|
+|P|暂停或继续；R 在结算后重开|
+
+安装继电器消耗 2 电荷和 1 合金；成功弹反返还 1 电荷。先在环港接通 2 号接口，进入铸造区接通 2 / 6 号位取得相位耦合器，然后折返环港打开 7 号闸门。核心有 6 点完整度，脉冲命中前有 2.15 秒预警；每局可部署两次护卫。手机屏幕底部有持续按压驾驶键和独立的安装、弹反、护卫按钮。
+
+`node --test apps/iron-loop.test.mjs` 验证三片区路线、资源、弹反、护卫和失败条件；`python apps/iron-loop/smoke.py` 检查手机触控、首次安装和重开。
 
 ### 测试与离线版
 

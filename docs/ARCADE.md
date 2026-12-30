@@ -1,6 +1,6 @@
 # 游戏目录
 
-共收录 60 款原型。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
+共收录 61 款原型。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
 
 本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 9 款独立实现的射击原型。编号 7 至 50 来自同一随机种子，每组抽取 16 个维度，各组的游戏类型互不重复。游戏厅采用多种分类标签，便于查找。
 
@@ -66,3 +66,4 @@
 |射击原型|[窑炉疾行](https://tiee7.github.io/Game-Idea-Lab/apps/kiln-runner/)|[射击](../apps/kiln-runner/)|原生网页|第三人称|把电芯运回炉心，或把手中的货物当作一发重弹。|[1](../apps/shots/kiln-runner-1.png) · [2](../apps/shots/kiln-runner-2.png)|
 |射击原型|[Slipstream](https://tiee7.github.io/Game-Idea-Lab/apps/slipstream/)|[射击](../apps/slipstream/)|原生网页|第三人称|滑进冷却通道为下一枪蓄能，再离开中线找射界。|[1](../apps/shots/slipstream-1.png) · [2](../apps/shots/slipstream-2.png)|
 |射击原型|[PRESSURE VAULT](https://tiee7.github.io/Game-Idea-Lab/apps/pressure-vault/)|[射击](../apps/pressure-vault/)|原生网页|第一人称|射击阀门推开敌人，留意低压时加快的耗氧速度。|[1](../apps/shots/pressure-vault-1.png) · [2](../apps/shots/pressure-vault-2.png)|
+|新作|[锈环回声](https://tiee7.github.io/Game-Idea-Lab/apps/iron-loop/)|[动作](../apps/iron-loop/)|Phaser|三片区短程关卡|驾驶工业环轨，在铺设继电器与弹回脉冲之间分配电荷；解锁铸造区后折返旧环港。|[1](../apps/shots/iron-loop-1.png) · [2](../apps/shots/iron-loop-2.png) · [3](../apps/shots/iron-loop-3.png)|

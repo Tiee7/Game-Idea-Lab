@@ -2,7 +2,7 @@
 
 游戏创意实验室：持续积累、组合、评估和演化游戏设计知识，而非单一游戏项目。
 
-[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 60 款原型与实机图](docs/ARCADE.md)　·　[灵感老虎机](https://tiee7.github.io/Game-Idea-Lab/apps/)　·　[进阶组合台](https://tiee7.github.io/Game-Idea-Lab/apps/#mix)
+[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 61 款原型与实机图](docs/ARCADE.md)　·　[灵感老虎机](https://tiee7.github.io/Game-Idea-Lab/apps/)　·　[进阶组合台](https://tiee7.github.io/Game-Idea-Lab/apps/#mix)
 
 **摇一个游戏构想**　[试试《深蓝叠影》](https://tiee7.github.io/Game-Idea-Lab/apps/?roll=puzzle.stack.keys.fuse.reef.pixel&hold=genre.action#studio)，已锁定益智解谜和拼块消行。按「摇一摇」换目标、规则变化、世界和风格，点图标锁定，点名称手选。结果会说明玩家要做的选择和失误后的补救方法。可以复制链接、收藏或导出开发提示词。[查看分类对比](decisions/0012-reels.md)
 
@@ -58,10 +58,10 @@
 
 ## 游戏厅与组合方案
 
-[游戏目录](docs/ARCADE.md)收录 60 款原型，包括首批 6 款、44 款抽签作品、本期精选《白俄罗斯方块》和 9 款独立实现的射击原型。22 款使用 Three.js，13 款使用 Phaser，另外 25 款使用浏览器原生的 HTML、SVG 或 Canvas。在[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)可按标题、分类或玩法搜索。
+[游戏目录](docs/ARCADE.md)收录 61 款原型，包括首批 6 款、44 款抽签作品、本期精选《白俄罗斯方块》、9 款独立实现的射击原型和新作《锈环回声》。22 款使用 Three.js，14 款使用 Phaser，另外 25 款使用浏览器原生的 HTML、SVG 或 Canvas。在[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)可按标题、分类或玩法搜索。
 
 已有离线版的玩家可直接在现代浏览器中打开 Game-Idea-Lab.html。构建和测试见[应用说明](apps/README.md)。
 
-- 《棱港突袭》《风痕剑庭》采用 Three.js，分别强化了港区材质、武器动作与剑庭的弹反、受击。Phaser 驱动《烬火回廊》的角色与地宫。
+- 《棱港突袭》《风痕剑庭》采用 Three.js，分别强化了港区材质、武器动作与剑庭的弹反、受击。Phaser 驱动《烬火回廊》的角色与地宫，也驱动新作《锈环回声》的工业环轨、接线与弹反。
 - 44 款抽签作品按[原始抽签记录](ideas/draws.json)选取 16 个维度，登记先后与抽签编号无关。查阅[可执行策划](ideas/designs.json)可了解每款的规则和实机截图。[制作流程](skills/build-game/SKILL.md)列出试玩和验收步骤。
 - 试试《夜桥接力》的换道配对、《双星照影》的双舟引力、《停炉调查》的证物推理和《沉海测线》的海上追逐。44 款新作和 3 款重制动作游戏均可从游戏内返回组合台查看完整选择。最初三款保留原有创意档案。

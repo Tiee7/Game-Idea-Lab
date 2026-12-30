@@ -2371,5 +2371,38 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.iron-loop",
+    "kind": "idea",
+    "title": "锈环回声",
+    "description": "工业环港遭遇反应堆脉冲故障。轨道舱驾驶员必须把有限合金和电荷分配给接线与弹反，先在铸造区制造相位耦合器，再回到旧环港打开封锁路线。脉冲目标按轮换顺序公开，护卫资源提供有限补救；线路安装顺序和弹反窗口构成每局的主要权衡。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.metroid",
+      "gene.parry",
+      "gene.place",
+      "gene.squad",
+      "gene.budget",
+      "gene.loop",
+      "gene.production",
+      "gene.stuck",
+      "gene.factoryworld",
+      "gene.driver",
+      "gene.track",
+      "gene.protect",
+      "gene.tension",
+      "gene.volume",
+      "gene.fast",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1219">
+  <title>锈环回声 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games">← 游戏厅</a>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=iron-loop#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="cabinet" data-action-controls>
+      <aside>
+        <p class="eyebrow">61 / INDUSTRIAL ECHO</p>
+        <h1>锈环回声</h1>
+        <p class="lead">驾驶环轨，接回冷却线路，压住反应堆的脉冲。</p>
+        <details class="how">
+          <summary>玩法说明</summary>
+          <p>一趟穿过环港、铸造区和反应堆的短程突入。方向键或 A / D 沿环轨驾驶；在接口旁按 E 安装继电器，每枚消耗 2 电荷和 1 合金。</p>
+          <p><strong>红脉冲先报出目标节点。</strong>赶到标记处，在命中前最后 0.58 秒按空格弹反，既保住核心又回收电荷。Q 部署护卫，可拦下一次冲击。</p>
+          <p>优先铺线能打开新区域；把电荷留给弹反则更容易保住核心。铸造区的相位耦合器会解锁环港旧闸门，最后回到反应堆完成三处接线。</p>
+        </details>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span class="zone-readout"><small>区域</small><strong id="zone">环港</strong></span>
+          <span class="core-readout"><small>核心</small><strong id="coreReadout">6 / 6</strong><i id="coreBar"></i></span>
+          <span class="resource"><small>电荷</small><strong id="charge">7</strong></span>
+          <span class="resource"><small>合金</small><strong id="parts">4</strong></span>
+          <span class="resource"><small>护卫</small><strong id="guards">2</strong></span>
+          <span class="score-readout"><small>线路分</small><strong id="score">0</strong></span>
+          <button id="pause" class="chip" type="button" disabled>暂停</button>
+          <button id="reset" class="chip" type="button">重开</button>
+        </div>
+        <div class="stage" id="stage">
+          <div id="world" role="img" aria-label="环形工业设施俯视图，橙色轨道舱沿轨道行驶"></div>
+          <div class="phase-label" aria-hidden="true">RING 01 <span>·</span> COLD CIRCUIT</div>
+          <div id="pulse" class="pulse-note">弹反窗口：脉冲出现后最后 0.58 秒</div>
+          <div id="startLayer" class="overlay">
+            <div class="brief">
+              <span class="overline">RING STATION · OPERATOR LOG 01</span>
+              <h2>脉冲正在上升</h2>
+              <p>先沿环轨驶到 2 号接口，接通铸造门。红光给出受击位置；移动、部署护卫，或在最后半秒弹反。</p>
+              <button id="start" class="primary" type="button">启动轨道舱</button>
+            </div>
+          </div>
+          <div id="resultLayer" class="overlay" hidden>
+            <div class="brief">
+              <span class="overline">SYSTEM REPORT</span>
+              <h2 id="resultTitle">线路中断</h2>
+              <p id="resultText"></p>
+              <button id="startOver" class="primary" type="button">再跑一趟</button>
+            </div>
+          </div>
+        </div>
+        <div class="route-line"><strong>当前目标</strong><span id="objective">沿环轨驾驶，连接节点并关停反应堆。</span></div>
+        <p id="event" role="status" aria-live="polite">沿着椭圆环轨驾驶。先把环港的继电器接到 2 号位。</p>
+        <div class="controls">
+          <div class="drive-cluster" aria-label="轨道驾驶">
+            <button class="control drive" type="button" data-drive="KeyA" aria-label="逆时针驾驶">◀ <small>转向</small></button>
+            <button class="control drive" type="button" data-drive="KeyD" aria-label="顺时针驾驶"><small>顺时针</small> ▶</button>
+          </div>
+          <div class="action-cluster">
+            <button id="interact" class="control install" type="button" disabled>靠近接口</button>
+            <button id="parry" class="control parry" type="button" disabled><kbd>空格</kbd> 弹反</button>
+            <button id="guard" class="control guard" type="button" disabled><kbd>Q</kbd> 护卫</button>
+          </div>
+          <span class="note">A / D 或 ← / → 驾驶 · E 安装 / 闸门 · 空格弹反 · Q 护卫 · P 暂停</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>
