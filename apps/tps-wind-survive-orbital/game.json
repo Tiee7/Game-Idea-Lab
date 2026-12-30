@@ -1,0 +1,27 @@
+{
+  "slug": "tps-wind-survive-orbital",
+  "title": "肩后视角·轨道站·风偏射击·生存",
+  "perspective": "tps",
+  "mechanic": "wind",
+  "objective": "survive",
+  "world": "orbital",
+  "palette": {
+    "sky": "#10132e",
+    "ground": "#343967",
+    "accent": "#8be9fd",
+    "hazard": "#ff4d8d"
+  },
+  "seed": 731207,
+  "enemyCount": 9,
+  "waves": 6,
+  "duration": 60,
+  "goalCount": 60,
+  "tradeoff": "The gust boosts traversal while making distant shots less reliable. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}

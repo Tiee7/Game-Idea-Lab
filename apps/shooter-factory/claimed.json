@@ -1258,5 +1258,11 @@
     "game_slug": "tps-wind-survive-dock",
     "reason": "在盐港的肩后视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要在 59 秒倒计时中保住装甲。核心取舍是：The gust boosts traversal while making distant shots less reliable. Holding a defensible position is safer but reduces access to supplies.",
     "title": "肩后视角·盐港·风偏射击·生存"
+  },
+  {
+    "matrix_slug": "tps-wind-survive-orbital",
+    "game_slug": "tps-wind-survive-orbital",
+    "reason": "在轨道站的肩后视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要在 60 秒倒计时中保住装甲。核心取舍是：The gust boosts traversal while making distant shots less reliable. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "肩后视角·轨道站·风偏射击·生存"
   }
 ]
