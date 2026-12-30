@@ -1,0 +1,27 @@
+{
+  "slug": "tps-pressure-extract-orbital",
+  "title": "肩后视角·轨道站·压力阀控·撤离",
+  "perspective": "tps",
+  "mechanic": "pressure",
+  "objective": "extract",
+  "world": "orbital",
+  "palette": {
+    "sky": "#10132e",
+    "ground": "#343967",
+    "accent": "#8be9fd",
+    "hazard": "#ff4d8d"
+  },
+  "seed": 731247,
+  "enemyCount": 9,
+  "waves": 6,
+  "duration": 100,
+  "goalCount": 1,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape"
+  ]
+}
