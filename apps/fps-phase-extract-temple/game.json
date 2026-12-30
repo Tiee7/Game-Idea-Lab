@@ -1,0 +1,27 @@
+{
+  "slug": "fps-phase-extract-temple",
+  "title": "第一视角·古庙·相位切换·撤离",
+  "perspective": "fps",
+  "mechanic": "phase",
+  "objective": "extract",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731050,
+  "enemyCount": 7,
+  "waves": 5,
+  "duration": 99,
+  "goalCount": 1,
+  "tradeoff": "Phasing bypasses cover but briefly disables your weapon. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape"
+  ]
+}
