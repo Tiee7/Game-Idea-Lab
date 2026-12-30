@@ -496,5 +496,11 @@
     "game_slug": "fps-wind-extract-ice",
     "reason": "在冰原的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要削减巡逻队并在 123 秒窗口内进入撤离门。核心取舍是：The gust boosts traversal while making distant shots less reliable. The direct route is exposed; the longer flank costs time and ammunition.",
     "title": "第一视角·冰原·风偏射击·撤离"
+  },
+  {
+    "matrix_slug": "fps-wind-extract-temple",
+    "game_slug": "fps-wind-extract-temple",
+    "reason": "在古庙的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要削减巡逻队并在 124 秒窗口内进入撤离门。核心取舍是：The gust boosts traversal while making distant shots less reliable. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "第一视角·古庙·风偏射击·撤离"
   }
 ]
