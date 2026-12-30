@@ -1,0 +1,28 @@
+{
+  "slug": "tps-salvage-clear-dock",
+  "title": "肩后视角·盐港·战场回收·清场",
+  "perspective": "tps",
+  "mechanic": "salvage",
+  "objective": "clear",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731276,
+  "enemyCount": 11,
+  "waves": 3,
+  "duration": 95,
+  "goalCount": 9,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. A fast clear earns the bonus cache but leaves less time to recover.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.clear",
+    "gene.count"
+  ]
+}

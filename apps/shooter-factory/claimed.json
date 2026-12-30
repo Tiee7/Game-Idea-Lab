@@ -1654,5 +1654,11 @@
     "game_slug": "tps-cover-extract-temple",
     "reason": "在古庙的肩后视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要削减巡逻队并在 140 秒窗口内进入撤离门。核心取舍是：Placed cover protects the objective but narrows your own firing lane. The direct route is exposed; the longer flank costs time and ammunition.",
     "title": "肩后视角·古庙·掩体推进·撤离"
+  },
+  {
+    "matrix_slug": "tps-salvage-clear-dock",
+    "game_slug": "tps-salvage-clear-dock",
+    "reason": "在盐港的肩后视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要在 3 波中逐波清除每名敌人。核心取舍是：Salvaging improves damage but requires leaving safe cover. A fast clear earns the bonus cache but leaves less time to recover.",
+    "title": "肩后视角·盐港·战场回收·清场"
   }
 ]
