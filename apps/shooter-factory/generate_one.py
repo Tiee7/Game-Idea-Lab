@@ -80,8 +80,7 @@ def build_idea(row: dict[str, Any]) -> dict[str, Any]:
         'id': f"idea.{row['slug']}", 'kind': 'idea', 'schema_version': 1, 'version': 1,
         'title': title, 'description': description, 'status': 'active', 'license': 'reserved',
         'sources': [], 'relations': [], 'gene_refs': list(row['gene_refs']), 'parent_ids': [],
-        'evaluation': None, 'custom': {'matrix_slug': row['slug'], 'matrix_title': row['title'],
-                                      'mechanic': mechanic_name, 'objective': objective_name}
+        'evaluation': None, 'custom': {}
     }
 
 
@@ -130,8 +129,8 @@ def build_design(row: dict[str, Any]) -> dict[str, Any]:
             'pitch': f"在{world}的{perspective}战场中，{mechanic_rule}，再完成{objective_name}。",
             'screens': [{
                 'file': f'shots/{slug}-1.png',
-                'caption': f'{title} · 启动后的实机画面（待 capture.py 生成）',
-                'steps': ['#start']
+                'caption': f'{title} · 特殊动作触发后的实机画面',
+                'steps': ['#start', '#special']
             }]
         }
     }

@@ -29,6 +29,8 @@ class GenerateOneTests(unittest.TestCase):
         self.assertEqual(idea, generator.build_idea(dict(self.row)))
         self.assertEqual(design, generator.build_design(dict(self.row)))
         self.assertEqual(idea['title'], design['title'])
+        self.assertEqual(idea['custom'], {})
+        self.assertEqual(design['arcade']['screens'][0]['steps'], ['#start', '#special'])
         self.assertIn('回声脉冲', idea['description'])
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
