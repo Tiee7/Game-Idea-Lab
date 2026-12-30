@@ -6978,5 +6978,28 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.tps-salvage-collect-temple",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "肩后视角·古庙·战场回收·收集",
+    "description": "在古庙的肩后视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要沿左右与纵深路线穿过全部 7 个补给缓存。核心取舍是：Salvaging improves damage but requires leaving safe cover. Extra crates improve the payout but expose you to another patrol.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.collect",
+      "gene.count"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]

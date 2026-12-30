@@ -1,0 +1,28 @@
+{
+  "slug": "tps-salvage-collect-temple",
+  "title": "肩后视角·古庙·战场回收·收集",
+  "perspective": "tps",
+  "mechanic": "salvage",
+  "objective": "collect",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731295,
+  "enemyCount": 6,
+  "waves": 6,
+  "duration": 114,
+  "goalCount": 7,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect",
+    "gene.count"
+  ]
+}
