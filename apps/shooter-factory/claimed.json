@@ -334,5 +334,11 @@
     "game_slug": "fps-phase-extract-dock",
     "reason": "在盐港的第一视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要削减巡逻队并在 95 秒窗口内进入撤离门。核心取舍是：Phasing bypasses cover but briefly disables your weapon. The direct route is exposed; the longer flank costs time and ammunition.",
     "title": "第一视角·盐港·相位切换·撤离"
+  },
+  {
+    "matrix_slug": "fps-phase-extract-orbital",
+    "game_slug": "fps-phase-extract-orbital",
+    "reason": "在轨道站的第一视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要削减巡逻队并在 96 秒窗口内进入撤离门。核心取舍是：Phasing bypasses cover but briefly disables your weapon. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "第一视角·轨道站·相位切换·撤离"
   }
 ]
