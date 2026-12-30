@@ -5881,5 +5881,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.tps-pressure-collect-ice",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "肩后视角·冰原·压力阀控·收集",
+    "description": "在冰原的肩后视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要沿左右与纵深路线穿过全部 4 个补给缓存。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. Extra crates improve the payout but expose you to another patrol.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.collect"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
