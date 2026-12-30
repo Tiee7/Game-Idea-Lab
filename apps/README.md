@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [105 款原型](../docs/ARCADE.md)，其中 101 款已计入 300 款验收。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；《盲区工序》《雾砦誓约》《云砧远征》和《黑炉白轨》均有可玩入口。运行 `python apps/blackrail/smoke.py` 检查三角色命令、岔口、暂停续战、五种视口和四章通关；追加 `--public` 验证 GitHub Pages 游戏厅入口与线上整场流程。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 101 款、覆盖 68/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [106 款原型](../docs/ARCADE.md)，其中 101 款已计入 300 款验收，#102《星缆守夜》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；《黑炉白轨》《星缆守夜》等均有可玩入口。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 101 款、另有 1 款制作中，覆盖 68/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -136,6 +136,21 @@ python tools/offline_smoke.py /tmp/动作射击专场.html
 手机可以点相邻轨道节点和敌影，也可使用下方方向键、行动键与岔口线路按钮。轨道只在亮起的固定节点连接。岚、澄、律按顺序行动，三条命令用完后敌群推进一次。
 
 逐款验收记录见 [acceptance.md](blackrail/acceptance.md)。运行 `node --test apps/blackrail.test.mjs`、`python apps/blackrail/smoke.py` 和 `python apps/blackrail/smoke.py --public`，分别检查规则、本机操作与线上游戏厅入口，并用实际页面控件通关四章。
+
+## 星缆守夜 · 制作中
+
+从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/starcable/)进入，或本地服务打开 `apps/starcable/`。这是 10 节点分岔星图上的三波短战役：舟手驶向星芯，测绘师扫描未知航点或压制敌影，守夜人攻击近敌或为归灯塔架盾。每轮三人各行动一次，次序由玩家决定；公开红色断纹是驶入即失败的裂隙。该作固定为 #102 战棋，完整组合可由 `node tools/production300.mjs --draw 102` 复现，目前制作中，尚未计入完成数。
+
+|按键|操作|
+|---|---|
+|1 / 2 / 3|选择舟手 / 测绘师 / 守夜人|
+|方向键 / WASD|沿星缆选相邻航点|
+|M / Q / J / F / G|驾驶 / 扫描 / 压制 / 攻击 / 架盾|
+|Enter|执行当前聚焦的地图节点|
+|P|暂停或继续|
+|R|结算后重开|
+
+手机点按队员卡、行动按钮和目标航点。`node --test apps/starcable.test.mjs` 检查种子星图、移动、扫描、护盾、敌影、改装和胜负规则；`python apps/starcable/smoke.py` 检查 375px 触屏上的驾驶、扫描、架盾、回合推进、暂停、重开与页面布局。
 
 ## 锈环回声
 

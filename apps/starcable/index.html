@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08141b">
+  <meta name="description" content="在分岔星缆上调度三名夜巡队员，收齐星芯并守住归灯塔。">
+  <title>星缆守夜 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="starcable">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=starcable#mix">组合方案</a>
+        <button id="fullscreen" type="button" aria-label="切换全屏">全屏</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="masthead">
+      <div>
+        <p class="eyebrow">CONSTELLATION WATCH / SQUAD TACTICS</p>
+        <h1>星缆<span>守夜</span></h1>
+        <p class="lead">三人各走一步。先找星芯，还是先截住逼近归灯塔的敌影？</p>
+      </div>
+      <div class="masthead-mark"><span>THE NIGHT SHIFT</span><strong>三波守望</strong><i>分岔星图 · 自选行动序</i></div>
+    </section>
+
+    <section class="game-shell" aria-label="星缆守夜战役">
+      <div class="board-column">
+        <div class="battle-hud">
+          <div class="hud-stat"><small>波次 / 回合</small><strong id="wave-label">01 <i>/ 01</i></strong></div>
+          <div class="hud-stat"><small>星芯</small><strong id="fragment-label">00 <i>/ 03</i></strong></div>
+          <div class="hud-stat"><small>归灯塔</small><strong id="core-label">05 <i>/ 05</i></strong></div>
+          <div class="hud-stat"><small>辉流</small><strong id="charge-label">02 <i>/ 04</i></strong></div>
+          <button id="pause" class="hud-button" type="button" disabled aria-pressed="false">暂停</button>
+          <button id="reset" class="hud-button" type="button">重开</button>
+        </div>
+        <div id="board" class="stage" data-phase="opening" aria-label="十节点星缆战术地图">
+          <div id="world" class="world" aria-hidden="true"></div>
+          <div id="node-buttons" class="node-buttons" aria-label="星缆航点"></div>
+          <div class="stage-topline"><span><i class="signal-dot"></i><b id="sector-label">归灯星区</b></span><span id="round-label">ROUTE MAP / 01</span></div>
+          <div id="scene-message" class="scene-message" role="status">队员待命。按星图上的红色断纹避开裂隙。</div>
+          <div id="overlay" class="stage-overlay">
+            <section class="overlay-card" role="dialog" aria-labelledby="overlay-title">
+              <p id="overlay-kicker" class="signal">NIGHT WATCH / 01</p>
+              <h2 id="overlay-title">归灯塔失去联络</h2>
+              <p id="overlay-copy">三名队员，各有一个行动。先后顺序由你安排；每轮结束后，敌影沿星缆向核心推进。</p>
+              <button id="start" class="primary" type="button">编队完成 · 出发　→</button>
+              <div id="upgrade-cards" class="upgrade-cards" hidden></div>
+              <div class="overlay-actions">
+                <button id="resume" class="primary" type="button" hidden>继续守夜　→</button>
+                <button id="again" class="primary" type="button" hidden>重开此星图　↻</button>
+                <button id="shuffle" class="quiet-button" type="button" hidden>换一张星图</button>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="board-footer">
+          <div class="legend">
+            <span><i class="legend-ship">⌃</i>飞舟</span>
+            <span><i class="legend-fragment">✦</i>星芯</span>
+            <span><i class="legend-enemy">!</i>敌影 / 数字为护甲</span>
+            <span><i class="legend-rift">×</i>裂隙 · 驶入即败</span>
+          </div>
+          <div class="round-status"><span id="shield-label" class="shield-label">穹顶 00</span><div class="mission-pips" aria-label="本轮行动次数"><span id="pip-1"></span><span id="pip-2"></span><span id="pip-3"></span></div></div>
+        </div>
+      </div>
+
+      <aside class="command-column">
+        <section class="panel signal-panel">
+          <div class="panel-head"><span class="panel-kicker">CURRENT SIGNAL</span><span id="actions-left" class="action-count">3 / 3 行动</span></div>
+          <h2 id="status-title">编队就绪</h2>
+          <p id="status-copy" class="panel-copy">选行动者，再选动作。三人都行动后，敌影才会推进。</p>
+          <div id="target-help" class="target-help">行动顺序没有固定答案。</div>
+        </section>
+
+        <section class="panel crew-panel">
+          <div class="panel-kicker"><span>01 / THREE OPERATORS</span><span>小队行动</span></div>
+          <div class="crew-list">
+            <button id="role-pilot" class="crew-card pilot active" type="button" data-role="pilot" aria-pressed="true">
+              <span class="crew-mark">航</span><span class="crew-copy"><strong>舟手 · 唐遥</strong><small>沿相连缆线驾驶，靠岸回收星芯</small></span><b class="crew-state">待命</b>
+            </button>
+            <button id="role-scout" class="crew-card scout" type="button" data-role="scout" aria-pressed="false">
+              <span class="crew-mark">测</span><span class="crew-copy"><strong>测绘师 · 纪澜</strong><small>揭开未知航点，或压制远处敌影</small></span><b class="crew-state">待命</b>
+            </button>
+            <button id="role-warden" class="crew-card warden" type="button" data-role="warden" aria-pressed="false">
+              <span class="crew-mark">守</span><span class="crew-copy"><strong>守夜人 · 叶岑</strong><small>打击近敌，或为归灯塔架盾</small></span><b class="crew-state">待命</b>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel action-panel">
+          <div class="panel-kicker">02 / COMMAND DECK</div>
+          <div class="action-grid">
+            <button id="action-move" class="action-button" type="button" data-role="pilot" data-action="move"><b>驾驶</b><small>驶向相连航点</small></button>
+            <button id="action-scan" class="action-button" type="button" data-role="scout" data-action="scan"><b>扫描 / 回流</b><small>揭示未知点或回收辉流</small></button>
+            <button id="action-jam" class="action-button" type="button" data-role="scout" data-action="jam"><b>压制</b><small>延缓两段内敌影</small></button>
+            <button id="action-strike" class="action-button" type="button" data-role="warden" data-action="strike"><b>近距攻击</b><small>打击相邻敌影</small></button>
+            <button id="action-brace" class="action-button brace" type="button" data-role="warden" data-action="brace"><b>架盾</b><small>满盾时修复核心或回流</small></button>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-kicker">03 / FLIGHT RECORDER</div>
+          <div id="event-log" class="event-log" aria-live="polite"></div>
+        </section>
+      </aside>
+    </section>
+
+    <details class="manual">
+      <summary>完整规则与操作</summary>
+      <div class="manual-copy">
+        <p><strong>编队。</strong>舟手、测绘师、守夜人每轮各行动一次。先后顺序可自由安排；三次行动完成后，敌影沿最短星缆向归灯塔推进一段。整场共三波，每波三轮。</p>
+        <p><strong>星图和星芯。</strong>六个环点由归灯塔相连，三个外哨分别接入环点。三枚星芯藏在九个非核心航点中，测绘师可以花一点辉流揭示两段内的一个未知点。舟手靠岸时自动收回星芯。改装「折跃桨」可沿安全航路跨越两条缆线。</p>
+        <p><strong>队员动作。</strong>舟手驾驶到一个相邻点；撞上敌影会削掉一点护甲，击散后可占据航点。测绘师可以扫描或花一点辉流压制两段内敌影一轮；扫描已知点会回收一点辉流。守夜人攻击相邻敌影，或架起一层穹顶护盾。护盾已满时，架盾会修复受损核心；核心完整时则回收一点辉流。每名队员每轮只能行动一次。</p>
+        <p><strong>补给和防守。</strong>停在星铸台结束整轮可回复一点辉流。敌影撞到核心时优先消耗一层护盾，否则归灯塔完整度减一。明确标出的红色断纹是裂隙，飞舟驶入立即失败；它不会遮断可达星芯的路线。</p>
+        <p><strong>改装和胜负。</strong>第三、第六轮结束后从三项改装中选一项。完成第九轮时必须收齐三枚星芯且核心仍有完整度。方向键或 WASD 选航点，回车确认；数字键 1/2/3 选择队员，P 暂停。手机点按队员、动作和目标。</p>
+      </div>
+    </details>
+  </main>
+
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

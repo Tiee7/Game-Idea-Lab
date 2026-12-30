@@ -4054,5 +4054,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.starcable",
+    "kind": "idea",
+    "title": "星缆守夜",
+    "description": "在分岔星缆上轮番调度舟手、测绘师和守夜人，收齐三枚星芯，同时让敌影别碰到归灯塔。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.srpg",
+      "gene.draft",
+      "gene.reveal",
+      "gene.squad",
+      "gene.hidden",
+      "gene.collect",
+      "gene.production",
+      "gene.hazard",
+      "gene.fantasy",
+      "gene.driver",
+      "gene.network",
+      "gene.protect",
+      "gene.tension",
+      "gene.binary",
+      "gene.wave",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

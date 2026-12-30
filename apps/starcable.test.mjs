@@ -4,6 +4,69 @@ import { NODE_LAYOUT, act, chooseUpgrade, createRun, distance, start } from "./s
 
 const begun = (seed = 7) => start(createRun(seed));
 
+function safeRoute(run, target) {
+  const occupied = new Set(run.enemies.map((enemy) => enemy.node));
+  const blocked = new Set(Object.values(run.nodes).filter((node) => node.content === "rift").map((node) => node.id));
+  for (const id of occupied) if (id !== target) blocked.add(id);
+  const queue = [[run.ship]];
+  const seen = new Set([run.ship]);
+  for (let cursor = 0; cursor < queue.length; cursor++) {
+    const path = queue[cursor];
+    const current = path.at(-1);
+    if (current === target) return path;
+    for (const id of NODE_LAYOUT[current].neighbors) {
+      if (blocked.has(id) || seen.has(id)) continue;
+      seen.add(id);
+      queue.push([...path, id]);
+    }
+  }
+  return null;
+}
+
+function playSeededCampaign(seed) {
+  let run = begun(seed);
+  const upgradePriority = ["lance", "overdrive", "hull", "deep-scan", "capacitor", "foundry"];
+  for (let turn = 0; turn < 40 && !["won", "lost"].includes(run.phase); turn++) {
+    if (run.phase === "draft") {
+      const id = run.offers.slice().sort((a, b) => upgradePriority.indexOf(a) - upgradePriority.indexOf(b))[0];
+      run = chooseUpgrade(run, id);
+      continue;
+    }
+    if (!run.actions.includes("pilot")) {
+      const knownFragments = Object.values(run.nodes).filter((node) => node.known && node.content === "fragment" && !node.collected);
+      const unexplored = Object.values(run.nodes).filter((node) => !node.known);
+      const goals = [...knownFragments, ...unexplored].sort((a, b) => distance(run.ship, a.id) - distance(run.ship, b.id));
+      const route = goals.map((node) => safeRoute(run, node.id)).find((path) => path?.length > 1);
+      if (route) {
+        const range = run.upgrades.includes("overdrive") ? 2 : 1;
+        run = act(run, "pilot", "move", route[Math.min(range, route.length - 1)]);
+      }
+      if (!run.actions.includes("pilot")) {
+        const neighbor = NODE_LAYOUT[run.ship].neighbors.find((id) => run.nodes[id].content !== "rift");
+        if (neighbor) run = act(run, "pilot", "move", neighbor);
+      }
+    }
+    if (!run.actions.includes("scout")) {
+      const urgent = run.enemies.find((enemy) => distance("core", enemy.node) <= 1 && distance(run.ship, enemy.node) <= 2);
+      const nearby = run.enemies.find((enemy) => distance(run.ship, enemy.node) <= 2);
+      const threat = urgent ?? nearby;
+      if (threat && run.charge > 0) run = act(run, "scout", "jam", threat.id);
+      if (!run.actions.includes("scout")) {
+        const unknown = Object.values(run.nodes).filter((node) => !node.known && distance(run.ship, node.id) <= 2)
+          .sort((a, b) => distance(run.ship, a.id) - distance(run.ship, b.id))[0];
+        if (unknown && run.charge > 0) run = act(run, "scout", "scan", unknown.id);
+        if (!run.actions.includes("scout")) run = act(run, "scout", "scan", "core");
+      }
+    }
+    if (!run.actions.includes("warden")) {
+      const enemy = run.enemies.filter((item) => distance(run.ship, item.node) <= 1)
+        .sort((a, b) => distance("core", a.node) - distance("core", b.node))[0];
+      run = enemy ? act(run, "warden", "strike", enemy.id) : act(run, "warden", "brace");
+    }
+  }
+  return run;
+}
+
 test("starcable: seeded star maps are connected and contain three recoverable cores", () => {
   for (let seed = 1; seed <= 80; seed++) {
     const run = createRun(seed);
@@ -48,6 +111,14 @@ test("starcable: scanning reveals one reachable secret and spends one charge", (
   assert.equal(next.charge, run.charge - 1);
   assert.match(next.message, /已揭示/);
   assert.equal(act(next, "scout", "scan", target.id), next);
+});
+
+test("starcable: the scout can recover charge from a known node when supplies run low", () => {
+  const run = begun();
+  run.charge = 0;
+  const next = act(run, "scout", "scan", "core");
+  assert.equal(next.charge, 1);
+  assert.equal(next.actions.includes("scout"), true);
 });
 
 test("starcable: docking collects a fragment once and reveals ordinary nodes", () => {
@@ -107,6 +178,35 @@ test("starcable: a shield absorbs a core hit, while an unshielded hit reduces in
   assert.equal(hit.core, 4);
   assert.equal(hit.shield, 0);
   assert.deepEqual(hit.enemies, []);
+});
+
+test("starcable: a full shield gives the warden a useful repair or supply action", () => {
+  const damaged = begun();
+  damaged.shield = 2;
+  damaged.core = 3;
+  const repaired = act(damaged, "warden", "brace");
+  assert.equal(repaired.core, 4);
+  assert.equal(repaired.actions.includes("warden"), true);
+
+  const supplied = begun();
+  supplied.shield = 2;
+  supplied.charge = 0;
+  const recharged = act(supplied, "warden", "brace");
+  assert.equal(recharged.charge, 1);
+  assert.equal(recharged.actions.includes("warden"), true);
+});
+
+test("starcable: warden can end a round when shield, core, and charge are full", () => {
+  const run = begun();
+  run.shield = 2;
+  run.charge = run.maxCharge;
+  run.actions = ["pilot", "scout"];
+  run.enemies = [];
+  const next = act(run, "warden", "brace");
+  assert.equal(next.phase, "play");
+  assert.equal(next.round, 2);
+  assert.deepEqual(next.actions, []);
+  assert.ok(next.log.some((line) => /维持穹顶防线/.test(line)));
 });
 
 test("starcable: parking at the forge produces charge after a complete crew round", () => {
@@ -169,4 +269,13 @@ test("starcable: draft offers are reproducible and never repeat a chosen module"
   const chosen = chooseUpgrade(a, a.offers[0]);
   assert.equal(chosen.upgrades.includes(a.offers[0]), true);
   assert.equal(chosen.offers.includes(a.offers[0]), false);
+});
+
+test("starcable: public-information route wins a complete seeded campaign", () => {
+  const run = playSeededCampaign(102);
+  assert.equal(run.phase, "won");
+  assert.equal(run.wave, 3);
+  assert.equal(run.round, 9);
+  assert.equal(run.fragments, 3);
+  assert.ok(run.core > 0);
 });

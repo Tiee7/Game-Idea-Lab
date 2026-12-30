@@ -135,7 +135,6 @@ function spawnWave(run) {
     const candidates = [spec.node, ...GATES.filter((id) => id !== spec.node)];
     const node = candidates.find((id) => !run.enemies.some((enemy) => enemy.node === id));
     if (!node) continue;
-    run.nodes[node].known = true;
     run.enemies.push({
       id: `w${run.wave}-${run.enemies.length + 1}`,
       node,
@@ -297,6 +296,7 @@ export function act(run, role, action, target = null) {
   if (role === "pilot" && action === "move") {
     const maxDistance = next.upgrades.includes("overdrive") ? 2 : 1;
     const isRift = next.nodes[target]?.content === "rift";
+    if (target === next.ship) return run;
     const path = shortestSafePath(next, target, isRift);
     if (!path || path.length - 1 > maxDistance) return run;
     if (next.nodes[target]?.content === "rift") {
@@ -322,7 +322,12 @@ export function act(run, role, action, target = null) {
   }
   if (role === "scout" && action === "scan") {
     const range = next.upgrades.includes("deep-scan") ? 3 : 2;
-    if (!next.nodes[target] || next.nodes[target].known || distance(next.ship, target) > range) return run;
+    if (!next.nodes[target] || distance(next.ship, target) > range) return run;
+    if (next.nodes[target].known) {
+      next.charge = Math.min(next.maxCharge, next.charge + 1);
+      appendLog(next, "测绘师校准已知航点，回收一缕辉流。");
+      return finishAction(next, role, "已知回声完成校准，辉流恢复一点。" );
+    }
     const cost = next.upgrades.includes("deep-scan") ? 0 : 1;
     if (next.charge < cost) return run;
     next.charge -= cost;
@@ -348,10 +353,23 @@ export function act(run, role, action, target = null) {
     return finishAction(next, role, `守夜人造成 ${damage} 点伤害。`);
   }
   if (role === "warden" && action === "brace") {
-    if (next.shield >= 2) return run;
-    next.shield++;
-    appendLog(next, "归灯塔外沿架起一层穹顶护盾。" );
-    return finishAction(next, role, "护盾已架起，可挡下一次敌影冲击。" );
+    if (next.shield < 2) {
+      next.shield++;
+      appendLog(next, "归灯塔外沿架起一层穹顶护盾。" );
+      return finishAction(next, role, "护盾已架起，可挡下一次敌影冲击。" );
+    }
+    if (next.core < next.maxCore) {
+      next.core++;
+      appendLog(next, "穹顶稳定，守夜人修复一点归灯塔完整度。" );
+      return finishAction(next, role, "护盾已满；修复一点核心完整度。" );
+    }
+    if (next.charge < next.maxCharge) {
+      next.charge++;
+      appendLog(next, "穹顶稳定，守夜人回收一缕辉流。" );
+      return finishAction(next, role, "护盾已满；回收一点辉流并结束行动。" );
+    }
+    appendLog(next, "归灯塔暂无修复与补给需求，守夜人维持穹顶防线。" );
+    return finishAction(next, role, "穹顶与补给均已充足；守夜人维持防线并结束行动。" );
   }
   return run;
 }

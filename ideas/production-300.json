@@ -361,7 +361,13 @@
     {
       "slot": 101,
       "game_id": "gdd.blackrail"
+    },
+    {
+      "slot": 102,
+      "game_id": "gdd.starcable"
     }
   ],
-  "in_progress_ids": []
+  "in_progress_ids": [
+    "gdd.starcable"
+  ]
 }
