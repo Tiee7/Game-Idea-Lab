@@ -1,0 +1,28 @@
+{
+  "slug": "tps-salvage-protect-ice",
+  "title": "肩后视角·冰原·战场回收·守护",
+  "perspective": "tps",
+  "mechanic": "salvage",
+  "objective": "protect",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731289,
+  "enemyCount": 12,
+  "waves": 4,
+  "duration": 108,
+  "goalCount": 81,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover",
+    "gene.count"
+  ]
+}
