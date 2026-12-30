@@ -325,8 +325,8 @@ dialog { max-height: calc(var(--screen) * .9); overflow-y: auto; overscroll-beha
 }
 .dock #items { border-color: #ffce6b; color: #fff5ca; }
 #power { color: #ffdd55; font-weight: normal; }
-#recover { color: #98ffdc; border-color: #35d4c9; }
-#recover.urgent { background: #00585f; box-shadow: 0 0 12px #70ffe7af; }
+#bomb { color: #ffd5b0; border-color: #ff8a55; }
+#bombCount { color: #ffb678; font-weight: normal; }
 .dock button:disabled, .dock .spent { opacity: .65; }
 #signal {
   grid-area: 2 / 1 / 3 / 3;
@@ -339,7 +339,7 @@ dialog { max-height: calc(var(--screen) * .9); overflow-y: auto; overscroll-beha
 #prompt #hint { position: static; margin-top: 22px; }
 #summary:not([hidden]) ~ #hint { display: none; }
 #notice { left: 0; }
-#kit, #rescue { padding: 18px; }
+#shop { padding: 18px; }
 dialog p { font-size: 15px; }
 dialog .options {
   display: grid;
@@ -359,26 +359,12 @@ dialog .options {
 .options strong { font: 18px Pixel, sans-serif; color: #a9f8ff; }
 .options small { grid-row: 2; color: #e2efff; font: 14px/1.4 system-ui, sans-serif; margin-top: 3px; }
 .options b { color: #ffdc65; font-size: 20px; grid-area: 1 / 2 / 3 / 3; align-self: center; }
-#kit .options strong { font-size: 16px; }
 .options button:not(:disabled):hover { border-color: #7fffee; }
 .options button:disabled { cursor: default; filter: saturate(.25); opacity: .72; }
-#kit .options button { border-left: 6px solid #70f8df; }
-#kit #patch { border-left-color: #ffce45; }
-#kit #tide { border-left-color: #f38cce; }
-#kit #freeze { border-left-color: #72c2ff; }
-#tip, #feedback { color: #ffd763; text-align: center; }
-#track { color: #99efff; font-size: 16px; }
-#strip { display: block; margin: 10px auto; width: 100%; touch-action: none; cursor: grab; }
-#arrows { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px; }
-#arrows button {
-  border: 2px solid #559fcd;
-  background: #1b4882;
-  height: 46px;
-  border-radius: 7px;
-  font-size: 22px;
-}
-#arrows #seal { font-size: 17px; color: #123244; border-color: #b6ffdb; background: #6ff5d7; }
-#arrows #seal:disabled { color: #b5c9df; background: #243554; border-color: #476383; cursor: default; }
+#shop .options button { border-left: 6px solid #ff9d59; }
+#shop .options strong { font-size: 16px; }
+#shop .options small { color: #e2efff; }
+#tip { color: #ffd763; text-align: center; }
 @media (max-height: 820px) {
   .stats .sub { width: 46%; margin-top: 0; }
 }
@@ -511,7 +497,7 @@ dialog .options {
     gap: 4px;
   }
   .dock #items { grid-area: 1 / 1; }
-  .dock #recover { grid-area: 1 / 3; }
+  .dock #bomb { grid-area: 1 / 3; }
   .dock .tool { font-size: 16px; height: 100%; }
   #signal { grid-area: 1 / 2; font-size: 14px; padding: 6px 2px; border-radius: 5px; background: #03183bd9; width: 100%; }
   #prompt #restart { margin-top: 12px; }
@@ -552,7 +538,7 @@ dialog .options {
   nav,.shortcuts { gap: 2px; }
   #score { font-size: 17px; }
   #signal { font-size: 13px; }
-  #kit, #rescue { padding: 10px; }
+  #shop { padding: 10px; }
   .options button { padding: 7px 8px; }
   .options strong { font-size: 16px; }
   .best,#size { font-size: 12px; }

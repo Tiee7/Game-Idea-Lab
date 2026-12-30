@@ -45,9 +45,9 @@
         <div class="meter" title="每消除 15 行升一级；每级速度提高 5%"><div id="fill"></div></div>
       </section>
       <div class="dock">
-        <button id="items" class="tool"><svg viewBox="0 0 16 20" aria-hidden="true"><path fill="#ffdd55" d="M8 0h7L9 8h7L3 20l3-9H0z"/></svg>道具 <b id="power">6</b></button>
+        <button id="items" class="tool" aria-label="打开炸弹商店"><svg viewBox="0 0 16 20" aria-hidden="true"><path fill="#ffdd55" d="M8 0h7L9 8h7L3 20l3-9H0z"/></svg>商店 <b id="power">6</b></button>
         <div id="signal">无尽模式</div>
-        <button id="recover" class="tool">破局</button>
+        <button id="bomb" class="tool" aria-label="使用炸弹，清除底部 18 行"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#ff9f54" d="M8 2h5v2h2v2h2v3h2v5h-2v3h-3v2H7v-2H4v-3H2V9h2V6h3V4h1z"/><path fill="#fff0a8" d="M12 1h4v2h2v2h-2V4h-2V3h-2zM7 8h3v3H7z"/></svg>炸弹 <b id="bombCount">0</b></button>
       </div>
       <div class="sub" aria-hidden="true">
         <svg viewBox="0 0 60 41" shape-rendering="crispEdges">
@@ -98,26 +98,14 @@
       <button id="drop" aria-label="落底"><span>Enter</span><svg viewBox="0 0 20 20"><path d="M8 1h4v7h5v2h-2v2h-2v2h-2v1H9v-1H7v-2H5v-2H3V8h5zM2 17h16v3H2z"/></svg><b>落底</b></button>
     </section>
   </main>
-  <dialog id="kit" aria-labelledby="kitTitle">
-    <h2 id="kitTitle">无尽道具 · <span id="capacity"></span></h2>
-    <p>每块限用一次。落定回 1 点，每次消除每满 3 行再回 1 点，最多存 12 点。</p>
+  <dialog id="shop" aria-labelledby="shopTitle">
+    <h2 id="shopTitle">炸弹商店 · <span id="capacity"></span></h2>
+    <p>炸弹会清除棋盘底部 18 行，上方方块随之下移。计入 18 行进度和得分；触顶后也能购买和使用。</p>
     <div class="options">
-      <button id="swap"><strong>换块</strong><small>与下一块互换，保留当前高度。</small></button>
-      <button id="freeze"><strong>静止</strong><small>暂停自动下落和锁定 8 秒，仍可操作。</small></button>
-      <button id="patch"><strong>补缝</strong><small>落定后补齐只缺 1～6 格的行，优先最底下的 6 行。</small></button>
-      <button id="tide"><strong>沉降</strong><small>落定后让每列小格沉到底部，压实所有空洞。</small></button>
+      <button id="buyBomb"><strong>购买炸弹 · 6 能量</strong><small>库存：<span id="stock">0</span> 枚。购买后按 B 或点炸弹按钮使用。</small></button>
     </div>
     <p id="tip" role="status"></p>
     <form method="dialog"><button class="tool">返回</button></form>
-  </dialog>
-  <dialog id="rescue" aria-labelledby="rescueTitle">
-    <h2 id="rescueTitle">手动破局</h2>
-    <p>左右滑动下方补片，对准上方蓝条的所有缺口，重叠处会变红。补片会从另一侧绕回，可用箭头微调。</p>
-    <div id="track"></div>
-    <canvas id="strip" width="600" height="140" aria-label="蓝色是已有方块，金色是可移动补片"></canvas>
-    <div id="arrows"><button id="back" aria-label="补片左移">←</button><button id="seal">确认对齐</button><button id="forward" aria-label="补片右移">→</button></div>
-    <p id="feedback" role="status"></p>
-    <form method="dialog"><button class="tool">取消</button></form>
   </dialog>
   <dialog id="instructions" aria-labelledby="guide">
     <h2 id="guide">玩法说明</h2>
@@ -130,9 +118,9 @@
       <dt>Enter</dt><dd>直接落底</dd>
       <dt>P</dt><dd>暂停或继续</dd>
     </dl>
-    <p>无尽模式 · 点「破局」手动修复密集的行，触顶后仍可使用。不限次数，不耗能量，不计分和行数，会中断连击。</p>
-    <p>按 E 打开道具，R 进入手动破局。触顶后仍可通过破局继续本局。</p>
-    <p>无尽模式的大块每次变形有 1% 概率成为异形，小格总数不变。异形底边横跨整行，落底会消一行；若当前放不下，则照常旋转。</p>
+    <p>无尽模式开局有 6 点能量。每块落定回 1 点，消行每满 3 行再回 1 点，最多存 12 点。按 E 打开商店，用 6 点能量买一枚炸弹。</p>
+    <p>炸弹清除棋盘底部 18 行，上方方块下移，并增加 18 行进度和对应得分。按 B 或点「炸弹」使用；触顶后也能进入商店购买并续玩。</p>
+    <p>每次变形有 1% 概率在当前形状的外边缘增加或减少 1 个小格；轮廓保持连通。若变形放不下，则照常旋转。</p>
     <p class="sizes">长条高×宽　6×24　5×24　1×24　6×25　6×23</p>
     <form method="dialog"><button class="tool">知道了</button></form>
   </dialog>

@@ -6,7 +6,7 @@
 
 |抽签号|作品|分类|技术|模式|玩法|实机图|
 |---|---|---|---|---|---|---|
-|本期精选|[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)|[消除](../apps/reef/)|原生网页|无尽模式|挪动一小格就能补齐整行。用道具续上连击，触顶后拼补片修复缺口，继续冲分。|[1](../apps/shots/reef-1.png) · [2](../apps/shots/reef-2.png) · [3](../apps/shots/reef-3.png)|
+|本期精选|[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)|[消除](../apps/reef/)|原生网页|无尽模式|挪动一小格补齐整行；攒能量买炸弹，清除底部 18 行，触顶后争取续局。|[1](../apps/shots/reef-1.png) · [2](../apps/shots/reef-2.png) · [3](../apps/shots/reef-3.png)|
 |原有（已冻结）|[潮汐邮路](https://tiee7.github.io/Game-Idea-Lab/apps/tide/)|[策略](../apps/tide/)|原生网页|6 关|潮水每航反转，怎样让最后一封信准时抵达？（历史样本，停止后续开发）|[1](../apps/shots/tide-1.png) · [2](../apps/shots/tide-2.png)|
 |原有|[折光阵列](https://tiee7.github.io/Game-Idea-Lab/apps/prism/)|[解谜](../apps/prism/)|原生网页|6 关|一片镜子，两条光路。先解开哪一束？|[1](../apps/shots/prism-1.png) · [2](../apps/shots/prism-2.png)|
 |原有|[星环突围](https://tiee7.github.io/Game-Idea-Lab/apps/orbit/)|[街机](../apps/orbit/)|原生网页|无尽|在两道星环之间切换，擦过陨石，续上连击。|[1](../apps/shots/orbit-1.png) · [2](../apps/shots/orbit-2.png)|

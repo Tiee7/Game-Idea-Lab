@@ -9,13 +9,13 @@ const forms = {
 const pick = (items, rng) => items[Math.floor(rng() * items.length)];
 const emptyRow = () => Array(WIDTH).fill(null);
 
-function shape(kind, cells, rare = false) {
+function shape(kind, cells, modified = false) {
   const w = 1 + Math.max(...cells.map(c => c.x));
   const h = 1 + Math.max(...cells.map(c => c.y));
   // Use all exposed bottoms as an irregular piece can wrap around a ledge.
   const occupied = new Set(cells.map(c => c.y * WIDTH + c.x));
   const bottoms = cells.filter(c => !occupied.has((c.y + 1) * WIDTH + c.x));
-  return { kind, cells, w, h, rare, bottoms };
+  return { kind, cells, w, h, modified, bottoms };
 }
 
 export function piece(kind, size = bars[0]) {
@@ -32,23 +32,52 @@ export function piece(kind, size = bars[0]) {
 }
 
 function rotate(p) {
-  return shape(p.kind, p.cells.map(({x, y, tile}) => ({x: p.h - 1 - y, y: x, tile})), p.rare);
+  return shape(p.kind, p.cells.map(c => ({...c, x: p.h - 1 - c.y, y: c.x})), p.modified);
 }
 
-// Every large rare piece has a full-board bottom row, so landing clears one line.
-// The nested upper rows make the silhouette uneven without trapping holes.
+function connected(cells) {
+  const all = new Set(cells.map(c => `${c.x},${c.y}`));
+  const seen = new Set();
+  const todo = [cells[0]];
+  while (todo.length) {
+    const {x, y} = todo.pop();
+    const key = `${x},${y}`;
+    if (!all.has(key) || seen.has(key)) continue;
+    seen.add(key);
+    todo.push({x: x - 1, y}, {x: x + 1, y}, {x, y: y - 1}, {x, y: y + 1});
+  }
+  return seen.size === all.size;
+}
+
+// A rare variation changes exactly one small cell at an outer edge.
+// Removals are offered only when the remaining silhouette stays connected.
 function mutate(p, rng) {
-  const area = p.cells.length;
-  const extra = area - WIDTH;
-  const middle = Math.floor(extra * 0.6);
-  const cap = extra - middle;
-  const fromRight = rng() < 0.5;
-  const middleX = fromRight ? WIDTH - middle : 0;
-  const capX = fromRight ? middleX : middleX + middle - cap;
-  const cells = [];
-  for (let x = capX; x < capX + cap; x++) cells.push({x, y: 0, tile: 0});
-  for (let x = middleX; x < middleX + middle; x++) cells.push({x, y: 1, tile: 0});
-  for (let x = 0; x < WIDTH; x++) cells.push({x, y: 2, tile: 0});
+  const occupied = new Set(p.cells.map(c => `${c.x},${c.y}`));
+  const add = [];
+  for (const c of p.cells) {
+    for (const [dx, dy] of [[-1,0], [1,0], [0,-1], [0,1]]) {
+      const x = c.x + dx, y = c.y + dy;
+      if (occupied.has(`${x},${y}`)) continue;
+      if (x !== -1 && x !== p.w && y !== -1 && y !== p.h) continue;
+      add.push({x, y, tile: c.tile, edge: true});
+    }
+  }
+  const remove = p.cells.filter(c => c.x === 0 || c.x === p.w - 1 || c.y === 0 || c.y === p.h - 1)
+    .filter(c => connected(p.cells.filter(other => other !== c)))
+    .map(c => ({type: "remove", cell: c}));
+  const options = [...add.map(cell => ({type: "add", cell})), ...remove];
+  if (!options.length) return null;
+  const choice = options[Math.floor(rng() * options.length)];
+  let cells;
+  if (choice.type === "add") {
+    const minX = Math.min(0, choice.cell.x), minY = Math.min(0, choice.cell.y);
+    cells = [...p.cells, choice.cell].map(c => ({...c, x: c.x - minX, y: c.y - minY}));
+  } else {
+    const remaining = p.cells.filter(c => c !== choice.cell);
+    const minX = Math.min(...remaining.map(c => c.x));
+    const minY = Math.min(...remaining.map(c => c.y));
+    cells = remaining.map(c => ({...c, x: c.x - minX, y: c.y - minY}));
+  }
   return shape(p.kind, cells, true);
 }
 
@@ -63,8 +92,7 @@ function spawn(s) {
   s.active = s.next.shift();
   s.next.push(drawPiece(s));
   s.x = Math.floor((WIDTH - s.active.w) / 2);
-  s.y = s.turn = s.fall = s.rest = s.resets = s.frozen = 0;
-  s.used = "";
+  s.y = s.turn = s.fall = s.rest = s.resets = 0;
   if (!fits(s, s.active, s.x, s.y)) s.over = true;
 }
 
@@ -72,7 +100,7 @@ export function create(rng = Math.random) {
   const s = {
     board: Array.from({length: HEIGHT}, emptyRow),
     score: 0, lines: 0, count: 0, over: false, cleared: [],
-    energy: 6, items: 0, combo: 0, misses: 0,
+    energy: 6, bombs: 0, combo: 0,
     next: [piece("I"), piece("T"), piece("L")], bag: ["Z", "J", "S", "O"], rng,
   };
   const reef = [".........J", "SS......JJ", "LSS....OOJ", "LTTT..ZOOO", "LLT...ZZII"];
@@ -122,8 +150,9 @@ export function move(s, dx, dy) {
 
 export function transform(s) {
   if (s.over) return false;
-  const rare = s.active.cells.length >= 2 * WIDTH && s.rng() < 0.01;
-  const choices = rare ? [mutate(s.active, s.rng), rotate(s.active)] : [rotate(s.active)];
+  const rare = !s.active.modified && s.active.cells.length >= 2 * WIDTH && s.rng() < 0.01;
+  const variation = rare ? mutate(s.active, s.rng) : null;
+  const choices = variation ? [variation, rotate(s.active)] : [rotate(s.active)];
   const center = (v, oldSize, newSize, limit) =>
     Math.max(0, Math.min(limit - newSize, v + Math.floor(oldSize / 2) - Math.floor(newSize / 2)));
   for (let i = 0; i < choices.length; i++) {
@@ -135,7 +164,7 @@ export function transform(s) {
       if (fits(s, p, x + dx, y + dy)) {
         adjust(s, p, x + dx, y + dy);
         s.turn++;
-        return rare && i === 0 ? "mutated" : "rotated";
+        return variation && i === 0 ? "edge" : "rotated";
       }
     }
   }
@@ -145,39 +174,13 @@ export function transform(s) {
 export const level = s => 1 + Math.floor(s.lines / 15);
 export const gravityDelay = s => Math.max(26, 116 / 1.05 ** (level(s) - 1));
 
-export const costs = {swap: 2, freeze: 3, patch: 5, tide: 8};
+export const bombCost = 6;
 
-export function useItem(s, id) {
-  const cost = costs[id];
-  if (s.over || s.used || !Number.isInteger(cost) || s.energy < cost) return false;
-  if (id === "swap") {
-    const next = s.next[0];
-    const x = Math.max(0, Math.min(WIDTH - next.w, s.x + Math.floor((s.active.w - next.w) / 2)));
-    if (!fits(s, next, x, s.y)) return false;
-    s.next[0] = s.active;
-    s.active = next;
-    s.x = x;
-    s.turn = s.rest = 0;
-  }
-  if (id === "freeze") {
-    s.frozen = 8000;
-  }
-  s.items++;
-  s.energy -= cost;
-  s.used = id;
+export function buyBomb(s) {
+  if (s.energy < bombCost) return false;
+  s.energy -= bombCost;
+  s.bombs++;
   return true;
-}
-
-function settle(s) {
-  for (let x = 0; x < WIDTH; x++) {
-    let end = HEIGHT;
-    for (let y = HEIGHT - 1; y >= 0; y--) {
-      const tile = s.board[y][x];
-      if (!tile) continue;
-      s.board[--end][x] = tile;
-    }
-    while (end) s.board[--end][x] = null;
-  }
 }
 
 function clearRows(s, rows) {
@@ -193,27 +196,21 @@ function place(s) {
     if (!tiles[tile]) tiles[tile] = {kind: s.active.kind};
     s.board[s.y + y][s.x + x] = tiles[tile];
   }
-  if (s.used === "tide") settle(s);
   const rows = [];
-  let patches = s.used === "patch" ? 6 : 0;
   let gap = WIDTH;
   for (let y = HEIGHT - 1; y >= 0; y--) {
     const row = s.board[y];
     const holes = row.reduce((n, c) => c ? n : n + 1, 0);
     gap = Math.min(gap, holes);
     if (!holes) rows.push(y);
-    else if (patches && holes <= UNIT) {
-      rows.push(y);
-      patches--;
-    }
   }
   clearRows(s, rows.reverse());
   return gap;
 }
 
 // Preview the exact effect at the ghost position, without advancing the queue.
-export function forecast(s, item = s.used) {
-  const trial = {...s, board: s.board.map(r => r.slice()), used: item, y: landing(s)};
+export function forecast(s) {
+  const trial = {...s, board: s.board.map(r => r.slice()), y: landing(s)};
   const gap = place(trial);
   return {rows: trial.cleared, gap};
 }
@@ -222,25 +219,11 @@ function lock(s) {
   place(s);
   const n = s.cleared.length;
   s.combo = n ? s.combo + 1 : 0;
-  s.misses = n ? 0 : s.misses + 1;
   s.energy = Math.min(12, s.energy + 1 + Math.floor(n / 3));
   s.score += 10 + 10 * n * (n + 1) * level(s) + 50 * n * (s.combo - 1);
   s.lines += n;
   s.count++;
   spawn(s);
-}
-
-// A rescue earns neither score nor energy. Even a blocked spawn can try again.
-// Carry the active piece down with the rows below it, or retry from the surface.
-export function rescue(s, rows) {
-  if (!rows.length) return false;
-  clearRows(s, rows);
-  s.combo = s.misses = s.rest = s.fall = 0;
-  const y = s.y + rows.filter(r => r >= s.y + s.active.h).length;
-  if (!s.over && fits(s, s.active, s.x, y)) s.y = y;
-  else if (s.over || !fits(s, s.active, s.x, s.y)) s.y = 0;
-  s.over = !fits(s, s.active, s.x, s.y);
-  return true;
 }
 
 export function drop(s) {
@@ -249,15 +232,45 @@ export function drop(s) {
   lock(s);
 }
 
+function rehome(s, x, y) {
+  const maxX = WIDTH - s.active.w, maxY = HEIGHT - s.active.h;
+  const originX = Math.max(0, Math.min(maxX, x));
+  const originY = Math.max(0, Math.min(maxY, y));
+  const maxDistance = maxX + maxY;
+  for (let distance = 0; distance <= maxDistance; distance++) {
+    for (let dy = -distance; dy <= distance; dy++) {
+      const dx = distance - Math.abs(dy);
+      for (const offsetX of dx ? [-dx, dx] : [0]) {
+        const nextX = originX + offsetX, nextY = originY + dy;
+        if (fits(s, s.active, nextX, nextY)) {
+          s.x = nextX;
+          s.y = nextY;
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+// A bomb cuts out the lowest 18 rows and compacts everything above them down.
+// It can clear a top-out spawn, so buying and using one remains possible after game over.
+export function useBomb(s) {
+  if (s.bombs < 1) return false;
+  s.bombs--;
+  s.board = [...Array.from({length: 18}, emptyRow), ...s.board.slice(0, HEIGHT - 18)];
+  s.cleared = Array.from({length: 18}, (_, i) => HEIGHT - 18 + i);
+  s.score += 10 + 10 * 18 * 19 * level(s);
+  s.lines += 18;
+  s.combo = 0;
+  s.fall = s.rest = 0;
+  s.over = !rehome(s, s.x, s.y);
+  return true;
+}
+
 // Milliseconds. One gravity step is one cell even at high levels.
 export function tick(s, ms) {
   if (s.over) return;
-  if (s.frozen) {
-    const frozen = Math.min(ms, s.frozen);
-    s.frozen -= frozen;
-    ms -= frozen;
-    if (!ms) return;
-  }
   const delay = gravityDelay(s);
   s.fall += ms;
   while (s.fall >= delay) {

@@ -27,14 +27,12 @@ def script():
     # Keep each file's private helpers in its own scope. Only the imports
     # used by these files are supported, so changes fail at packaging time.
     drawing = "WIDTH, HEIGHT, UNIT, landing"
-    controls = "create, drop, level, move, tick, transform, costs, useItem, rescue, forecast"
-    repair = "puzzle, aligned, shift"
+    controls = "create, drop, level, move, tick, transform, buyBomb, useBomb, bombCost, forecast"
     graphics = "preview, renderer"
     modules = [
         ("game", {}, f"{drawing}, {controls}"),
         ("art", {"game": drawing}, graphics),
-        ("repair", {}, repair),
-        ("play", {"game": controls, "art": graphics, "repair": repair}, ""),
+        ("play", {"game": controls, "art": graphics}, ""),
     ]
     parts = ['(function () {', '"use strict";']
     for name, imports, exports in modules:

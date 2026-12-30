@@ -157,7 +157,7 @@ def reef(p, root):
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
         board = p.locator('#board').bounding_box()
         assert board['width'] >= 180, (width, board)
-        for selector in ('#board', '#left', '#right', '#down', '#rotate', '#drop'):
+        for selector in ('#board', '#left', '#right', '#down', '#rotate', '#drop', '#items', '#bomb'):
             box = p.locator(selector).bounding_box()
             assert box['width'] >= 44 and box['height'] >= 44, (width, selector, box)
             assert 0 <= box['x'] <= width - box['width'], (width, selector, box)
@@ -170,6 +170,11 @@ def reef(p, root):
             text.selectNodeContents(label);
             return text.getClientRects().length === 1;
         }"""), width
+        if width == 320:
+            p.tap('#items')
+            p.wait_for_selector('#shop[open]')
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            p.tap('#shop form button')
     assert p.evaluate("""() => [...document.querySelectorAll('header *, .stage *')]
         .every(el => getComputedStyle(el).userSelect === 'none')""")
     p.set_viewport_size({'width': 1280, 'height': 720})
@@ -237,28 +242,15 @@ def reef_endless(p):
     p.click('#start')
     assert p.inner_text('#power') == '6'
     p.click('#items')
-    for item in ('swap', 'freeze', 'patch', 'tide'):
-        p.wait_for_selector(f'#kit #{item}')
-    assert p.is_disabled('#tide')
-    p.click('#freeze')
-    p.wait_for_selector('#kit', state='hidden')
-    assert p.inner_text('#power') == '3'
-
-    p.click('#recover')
-    p.wait_for_selector('#rescue')
-    assert p.is_disabled('#seal')
-    # The opening reef has one track, at most 15 steps right of a solution.
-    for _ in range(15):
-        p.click('#back')
-        if p.is_enabled('#seal'):
-            break
-    assert p.is_enabled('#seal')
-    p.click('#forward')
-    assert p.is_disabled('#seal')
-    p.click('#back')
-    p.click('#seal')
-    p.wait_for_selector('#rescue', state='hidden')
-    assert p.inner_text('#power') == '3' and int(p.inner_text('#lines')) == 0
+    p.wait_for_selector('#shop[open]')
+    assert p.is_disabled('#buyBomb') is False
+    assert '6 能量' in p.inner_text('#buyBomb')
+    p.click('#buyBomb')
+    assert p.inner_text('#power') == '0' and p.inner_text('#bombCount') == '1'
+    p.click('#shop form button')
+    p.click('#bomb')
+    p.wait_for_function("Number(document.querySelector('#lines').textContent) === 18")
+    assert p.inner_text('#power') == '0' and p.inner_text('#bombCount') == '0'
 
     p.click('#pause')
     p.wait_for_selector('#restart:visible')
@@ -267,7 +259,8 @@ def reef_endless(p):
     p.wait_for_function("Number(document.querySelector('#lines').textContent) === 6")
     assert p.inner_text('#power') == '9'
     assert '寻珠挑战' not in p.locator('body').inner_text()
-    print('PASS reef single endless mode, tools, manual rescue and restart', flush=True)
+    assert p.locator('#recover').count() == 0 and p.locator('#rescue').count() == 0
+    print('PASS reef endless mode, bomb shop, 18-row bomb and restart', flush=True)
 
 
 if __name__ == '__main__':

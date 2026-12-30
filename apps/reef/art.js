@@ -62,6 +62,12 @@ function drawPiece(ctx, p, x, y, ghost = false) {
   ctx.save();
   ctx.translate(x * cell, y * cell);
   paint(ctx, grid, p.kind, ghost);
+  for (const c of p.cells) {
+    if (!c.edge) continue;
+    ctx.strokeStyle = ghost ? "#fff0a866" : "#fff0a8";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(c.x * cell + 1, c.y * cell + 1, cell - 2, cell - 2);
+  }
   ctx.restore();
 }
 

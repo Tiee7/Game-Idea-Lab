@@ -1,15 +1,12 @@
-import { create, drop, level, move, tick, transform, costs, useItem, rescue, forecast } from "./game.js";
+import { create, drop, level, move, tick, transform, buyBomb, useBomb, bombCost, forecast } from "./game.js";
 import { preview, renderer } from "./art.js";
-import { puzzle, aligned, shift } from "./repair.js";
 import "../fullscreen.js";
 
 const $ = id => document.getElementById(id);
 const board = $("board");
 const draw = renderer(board);
 const guide = $("instructions");
-const names = {swap: "换块", freeze: "静止", patch: "补缝", tide: "沉降"};
 let modal = null;
-let repair, index;
 let projected = null;
 const held = new Map();
 const recordKey = "gil-reef-best-v1";
@@ -66,13 +63,10 @@ function stats() {
   $("score").textContent = digits(game.score);
   $("best").textContent = digits(best);
   $("power").textContent = game.energy;
-  $("recover").textContent = "破局";
   const top = game.board.findIndex(r => r.some(Boolean));
-  $("recover").disabled = top < 0;
-  $("recover").classList.toggle("urgent", game.over || game.misses >= 4);
   board.closest(".frame").classList.toggle("danger", !game.over && top >= 0 && top < 24);
-  $("items").disabled = game.over;
-  $("items").classList.toggle("spent", !!game.used);
+  $("bombCount").textContent = game.bombs;
+  $("bomb").disabled = game.bombs < 1;
   $("lines").textContent = game.lines;
   $("level").textContent = level(game);
   $("fill").style.width = (game.lines % 15) / 15 * 100 + "%";
@@ -84,15 +78,14 @@ function stats() {
 
 function updateSignal() {
   const signal = $("signal");
-  const {frozen, used, x, active, combo, over} = game;
-  if (!over && (!projected || projected.x !== x || projected.active !== active || projected.used !== used)) {
-    projected = {x, active, used, ...forecast(game)};
+  const {x, active, combo, over} = game;
+  if (!over && (!projected || projected.x !== x || projected.active !== active)) {
+    projected = {x, active, ...forecast(game)};
   }
-  if (over) signal.textContent = "破局可续玩";
-  else if (frozen) signal.textContent = "静止 " + Math.ceil(frozen / 1000) + " 秒";
+  if (over) signal.textContent = game.bombs ? "触顶 · 可用炸弹" : "触顶 · 商店可买炸弹";
   else {
     const rows = projected.rows.length;
-    const label = used === "patch" || used === "tide" ? names[used] : combo > 1 ? combo + "连" : "";
+    const label = combo > 1 ? combo + "连" : "";
     const detail = rows ? "可消 " + rows + " 行" : "差 " + projected.gap + " 格";
     signal.textContent = (label ? label + " · " : "") + detail;
   }
@@ -122,7 +115,7 @@ function changeMode(next) {
   $("hint").textContent = "轻点变形 · 横拖移动 · 下滑加速";
   if (game.over) {
     const result = document.createElement("small");
-    result.textContent = "点「破局」继续本局";
+    result.textContent = game.bombs ? "点「炸弹」清除底部 18 行" : "打开商店购买炸弹，可清除底部 18 行";
     $("summary").append(result);
   }
   $("pause").setAttribute("aria-pressed", paused);
@@ -184,9 +177,10 @@ function act(action) {
   if (action in directions) {
     move(game, ...directions[action]);
   } else if (action === "rotate") {
+    const cells = game.active.cells.length;
     const result = transform(game);
-    if (result === "mutated") notice("稀有异形 · " + game.active.cells.length + " 格");
-    if (result) effect(250, result === "mutated" ? 1250 : 540);
+    if (result === "edge") notice("边缘 " + (game.active.cells.length > cells ? "+1" : "−1") + " 小格");
+    if (result) effect(250, result === "edge" ? 1250 : 540);
   } else if (action === "drop") {
     drop(game);
     landed();
@@ -212,15 +206,14 @@ const bindings = {
 window.addEventListener("keydown", e => {
   if (e.altKey || e.metaKey || e.ctrlKey || guide.open) return;
   if (modal) {
-    if (modal === $("rescue") && ["ArrowLeft", "ArrowRight", "Enter"].includes(e.code)) {
-      e.preventDefault();
-      if (e.code === "Enter") $("seal").click();
-      else nudge(e.code === "ArrowRight" ? 1 : -1);
-    }
     return;
   }
-  if (e.code === "KeyE" || e.code === "KeyR") {
-    if (!e.repeat) $(e.code === "KeyE" ? "items" : "recover").click();
+  if (e.code === "KeyE") {
+    if (!e.repeat) $("items").click();
+    return;
+  }
+  if (e.code === "KeyB") {
+    if (!e.repeat) $("bomb").click();
     return;
   }
   const key = e.code;
@@ -336,106 +329,48 @@ function openPanel(id) {
 
 $("items").onclick = () => {
   $("capacity").textContent = game.energy + " / 12";
-  for (const id of Object.keys(costs)) {
-    const button = $(id);
-    button.disabled = !!game.used || game.energy < costs[id];
-    let preview = "";
-    if (id === "patch" || id === "tide") {
-      const plan = forecast(game, id);
-      preview = " · 可消 " + plan.rows.length + " 行";
-    }
-    button.querySelector("strong").textContent = names[id] + "  " + costs[id] + " 点" + preview;
-  }
-  $("tip").textContent = game.used ? "本块已使用「" + names[game.used] + "」" :
-    "按当前落点估算。直接落底可消 " + forecast(game).rows.length + " 行。";
-  openPanel("kit");
+  $("stock").textContent = game.bombs;
+  $("buyBomb").disabled = game.energy < bombCost;
+  $("buyBomb").querySelector("strong").textContent = "购买炸弹 · " + bombCost + " 能量";
+  $("tip").textContent = game.bombs ? "已持有 " + game.bombs + " 枚炸弹。炸弹清除底部 18 行。" :
+    "清除底部 18 行；被清除区域上方的方块会下移。";
+  openPanel("shop");
 };
-for (const id of Object.keys(costs)) {
-  $(id).onclick = () => {
-    if (!useItem(game, id)) {
-      $("tip").textContent = "空间不足，请换个位置再试。未扣能量。";
-      return;
-    }
-    $("kit").close();
-    stats();
-    if (mode === "ready") start();
-    else paint();
-    notice(names[id] + (id === "patch" || id === "tide" ? " · 落定生效" : "已启用"));
-    effect(310, 750, 0.18);
-  };
-}
-
-$("recover").onclick = () => {
-  repair = puzzle(game.board);
-  if (!repair) return;
-  index = 0;
-  nudge(0);
-  openPanel("rescue");
-};
-
-function nudge(dx) {
-  const track = repair.tracks[index];
-  shift(track, dx);
-  const match = aligned(track);
-  const ctx = $("strip").getContext("2d");
-  ctx.clearRect(0, 0, 600, 140);
-  let conflicts = 0;
-  for (let x = 0; x < 60; x++) {
-    const gap = track.mask[x];
-    const gold = track.mask[(x - track.offset + 60) % 60];
-    const clash = gold && !gap;
-    if (clash) conflicts++;
-    ctx.fillStyle = gap ? "#092045" : "#50b5fe";
-    ctx.fillRect(x * 10, 6, 9, 54);
-    ctx.fillStyle = clash ? "#ff6b86" : gold ? (match ? "#70ffd4" : "#ffd252") : "#092045";
-    ctx.fillRect(x * 10, 80, 9, 54);
-    if (gold) ctx.fillRect(x * 10, 66, 9, 8);
-  }
-  $("track").textContent = "第 " + (index + 1) + " / " + repair.tracks.length + " 组 · 本次可消 " + repair.rows.length + " 行";
-  $("seal").disabled = !match;
-  $("seal").textContent = index + 1 === repair.tracks.length ? "修复消行" : "下一组";
-  $("feedback").textContent = match ? "完全对齐！不耗能量，不加分。" :
-    "红色有 " + conflicts + " 格重叠 · 可无限调整";
-}
-
-let drag = null;
-$("strip").onpointerdown = e => {
-  $("strip").setPointerCapture(e.pointerId);
-  drag = {x: e.clientX, id: e.pointerId};
-};
-$("strip").onpointermove = e => {
-  if (!drag || drag.id !== e.pointerId) return;
-  const step = $("strip").clientWidth / 60;
-  const dx = Math.trunc((e.clientX - drag.x) / step);
-  if (dx) {
-    drag.x += dx * step;
-    nudge(dx);
-  }
-};
-$("strip").onlostpointercapture = () => { drag = null; };
-$("back").onclick = () => nudge(-1);
-$("forward").onclick = () => nudge(1);
-$("seal").onclick = () => {
-  if (!aligned(repair.tracks[index])) return;
-  if (++index < repair.tracks.length) {
-    nudge(0);
+$("buyBomb").onclick = () => {
+  if (!buyBomb(game)) {
+    $("tip").textContent = "能量不足；消行可以获得更多能量。";
     return;
   }
-  rescue(game, repair.rows);
-  $("rescue").close();
-  flash = 200;
   stats();
-  changeMode(game.over ? "over" : "running");
-  if (game.over) $("summary").querySelector("small").textContent = "已修 " + repair.rows.length + " 行 · 可继续破局";
-  else notice("修复 " + repair.rows.length + " 行！");
-  effect(300, 1500, 0.36);
+  $("capacity").textContent = game.energy + " / 12";
+  $("stock").textContent = game.bombs;
+  $("buyBomb").disabled = game.energy < bombCost;
+  $("tip").textContent = "购买成功。关闭商店后按 B，或点「炸弹」清除底部 18 行。";
+  effect(310, 750, 0.18);
+};
+
+$("bomb").onclick = () => {
+  if (!useBomb(game)) return;
+  const justBroke = stats();
+  const nextLevel = level(game);
+  const leveledUp = nextLevel > lastLevel;
+  lastLevel = nextLevel;
+  flash = 200;
+  effect(leveledUp ? 440 : 300, leveledUp ? 1680 : 1500, leveledUp ? 0.4 : 0.36);
+  const message = ["炸弹清除 18 行！"];
+  if (leveledUp) message.push("升至 " + nextLevel + " 级");
+  if (justBroke) message.push("新纪录！");
+  notice(message.join(" · "));
+  if (game.over) changeMode("over");
+  else if (mode === "over") changeMode("running");
+  else paint();
 };
 
 function frame(now) {
   const ms = Math.min(100, Math.max(0, now - last));
   last = now;
   if (mode === "running" && !modal) {
-    const {x, y, count, frozen} = game;
+    const {x, y, count} = game;
     const animating = flash > 0;
     flash = Math.max(0, flash - ms);
     for (const key of held.values()) {
@@ -447,7 +382,6 @@ function frame(now) {
     }
     tick(game, ms);
     if (game.count !== count) landed();
-    if (Math.ceil(frozen / 1000) !== Math.ceil(game.frozen / 1000)) updateSignal();
     if (animating || game.x !== x || game.y !== y || game.count !== count) paint();
   }
   requestAnimationFrame(frame);
