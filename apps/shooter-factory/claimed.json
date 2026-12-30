@@ -1006,5 +1006,11 @@
     "game_slug": "tps-echo-protect-orbital",
     "reason": "在轨道站的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要防守任务资产直到 119 秒时限结束。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
     "title": "肩后视角·轨道站·回声扫描·守护"
+  },
+  {
+    "matrix_slug": "tps-echo-protect-foundry",
+    "game_slug": "tps-echo-protect-foundry",
+    "reason": "在铸炉的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要防守任务资产直到 120 秒时限结束。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "title": "肩后视角·铸炉·回声扫描·守护"
   }
 ]
