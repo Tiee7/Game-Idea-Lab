@@ -2842,5 +2842,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.fps-cover-clear-orbital",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "第一视角·轨道站·掩体推进·清场",
+    "description": "在轨道站的第一视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要在 5 波中逐波清除每名敌人。核心取舍是：Placed cover protects the objective but narrows your own firing lane. A fast clear earns the bonus cache but leaves less time to recover.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.clear"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
