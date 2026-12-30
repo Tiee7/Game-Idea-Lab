@@ -16,7 +16,7 @@
 - `python apps/series_smoke.py blackrail`、`python apps/portrait_smoke.py blackrail`：组合台、截图、返回路径、手机竖屏和交互目标检查通过。
 - `python apps/check.py`：创意和引用结构通过。`node tools/production300.mjs`：分类配额总和与固定编号检查通过。
 - `node tools/engines/pack.mjs /tmp/Game-Idea-Lab-101-final.html`：生成 105 款离线游戏厅（30,695 KiB）；全量游戏厅入口与工作室离线检查通过。最后的快攻敌速调整后重新打包，并用 `python tools/offline_smoke.py /tmp/Game-Idea-Lab-101-final.html blackrail` 复查本作断网入口和工作室往返。
-- GitHub CI 和 Pages 发布均通过；公开入口：[黑炉白轨](https://tiee7.github.io/Game-Idea-Lab/apps/blackrail/)。
+- GitHub [CI](https://github.com/Tiee7/Game-Idea-Lab/actions/runs/52805936898) 和 [Pages 部署](https://github.com/Tiee7/Game-Idea-Lab/actions/runs/52805934550)均通过；公开入口：[黑炉白轨](https://tiee7.github.io/Game-Idea-Lab/apps/blackrail/)。
 
 ## 验收边界
 

@@ -280,4 +280,4 @@ Three.js 场景使用程序化石材纹理、悬空残柱、日月门环与几�
 
 固定 #101 的 16 维做成 Phaser 2D 双轨战术 JRPG。岚按一格步进，或越过相邻敌影清除；澄靠近炉车架盾，也能在固定岔口为锅炉补压；律最后驾驶列车前进，并在标出的换线点选择白轨或黑轨。两条路线没有任意交叉点，敌影按速度提示逐轮靠近。四章自动续战，章节间选择增加蒸汽、修复炉心或强化炉盾。白轨修复炉心，黑轨安排煤箱与合金但快攻压力更大。
 
-14 项规则测试、本机和公网 Chromium 四章完整通关、三角色命令顺序、换线、暂停恢复、自动存档、320–1280px 五档布局、游戏厅回链、组合台往返和手机竖屏通过。105 款离线包断网入口与工作室往返检查通过；两张真实游玩截图和封面已录入。GitHub [CI](https://github.com/Tiee7/Game-Idea-Lab/actions/runs/52802147825) 与 [Pages 部署](https://github.com/Tiee7/Game-Idea-Lab/actions/runs/52802145298)均成功。逐项结果见[验收记录](../apps/blackrail/acceptance.md)。目前为 101/300，覆盖 68/76 个主要分类；下一空位 #102 为战棋，固定组合可由 `node tools/production300.mjs --draw 102` 复现。未记录实体手机/GPU 帧率或真人体验。
+14 项规则测试、本机和公网 Chromium 四章完整通关、三角色命令顺序、换线、暂停恢复、自动存档、320–1280px 五档布局、游戏厅回链、组合台往返和手机竖屏通过。105 款离线包断网入口与工作室往返检查通过；两张真实游玩截图和封面已录入。GitHub [CI](https://github.com/Tiee7/Game-Idea-Lab/actions/runs/52805936898) 与 [Pages 部署](https://github.com/Tiee7/Game-Idea-Lab/actions/runs/52805934550)均成功。逐项结果见[验收记录](../apps/blackrail/acceptance.md)。目前为 101/300，覆盖 68/76 个主要分类；下一空位 #102 为战棋，固定组合可由 `node tools/production300.mjs --draw 102` 复现。未记录实体手机/GPU 帧率或真人体验。
