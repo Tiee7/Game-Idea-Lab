@@ -1,0 +1,27 @@
+{
+  "slug": "fps-pressure-clear-dock",
+  "title": "第一视角·盐港·压力阀控·清场",
+  "perspective": "fps",
+  "mechanic": "pressure",
+  "objective": "clear",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731076,
+  "enemyCount": 11,
+  "waves": 3,
+  "duration": 84,
+  "goalCount": 9,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. A fast clear earns the bonus cache but leaves less time to recover.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.clear"
+  ]
+}
