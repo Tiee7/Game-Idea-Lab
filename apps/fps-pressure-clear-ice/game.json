@@ -1,0 +1,27 @@
+{
+  "slug": "fps-pressure-clear-ice",
+  "title": "第一视角·冰原·压力阀控·清场",
+  "perspective": "fps",
+  "mechanic": "pressure",
+  "objective": "clear",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731079,
+  "enemyCount": 14,
+  "waves": 6,
+  "duration": 87,
+  "goalCount": 12,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. A fast clear earns the bonus cache but leaves less time to recover.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.clear"
+  ]
+}
