@@ -1,0 +1,27 @@
+{
+  "slug": "fps-pressure-collect-temple",
+  "title": "第一视角·古庙·压力阀控·收集",
+  "perspective": "fps",
+  "mechanic": "pressure",
+  "objective": "collect",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731095,
+  "enemyCount": 6,
+  "waves": 6,
+  "duration": 72,
+  "goalCount": 7,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
