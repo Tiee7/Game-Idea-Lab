@@ -605,5 +605,45 @@
         }
       ]
     }
+  },
+  {
+    "id": "gdd.pressure-vault",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.pressure-vault",
+    "idea_version": 1,
+    "title": "PRESSURE VAULT",
+    "core": "Disable five two-hit drones in a sealed vault by choosing when to shoot vents and when to retreat into safe air.",
+    "loop": "Read the first-person corridor, line up a drone or wall vent, use a pressure dump to disrupt a cluster, then decide whether oxygen allows another attack or a shelter visit.",
+    "rules": "WASD moves, arrows turn, drag aims, and Space or Fire shoots the centered target. Shooting either wall vent toggles it: open vents lower pressure and visibility, shove nearby drones sideways, and weaken their attacks; closing vents lets both recover. Outside safe air, oxygen drains and drains faster in low pressure. Stand close to either marked shelter to refill oxygen and avoid attacks. Disable all five two-hit drones to win; suit integrity or oxygen reaching zero ends the run.",
+    "resources": "One vault, five two-hit drones, two toggleable vents, two safe-air shelters, 100 suit integrity, 100 oxygen.",
+    "outcome": "All drones disabled wins; zero suit integrity or oxygen loses. Replay to vary the vent sequence and shelter timing.",
+    "input": "WASD move, left/right arrows turn, mouse drag aim, Space or Fire shoot, 1/2 select and toggle vent, P pause, Reset run starts over.",
+    "scope": "Playable first-person browser Canvas shooter with original vector and CSS art; no third-party assets.",
+    "risks": "Opening a vent while far from shelter can create an attack advantage and then strand the player without air. The oxygen meter, vent state, shelter glow and visibly displaced drones show the cost and reward; the player can alter the plan by closing the vent or taking shelter.",
+    "prototype": "pressure-vault/index.html",
+    "acceptance": [
+      "Start and shoot a visible vent: pressure and visibility fall, nearby drones shift sideways, and their next attack deals less damage.",
+      "Stay outside shelter after venting and observe faster oxygen loss; enter either marked safe-air zone to refill while enemy attacks are suppressed.",
+      "Shoot all five drones twice to win, or exhaust oxygen/suit integrity to lose; reset and choose another vent and shelter sequence."
+    ],
+    "arcade": {
+      "categories": [
+        "射击",
+        "动作"
+      ],
+      "mode": "Single player · 5 drones",
+      "pitch": "Thin the air to scatter hunters, then race back to shelter.",
+      "screens": [
+        {
+          "file": "shots/pressure-vault-1.png",
+          "caption": "Vent control in first person · live game",
+          "steps": [
+            "#start",
+            "#vent0"
+          ]
+        }
+      ]
+    }
   }
 ]

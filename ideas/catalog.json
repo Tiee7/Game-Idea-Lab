@@ -603,5 +603,30 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.pressure-vault",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "PRESSURE VAULT",
+    "description": "Shoot wall vents to alter a pressurized vault: thin air obscures drones and knocks them off line, but rapidly drains the player's oxygen outside safe shelters.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.sight",
+      "gene.hazard",
+      "gene.reveal",
+      "gene.solo",
+      "gene.tension",
+      "gene.deliberate",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
