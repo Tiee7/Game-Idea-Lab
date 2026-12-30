@@ -1,0 +1,27 @@
+{
+  "slug": "fps-phase-clear-temple",
+  "title": "第一视角·古庙·相位切换·清场",
+  "perspective": "fps",
+  "mechanic": "phase",
+  "objective": "clear",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731030,
+  "enemyCount": 10,
+  "waves": 5,
+  "duration": 125,
+  "goalCount": 8,
+  "tradeoff": "Phasing bypasses cover but briefly disables your weapon. A fast clear earns the bonus cache but leaves less time to recover.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.clear"
+  ]
+}
