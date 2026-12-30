@@ -616,5 +616,11 @@
     "game_slug": "fps-pressure-collect-temple",
     "reason": "在古庙的第一视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要沿左右与纵深路线穿过全部 7 个补给缓存。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. Extra crates improve the payout but expose you to another patrol.",
     "title": "第一视角·古庙·压力阀控·收集"
+  },
+  {
+    "matrix_slug": "fps-pressure-extract-dock",
+    "game_slug": "fps-pressure-extract-dock",
+    "reason": "在盐港的第一视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要削减巡逻队并在 73 秒窗口内进入撤离门。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "第一视角·盐港·压力阀控·撤离"
   }
 ]
