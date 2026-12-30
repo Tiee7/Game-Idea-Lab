@@ -862,5 +862,11 @@
     "game_slug": "fps-salvage-protect-foundry",
     "reason": "在铸炉的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要防守任务资产直到 95 秒时限结束。核心取舍是：Salvaging improves damage but requires leaving safe cover. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
     "title": "第一视角·铸炉·战场回收·守护"
+  },
+  {
+    "matrix_slug": "fps-salvage-protect-ice",
+    "game_slug": "fps-salvage-protect-ice",
+    "reason": "在冰原的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要防守任务资产直到 96 秒时限结束。核心取舍是：Salvaging improves damage but requires leaving safe cover. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "title": "第一视角·冰原·战场回收·守护"
   }
 ]
