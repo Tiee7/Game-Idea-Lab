@@ -73,8 +73,16 @@ def main():
         idea = ideas_by_id.get(design['idea_id']) if design else None
         require(idea is not None and design is not None, f"claimed game {entry['game_slug']} is not registered")
         require(design['prototype'] == entry['game_slug'] + '/index.html', f"invalid claimed prototype {entry['game_slug']}")
-        perspective = row_by_slug[entry['matrix_slug']]['perspective']
+        matrix_row = row_by_slug[entry['matrix_slug']]
+        perspective = matrix_row['perspective']
         require('gene.' + perspective in idea['gene_refs'], f"claimed game {entry['game_slug']} is not {perspective.upper()}")
+        if entry['game_slug'] == entry['matrix_slug']:
+            config_path = ROOT / 'apps' / entry['game_slug'] / 'game.json'
+            require(config_path.is_file(), f"generated game {entry['game_slug']} is missing game.json")
+            config = json.loads(config_path.read_text())
+            require(set(config) == EXPECTED_FIELDS, f"{entry['game_slug']} game.json fields differ from matrix schema")
+            require(all(config[key] == matrix_row[key] for key in EXPECTED_FIELDS if key != 'title'), f"{entry['game_slug']} game.json differs from its matrix row")
+            require(isinstance(config['title'], str) and config['title'].strip(), f"{entry['game_slug']} is missing its display title")
         claimed_matrix.add(entry['matrix_slug'])
         claimed_games.add(entry['game_slug'])
     require(13 <= len(claimed) <= len(rows), f'expected at least 13 completed shooters and at most {len(rows)} mapped rows, found {len(claimed)}')
