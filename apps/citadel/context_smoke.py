@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # Timed games also have to freeze on context loss and allow resuming.
 GAMES = {
     "beacon": None,
+    "breakwater": (["#launch"], "live", "paused", "#again"),
     "blade": None,
     "ash": None,
     "foundry": (["#east"], "active", "paused", "#again"),

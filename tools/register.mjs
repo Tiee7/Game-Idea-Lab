@@ -1,7 +1,7 @@
 // Produce or link the canonical idea/design pair from apps/<slug>/spec.json.
 // Supports three modes:
 //   1. Existing idea: spec.idea_id (or existing idea.<slug>) reuses the archived/evolved idea entry.
-//   2. Custom/evolved: spec.parent_ids (+ optional spec.genes / spec.custom) creates idea.<slug>.
+//   2. Custom/evolved: spec.parent_ids (+ optional spec.genes / spec.gene_refs / spec.custom) creates idea.<slug>.
 //   3. Legacy draw: spec.draw uses ideas/draws.json (backwards-compatible with the 44 drawn games).
 // Usage: node tools/register.mjs [--dry-run] <slug> ...
 import { readFileSync as read, writeFileSync, existsSync } from "node:fs";
@@ -13,6 +13,7 @@ const json = (path) => JSON.parse(read(file(path + ".json"), "utf8"));
 const genes = Object.fromEntries(json("genes/catalog").map((g) => [g.id, g]));
 const designSchema = json("taxonomy/design.schema");
 const allowedCategories = designSchema.properties.arcade.properties.categories.items.enum;
+const dimensionOrder = json("taxonomy/dimensions").map((d) => d.id);
 const { draws } = json("ideas/draws");
 const ideas = json("ideas/catalog");
 const games = json("ideas/designs");
@@ -69,7 +70,17 @@ for (const slug of names) {
   const dir = "apps/" + slug + "/";
   assert(existsSync(file(dir + "index.html")) && existsSync(file("apps/" + slug + ".test.mjs")), slug);
   const raw = json(dir + "spec");
-  const { draw, description, idea_id, parent_ids, genes: specGenes, custom: specCustom, ...spec } = raw;
+  const {
+    draw,
+    description,
+    idea_id,
+    parent_ids,
+    genes: specGenes,
+    gene_refs: specGeneRefs,
+    custom: specCustom,
+    ...spec
+  } = raw;
+  assert(!(specGenes && specGeneRefs), `${slug}: use either genes or gene_refs, not both`);
 
   assert(spec.arcade?.screens?.length >= 2, `${slug}: need at least 2 screenshots`);
   for (const shot of spec.arcade.screens) {
@@ -112,7 +123,28 @@ for (const slug of names) {
     assert(parents.length <= 2, `${slug}: parent_ids supports at most 2 parents`);
     for (const pid of parents) assert(ideaMap.has(pid), `${slug}: unknown parent ${pid}`);
     assert(!hasCycle(ideaMap, "idea." + slug, parents), `${slug}: parent_ids cycle detected`);
-    const values = buildValuesFromParents(parents, ideaMap, specGenes, specCustom);
+    let values;
+    if (specGeneRefs !== undefined) {
+      assert(Array.isArray(specGeneRefs) && specGeneRefs.length === dimensionOrder.length, `${slug}: gene_refs must contain 16 genes`);
+      values = Object.fromEntries(
+        dimensionOrder.map((dimension, index) => {
+          const id = specGeneRefs[index];
+          const gene = genes[id];
+          assert(gene?.status === "active", `${slug}: invalid gene for ${dimension}: ${id}`);
+          assert.equal(gene.dimension, dimension, `${slug}: expected ${dimension} at position ${index + 1}`);
+          return [dimension, id];
+        }),
+      );
+      if (specCustom && typeof specCustom === "object") {
+        for (const [dimension, value] of Object.entries(specCustom)) {
+          assert(dims.has(dimension), `Unknown custom dimension: ${dimension}`);
+          assert(typeof value === "string" && value.trim(), `Invalid custom value for ${dimension}`);
+          values[dimension] = "+" + value;
+        }
+      }
+    } else {
+      values = buildValuesFromParents(parents, ideaMap, specGenes, specCustom);
+    }
     assert(Object.keys(values).length > 0, `${slug}: provide genes, custom, or a single parent_ids to inherit dimensions`);
     const conflicts = inspect(values, genes).filter((x) => x.type === "conflicts");
     assert.equal(conflicts.length, 0, `${slug}: gene conflicts: ${JSON.stringify(conflicts)}`);

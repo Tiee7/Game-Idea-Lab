@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#11191a" />
+  <title>孤环机房 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="lonecoil.css" />
+</head>
+<body class="lonecoil">
+  <header><div class="top"><a class="brand" href="../../#games"><span aria-hidden="true">◇</span> 游戏厅</a><nav class="nav"><a href="../?preset=lonecoil#mix">组合方案</a><a href="#manual">完整规则</a></nav></div></header>
+  <main>
+    <section class="masthead">
+      <div><div class="eyebrow">LONE COIL · THE FOUNDRY REMEMBERS</div><h1>孤环机房 <span>让三名操作员把压力接成一条路</span></h1><p>调查不断扩大的厂区。看线索避开泄压孔，再把同一组管件一起转向，让炉心周围只留下一个闭合回路。</p></div>
+      <div class="status-pill"><i></i><span id="phase-status">小队待命</span><b id="sector-status">外环 · 01 / 03</b></div>
+    </section>
+
+    <div class="play-layout">
+      <section class="world-column" aria-label="三维工业机房">
+        <div id="arena" class="stage" data-phase="ready" data-engine="three" data-sector="1" data-active="0" data-core="4" data-size="5">
+          <div class="arena-top"><div><small>压力炉心</small><b id="core-label">04 / 04</b><span id="shield-label">护壳 ◇0</span></div><div class="operator-readout"><small>本次轮值</small><b id="active-label">勘察员</b><span id="role-hint">冷测揭示隐藏格</span></div><div class="arena-budget"><small>行动预算</small><b id="budget-label">16</b><span id="cycle-label">第 0 轮压力</span></div></div>
+          <canvas id="world" aria-label="3D 工业棋盘。点击格子选择扫描或转向目标" tabindex="0"></canvas>
+          <div id="cell-controls" class="cell-controls" aria-label="选择机房格子"></div>
+          <div id="flat-board" class="flat-board" hidden aria-label="平面棋盘备用操作"></div>
+          <div class="board-caption"><span id="board-note">外侧气闸 · 5 × 5</span><span id="selected-note">点格子查看线索与管段</span></div>
+          <div id="veil" class="veil"><article class="mission-card"><small id="veil-kicker">OPERATION 061 · THE LONE COIL</small><h2 id="veil-title">炉压尚未接通</h2><p id="veil-copy">把管件接成单一闭环。三名操作员每次完成一项行动就换班；守卫要在每轮结束前架起炉心护壳。</p><button id="launch" class="launch-button" type="button">开始勘察</button></article></div>
+          <div id="clear-panel" class="veil clear-panel" hidden><article class="mission-card"><small>FRONTIER EXPANSION</small><h2 id="clear-title">外环已闭合</h2><p id="clear-copy">厂区边界向外扩张，新的管路等待勘察。</p><button id="advance" class="launch-button" type="button">进入下一庭</button></article></div>
+        </div>
+        <div class="world-footer"><b id="status-title">先扫描，再接合管路</b><span id="log" role="status" aria-live="polite">勘察员、管网技师、炉心守卫按顺序轮值。移动小队不会结束本局。</span></div>
+      </section>
+
+      <aside class="command-column" aria-label="操作命令">
+        <section class="panel command-panel">
+          <div class="panel-kicker">THREE OPERATORS · ONE CLOSED LOOP</div><h2>现场命令</h2>
+          <div class="crew-list" id="crew-list">
+            <div class="crew-card active" data-operator="0"><i class="scout"></i><span><b>勘察员</b><small>扫描 5 × 5 范围</small></span><em>01</em></div>
+            <div class="crew-card" data-operator="1"><i class="fitter"></i><span><b>管网技师</b><small>单段或成组转向</small></span><em>02</em></div>
+            <div class="crew-card" data-operator="2"><i class="guard"></i><span><b>炉心守卫</b><small>护壳挡住炉压回冲</small></span><em>03</em></div>
+          </div>
+          <div class="target-readout"><span>选中格</span><b id="target-label">尚未选择</b></div>
+          <div class="tool-row"><button id="scan" class="tool primary" type="button"><b>冷测扫描</b><small>揭开目标周围 5 × 5 格</small></button><button id="brace" class="tool guard-tool" type="button"><b>架设护壳</b><small>本轮压力到来前吸收冲击</small></button></div>
+          <div class="tool-row"><button id="rotate-cw" class="tool" type="button"><b>转向 ↻</b><small>转动选中管段</small></button><button id="rotate-ccw" class="tool" type="button"><b>转向 ↺</b><small>反向转动选中管段</small></button></div>
+          <div class="group-box"><div><b>吊架成组</b><small id="group-note">选择连续的 2–4 段管件</small></div><button id="group-toggle" class="small-button" type="button">选择管段</button><button id="group-rotate" class="small-button" type="button" disabled>成组转向 ↻</button><button id="group-rotate-ccw" class="small-button" type="button" disabled>成组转向 ↺</button><button id="group-clear" class="small-button quiet" type="button" hidden>清空</button></div>
+          <div class="movement"><div class="movement-title"><b>小队推移</b><small>每次相邻移动一格</small></div><div class="dpad"><span></span><button data-move="0,-1" aria-label="向北移动">↑</button><span></span><button data-move="-1,0" aria-label="向西移动">←</button><button class="crew-pin" disabled aria-label="小队当前位置">⌖</button><button data-move="1,0" aria-label="向东移动">→</button><span></span><button data-move="0,1" aria-label="向南移动">↓</button><span></span></div></div>
+          <div class="utility-row"><button id="pause" class="control tertiary" type="button">暂停　P</button><button id="restart" class="control tertiary" type="button">重新部署　R</button></div>
+          <p class="touch-note">触屏：点击三维格子选择目标，再点大按钮执行；方向盘移动小队。后台切换时自动暂停。</p>
+        </section>
+      </aside>
+    </div>
+
+    <details id="manual" class="manual"><summary>完整规则、危险线索与闭环条件</summary><div class="manual-grid">
+      <p><b>三庭扩张</b>任务分三段：5 × 5、7 × 7、9 × 9。每段都要修复炉心外侧的整条压力环。每庭的预算分别为 16、21、26 次行动；预算耗尽或炉心耐久归零时任务结束。</p>
+      <p><b>轮值与压力</b>勘察员 → 管网技师 → 炉心守卫循环行动。移动、扫描、转动管件和架壳都算一次行动。每完成三次行动，炉心承受一次压力；本轮若架起护壳，护壳会吸收这一击。炉心初始有四点耐久，护壳最多两层。</p>
+      <p><b>扫描和隐藏信息</b>勘察员点选目标执行冷测，揭开以目标为中心的 5 × 5 区域。已揭开的格会显示管形、方向、危险孔和邻近泄压孔数量。邻接线索可帮助判断尚未揭开的风险；踏入真实泄压孔会立即结束本次任务。</p>
+      <p><b>成组吊架</b>技师可单独顺时针或逆时针转一段管件。成组操作时，依次选取 2–4 个相邻、已揭开且在吊架工作范围内的管件，再用一次行动让整组同向转动。选择高效的一组可以省下行动预算。</p>
+      <p><b>唯一闭环</b>压力管必须通过互相吻合的端口连接；每一段必要管件都恰好接入两个邻段，所有必要管件连成一条闭环，不能分叉或只闭合其中一部分。旁路管件可以留在闭环之外。</p>
+      <p><b>操作与暂停</b>点击格子选择目标。方向按钮或 WASD/方向键移动小队；冷测、转向和架壳按钮只有对应操作员轮值时生效。P 暂停/继续，R 重新部署。每庭结算后进入扩张的下一庭。</p>
+    </div></details>
+  </main>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

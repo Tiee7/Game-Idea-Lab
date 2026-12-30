@@ -34,6 +34,10 @@ def verify(p,file,slugs):
         for step in d['arcade']['screens'][0]['steps']:
             if step.startswith('key:'):
                 p.keyboard.press(step[4:])
+            elif step.startswith('down:'):
+                p.keyboard.down(step[5:])
+            elif step.startswith('up:'):
+                p.keyboard.up(step[3:])
             elif step.startswith(('wait:', 'frame:', 'cue:')):
                 f.locator(step.split(':',1)[1]).first.wait_for()
             else:

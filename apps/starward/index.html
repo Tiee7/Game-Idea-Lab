@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1017" />
+    <title>织星守庭 · Game Idea Lab</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../game.css" />
+    <link rel="stylesheet" href="starward.css" />
+  </head>
+  <body class="starward">
+    <header>
+      <div class="top">
+        <a class="brand" href="../../#games"><span aria-hidden="true">✦</span>游戏厅</a>
+        <nav class="nav"><a href="../?preset=starward#mix">组合方案</a><a href="#manual">完整规则</a></nav>
+      </div>
+    </header>
+    <main>
+      <section class="masthead">
+        <div>
+          <div class="eyebrow">ASTRAL WARD · THE THREAD REMEMBERS</div>
+          <h1>织星守庭 <span>两名守庭者，一条能救也能断的线</span></h1>
+          <p>在三座失衡的星庭里，移动守庭者、逐拍换位引星人，把连线摆进敌阵。完美共鸣能斩断威胁，也能稳住仍在燃烧的星炉。</p>
+        </div>
+        <div class="status-pill"><i></i><span id="phase-status">守庭者待命</span><b id="chapter-status">残冠庭 · 01 / 06</b></div>
+      </section>
+
+      <div class="play-layout">
+        <section class="world-column" aria-label="织星守庭战场">
+          <div id="arena" class="stage" data-phase="ready" data-engine="phaser" data-wave="1" data-chapter="1" data-core="9" data-shield="1" data-embers="3" data-enemies="0" data-beat="0" data-link="true">
+            <div id="world" aria-label="星庭俯视战场，中央星炉、两名守庭者与追向星炉的敌影"></div>
+            <div class="hud">
+              <div class="hud-block"><small>星炉耐久</small><b id="core-label">09 / 09</b><span id="shield-label">护幕 ◇1</span></div>
+              <div class="beat-panel"><div class="beat-line"><i id="beat-hand"></i><b id="beat-word" data-pulse="none">等候金拍</b></div><small id="pulse-hint">每 0.72 秒一次 · 正拍窗口 ±0.105 秒</small></div>
+              <div class="hud-block right"><small>余烬 · 错拍</small><b id="ember-label">◆ ◆ ◆</b><span id="discord-label">裂印 □ □ □</span></div>
+            </div>
+            <div id="veil" class="veil">
+              <article class="mission-card">
+                <small id="veil-kicker">CAMPAIGN 060 · THE THREAD REMEMBERS</small>
+                <h2 id="veil-title">星线尚未闭合</h2>
+                <p id="veil-copy">你负责移动守庭者并统筹引星人的阵位。金拍时共鸣，细线穿过敌影便能将其击退；三次连续错拍会耗掉一枚余烬。</p>
+                <button id="launch" class="launch-button" type="button" disabled>星庭载入中…</button>
+              </article>
+            </div>
+            <div id="draft" class="draft" hidden>
+              <div class="draft-card">
+                <small id="draft-kicker">CHAPTER TRANSIT · STAR SIGIL</small>
+                <h2 id="draft-title">从三枚星印里选一枚</h2>
+                <p id="draft-copy">构筑只持续这一趟战役。想清楚下一段最需要的是更长连线、稳拍余量，还是星炉的续航。</p>
+                <div id="offers" class="offers"></div>
+              </div>
+            </div>
+          </div>
+          <div class="world-footer">
+            <b id="status-title">守住星炉的九点耐久</b>
+            <span id="log" role="status">移动对准来袭方向；看清线是否闭合，再在金拍时共鸣。</span>
+            <div class="key-hints"><kbd>WASD</kbd>移动　<kbd>Q</kbd>/<kbd>E</kbd>引星人顺逆走一格　<kbd>Space</kbd>共鸣</div>
+          </div>
+        </section>
+
+        <aside class="command-column" aria-label="操作说明和队伍状态">
+          <section class="panel command-panel">
+            <div class="panel-kicker">TWO OPERATORS · ONE THREAD</div>
+            <h2>阵位与共鸣</h2>
+            <div class="controls">
+              <button id="ring-prev" class="control secondary" type="button" disabled><b>引星人逆行</b><small>沿环退一节点 · Q</small></button>
+              <button id="ring-next" class="control secondary" type="button" disabled><b>引星人顺行</b><small>沿环进一节点 · E</small></button>
+              <button id="pulse" class="control pulse" type="button" disabled><b>共鸣</b><small id="pulse-button-hint">金拍时按下 · Space</small></button>
+              <button id="pause" class="control tertiary" type="button" disabled>暂停　P</button>
+              <button id="restart" class="control tertiary" type="button">重新部署　R</button>
+            </div>
+            <div class="thread-status" id="thread-status"><i></i><div><b id="thread-label">连线等待唤醒</b><small>阵位隔得过远时，节拍仍在走，连线不会命中。</small></div></div>
+            <p class="touch-note">手机：在战场拖动守庭者；使用下方大按钮换位和共鸣。游戏进入后台会自动暂停。</p>
+          </section>
+
+          <section class="panel ledger-panel">
+            <div class="panel-kicker">RELICS · CAMPAIGN LOG</div>
+            <h2>此局星印</h2>
+            <div id="build-list" class="build-list"><span>尚未选取</span></div>
+            <div class="stat-row"><span>本局击破</span><b id="kill-label">00</b></div>
+            <div class="stat-row"><span>当前波次</span><b id="wave-label">01 / 06</b></div>
+            <p class="save-note" id="save-note">战役自动保存在本机，可刷新页面继续。</p>
+          </section>
+        </aside>
+      </div>
+
+      <details id="manual" class="manual">
+        <summary>完整规则、节拍判断与章节流程</summary>
+        <div class="manual-grid">
+          <p><b>两名守庭者与连线</b>你连续操控守庭者在椭圆星庭内移动；引星人驻留在八个符节点之一。Q/E 让引星人沿环走一格，通常每拍一次。引星人被你选的节点和守庭者位置共同决定连线角度；相距超过连线长度时，线断开，节拍仍照常运行。</p>
+          <p><b>共鸣与节拍窗口</b>节拍每 0.72 秒落下一次。离拍点 ±0.105 秒内按共鸣为完美，±0.235 秒内为稳拍，更早或更晚为错拍。完美共鸣对线段触及的敌影造成 2 点伤害，稳拍造成 1 点；三次连续错拍消耗一枚余烬并清空裂印。每拍最多共鸣一次。</p>
+          <p><b>护庭与来袭</b>敌影从庭墙外向中央星炉推进。连线或守庭者身侧的有效共鸣会斩击它们；未拦下的敌影撞炉，先消耗护幕，再损伤星炉。星炉耐久归零会战败。守庭者被敌影贴身斩中会消耗一枚余烬并回到南侧阵位，余烬用尽也会战败。</p>
+          <p><b>六段战役与构筑</b>每庭两波，依次进入残冠庭、镜潮回廊、深星圣所。每波清空后从三枚不同星印中选一枚；增长连线、放宽完美窗口、扩散星爆、补星炉护幕、修复耐久或增加每拍的换位次数，形成可比较的路线。第六波空棱兽有三面只会被完美共鸣击穿的棱壳。</p>
+          <p><b>移动、暂停与续战</b>WASD/方向键或战场拖动连续移动；Q/E 每次把引星人挪到相邻节点；Space/共鸣按钮触发节拍判断。P 暂停，R 重新部署。战役状态保存在当前浏览器的本机存储，重新打开时从当前波次继续；胜负结算后可以清除记录另开一局。</p>
+          <p><b>移动端与读图</b>星炉耐久和护幕分开显示；完美金拍、稳拍蓝光、偏早/偏晚红标都有文字反馈。降低动态效果会减少背景星尘与人物摆动，不改变输入窗口、波次和伤害数值。连线失效也会保留原因提示。</p>
+        </div>
+      </details>
+    </main>
+    <script src="../vendor/phaser.min.js"></script>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>

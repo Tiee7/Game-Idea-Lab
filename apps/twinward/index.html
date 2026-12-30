@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>双曜合围 · Game Idea Lab</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../game.css" />
+    <link rel="stylesheet" href="twinward.css" />
+  </head>
+  <body class="twinward">
+    <header>
+      <div class="top">
+        <a class="brand" href="../../#games"><span aria-hidden="true">↗</span>游戏厅</a>
+        <nav class="nav">
+          <a href="../?preset=twinward#mix">组合方案</a>
+          <button id="together" type="button">双人协作</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <div class="eyebrow">COMMAND SERIES · 053</div>
+          <h1>双曜合围 <span>THE MIRROR WARD</span></h1>
+          <p>轮替调动日巡车与月巡车，改写镜门通路，守住三座暮光战场的中枢心火。</p>
+        </div>
+        <div class="campaign-mark"><b id="chapter-no">01 / 03</b><span>持续战役 · 自动保存</span></div>
+      </section>
+
+      <div class="station">
+        <section class="field-column" aria-label="回合战场">
+          <div id="arena" class="stage" data-phase="ready" data-gate="sun" data-turn="0">
+            <div class="stage-hud">
+              <span><i class="light-dot"></i><b id="chapter-title">白磷峡</b><em id="wave-title">第 1 波</em></span>
+              <span id="round-title">行动 00</span>
+            </div>
+            <svg id="board" viewBox="0 0 700 700" role="img" aria-label="7乘7双曜战术棋盘。拖动车辆或先选车辆再点邻格下令">
+              <defs>
+                <linearGradient id="boardGlass" x1="0" y1="0" x2="0.9" y2="1">
+                  <stop stop-color="#202d34" />
+                  <stop offset="1" stop-color="#111b21" />
+                </linearGradient>
+                <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#fff2c7" />
+                  <stop offset="1" stop-color="#d0cbb8" />
+                </linearGradient>
+                <linearGradient id="obsidian" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#6b7980" />
+                  <stop offset="1" stop-color="#242c31" />
+                </linearGradient>
+                <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <path d="M0 0V10" stroke="#ffffff" stroke-opacity=".12" stroke-width="2" />
+                </pattern>
+                <filter id="glow"><feGaussianBlur stdDeviation="6" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+              </defs>
+              <rect class="board-frame" x="17" y="17" width="666" height="666" rx="28" />
+              <path class="board-ring" d="M35 350H665M350 35V665" />
+              <g id="terrain"></g>
+              <g id="routes"></g>
+              <g id="pieces"></g>
+              <g id="preview"></g>
+            </svg>
+            <div id="veil" class="veil">
+              <div class="mission-card">
+                <small id="state-code">MIRROR WARD · 01</small>
+                <h2 id="state-title">心火最后的防线</h2>
+                <p id="state-message">两辆巡车轮流下令。守住中枢，预读敌人的入侵路线。</p>
+                <button id="launch" class="chip hot" type="button">开始战役</button>
+                <div id="upgrades" class="upgrades" hidden></div>
+              </div>
+            </div>
+          </div>
+          <div class="beat-row">
+            <div class="beat-label"><span>指令节拍</span><b id="beat-copy">等待下令</b></div>
+            <div class="beat-track" aria-hidden="true"><i id="beat-hand"></i><b></b></div>
+            <span class="beat-hint">金弧内执行，额外获得辉砂</span>
+          </div>
+          <div class="command-bar">
+            <button id="flip" type="button"><b>镜门翻转</b><small>1 辉砂 · F</small></button>
+            <button id="repair" type="button"><b>修复心火</b><small>2 辉砂 · R</small></button>
+            <button id="resolve" class="execute" type="button"><b>执行命令</b><small>点击可早可晚</small></button>
+            <button id="pause" type="button">暂停 <kbd>P</kbd></button>
+            <button id="restart" type="button" aria-label="重开战役">重开</button>
+          </div>
+          <p id="log" class="log" role="status">点选当前巡车，再点邻格；也可以直接拖动车辆。空格在金弧出现时执行节拍奖励。</p>
+        </section>
+
+        <aside class="briefing">
+          <div class="core-panel">
+            <div class="panel-kicker">PROTECTED RELIC</div>
+            <h2>中枢心火</h2>
+            <div id="core-bar" class="core-bar" aria-label="中枢心火 6 / 6"></div>
+            <div class="resource-row"><span>辉砂</span><b id="charge">02</b><span>得分</span><b id="score">0000</b></div>
+            <div class="record-row"><span>本地纪录</span><b id="best">—</b></div>
+          </div>
+          <div class="orders-panel">
+            <div class="panel-kicker">NEXT COMMAND</div>
+            <h2 id="turn-title">日巡车 · 先手</h2>
+            <p id="turn-desc">驾驶者以一格为单位移动。撞向影侍所在格即可攻击。</p>
+            <div class="gate-read"><i id="gate-icon">◐</i><div><b id="gate-title">日相镜门</b><span>两座关联入口同时切换</span></div></div>
+            <p id="intel" class="intel">虚线表示影侍按当前镜门状态预估的路线。</p>
+          </div>
+          <div class="legend">
+            <span><i class="pilot-sun"></i>日巡车</span>
+            <span><i class="pilot-moon"></i>月巡车</span>
+            <span><i class="foe"></i>影侍</span>
+            <span><i class="forge"></i>辉砂炉台</span>
+          </div>
+        </aside>
+      </div>
+
+      <details id="manual">
+        <summary>战术与输入说明</summary>
+        <div class="manual-grid">
+          <p><b>双车轮替</b>日巡车与月巡车交替行动。每两条命令后影侍向心火推进一格。拖动车辆一格可占炉台；拖到相邻影侍处会攻击，重甲卫需要两次打击。</p>
+          <p><b>镜门与产能</b>「镜门翻转」同步切换日、月两组传送门，花费一枚辉砂。回合结算时，停在炉台上的巡车各产出一枚辉砂。两枚辉砂可修复一格心火。</p>
+          <p><b>节拍与战役</b>金色节拍窗内执行命令会额外产出辉砂。错过不会丢失行动。三章共六波；章间选择一种补给。刷新后可从保存的战役继续。</p>
+        </div>
+      </details>
+    </main>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>

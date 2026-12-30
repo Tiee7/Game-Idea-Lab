@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>跃轨工场 · Game Idea Lab</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../game.css" />
+    <link rel="stylesheet" href="leapyard.css" />
+  </head>
+  <body class="leapyard">
+    <header>
+      <div class="top">
+        <a class="brand" href="../../#games"><span aria-hidden="true">↗</span>游戏厅</a>
+        <nav class="nav"><a href="../?preset=leapyard#mix">组合方案</a><a href="#manual">操作规则</a></nav>
+      </div>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <div class="eyebrow">NIGHT SHIFT · RAIL YARD 054</div>
+          <h1>跃轨工场 <span>NIGHT SHIFT SHUNTING</span></h1>
+          <p>两位调度员，一台机车。越过货车清出运力，探测断轨要占用班次。</p>
+        </div>
+        <div class="chapter-badge"><b id="chapter-no">01 / 04</b><span id="chapter-title">回风场</span></div>
+      </section>
+
+      <div class="workbench">
+        <section class="yard-column" aria-label="运输货场">
+          <div id="yard" class="stage" data-phase="ready" data-turn="0">
+            <div class="stage-hud">
+              <span><i class="lamp"></i><b id="hud-chapter">回风场</b><em id="hud-phase">待开班</em></span>
+              <b id="round-title">调度员 A</b>
+            </div>
+            <svg id="board" viewBox="0 0 560 560" role="img" aria-label="五乘五货场运输网络。机车越过一节货车，落在空站并移除中间货车">
+              <defs>
+                <linearGradient id="boardMetal" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#253139" /><stop offset="1" stop-color="#11191f" />
+                </linearGradient>
+                <pattern id="signalHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <path d="M0 0V8" stroke="#fff" stroke-opacity=".18" stroke-width="2" />
+                </pattern>
+                <filter id="softGlow"><feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+              </defs>
+              <rect class="board-frame" x="12" y="12" width="536" height="536" rx="24" />
+              <g id="rails"></g>
+              <g id="stations"></g>
+              <g id="cargo"></g>
+              <g id="train"></g>
+              <g id="move-hints"></g>
+            </svg>
+            <div id="veil" class="veil">
+              <div class="mission-card">
+                <small id="state-code">SHIFT 01 · INTAKE</small>
+                <h2 id="state-title">接下第一班货单</h2>
+                <p id="state-message">货车必须被越过并送出；两处候选站中藏着一处断轨。</p>
+                <button id="launch" class="chip hot" type="button" disabled>开始调度</button>
+                <div id="upgrades" class="upgrades" hidden></div>
+              </div>
+            </div>
+          </div>
+          <div class="shift-strip">
+            <div class="shift-copy"><span>本章班次</span><b><i id="shifts-used">0</i> / <i id="shifts-limit">5</i></b></div>
+            <div class="shift-track" aria-label="已用班次"><i id="shift-fill"></i></div>
+            <span class="buffer-label">两步预留给探测与检修</span>
+          </div>
+          <div class="control-bar">
+            <button id="survey" type="button"><b>探测信号</b><small>R · 选候选站</small></button>
+            <button id="repair" type="button"><b>检修断轨</b><small>F · 已揭示后可用</small></button>
+            <button id="pause" type="button">暂停 <kbd>P</kbd></button>
+            <button id="restart" type="button">重开</button>
+          </div>
+          <p id="log" class="log" role="status">选机车再点高亮站，或直接拖动。每次行动后轮到另一位调度员。</p>
+        </section>
+
+        <aside class="briefing">
+          <section class="resource-panel">
+            <div class="panel-kicker">YARD CAPACITY</div>
+            <h2>场内货车</h2>
+            <div class="cargo-count"><b id="cargo-count">03</b><span>节待出库</span></div>
+            <div class="meter-row"><span>战役得分</span><b id="score">0000</b></div>
+            <div class="meter-row"><span>个人纪录</span><b id="best">—</b></div>
+          </section>
+          <section class="signal-panel">
+            <div class="panel-kicker">HIDDEN TRACK FAULT</div>
+            <h2>断轨候选</h2>
+            <p>两站中有一处故障。探测一站可由排除法确认另一站。</p>
+            <div id="suspects" class="suspects"></div>
+            <p class="signal-hint" id="signal-hint">未探测：落入故障站会立即停运。</p>
+          </section>
+          <section class="operator-panel">
+            <div class="panel-kicker">NEXT DISPATCHER</div>
+            <h2 id="operator">调度员 A</h2>
+            <p id="operator-copy">越过相邻货车，把机车送进两格外的空站。</p>
+            <div class="upgrade-read"><span>扩建状态</span><b id="upgrade-title">基础班表</b></div>
+          </section>
+          <div class="legend">
+            <span><i class="train-key"></i>机车</span>
+            <span><i class="freight-key"></i>货车</span>
+            <span><i class="fault-key">?</i>候选断轨</span>
+            <span><i class="exit-key"></i>出库站</span>
+          </div>
+        </aside>
+      </div>
+
+      <details id="manual">
+        <summary>调度与检修规则</summary>
+        <div class="manual-grid">
+          <p><b>越轨清货</b>机车沿水平或垂直方向越过紧邻货车，落在两格外的空站。被越过的货车出库，机车移动到落点。每次越轨占一班。</p>
+          <p><b>盲区检修</b>两处黄纹候选站有一处暗藏断轨。探测会显示安全站与故障站；检修已揭示的故障后才能安全落点。探测和检修各占一班。</p>
+          <p><b>四章经营</b>每章的班次等于货车数加二。最后一节货车必须在出库站上方被越过。清完四章获胜；断轨、超时或无路会结束本章，已完成章节会保存。</p>
+        </div>
+      </details>
+    </main>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>

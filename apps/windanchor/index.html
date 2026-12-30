@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101a23" />
+    <title>风锚战团 · Game Idea Lab</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../game.css" />
+    <link rel="stylesheet" href="windanchor.css" />
+  </head>
+  <body class="windanchor">
+    <header><div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span>游戏厅</a>
+      <nav><a href="../?preset=windanchor#mix">组合方案</a><a href="#manual">操控与战术</a><button id="online" type="button">双人联机</button></nav>
+    </div></header>
+    <main>
+      <section class="masthead">
+        <div><div class="eyebrow">WIND ANCHOR COMPANY · OPERATION 055</div><h1>风锚战团 <span>THE ISLE WARDENS</span></h1><p>一名游侠穿插截击，一位战术官调动翼阵。九波之后，信标是否仍亮由你们决定。</p></div>
+        <div class="callsign"><i></i><b id="role">单人指挥</b><span id="net-state">本机</span></div>
+      </section>
+      <div class="battle-layout">
+        <section class="combat-column" aria-label="浮岛战场">
+          <div id="arena" class="stage" data-phase="loading">
+            <canvas id="world" aria-label="肩后第三人称战场：游侠、翼阵、浮岛和风锚信标"></canvas>
+            <div class="screen-vignette" aria-hidden="true"></div>
+            <div class="combat-hud">
+              <div class="top-readout">
+                <div class="health-readout"><span>风锚</span><i id="core-bars"></i><b id="core-value">5 / 5</b></div>
+                <div class="island-readout"><small id="island-name">雾灯岛</small><b id="wave-label">WAVE 01 / 09</b></div>
+                <div class="armor-readout"><span>游侠护甲</span><i id="armor-bars"></i></div>
+              </div>
+              <div id="route-graph" class="route-graph" aria-label="敌群预计路线"></div>
+              <div id="hazard-label" class="hazard-label" hidden>侧风预告 · 离开亮线</div>
+              <div id="toast" class="toast" aria-live="polite"></div>
+              <div id="reticle" class="reticle" aria-hidden="true"><i></i><b></b></div>
+              <div class="beat-readout"><span id="beat-label">共鸣节拍</span><i id="beat-track"><b id="beat-fill"></b></i><strong id="beat-state">等待下一拍</strong></div>
+              <div class="heat-readout"><span>锚弩热量</span><i><b id="heat-fill"></b></i><strong id="heat-state">顺发</strong></div>
+              <div id="veil" class="veil">
+                <article class="mission-card">
+                  <small id="state-kicker">OPERATION 055 · ISLE 01</small>
+                  <h2 id="state-title">接下风锚守备</h2>
+                  <p id="state-copy">看清来袭路线。游侠靠近敌群开火，翼阵听从集火或守点命令。</p>
+                  <button id="launch" class="chip hot" type="button" disabled>开始第一波</button>
+                </article>
+              </div>
+              <div id="move-pad" class="virtual-stick" aria-label="移动摇杆"><i></i><b></b></div>
+              <div id="aim-pad" class="aim-pad" aria-label="瞄准区域"><i></i></div>
+              <button id="fire" class="fire-button" type="button">射击</button>
+              <span id="engine-mark" class="engine-mark">THREE.JS · ISLAND FIELD</span>
+            </div>
+          </div>
+          <div class="battle-footer">
+            <div class="status-line"><b id="phase-status">准备部署</b><span id="log">左侧虚线是预告路线，翼阵齐射会同步改变两架翼艇。</span></div>
+            <div class="desktop-hints"><kbd>WASD</kbd>移动 <kbd>鼠标</kbd>瞄准 <kbd>按住左键</kbd>射击</div>
+          </div>
+        </section>
+        <aside class="command-column" aria-label="战术调度">
+          <section class="panel command-panel">
+            <div class="panel-kicker">WING COMMAND · GROUP ORDER</div>
+            <h2>翼阵指令</h2>
+            <p>一条口令同时改派两支翼阵。金色节拍内下令可齐射多打一轮。</p>
+            <div class="command-buttons">
+              <button id="focus-command" type="button"><b>集火标记</b><small>Q · 两翼同时截击</small></button>
+              <button id="guard-command" type="button"><b>守住风锚</b><small>E · 拦截最近威胁</small></button>
+            </div>
+            <div id="target-list" class="target-list" aria-label="选择集火目标"></div>
+            <div class="mode-status"><span>当前阵型</span><b id="mode-label">守点</b></div>
+          </section>
+          <section class="panel salvage-panel">
+            <div class="panel-kicker">FIELD SALVAGE · 3 SLOTS</div>
+            <h2>战利品</h2>
+            <p>背包最多三件。满仓时点一格替换，再收下附近物资。</p>
+            <div id="bag" class="bag" aria-label="背包物资"></div>
+            <div id="loot-list" class="loot-list"></div>
+          </section>
+          <section class="panel supply-panel">
+            <div class="panel-kicker">INTER-ISLE PRODUCTION</div>
+            <h2>岛间整备</h2>
+            <p>用带回的材料扩大翼阵或修复风锚。也能留物资应对后续岛屿。</p>
+            <div id="supply-options" class="supply-options"></div>
+          </section>
+          <section class="panel record-panel">
+            <div class="record-row"><span>战役得分</span><b id="score">000000</b></div>
+            <div class="record-row"><span>最高纪录</span><b id="best">000000</b></div>
+            <button id="pause" type="button">暂停　P</button>
+            <button id="restart" type="button">重开战役　R</button>
+          </section>
+        </aside>
+      </div>
+      <details id="manual"><summary>战术与战役规则</summary><div class="manual-grid">
+        <p><b>肩后截击</b>WASD 移动，鼠标瞄准并按住左键射击。连射会升温，过热后需冷却。游侠可走位穿过风暴预告带，避开信标射线。</p>
+        <p><b>统一口令</b>集火会让两支翼阵同时攻击指定敌群；守点则拦截逼近信标的威胁。三点二秒一拍，窗口会亮金；窗口外命令照样生效。</p>
+        <p><b>携带与扩产</b>敌人掉落合金或辉玻，背包上限三件。波间可用两枚合金扩充一支翼阵、用合金和辉玻升级武器，或用辉玻修复风锚。</p>
+        <p><b>九波守岛</b>三座地形不同的浮岛各三波。敌群按虚线航道逼近，信标受击前会预告。信标归零或游侠护甲耗尽即失败；守完第九波结算纪录。</p>
+      </div></details>
+    </main>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>

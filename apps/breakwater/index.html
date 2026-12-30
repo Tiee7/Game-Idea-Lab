@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>断潮护航 · Game Idea Lab</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../game.css" />
+    <link rel="stylesheet" href="bridge.css" />
+  </head>
+  <body class="playroom">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" /></symbol>
+        <symbol id="mix" viewBox="0 0 24 24">
+          <path d="M3 6h5l8 12h5m-3-3 3 3-3 3M3 18h5l3-4m2-4 3-4h5m-3-3 3 3-3 3" />
+        </symbol>
+        <symbol id="amp" viewBox="0 0 24 24">
+          <path d="m12 2 8 4v6c-1 6-8 10-8 10s-7-4-8-10V6Z" />
+          <path d="m8 11 3 3 5-5" />
+        </symbol>
+        <symbol id="aim" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 1v6m0 10v6M1 12h6m10 0h6" />
+        </symbol>
+        <symbol id="move" viewBox="0 0 24 24">
+          <path d="M12 2v20M2 12h20M9 5l3-3 3 3m0 14-3 3-3-3M5 15l-3-3 3-3m14 0 3 3-3 3" />
+        </symbol>
+        <symbol id="drive" viewBox="0 0 24 24">
+          <path d="M3 20V4m18 16V4M7 17l5-5 5 5M7 10l5-5 5 5" />
+        </symbol>
+        <symbol id="emp" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-13h-9Z" /></symbol>
+        <symbol id="refresh" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5m-1-5 5-2m-5 2L3 5" /></symbol>
+        <symbol id="time" viewBox="0 0 24 24">
+          <circle cx="12" cy="13" r="8" />
+          <path d="M10 2h4m-2 7v5l3 1" />
+        </symbol>
+        <symbol id="crate" viewBox="0 0 24 24">
+          <path d="m12 2 9 5v10l-9 5-9-5V7Zm9 5-9 5-9-5m9 5v10M8 5l9 5" />
+        </symbol>
+        <symbol id="sig" viewBox="0 0 24 24">
+          <path d="M5 5c-5 4-5 10 0 14M19 5c5 4 5 10 0 14M8 8c-3 3-3 5 0 8M16 8c3 3 3 5 0 8" />
+          <circle cx="12" cy="12" r="1" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="top">
+        <a class="brand" href="../../#games"
+          ><svg><use href="#back" /></svg>游戏厅</a
+        >
+        <nav class="nav">
+          <a href="../?preset=breakwater#mix"
+            ><svg><use href="#mix" /></svg>组合方案</a
+          >
+          <button id="together" type="button">
+            <svg><use href="#sig" /></svg><span>双人联机</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="title">
+        <div class="flag">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M4 22 22 3l18 19-18-9Zm0 2 18-7 18 7-18 2ZM5 28h34l-5 5H10Zm9 9h16l-8 5Z"
+            />
+          </svg>
+          <h1>断潮护航</h1>
+          <span>BREAKWATER</span>
+        </div>
+        <div class="callsign"><i></i><span id="role">单人作战</span></div>
+      </div>
+      <div class="station">
+        <section class="deck" aria-label="群岛战区">
+          <div id="sea" class="stage" data-status="loading">
+            <canvas id="world" aria-label="三座工业岛港口和护航艇的实时立体海图"></canvas>
+            <canvas id="chart" aria-hidden="true"></canvas>
+            <div class="gauges">
+              <div id="defence">
+                <svg><use href="#amp" /></svg><span id="bars"></span><b id="hp"></b>
+              </div>
+              <div class="timer">
+                <svg><use href="#time" /></svg><time id="clock">01:30</time>
+              </div>
+              <div class="freight">
+                <svg><use href="#crate" /></svg><b id="total">0 / 6</b>
+              </div>
+            </div>
+            <div class="stick" hidden><i></i></div>
+            <div class="feed" id="feed" hidden></div>
+            <div id="veil">
+              <div class="card">
+                <small id="resultCode">BREAKWATER</small>
+                <h2 id="resultTitle">正在载入海图</h2>
+                <p id="resultDesc"></p>
+                <button type="button" class="chip hot" id="again" hidden>继续护航</button>
+              </div>
+            </div>
+          </div>
+          <div class="instruments">
+            <div class="steer">
+              <svg><use href="#move" /></svg><span class="computer">驾驶 <kbd>W A S D</kbd></span
+              ><span class="mobile">在海图上<br />拖动驾驶</span>
+            </div>
+            <button type="button" id="fire" disabled>
+              <svg><use href="#aim" /></svg><span>开火</span><kbd>空格</kbd><i id="heat"></i>
+            </button>
+            <button type="button" id="push" disabled>
+              <svg><use href="#drive" /></svg><span>推送</span><kbd>E</kbd>
+            </button>
+            <button type="button" id="pulse" disabled>
+              <svg><use href="#emp" /></svg><span>干扰</span><b id="qty">2</b><kbd>Q</kbd>
+            </button>
+          </div>
+        </section>
+        <aside>
+          <div class="intro">
+            <div class="eyebrow">任务简报</div>
+            <h2>护送六枚核心</h2>
+            <p>压制无人机，靠近黄色货箱。<strong>按住推送</strong>，将每组两枚核心送进青色泊位。</p>
+          </div>
+          <ol id="list">
+            <li class="active"><em>A</em><span>铸锚湾</span><b>0 / 2</b><i></i></li>
+            <li><em>B</em><span>冷凝塔</span><b>未开放</b><i></i></li>
+            <li><em>C</em><span>东堤闸</span><b>未开放</b><i></i></li>
+          </ol>
+          <p id="log" role="status">推送时本艇无法开火。遇到红色锁定，松开推送反击，或用干扰脉冲。</p>
+          <div class="operations">
+            <div class="mode" aria-label="选择难度">
+              <button id="normal" aria-pressed="true">标准　90 秒</button>
+              <button id="hard" aria-pressed="false">强袭　65 秒</button>
+            </div>
+            <div class="startrow">
+              <button id="launch" class="chip hot" disabled>开始护航</button>
+              <button id="reset" class="chip" disabled aria-label="重新开始" title="重新开始 (R)">
+                <svg><use href="#refresh" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="record"><span>最快护航</span><b id="best">—</b></div>
+        </aside>
+      </div>
+      <details id="manual">
+        <summary>操控与战术说明</summary>
+        <div>
+          <p>
+            <strong>01　航行与交火</strong
+            >WASD、方向键或在海图上拖动驾驶。按住空格或「开火」优先攻击即将开火的无人机。也可以用鼠标按住目标射击。岛礁能挡住火线，持续射击过热会短暂停火。
+          </p>
+          <p>
+            <strong>02　推送与干扰</strong>进入黄色虚线范围后按住 E
+            或「推送」，护航艇会沿导轨随行。松开保留进度。Q 或「干扰」可瘫痪附近的无人机 3.6
+            秒，每局两次。红圈停止跟踪后可横向撤离。
+          </p>
+          <p>
+            <strong>03　护盾与支援</strong
+            >船和当前货物共用护盾，每交付一组补一格。护盾或时间归零前必须收齐六枚核心。P 暂停，R
+            重开。双人各自驾艇，一人推送时另一人可以开火。房主负责开局与重试。
+          </p>
+        </div>
+      </details>
+    </main>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>

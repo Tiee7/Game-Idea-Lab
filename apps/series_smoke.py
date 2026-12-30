@@ -16,6 +16,7 @@ def verify(page, base, names):
     page.on('response', lambda r: errors.append((r.url, r.status)) if r.status >= 400 else None)
     page.set_default_timeout(30000)
     genes = {g['id']: g for g in read('genes/catalog')}
+    dimensions = [d['id'] for d in read('taxonomy/dimensions')]
     draws = {d['n']: d for d in read('ideas/draws')['draws']}
     docs = [d for d in read('ideas/designs') if d.get('prototype')]
     registered = {i['id']: i for i in read('ideas/catalog')}
@@ -31,7 +32,10 @@ def verify(page, base, names):
             continue
         verified.add(slug)
         spec = read('apps/' + slug + '/spec')
-        genes_drawn = draws[spec['draw']]['genes'] if 'draw' in spec else spec['genes']
+        refs = spec.get('gene_refs', spec.get('genes'))
+        assert ('draw' in spec) != (refs is not None), slug
+        genes_drawn = draws[spec['draw']]['genes'] if 'draw' in spec else refs
+        assert [genes[key]['dimension'] for key in genes_drawn] == dimensions, slug
         assert genes_drawn == registered[doc['idea_id']]['gene_refs']
         assert spec['title'] == doc['title']
         page.fill('#search', doc['title'])
@@ -71,7 +75,7 @@ def verify(page, base, names):
         page.click('a[href="../../#games"]')
         page.wait_for_selector('.game')
         assert not errors,errors
-        label = f"draw {spec['draw']}" if 'draw' in spec else 'custom genes'
+        label = f"draw {spec['draw']}" if 'draw' in spec else 'hand-picked genes'
         print('PASS',label,slug,'catalog, screenshots, dimensions, undo, selection and archive',flush=True)
     assert not names or verified==set(names), set(names)-verified
 

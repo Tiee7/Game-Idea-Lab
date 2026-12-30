@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1218" />
+    <title>母线清障 · Game Idea Lab</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../game.css" />
+    <link rel="stylesheet" href="busline.css" />
+  </head>
+  <body class="busline">
+    <header>
+      <div class="top">
+        <a class="brand" href="../../#games"><span aria-hidden="true">↗</span>游戏厅</a>
+        <nav class="nav"><a href="../?preset=busline#mix">组合方案</a></nav>
+      </div>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <div class="eyebrow">FACTORY NETWORK · 059</div>
+          <h1>母线清障 <span>BUSLINE / RELAY BREACH</span></h1>
+          <p>两名操作员轮流接通产线、压制入侵。子弹不够时，先把线圈推到该去的站点。</p>
+        </div>
+        <div class="campaign-mark"><b id="wave-mark">01 / 03</b><span>短波次 · 本机合作</span></div>
+      </section>
+
+      <div class="layout">
+        <section class="field-column" aria-label="俯视工厂战场">
+          <div id="arena" class="stage" data-phase="ready" data-wave="0" data-active="0" data-powered="0">
+            <div class="stage-topline">
+              <span><i class="live-dot"></i><b id="zone-name">压线井</b><em id="zone-kind">FIELD / 01</em></span>
+              <span id="round-label">指令节拍 00</span>
+            </div>
+            <div id="field" role="img" aria-label="俯视工业母线地图。蓝线与琥珀线操作员可走位、射击和推动成组线圈接入站点。"></div>
+            <div id="veil" class="veil">
+              <div class="mission-card">
+                <small id="state-code">BUSLINE · 01</small>
+                <h2 id="state-title">先接线，还是先开火？</h2>
+                <p id="state-message">每两条命令后敌群推进。接入足够的站点并清空本波，才能保住母炉。</p>
+                <div id="build-options" class="build-options" hidden></div>
+                <button id="launch" class="chip hot" type="button" disabled>装载母线…</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="resource-strip" aria-live="polite">
+            <div class="meter"><span>炉心</span><b id="core-value">05 / 05</b><i><u id="core-fill"></u></i></div>
+            <div class="meter"><span>弹仓</span><b id="ammo-value">04 / 06</b><i><u id="ammo-fill"></u></i></div>
+            <div class="meter"><span>站点配额</span><b id="quota-value">00 / 01</b><i><u id="quota-fill"></u></i></div>
+            <div class="meter"><span>废料</span><b id="scrap-value">00</b><i class="scrap-stamp">SCRAP</i></div>
+          </div>
+
+          <div class="command-panel">
+            <div class="command-status">
+              <span class="operator-badge" id="operator-badge"><i></i><b id="operator-label">蓝线操作员</b></span>
+              <span id="aim-label">瞄准 · 东</span>
+              <span id="order-hint">两条命令后敌群行动</span>
+            </div>
+            <div class="controller">
+              <div class="dpad" role="group" aria-label="操作方向">
+                <button class="direction north" id="dir-up" data-dir="up" type="button" aria-label="向上">↑</button>
+                <button class="direction west" id="dir-left" data-dir="left" type="button" aria-label="向左">←</button>
+                <button class="direction center" id="mode-cycle" type="button" aria-label="切换移动、射击或推移">走位</button>
+                <button class="direction east" id="dir-right" data-dir="right" type="button" aria-label="向右">→</button>
+                <button class="direction south" id="dir-down" data-dir="down" type="button" aria-label="向下">↓</button>
+              </div>
+              <div class="command-actions" role="group" aria-label="战术指令">
+                <button id="mode-move" class="action selected" data-mode="move" type="button"><b>走位</b><small>Move</small></button>
+                <button id="mode-fire" class="action" data-mode="fire" type="button"><b>脉冲</b><small>Fire</small></button>
+                <button id="mode-push" class="action" data-mode="push" type="button"><b>推移</b><small>Push</small></button>
+                <button id="reload" class="action reload" type="button"><b>装填</b><small>+2 shells</small></button>
+                <button id="pause" class="action small-action" type="button"><b>暂停</b><small>P</small></button>
+                <button id="restart" class="action small-action" type="button"><b>重部署</b><small>Shift+R</small></button>
+              </div>
+            </div>
+            <p id="log" class="log" role="status">选择走位、脉冲或推移，再用方向键下令。瞄准方向可单独改变。</p>
+          </div>
+        </section>
+
+        <aside class="briefing">
+          <section class="brief-card focus-card">
+            <div class="panel-kicker">CONTROL ROOM / WAVE <b id="wave-number">01</b></div>
+            <h2 id="wave-title">压线井</h2>
+            <p id="mission-copy">接通 1 条产线，清除所有入侵机。</p>
+            <div class="core-row"><span>炉心护层</span><b id="shield-value">0 格</b></div>
+          </section>
+          <section class="brief-card network-card">
+            <div class="panel-kicker">LIVE NETWORK</div>
+            <h2>生产线</h2>
+            <div id="station-list" class="station-list"></div>
+            <div class="network-output"><span>本轮产弹</span><b id="output-value">0 发</b></div>
+          </section>
+          <section class="brief-card crews-card">
+            <div class="panel-kicker">TWO OPERATORS</div>
+            <h2>值班状态</h2>
+            <div class="crew-line blue"><i></i><span>蓝线</span><b id="crew-0">●●</b><small>WASD / IJKL · F / E / R</small></div>
+            <div class="crew-line amber"><i></i><span>琥珀线</span><b id="crew-1">●●</b><small>方向键 / 数字键 · Enter / Shift</small></div>
+          </section>
+          <section class="brief-card intel-card">
+            <div class="panel-kicker">THREAT READOUT</div>
+            <div class="enemy-read"><span>在场目标</span><b id="enemy-value">03</b></div>
+            <div class="enemy-read"><span>当前动作</span><b id="event-value">待命</b></div>
+            <p>虚线是敌群到炉心的运输路。橙色边框表示重装机；空仓时先装填，别让弹壳压机停转。</p>
+          </section>
+        </aside>
+      </div>
+
+      <details class="manual">
+        <summary>规则与本机操作</summary>
+        <div class="manual-grid">
+          <p><b>轮替动作</b>蓝线和琥珀线各下一条命令后，入侵机沿工厂网络推进。走位、射击、推移和装填都消耗当前操作员的一条命令；无效目标不消耗。瞄准可随时独立调整。</p>
+          <p><b>成组推移</b>每组两枚相连线圈，只能沿自己的轨道横移或纵移。站在组后沿指定方向推，两枚线圈同时移动一格；精准抵达压机、炮位或护层站即可接入。</p>
+          <p><b>清场与配额</b>压线井要求接通 1 站，冷轧中枢要求 2 站，母炉干线要求 3 站。接够配额还要击毁所有入侵机；到达炉心的敌机会造成伤害，但仍留在邻近格可被击毁。</p>
+          <p><b>扩产决策</b>弹壳压机每轮补充弹药。波次间用废料扩建压弹线、加厚炉心覆层或校准脉冲。线圈炮会在敌群推进后自动射击；护芯模具提供一层防护。</p>
+          <p><b>键盘</b>蓝线用 WASD 移动、IJKL 瞄准、F 射击、E 推移、R 装填；琥珀线用方向键移动、数字键瞄准、Enter 射击、Shift 推移、Backspace 装填。P 暂停。</p>
+          <p><b>触屏</b>先切换当前命令，再点方向；方向可用来走位、射击或推移。多人轮替用同一套大按钮，不需要同时按住两个控件。</p>
+        </div>
+      </details>
+    </main>
+    <script src="../vendor/phaser.min.js"></script>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>

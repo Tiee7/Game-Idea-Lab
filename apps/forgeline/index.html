@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10181c" />
+    <title>铸轨先锋 · Game Idea Lab</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../game.css" />
+    <link rel="stylesheet" href="forgeline.css" />
+  </head>
+  <body class="forgeline">
+    <header><div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span>游戏厅</a>
+      <nav><a href="../?preset=forgeline#mix">组合方案</a><a href="#manual">行动规则</a><button id="together" type="button">双人联机</button></nav>
+    </div></header>
+    <main>
+      <section class="masthead">
+        <div><div class="eyebrow">FORGELINE VANGUARD · OPERATION 056</div><h1>铸轨先锋 <span>KEEP THE FURNACE</span></h1><p>沿着正在延展的轨网夺回三座铸造前线。每回合轮换一名英雄，留下的威胁会继续逼近炉心。</p></div>
+        <div class="callsign"><i></i><b id="role">单人指挥</b><span id="net-state">本机作战</span></div>
+      </section>
+      <div class="battle-layout">
+        <section class="combat-column" aria-label="铸造前线">
+          <div id="arena" class="stage" data-phase="loading" data-engine="three">
+            <canvas id="world" aria-label="三维铸轨战场：两名英雄、敌方机体、炉心和熔融轨段"></canvas>
+            <div id="grid-controls" class="grid-controls" aria-label="可选轨网节点"></div>
+            <div id="flat-board" class="flat-board" hidden aria-label="战场平面视图"></div>
+            <div class="stage-vignette" aria-hidden="true"></div>
+            <div class="stage-hud">
+              <div class="top-readout">
+                <div class="core-readout"><span>炉心完整度</span><b id="core-value">4 / 4</b><i id="core-bars"></i></div>
+                <div class="front-readout"><small id="front-name">南铸坞</small><b id="round-value">行动 01 · 预算 4</b></div>
+                <div class="stock-readout"><span>脉冲电容</span><b id="burst-value">0</b><span>拦截盾</span><b id="guard-value">0</b></div>
+              </div>
+              <div id="warning" class="warning" hidden>红色预警 · 敌机即将撞击炉心</div>
+              <div id="toast" class="toast" aria-live="polite"></div>
+              <div class="lower-readout"><span id="enemy-count">3 个敌方单位</span><span id="engine-mark">THREE.JS · FORGE NETWORK</span></div>
+              <div id="veil" class="veil">
+                <article class="mission-card">
+                  <small id="state-kicker">OPERATION 056 · SOUTH FOUNDRY</small>
+                  <h2 id="state-title">接管南铸坞</h2>
+                  <p id="state-copy">标线游侠可远距离标记和射击；壁垒负责越敌突击或架盾。行动后敌机推进一轮。</p>
+                  <button id="launch" class="chip hot" type="button" disabled>开始任务</button>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="battle-footer"><div class="status-line"><b id="phase-status">等待部署</b><span id="log">点击行动，再点轨网落点；红色熔融节点会立即终止任务。</span></div><div class="desktop-hints"><kbd>1</kbd>/<kbd>2</kbd>英雄　<kbd>P</kbd>暂停　<kbd>R</kbd>重开</div></div>
+        </section>
+        <aside class="command-column" aria-label="战术指挥">
+          <section class="panel hero-panel">
+            <div class="panel-kicker">ACTIVE VANGUARD · TURN ORDER</div>
+            <h2>英雄轮替</h2>
+            <p>每次有效行动换到另一名英雄。两人都行动后，敌方才推进并结算炉心预警。</p>
+            <div id="hero-list" class="hero-list"></div>
+            <div id="turn-owner" class="turn-owner">等待任务开始</div>
+          </section>
+          <section class="panel action-panel">
+            <div class="panel-kicker">TACTICAL OPTIONS · ACTION COST 1</div>
+            <h2>当前行动</h2>
+            <div class="action-grid">
+              <button id="act-move" type="button"><b>沿轨移动</b><small>相邻一格</small></button>
+              <button id="act-fire" type="button"><b>开火</b><small>按距离选择目标</small></button>
+              <button id="act-mark" type="button"><b>标记</b><small>棱镜专属 · 友军增伤</small></button>
+              <button id="act-leap" type="button"><b>越敌突击</b><small>壁垒专属 · 移除中间敌机</small></button>
+              <button id="act-brace" type="button"><b>架设拦截盾</b><small>壁垒专属 · 抵消炉心一击</small></button>
+            </div>
+            <div id="intent-help" class="intent-help">先选一种行动。再点战场格或敌方目标。</div>
+            <button id="cancel-intent" class="quiet-button" type="button" hidden>取消选择</button>
+            <div id="target-list" class="target-list" aria-label="可选目标"></div>
+          </section>
+          <section class="panel intel-panel">
+            <div class="panel-kicker">ENEMY READOUT · RAIL APPROACH</div>
+            <h2>敌情与配额</h2>
+            <div id="enemy-list" class="enemy-list"></div>
+            <div class="supply-line"><span>本段剩余预算</span><b id="budget-readout">4 次整轮</b></div>
+          </section>
+          <section class="panel record-panel">
+            <div class="record-row"><span>已清除</span><b id="kills-readout">0</b></div>
+            <div class="record-row"><span>当前前线</span><b id="sector-readout">01 / 03</b></div>
+            <button id="pause" type="button" disabled>暂停　P</button>
+            <button id="restart" type="button" disabled>重开任务　R</button>
+          </section>
+        </aside>
+      </div>
+      <section id="choice-panel" class="choice-panel" hidden>
+        <div><small>FRONTIER SECURED</small><h2>选择下一段整备</h2><p>前线扩张一格。修复炉心，或给下一次命中充入额外脉冲。</p></div>
+        <button id="repair" type="button"><b>修复炉心</b><small>耐久 +1，最多恢复至 4</small></button>
+        <button id="capacitor" type="button"><b>充能电容</b><small>下一次命中额外造成 1 点伤害</small></button>
+      </section>
+      <details id="manual"><summary>战术与战役规则</summary><div class="manual-grid">
+        <p><b>两名英雄</b>棱镜可在四格内开火或标记目标，下一次友军命中额外造成一点伤害。壁垒可在两格内射击、越过一台敌机造成两点伤害，或为炉心架设拦截盾。</p>
+        <p><b>行动轮换</b>每次有效指令消耗一行动并切换英雄。两名英雄都行动后，敌方机体沿铸轨向炉心推进；到达炉心边缘后先预警，再于下一轮撞击。</p>
+        <p><b>预算与风险</b>每段前线有有限的整轮预算。红色热轨从开局就标出，移动或越敌落在热轨会立刻终止任务；无效落点不耗行动。</p>
+        <p><b>前线扩张</b>清空当前全部敌机才能推进。下一段轨网更宽、威胁更多；段间选择修复炉心或储存一次增伤脉冲。三段清空即胜利。</p>
+      </div></details>
+    </main>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>

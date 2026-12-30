@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "target": 300,
+  "seed": "Game-Idea-Lab-production-300-v1",
+  "quota_basis_ids": [
+    "gdd.tide",
+    "gdd.prism",
+    "gdd.orbit",
+    "gdd.beacon",
+    "gdd.blade",
+    "gdd.ember",
+    "gdd.relay",
+    "gdd.eclipse",
+    "gdd.ash",
+    "gdd.wells",
+    "gdd.strata",
+    "gdd.rampart",
+    "gdd.cipher",
+    "gdd.helios",
+    "gdd.soundings",
+    "gdd.archivist",
+    "gdd.impulse",
+    "gdd.foundry",
+    "gdd.vault",
+    "gdd.orchard",
+    "gdd.citadel",
+    "gdd.cinder",
+    "gdd.colony",
+    "gdd.forge",
+    "gdd.aether",
+    "gdd.shoals",
+    "gdd.kinetic",
+    "gdd.slate",
+    "gdd.bulwark",
+    "gdd.caravan",
+    "gdd.echo",
+    "gdd.town",
+    "gdd.metro",
+    "gdd.arch",
+    "gdd.ward",
+    "gdd.skein",
+    "gdd.flux",
+    "gdd.hunt",
+    "gdd.sector",
+    "gdd.falling",
+    "gdd.mirror",
+    "gdd.expanse",
+    "gdd.derby",
+    "gdd.lumen",
+    "gdd.bastion",
+    "gdd.horizon",
+    "gdd.chord",
+    "gdd.skyrun",
+    "gdd.zenith",
+    "gdd.meadow"
+  ],
+  "completed_ids": [
+    "gdd.tide",
+    "gdd.prism",
+    "gdd.orbit",
+    "gdd.beacon",
+    "gdd.blade",
+    "gdd.ember",
+    "gdd.relay",
+    "gdd.eclipse",
+    "gdd.ash",
+    "gdd.wells",
+    "gdd.strata",
+    "gdd.rampart",
+    "gdd.cipher",
+    "gdd.helios",
+    "gdd.soundings",
+    "gdd.archivist",
+    "gdd.impulse",
+    "gdd.foundry",
+    "gdd.vault",
+    "gdd.orchard",
+    "gdd.citadel",
+    "gdd.cinder",
+    "gdd.colony",
+    "gdd.forge",
+    "gdd.aether",
+    "gdd.shoals",
+    "gdd.kinetic",
+    "gdd.slate",
+    "gdd.bulwark",
+    "gdd.caravan",
+    "gdd.echo",
+    "gdd.town",
+    "gdd.metro",
+    "gdd.arch",
+    "gdd.ward",
+    "gdd.skein",
+    "gdd.flux",
+    "gdd.hunt",
+    "gdd.sector",
+    "gdd.falling",
+    "gdd.mirror",
+    "gdd.expanse",
+    "gdd.derby",
+    "gdd.lumen",
+    "gdd.bastion",
+    "gdd.horizon",
+    "gdd.chord",
+    "gdd.skyrun",
+    "gdd.zenith",
+    "gdd.meadow",
+    "gdd.breakwater",
+    "gdd.ironwake",
+    "gdd.twinward",
+    "gdd.leapyard",
+    "gdd.windanchor",
+    "gdd.forgeline",
+    "gdd.skyshard",
+    "gdd.whiteout",
+    "gdd.busline",
+    "gdd.starward",
+    "gdd.lonecoil",
+    "gdd.spanward",
+    "gdd.iron-loop"
+  ],
+  "reserved_slots": [
+    {
+      "slot": 51,
+      "game_id": "gdd.breakwater"
+    },
+    {
+      "slot": 52,
+      "game_id": "gdd.ironwake"
+    },
+    {
+      "slot": 53,
+      "game_id": "gdd.twinward"
+    },
+    {
+      "slot": 54,
+      "game_id": "gdd.leapyard"
+    },
+    {
+      "slot": 55,
+      "game_id": "gdd.windanchor"
+    },
+    {
+      "slot": 56,
+      "game_id": "gdd.forgeline"
+    },
+    {
+      "slot": 57,
+      "game_id": "gdd.skyshard"
+    },
+    {
+      "slot": 58,
+      "game_id": "gdd.whiteout"
+    },
+    {
+      "slot": 59,
+      "game_id": "gdd.busline"
+    },
+    {
+      "slot": 60,
+      "game_id": "gdd.starward"
+    },
+    {
+      "slot": 61,
+      "game_id": "gdd.lonecoil"
+    },
+    {
+      "slot": 62,
+      "game_id": "gdd.spanward"
+    },
+    {
+      "slot": 63,
+      "game_id": "gdd.iron-loop"
+    }
+  ],
+  "in_progress_ids": []
+}

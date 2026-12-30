@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>跨脊群岛 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="spanward.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games">← 游戏目录</a><a href="../?preset=spanward#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">62 / SPANWARD ARCHIPELAGO</div>
+        <h1>跨脊群岛</h1>
+        <p class="lead">在熔炉群岛架起双跨栈桥，抢先守住能源炉心。</p>
+        <div class="how">
+          每次吊装会<strong>连续放下两段栈桥</strong>。两位工长轮流推进；你的每个操作都会让对手前进一步。蓝线不能穿过橙色航线。建好路后，逐个平台跳到炉心并锁上护梁。
+        </div>
+        <p id="tip">点选蓝色网格节点。造桥时先点两段之间的中继点，再点终点；跳跃时点相邻的蓝色平台。B 建桥 · J 跳跃 · P 暂停。</p>
+        <div class="legend"><span class="blue">● 你的栈桥</span><span class="orange">● 对手路线</span><span class="gold">◆ 炉心</span></div>
+        <details class="rules">
+          <summary>操作规则</summary>
+          <p>对手的橙线每个行动前进一格。配重护梁可抵消一次推进；空等不会消耗时间。每章行动配额有限，三章连续作战。章节之间可选扩建预算或追加一组护梁。进度自动保存在本机。</p>
+        </details>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="chapter">准备中</span>
+          <span id="meter">行动 0 / 10</span>
+        </div>
+        <section class="stage" id="foundry" data-phase="ready" aria-label="群岛栈桥战场">
+          <div id="world" role="img" aria-label="工业熔炉群岛与两条竞速栈桥"></div>
+          <div id="targets" aria-label="平台节点"></div>
+          <div id="veil" hidden>
+            <div class="panel">
+              <div class="panel-kicker" id="panel-kicker"></div>
+              <h2 id="panel-title"></h2>
+              <p id="panel-copy"></p>
+              <div id="panel-actions"></div>
+            </div>
+          </div>
+        </section>
+        <div id="mobile-picks" class="mobile-picks" role="group" aria-label="选择可操作的平台"></div>
+        <div class="controls mode-controls" role="group" aria-label="选择操作">
+          <button class="chip hot" id="build" aria-pressed="true">吊装双跨 <kbd>B</kbd></button>
+          <button class="chip" id="jump" aria-pressed="false">平台跳跃 <kbd>J</kbd></button>
+          <button class="chip" id="brace">配重护梁 <span id="wards">1</span></button>
+          <button class="chip" id="secure" disabled>锁定炉心</button>
+          <button class="chip" id="pause">暂停 <kbd>P</kbd></button>
+        </div>
+        <div class="statusline">
+          <p id="message" role="status" aria-live="polite"></p>
+          <button class="chip small" id="restart">重试本章 <kbd>R</kbd></button>
+        </div>
+        <p class="note">一次吊装 = 两段栈桥 · 相邻节点才能起跳 · 空闲时对手停步</p>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>

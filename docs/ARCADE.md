@@ -1,8 +1,8 @@
 # 游戏目录
 
-共收录 61 款原型。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
+共收录 73 款原型。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
 
-本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 9 款独立实现的射击原型。编号 7 至 50 来自同一随机种子，每组抽取 16 个维度，各组的游戏类型互不重复。游戏厅采用多种分类标签，便于查找。
+本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 9 款独立实现的射击原型与《锈环回声》。新增 12 款作品编号为 51 至 62，另将《锈环回声》登记为 63 号；组合、完整规则、实机图与验收记录逐款存档。游戏厅采用多种分类标签，便于查找。
 
 |抽签号|作品|分类|技术|模式|玩法|实机图|
 |---|---|---|---|---|---|---|
@@ -66,4 +66,23 @@
 |射击原型|[窑炉疾行](https://tiee7.github.io/Game-Idea-Lab/apps/kiln-runner/)|[射击](../apps/kiln-runner/)|原生网页|第三人称|把电芯运回炉心，或把手中的货物当作一发重弹。|[1](../apps/shots/kiln-runner-1.png) · [2](../apps/shots/kiln-runner-2.png)|
 |射击原型|[Slipstream](https://tiee7.github.io/Game-Idea-Lab/apps/slipstream/)|[射击](../apps/slipstream/)|原生网页|第三人称|滑进冷却通道为下一枪蓄能，再离开中线找射界。|[1](../apps/shots/slipstream-1.png) · [2](../apps/shots/slipstream-2.png)|
 |射击原型|[PRESSURE VAULT](https://tiee7.github.io/Game-Idea-Lab/apps/pressure-vault/)|[射击](../apps/pressure-vault/)|原生网页|第一人称|射击阀门推开敌人，留意低压时加快的耗氧速度。|[1](../apps/shots/pressure-vault-1.png) · [2](../apps/shots/pressure-vault-2.png)|
-|新作|[锈环回声](https://tiee7.github.io/Game-Idea-Lab/apps/iron-loop/)|[动作](../apps/iron-loop/)|Phaser|三片区短程关卡|驾驶工业环轨，在铺设继电器与弹回脉冲之间分配电荷；解锁铸造区后折返旧环港。|[1](../apps/shots/iron-loop-1.png) · [2](../apps/shots/iron-loop-2.png) · [3](../apps/shots/iron-loop-3.png)|
+|63|[锈环回声](https://tiee7.github.io/Game-Idea-Lab/apps/iron-loop/)|[动作](../apps/iron-loop/)|Phaser|三片区短程关卡|驾驶工业环轨，在铺设继电器与弹回脉冲之间分配电荷；解锁铸造区后折返旧环港。|[1](../apps/shots/iron-loop-1.png) · [2](../apps/shots/iron-loop-2.png) · [3](../apps/shots/iron-loop-3.png)|
+
+## 制作批次 #51–62
+
+这 12 款作品都从游戏厅直接进入；分类链接打开完整规则与 16 维组合，每款附逐款验收记录和真实游玩截图。
+
+|编号|作品|分类与记录|模式|玩法|实机图|
+|---:|---|---|---|---|---|
+|51|[断潮护航](https://tiee7.github.io/Game-Idea-Lab/apps/breakwater/)|[射击 / 合作](../apps/breakwater/spec.json) · [验收](../apps/breakwater/acceptance.md)|单人 / 双人联机|推送核心就得停火。是松开缆绳反击，还是用最后一次干扰冲进码头？|[1](../apps/shots/breakwater-1.png) · [2](../apps/shots/breakwater-2.png)|
+|52|[铁潮防线](https://tiee7.github.io/Game-Idea-Lab/apps/ironwake/)|[射击 / 动作 / 合作](../apps/ironwake/spec.json) · [验收](../apps/ironwake/acceptance.md)|单人 / 双人联机|离开信标去捡电芯时，它也在被围攻。用炮塔拦截、冲撞打断，还是赶去接上下一座外岛？|[1](../apps/shots/ironwake-1.png) · [2](../apps/shots/ironwake-2.png)|
+|53|[双曜合围](https://tiee7.github.io/Game-Idea-Lab/apps/twinward/)|[策略 / 合作](../apps/twinward/spec.json) · [验收](../apps/twinward/acceptance.md)|单人 / 双人联机 · 三章战役|一车追击、一车守炉。翻门会同时改写两条路线；先救心火，还是先攒下一轮的辉砂？|[1](../apps/shots/twinward-1.png) · [2](../apps/shots/twinward-2.png)|
+|54|[跃轨工场](https://tiee7.github.io/Game-Idea-Lab/apps/leapyard/)|[经营 / 策略 / 解谜](../apps/leapyard/spec.json) · [验收](../apps/leapyard/acceptance.md)|单人 / 同机双人 · 四章战役|两名调度员共用一张班表。先花班次探测断轨，还是直接越车清场？最后一节货车必须正好送进出库线。|[1](../apps/shots/leapyard-1.png) · [2](../apps/shots/leapyard-2.png)|
+|55|[风锚战团](https://tiee7.github.io/Game-Idea-Lab/apps/windanchor/)|[射击 / 合作 / 节奏 / 生存](../apps/windanchor/spec.json) · [验收](../apps/windanchor/acceptance.md)|单人 / 本机房间双人 · 三岛九波战役|操控游侠走位截击，让同伴统一调度翼阵，在节拍窗口、有限物资和信标耐久之间做取舍。|[1](../apps/shots/windanchor-1.png) · [2](../apps/shots/windanchor-2.png)|
+|56|[铸轨先锋](https://tiee7.github.io/Game-Idea-Lab/apps/forgeline/)|[射击 / 策略 / 合作](../apps/forgeline/spec.json) · [验收](../apps/forgeline/acceptance.md)|单人 / 本机房间双人 · 三段短战役|一人标记、一人越敌或架盾。每人每轮只有一次行动；你们要在有限预算内清空扩张的铸造前线。|[1](../apps/shots/forgeline-1.png) · [2](../apps/shots/forgeline-2.png)|
+|57|[天阙拾遗](https://tiee7.github.io/Game-Idea-Lab/apps/skyshard/)|[射击 / 策略 / 生存](../apps/skyshard/spec.json) · [验收](../apps/skyshard/acceptance.md)|单人 · 三层短战役|先开哪扇门？带着三种遗物穿过会追击的守门灵，及时回到入口。|[1](../apps/shots/skyshard-1.png) · [2](../apps/shots/skyshard-2.png)|
+|58|[白噪炉界](https://tiee7.github.io/Game-Idea-Lab/apps/whiteout/)|[射击 / 策略 / 生存](../apps/whiteout/spec.json) · [验收](../apps/whiteout/acceptance.md)|单人 AI / 双人房间 · 14 轮|每轮只有一扇隔门亮起。你能在热墙收紧前，把弹药和护盾带进中央炉室吗？|[1](../apps/shots/whiteout-1.png) · [2](../apps/shots/whiteout-2.png)|
+|59|[母线清障](https://tiee7.github.io/Game-Idea-Lab/apps/busline/)|[射击 / 合作 / 策略](../apps/busline/spec.json) · [验收](../apps/busline/acceptance.md)|单人交接 / 本机双人 · 三波短战役|先接线，还是先开火？两条命令后敌群推进；联组线圈接通，才有足够的弹药守住母炉。|[1](../apps/shots/busline-1.png) · [2](../apps/shots/busline-2.png)|
+|60|[织星守庭](https://tiee7.github.io/Game-Idea-Lab/apps/starward/)|[动作 / 生存 / 策略](../apps/starward/spec.json) · [验收](../apps/starward/acceptance.md)|单人统筹两名守庭者 · 三庭六波连续战役 · 本机自动续战|走位对准来袭方向，逐拍调整引星人的节点，让那条线穿过敌阵；你会先追求完美斩击，还是先保住星炉与余烬？|[1](../apps/shots/starward-1.png) · [2](../apps/shots/starward-2.png)|
+|61|[孤环机房](https://tiee7.github.io/Game-Idea-Lab/apps/lonecoil/)|[解谜 / 策略](../apps/lonecoil/spec.json) · [验收](../apps/lonecoil/acceptance.md)|单人三庭扩张 · 轮值管网闭环 · 本机存档|隐藏管线里有泄压孔，也有炉心的生路。先把哪一组管段吊转到位？|[1](../apps/shots/lonecoil-1.png) · [2](../apps/shots/lonecoil-2.png)|
+|62|[跨脊群岛](https://tiee7.github.io/Game-Idea-Lab/apps/spanward/)|[动作 / 解谜 / 策略](../apps/spanward/spec.json) · [验收](../apps/spanward/acceptance.md)|单人三章战役 · 回合制路线竞速 · 本机续战|对手的航线已经亮起。你会先从哪里吊下两段栈桥，才能赶在它之前跳到炉心？|[1](../apps/shots/spanward-1.png) · [2](../apps/shots/spanward-2.png)|

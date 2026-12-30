@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1119" />
+    <title>天阙拾遗 · Game Idea Lab</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../game.css" />
+    <link rel="stylesheet" href="skyshard.css" />
+  </head>
+  <body class="skyshard">
+    <header><div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">✦</span>游戏厅</a>
+      <nav class="nav"><a href="../?preset=skyshard#mix">组合方案</a><a href="#manual">规则</a></nav>
+    </div></header>
+    <main>
+      <section class="masthead">
+        <div>
+          <div class="eyebrow">SKYSHARD · SINGLE-PLAYER EXTRACTION</div>
+          <h1>天阙拾遗 <span>星门还未熄灭</span></h1>
+          <p>翻转双门，穿过悬空遗迹。带着三种独一无二的印记回到入场环，别把最后的撤离机会留在云层里。</p>
+        </div>
+        <div class="status-pill"><i></i><span id="phase-label">等候进入</span><b id="sector-label">遗迹 01 / 03</b></div>
+      </section>
+
+      <div class="play-layout">
+        <section class="world-column" aria-label="悬空遗迹战场">
+          <div id="arena" class="sky-stage stage" data-phase="ready" data-engine="three" data-sector="0" data-ward="3" data-ammo="6" data-budget="18" data-cargo="0">
+            <canvas id="world" aria-label="Three.js 悬空遗迹：入场环、日月门、三枚遗物和守门灵"></canvas>
+            <div id="grid-controls" class="grid-controls" aria-label="可移动的遗迹节点"></div>
+            <div id="flat-board" class="flat-board" hidden aria-label="遗迹平面地图"></div>
+            <div class="scene-vignette" aria-hidden="true"></div>
+            <div class="scene-readouts">
+              <div class="readout"><small>守护</small><b id="ward-value">3 / 3</b><span id="ward-pips" aria-hidden="true"></span></div>
+              <div class="readout center"><small id="site-name">裂风天阙</small><b id="turn-value">行动预算 18</b></div>
+              <div class="readout right"><small>灵铳 / 携带</small><b><span id="ammo-value">6</span><i></i><span id="cargo-value">0 / 3</span></b></div>
+            </div>
+            <div id="toast" class="toast" aria-live="polite"></div>
+            <div class="scene-bottom"><span id="phase-gate">曜门开启 · 月门关闭</span><span id="engine-label">THREE.JS · FLOATING SANCTUARY</span></div>
+            <div id="veil" class="veil">
+              <article class="mission-card">
+                <small id="veil-kicker">RELIC RUN 057 · WIND-CLEFT GATE</small>
+                <h2 id="veil-title">带回三枚异色印记</h2>
+                <p id="veil-copy">入场环旁的守门灵挡住前路。先用灵铳清出一步，再在中枢翻转日月门。</p>
+                <button id="launch" class="launch-button" type="button">开始深入</button>
+              </article>
+            </div>
+          </div>
+          <div class="world-footer"><b id="status-title">准备进入遗迹</b><span id="log">选行动后点地图节点；发光门扇会指示当前开放的路线。</span><div class="key-hints"><kbd>方向键</kbd>移动　<kbd>P</kbd>暂停</div></div>
+        </section>
+
+        <aside class="command-column" aria-label="探险指令与遗迹记录">
+          <section class="panel route-panel">
+            <div class="panel-kicker">THREE UNIQUE RELICS · RETURN TO ENTRY</div>
+            <h2>遗物回收</h2>
+            <div id="relic-list" class="relic-list"></div>
+            <p class="panel-note">每类只能带一枚。守门灵命中会掉落一枚已携带印记。</p>
+          </section>
+          <section class="panel action-panel">
+            <div class="panel-kicker">PLAN · SPEND · EXTRACT</div>
+            <h2>探险行动</h2>
+            <div class="action-grid">
+              <button id="act-move" type="button"><b>移动</b><small>一步 / 进出日月门</small></button>
+              <button id="act-fire" type="button"><b>灵铳</b><small>直线四格内射击</small></button>
+              <button id="act-command" type="button"><b>灵侍牵制</b><small>本层一次，压下预警</small></button>
+              <button id="act-scan" type="button"><b>灵侍扫描</b><small>免费揭示整层一次</small></button>
+              <button id="act-toggle" class="wide" type="button"><b>翻转双门</b><small>仅能在中央符台操作</small></button>
+            </div>
+            <div id="intent-help" class="intent-help">选移动后点相邻节点；普通敌人不能穿过。</div>
+            <button id="cancel-intent" class="cancel-button" type="button" hidden>取消选择</button>
+            <div id="target-list" class="target-list" aria-label="可选敌人"></div>
+          </section>
+          <section class="panel supply-panel">
+            <div class="panel-kicker">THREAT READOUT · ESCAPE ANCHORS</div>
+            <h2>敌情与撤离机会</h2>
+            <div id="enemy-list" class="enemy-list"></div>
+            <div class="supply-row"><span>剩余锚印</span><b id="anchors-value">3</b><span>本层预算</span><b id="budget-value">18</b></div>
+            <div class="panel-buttons"><button id="pause" type="button" disabled>暂停　P</button><button id="restart" type="button">重新出发　R</button></div>
+          </section>
+        </aside>
+      </div>
+
+      <section id="choice-panel" class="choice-panel" hidden>
+        <div><small>RETURN CONFIRMED</small><h2>遗迹工坊整备</h2><p>安全带回的遗物已封存。选一项改装，再进入更宽、更深的一层。</p></div>
+        <button id="upgrade-ammo" type="button"><b>增装灵铳</b><small>后续各层弹药 +2</small></button>
+        <button id="upgrade-ward" type="button"><b>加固护符</b><small>后续各层守护 +1</small></button>
+        <button id="upgrade-signal" type="button"><b>扩容灵侍</b><small>每层额外扫描一次</small></button>
+      </section>
+
+      <details id="manual" class="manual">
+        <summary>行动、门扇与撤离规则</summary>
+        <div class="manual-grid">
+          <p><b>三层短战役</b>裂风天阙、浮钟回廊、星门内庭依次扩展为 4、5、6 列。每层有单独行动预算；每次有效移动、射击、牵制或翻门都会让守门灵行动一次。</p>
+          <p><b>双门连锁</b>先到中央符台拾取回声籽。曜门与月门只能开一扇；回到符台翻转后才能进入另一条遗迹支脉。关闭中的门不能通行，出发前看清亮起的门环。</p>
+          <p><b>异色遗物</b>余烬心、风骨片和回声籽各一枚，自动拾取。三类齐全后回到入场环才算撤离成功。未满三类时经过入场环不会结束任务。</p>
+          <p><b>战斗与资源</b>灵铳沿直线射程四格，不穿越关闭门；守门灵的橙色环表示攻击预警。灵侍可牵制一个目标，令其本轮停步。扫描不耗行动，每层至少一次。</p>
+          <p><b>失败与改装</b>护符归零或行动预算耗尽会消耗一枚锚印；有剩余锚印可重进当前层，遗物重置但前层改装保留。三枚锚印用尽即结束。两层之间可增加弹药、守护或扫描。</p>
+        </div>
+      </details>
+    </main>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111718" />
+    <title>白噪炉界 · Game Idea Lab</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../game.css" />
+    <link rel="stylesheet" href="whiteout.css" />
+  </head>
+  <body class="whiteout">
+    <header><div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">◈</span>游戏厅</a>
+      <nav class="nav"><a href="../?preset=whiteout#mix">组合方案</a><a href="#manual">规则</a></nav>
+    </div></header>
+    <main>
+      <section class="masthead">
+        <div>
+          <div class="eyebrow">WHITEOUT FURNACE · LAST SQUAD STANDING</div>
+          <h1>白噪炉界 <span>门会轮转，安全区不会等人</span></h1>
+          <p>在九乘九的废炉棋盘上抢先穿门、搜补给、找准射线。热墙每两轮逼近一层；最后离开炉界的队伍带走胜利铭牌。</p>
+        </div>
+        <div class="status-pill"><i></i><span id="phase-status">待命部署</span><b id="round-status">第 01 / 14 轮</b></div>
+      </section>
+
+      <div class="play-layout">
+        <section class="world-column" aria-label="白噪炉界战术棋盘">
+          <div id="arena" class="stage furnace-stage" data-phase="ready" data-engine="canvas" data-round="1" data-active="0" data-gate="0" data-alive="4" data-hp="3" data-ammo="6" data-shield="0" data-radius="4" data-kills="0">
+            <canvas id="world" aria-label="白噪炉界九乘九战术棋盘"></canvas>
+            <div id="grid-controls" class="grid-controls" aria-label="可操作落点"></div>
+            <div class="hud-top">
+              <div class="hud-stat"><small>行动小队</small><b id="active-label">白线 / 01</b><span id="team-state">等待部署</span></div>
+              <div class="hud-center"><i></i><b id="storm-label">炉心半径 04</b><small id="gate-label">西北门开启</small></div>
+              <div class="hud-stat right"><small>耐久 · 护盾 · 弹仓</small><b><span id="hp-label">●●●</span><i></i><span id="shield-label">◇0</span><i></i><span id="ammo-label">弹 06</span></b><span id="alive-label">场上 04 队</span></div>
+            </div>
+            <div class="hud-warning" id="warning" hidden><span>⚠</span><b id="warning-label">热墙收缩预告</b></div>
+            <div class="hud-bottom"><span id="zone-label">当前热环：半径 04</span><span>OPERATIONS GRID · 9 × 9</span></div>
+            <div id="veil" class="veil">
+              <article class="mission-card">
+                <small id="veil-kicker">OPERATION 058 · THE FURNACE SECTOR</small>
+                <h2 id="veil-title">活到白噪停息</h2>
+                <p id="veil-copy">隔区信号暂时隐去。用一次免费脉冲揭露对手，抢先穿过当轮开启的炉门；热墙会在预警后再收紧。</p>
+                <button id="launch" class="launch-button" type="button">开始争夺</button>
+              </article>
+            </div>
+          </div>
+          <div class="world-footer"><b id="status-title">准备进入炉界</b><span id="log">先看热墙预告和亮起的隔门，再决定移动、射击或加固。</span><div class="key-hints"><kbd>WASD</kbd>移动　<kbd>P</kbd>暂停</div></div>
+        </section>
+
+        <aside class="command-column" aria-label="战术行动和小队状态">
+          <section class="panel action-panel">
+            <div class="panel-kicker">ONE COMMAND · THEN THE NEXT SQUAD</div>
+            <h2>战术指令</h2>
+            <div class="action-grid">
+              <button id="act-move" type="button"><b>转移</b><small>相邻一格 / 取回补给</small></button>
+              <button id="act-fire" type="button"><b>炉轨脉冲</b><small>直线三格 / 1 点伤害</small></button>
+              <button id="act-brace" type="button"><b>架设护盾</b><small>最多两层 / 吸收命中</small></button>
+              <button id="act-reload" type="button"><b>安全上膛</b><small>恢复 3 发 / 消耗一行动</small></button>
+              <button id="act-hold" class="wide" type="button"><b>守住仓位</b><small>保留当前弹药与护盾，等待下一次转移窗口</small></button>
+              <button id="act-scan" class="wide" type="button"><b>脉冲探测 · 本回合一次</b><small>揭露隔区对手，不消耗行动</small></button>
+            </div>
+            <div id="intent-help" class="intent-help">点「转移」后选择棋盘上的合法相邻落点。有效指令后轮到下一支小队。</div>
+            <button id="cancel-intent" class="cancel-button" type="button" hidden>取消选点</button>
+            <div id="target-list" class="target-list" aria-label="射程内可见对手"></div>
+          </section>
+
+          <section class="panel roster-panel">
+            <div class="panel-kicker">FOUR SQUADS · LAST SIGNAL WINS</div>
+            <h2>炉区信号</h2>
+            <div id="crew-list" class="crew-list"></div>
+            <div class="supply-key"><span><i class="ammo-dot">A</i>弹仓 +3</span><span><i class="shield-dot">S</i>护盾 +1</span></div>
+          </section>
+
+          <section class="panel supply-panel">
+            <div class="panel-kicker">ROTATING GATES · TELEGRAPHED STORM</div>
+            <h2>边界预报</h2>
+            <div class="forecast-row"><span>当前门</span><b id="current-gate">西北门</b><i>→</i><span>下一扇</span><b id="next-gate">东北门</b></div>
+            <div class="supply-row"><span>热墙安全半径</span><b id="radius-readout">04 / 04</b><span>下一次收缩</span><b id="next-radius">等待预报</b></div>
+            <div class="panel-buttons"><button id="pause" type="button" disabled>暂停　P</button><button id="restart" type="button">重新部署　R</button></div>
+            <button id="together" class="together-button" type="button">开设双人房间</button>
+          </section>
+        </aside>
+      </div>
+
+      <details id="manual" class="manual">
+        <summary>完整规则、门网与胜负条件</summary>
+        <div class="manual-grid">
+          <p><b>每队每轮一令</b>白线由你操作；其余三队按回合自行行动。连接双人房间后，加入者操作黑炉，AI 保留给冷锻和余压。队伍行动顺序每轮轮换，最后活着的小队获胜。</p>
+          <p><b>隔炉门网</b>棋盘分成四个工业区，四扇中门每次只开一扇。当前门每轮顺时针轮换；每区只能从自己的仓位门进出中央炉室，射击不能穿过关闭的门。每队可免费探测一次本回合的隔区回波。</p>
+          <p><b>热墙提前预告</b>安全区以炉心为中心，从半径四格开始。边界每隔两轮收紧一格，收缩前会整轮亮起虚线预告。最终安全区保留中央三乘三，区外小队每轮承受一点白噪脉冲，仍有移动和回防空间。</p>
+          <p><b>弹药与护盾</b>每队 3 点耐久、6 发弹药。直线射程内命中造成一点伤害；友军会挡住射线。架盾最多累积两层。四处一次性补给分别恢复 3 发弹药或增加 1 层护盾；弹药也可用一行动补装 3 发。没有合适指令时可守位等待。</p>
+          <p><b>无效选择与最终裁决</b>被占用、隔门或越界的落点不会消耗行动。第 14 轮仍有多支小队时，以当前耐久加护盾、再按清除数裁决；并列时按小队序号。被淘汰者立即退出战局。</p>
+        </div>
+      </details>
+    </main>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>

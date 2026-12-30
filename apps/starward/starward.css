@@ -1,0 +1,346 @@
+body.starward {
+  --accent: #d8b56f;
+  --haze: #273643;
+  background:
+    radial-gradient(ellipse at 71% 4%, #20313c 0, transparent 27rem),
+    linear-gradient(180deg, #0b1118, #111820 52%, #0b1117);
+  color: #e9e4d9;
+}
+.starward .brand span { color: #dabe81; font-size: 1.25em; }
+.starward .brand { gap: 8px; font-size: 15px; }
+.starward .masthead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 26px;
+  margin: 34px 0 24px;
+}
+.starward .eyebrow,
+.starward .panel-kicker {
+  color: #a7b0b9;
+  font: 650 11px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .14em;
+}
+.starward h1 {
+  margin: 7px 0 9px;
+  color: #f0e7d2;
+  font: 560 clamp(30px, 4vw, 50px)/1.07 "Songti SC", SimSun, serif;
+  letter-spacing: .09em;
+}
+.starward h1 span {
+  display: block;
+  margin-top: 9px;
+  color: #a8b4bd;
+  font: 450 clamp(15px, 1.55vw, 19px)/1.45 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .06em;
+}
+.starward .masthead p {
+  max-width: 760px;
+  margin: 16px 0 0;
+  color: #bdc2c5;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.starward .status-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+  padding: 11px 14px;
+  border: 1px solid #a68b5c55;
+  border-radius: 4px;
+  background: #121a20d9;
+  color: #c4cbd0;
+  font-size: 12px;
+}
+.starward .status-pill i,
+.starward .thread-status > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dbb86d;
+  box-shadow: 0 0 12px #dbb86d88;
+}
+.starward .status-pill b { color: #e8d19a; font-weight: 600; }
+.starward .play-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, .8fr);
+  gap: 17px;
+  align-items: start;
+}
+.starward .world-column,
+.starward .command-column { min-width: 0; }
+.starward .stage {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 920 / 600;
+  border: 1px solid #b6a27a66;
+  border-radius: 5px;
+  background: #080b13;
+  box-shadow: 0 19px 48px #0007, inset 0 0 0 1px #e4d9c01a;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.starward #world,
+.starward #world canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.starward .hud {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: start;
+  gap: 10px;
+  padding: clamp(8px, 1.6cqw, 18px) clamp(10px, 2cqw, 21px);
+  pointer-events: none;
+}
+.starward .hud-block {
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  min-width: clamp(82px, 13cqw, 145px);
+  padding: 7px 10px;
+  border: 1px solid #c0a6783f;
+  background: linear-gradient(135deg, #0b1019e8, #161b23d9);
+  box-shadow: 0 4px 12px #0004;
+}
+.starward .hud-block.right { justify-self: end; text-align: right; }
+.starward .hud-block small,
+.starward .beat-panel small { color: #9da7b0; font-size: clamp(8px, 1.12cqw, 11px); letter-spacing: .04em; }
+.starward .hud-block b { color: #e8d2a1; font: 650 clamp(12px, 1.6cqw, 17px)/1.25 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.starward .hud-block span { color: #accacb; font-size: clamp(8px, 1.13cqw, 11px); }
+.starward .hud-block #ember-label { letter-spacing: .13em; }
+.starward .beat-panel {
+  justify-self: center;
+  display: grid;
+  gap: 4px;
+  min-width: 42%;
+  padding: 7px 12px;
+  border: 1px solid #c0a6783d;
+  background: #0b1019dd;
+  text-align: center;
+  box-shadow: 0 4px 12px #0004;
+}
+.starward .beat-line { display: flex; align-items: center; gap: 9px; }
+.starward .beat-line > i {
+  display: block;
+  width: 4px;
+  height: 8px;
+  border-radius: 3px;
+  background: #dabb72;
+  box-shadow: 0 0 10px #dabb72;
+  transform: rotate(0deg);
+  transition: transform 80ms linear;
+}
+.starward .beat-line b { color: #ead4a1; font-size: clamp(10px, 1.3cqw, 14px); font-weight: 650; }
+.starward .beat-panel small { white-space: nowrap; }
+.starward .veil,
+.starward .draft {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at center, #101a22b8, #080b13df 78%);
+  backdrop-filter: blur(2px);
+}
+.starward .veil[hidden],
+.starward .draft[hidden] { display: none; }
+.starward .mission-card,
+.starward .draft-card {
+  width: min(540px, 88%);
+  padding: clamp(18px, 3.4cqw, 33px);
+  border: 1px solid #c1a77178;
+  background:
+    linear-gradient(138deg, #1a2428f5, #10151bf5 72%),
+    #10151b;
+  box-shadow: 0 24px 70px #0009, inset 0 0 0 4px #080d1288;
+  text-align: center;
+}
+.starward .mission-card::before,
+.starward .draft-card::before {
+  display: block;
+  width: 38px;
+  height: 1px;
+  margin: 0 auto 15px;
+  background: #dfc483;
+  content: "";
+}
+.starward .mission-card > small,
+.starward .draft-card > small { color: #9caeb2; font: 650 10px/1.4 ui-monospace, monospace; letter-spacing: .13em; }
+.starward .mission-card h2,
+.starward .draft-card h2 {
+  margin: 10px 0 9px;
+  color: #eddfbd;
+  font: 560 clamp(20px, 3cqw, 31px)/1.25 "Songti SC", SimSun, serif;
+  letter-spacing: .11em;
+}
+.starward .mission-card p,
+.starward .draft-card p { margin: 0 auto 19px; max-width: 420px; color: #c0c8c8; font-size: clamp(11px, 1.46cqw, 14px); line-height: 1.8; }
+.starward .launch-button {
+  min-height: 48px;
+  padding: 0 27px;
+  border: 1px solid #e4c782;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #c7a560, #957449);
+  box-shadow: 0 5px 19px #ba945d35, inset 0 1px #f6e2b4;
+  color: #101317;
+  font-weight: 700;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+.starward button:disabled { cursor: default; opacity: .48; }
+.starward .draft { background: #080d13dd; }
+.starward .draft-card { width: min(790px, 94%); }
+.starward .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 15px; }
+.starward .offer {
+  min-height: 120px;
+  padding: 13px 11px;
+  border: 1px solid #90b7b45c;
+  border-radius: 3px;
+  background: linear-gradient(150deg, #20313ae8, #131a20f7 68%);
+  color: #cbd2d0;
+  text-align: left;
+  cursor: pointer;
+}
+.starward .offer:hover,
+.starward .offer:focus-visible { border-color: #e4cb8f; background-color: #293438; }
+.starward .offer b { display: block; margin-bottom: 8px; color: #e5cb90; font: 600 15px/1.35 "Songti SC", SimSun, serif; letter-spacing: .08em; }
+.starward .offer span { display: block; font-size: 12px; line-height: 1.55; }
+.starward .world-footer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 10px;
+  min-height: 54px;
+  padding: 12px 14px 11px;
+  border: 1px solid #8f9c9b31;
+  border-top: 0;
+  background: linear-gradient(130deg, #151d22, #10161c);
+  color: #aeb8bc;
+  font-size: 12px;
+}
+.starward .world-footer > b { color: #e1d2ae; font-size: 12px; }
+.starward .key-hints { grid-column: 1 / -1; color: #839098; font-size: 11px; }
+.starward kbd { padding: 1px 4px; border: 1px solid #68747877; border-radius: 2px; color: #d7cebb; font: 10px ui-monospace, monospace; }
+.starward .panel {
+  margin-bottom: 12px;
+  padding: 17px;
+  border: 1px solid #69798346;
+  background:
+    radial-gradient(ellipse at 92% 0%, #2c414522, transparent 58%),
+    linear-gradient(145deg, #171f24f2, #10161bfa);
+  box-shadow: 0 12px 30px #0002;
+}
+.starward .panel h2 { margin: 7px 0 13px; color: #e8ddc7; font: 550 21px/1.3 "Songti SC", SimSun, serif; letter-spacing: .07em; }
+.starward .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.starward .control {
+  min-height: 52px;
+  padding: 9px 11px;
+  border: 1px solid #82939460;
+  border-radius: 3px;
+  background: #182329;
+  color: #e1e3dd;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.starward .control b,
+.starward .control small { display: block; }
+.starward .control b { color: #d3ded7; font-size: 13px; font-weight: 650; }
+.starward .control small { margin-top: 3px; color: #97a8aa; font-size: 10px; }
+.starward .control.secondary { background: linear-gradient(145deg, #19272d, #141b22); }
+.starward .control.pulse {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding-inline: 17px;
+  border-color: #b59c62;
+  background: linear-gradient(105deg, #8e754b, #4f4a40 55%, #273238);
+  box-shadow: inset 0 1px #e6d29b63;
+}
+.starward .control.pulse b { color: #f4e7c9; font: 600 18px "Songti SC", SimSun, serif; letter-spacing: .11em; }
+.starward .control.pulse small { margin: 0; color: #d9d6c9; font-size: 12px; }
+.starward .control.tertiary { min-height: 44px; padding-block: 8px; text-align: center; font-size: 11px; }
+.starward .control:hover:not(:disabled),
+.starward .control:focus-visible { border-color: #d9c181; filter: brightness(1.12); }
+.starward .control:active:not(:disabled) { transform: translateY(1px); }
+.starward .thread-status {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid #54687548;
+  background: #11191f;
+}
+.starward .thread-status[data-active="false"] > i { background: #c56c6c; box-shadow: 0 0 10px #c56c6c88; }
+.starward .thread-status b,
+.starward .thread-status small { display: block; }
+.starward .thread-status b { color: #d0ddd8; font-size: 12px; }
+.starward .thread-status small { margin-top: 3px; color: #92a0a6; font-size: 10px; line-height: 1.5; }
+.starward .touch-note { margin: 10px 1px 0; color: #8f9da2; font-size: 11px; line-height: 1.65; }
+.starward .build-list { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; margin: 0 0 9px; }
+.starward .build-list span { padding: 4px 7px; border: 1px solid #b69d6970; color: #dfc78e; font-size: 11px; }
+.starward .build-list:has(span:only-child) span { color: #818f98; border-color: #57646d60; }
+.starward .stat-row { display: flex; justify-content: space-between; padding: 9px 2px; border-top: 1px solid #72808c25; color: #aab6b8; font-size: 12px; }
+.starward .stat-row b { color: #e1d4b5; font: 650 12px ui-monospace, monospace; }
+.starward .save-note { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #72808c25; color: #819098; font-size: 10px; line-height: 1.6; }
+.starward .manual {
+  margin: 18px 0 42px;
+  border: 1px solid #69798345;
+  background: #131a1f;
+  color: #d4d6d1;
+}
+.starward .manual summary { padding: 14px 16px; color: #e2d2ab; cursor: pointer; font-size: 13px; }
+.starward .manual-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 18px; padding: 3px 17px 14px; }
+.starward .manual-grid p { margin: 11px 0; color: #aeb7b9; font-size: 12px; line-height: 1.75; }
+.starward .manual-grid b { display: block; margin-bottom: 3px; color: #dec78e; font-weight: 650; }
+@media (max-width: 900px) {
+  .starward .play-layout { grid-template-columns: 1fr; }
+  .starward .command-column { display: grid; grid-template-columns: 1.2fr .8fr; gap: 12px; }
+  .starward .panel { margin-bottom: 0; }
+  .starward .manual-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .starward .masthead { display: block; margin-top: 23px; }
+  .starward .brand { font-size: 13px; }
+  .starward .status-pill { width: max-content; margin-top: 13px; }
+  .starward h1 { font-size: 34px; }
+  .starward .masthead p { font-size: 13px; }
+  .starward .command-column { grid-template-columns: 1fr; }
+  .starward .stage { border-radius: 3px; }
+  .starward .hud { grid-template-columns: 1fr 1.25fr 1fr; gap: 4px; padding: 5px; }
+  .starward .hud-block { min-width: 0; padding: 4px 5px; }
+  .starward .beat-panel { min-width: 0; padding: 4px 5px; }
+  .starward .beat-panel small { white-space: normal; font-size: 7px; line-height: 1.2; }
+  .starward .beat-line { justify-content: center; gap: 5px; }
+  .starward .veil, .starward .draft { padding: 7px; }
+  .starward .mission-card, .starward .draft-card { width: 96%; padding: 12px; }
+  .starward .mission-card::before, .starward .draft-card::before { margin-bottom: 7px; }
+  .starward .mission-card p, .starward .draft-card p { margin-bottom: 8px; line-height: 1.48; }
+  .starward .mission-card h2, .starward .draft-card h2 { margin: 4px 0; }
+  .starward .launch-button { min-height: 44px; padding-inline: 17px; }
+  .starward .offers { gap: 5px; margin-top: 8px; }
+  .starward .offer { min-height: 88px; padding: 8px 6px; }
+  .starward .offer b { margin-bottom: 3px; font-size: 12px; }
+  .starward .offer span { font-size: 9px; line-height: 1.35; }
+  .starward .world-footer { padding: 9px; font-size: 11px; }
+  .starward .key-hints { font-size: 9px; }
+  .starward .manual-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .starward *, .starward *::before, .starward *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

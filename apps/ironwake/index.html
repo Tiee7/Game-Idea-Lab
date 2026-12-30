@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101918" />
+  <title>铁潮防线 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="bridge.css" />
+</head>
+<body class="playroom">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="mix" viewBox="0 0 24 24"><path d="M3 6h5l8 12h5m-3-3 3 3-3 3M3 18h5l3-4m2-4 3-4h5m-3-3 3 3-3 3"/></symbol>
+  <symbol id="sig" viewBox="0 0 24 24"><path d="M5 5c-5 4-5 10 0 14M19 5c5 4 5 10 0 14M8 8c-3 3-3 5 0 8M16 8c3 3 3 5 0 8"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="amp" viewBox="0 0 24 24"><path d="m12 2 8 4v6c-1 6-8 10-8 10s-7-4-8-10V6Z"/><path d="m8 11 3 3 5-5"/></symbol>
+  <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M10 2h4m-2 7v5l3 1"/></symbol>
+  <symbol id="crate" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm9 5-9 5-9-5m9 5v10M8 5l9 5"/></symbol>
+  <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
+  <symbol id="ramicon" viewBox="0 0 24 24"><path d="M3 13h3l2-6h8l2 6h3M2 17h20M8 17v3m8-3v3M5 13v4m14-4v4M12 7V2m-3 3 3-3 3 3"/></symbol>
+  <symbol id="pulseicon" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-13h-9Z"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5m-1-5 5-2m-5 2L3 5"/></symbol>
+</defs></svg>
+<header><div class="top"><a class="brand" href="../../#games"><svg><use href="#back"/></svg>游戏厅</a><nav class="nav"><a href="../?preset=ironwake#mix"><svg><use href="#mix"/></svg>组合方案</a><button id="together" type="button"><svg><use href="#sig"/></svg><span>双人联机</span></button></nav></div></header>
+<main>
+  <div class="title"><div class="flag"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="currentColor" d="m3 12 19-9 19 9-19 8Zm0 5 19 8 19-8v7l-19 9L3 24Zm7 16h24l7 7H3Z"/></svg><h1>铁潮防线</h1><span>IRONWAKE</span></div><div class="callsign"><i></i><span id="role">单人作战</span></div></div>
+  <div class="station">
+    <section class="deck" aria-label="群岛防区">
+      <div id="arena" class="stage" data-status="loading">
+        <canvas id="world" aria-label="三座工业外岛环绕中央信标，双履带战车拦截红色入侵车的三维战区"></canvas>
+        <canvas id="fallback" aria-label="战区战术地图" hidden></canvas>
+        <div class="gauges">
+          <div id="defence"><svg><use href="#amp"/></svg><span id="bars"></span><b id="hp"></b></div>
+          <div class="timer"><svg><use href="#time"/></svg><time id="clock">01:30</time></div>
+          <div class="freight"><svg><use href="#crate"/></svg><b id="total">0 / 6</b></div>
+        </div>
+        <div class="feed" id="feed" hidden></div>
+        <div id="veil" hidden><div class="card"><small id="resultCode">IRONWAKE</small><h2 id="resultTitle">正在载入战区</h2><p id="resultDesc"></p><button type="button" class="chip hot" id="again" hidden>再守一轮</button></div></div>
+      </div>
+      <div class="instruments"><div class="steer"><svg><use href="#ramicon"/></svg><span class="computer">驾驶 <kbd>W A S D</kbd></span><span class="mobile">在海图上<br/>拖动驾驶</span></div>
+        <button type="button" id="fire" disabled><svg><use href="#aim"/></svg><span>射击</span><kbd>空格</kbd><i id="heat"></i></button>
+        <button type="button" id="ram" disabled><svg><use href="#ramicon"/></svg><span>冲撞</span><kbd>E</kbd></button>
+        <button type="button" id="pulse" disabled><svg><use href="#pulseicon"/></svg><span>干扰</span><b id="pulses">2</b><kbd>Q</kbd></button>
+      </div>
+    </section>
+    <aside>
+      <div class="intro"><div class="eyebrow">防区命令</div><h2>固守中央信标</h2><p>入侵车正沿岛间桥道靠拢。<strong>开火压制，E 冲撞</strong>把它们推出炮线。接入全部电芯，逐步扩展防线。</p></div>
+      <ol id="list"><li class="active"><em>W</em><span>西闸坡</span><b>0 / 2</b><i></i></li><li class="active"><em>E</em><span>东炉台</span><b>0 / 2</b><i></i></li><li class="closed"><em>N</em><span>北潮脊</span><b>未开放</b><i></i></li></ol>
+      <p id="log" role="status">西、东外岛可任选先后。每接入两枚电芯，北面通路与信标防区扩大。</p>
+      <div class="operations"><div class="mode" aria-label="选择难度"><button id="normal" aria-pressed="true">标准　90 秒</button><button id="hard" aria-pressed="false">警戒　70 秒</button></div><div class="startrow"><button id="launch" class="chip hot" disabled>开始守备　▶</button><button id="reset" class="chip" disabled aria-label="重新开始" title="重新开始 (R)"><svg><use href="#refresh"/></svg></button></div></div>
+      <div class="record"><span>最快守备</span><b id="best">—</b><span>拦截 <b id="kills">0</b></span></div>
+    </aside>
+  </div>
+  <details id="manual"><summary>操控与战术说明</summary><div>
+    <p><strong>01　机动与火力</strong>WASD 或方向键驾驶履带车。按住空格自动攻击靠近信标的入侵车，鼠标可直接瞄准。持续射击会升温，过热后暂停片刻。</p>
+    <p><strong>02　冲撞与干扰</strong>车头对准敌人后按 E，冲撞会造成重击和击退，冷却期间无法再次冲刺。Q 可瘫痪附近敌车，每局只有两次。</p>
+    <p><strong>03　信标与外岛</strong>开局可选西闸坡或东炉台。拾取该岛的两枚电芯后，北潮脊开路。信标会自动拦截附近敌车，接入电芯还会恢复护盾。护盾或时间耗尽即告失败。P 暂停，R 重开。双人各自驾驶一辆车，协同挡住两侧入侵。</p>
+  </div></details>
+</main>
+<script type="module" src="play.js"></script>
+</body></html>

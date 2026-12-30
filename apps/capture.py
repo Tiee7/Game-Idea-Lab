@@ -41,6 +41,10 @@ def capture(browser, base, doc):
         for selector in item['steps']:
             if selector.startswith('key:'):
                 page.keyboard.press(selector[4:])
+            elif selector.startswith('down:'):
+                page.keyboard.down(selector[5:])
+            elif selector.startswith('up:'):
+                page.keyboard.up(selector[3:])
             elif selector.startswith('delay:'):
                 page.wait_for_timeout(int(selector[6:]))
             elif selector.startswith('drag:'):
