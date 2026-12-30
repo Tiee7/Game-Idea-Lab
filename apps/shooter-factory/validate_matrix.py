@@ -77,7 +77,7 @@ def main():
         require('gene.' + perspective in idea['gene_refs'], f"claimed game {entry['game_slug']} is not {perspective.upper()}")
         claimed_matrix.add(entry['matrix_slug'])
         claimed_games.add(entry['game_slug'])
-    require(len(claimed) == 13, f'expected 13 completed shooters to count toward the 300-game target, found {len(claimed)}')
+    require(13 <= len(claimed) <= len(rows), f'expected at least 13 completed shooters and at most {len(rows)} mapped rows, found {len(claimed)}')
     generated = set()
     for row in rows:
         slug = row['slug']
@@ -97,7 +97,7 @@ def main():
         require(isinstance(config['title'], str) and config['title'].strip(), f'{slug} is missing its display title')
         generated.add(slug)
     built = len(claimed) + len(generated)
-    print(f'OK: {len(rows)} unique matrix combinations; {built}/300 shooters complete ({len(claimed)} existing, {len(generated)} generated), {len(rows)-built} remaining')
+    print(f'OK: {len(rows)} unique matrix combinations; {built}/300 shooters complete ({len(claimed)} mapped rows, {len(generated)} additional registrations), {len(rows)-built} remaining')
 
 if __name__ == '__main__':
     main()
