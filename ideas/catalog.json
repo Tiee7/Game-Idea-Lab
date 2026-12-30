@@ -559,5 +559,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.kiln-runner",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "窑炉疾行",
+    "description": "在敌人封锁的热区回收反应堆电芯，选择携带减速投递，或消耗电芯打出重炮。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.budget",
+      "gene.reveal",
+      "gene.deliberate",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
