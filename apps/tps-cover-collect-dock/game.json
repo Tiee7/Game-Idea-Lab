@@ -1,0 +1,27 @@
+{
+  "slug": "tps-cover-collect-dock",
+  "title": "肩后视角·盐港·掩体推进·收集",
+  "perspective": "tps",
+  "mechanic": "cover",
+  "objective": "collect",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731266,
+  "enemyCount": 7,
+  "waves": 5,
+  "duration": 131,
+  "goalCount": 6,
+  "tradeoff": "Placed cover protects the objective but narrows your own firing lane. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
