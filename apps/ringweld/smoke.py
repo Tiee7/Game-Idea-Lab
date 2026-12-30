@@ -1,4 +1,5 @@
 """375px touch, saved wire routes and full #104 campaign smoke for Ringweld."""
+import argparse
 import shutil
 import threading
 from functools import partial
@@ -9,6 +10,8 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 STORAGE_KEY = "game-idea-lab-ringweld-104"
+PUBLIC_URL = "https://tiee7.github.io/Game-Idea-Lab/apps/ringweld/"
+PUBLIC_HOME_URL = "https://tiee7.github.io/Game-Idea-Lab/"
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -57,10 +60,14 @@ def choose_captain(page, species_id):
     return read_run(page)
 
 
-def main():
-    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    base = f"http://127.0.0.1:{server.server_port}/apps/ringweld/"
+def main(public=False):
+    server = None
+    if public:
+        base = PUBLIC_URL
+    else:
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{server.server_port}/apps/ringweld/"
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
@@ -70,8 +77,18 @@ def main():
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on("response", lambda response: errors.append(f"{response.status} {response.url}") if response.status >= 400 else None)
-            response = page.goto(base, wait_until="networkidle")
-            assert response and response.status == 200
+            if public:
+                response = page.goto(PUBLIC_HOME_URL, wait_until="networkidle")
+                assert response and response.status == 200
+                card = page.locator('#cards a.game[href="apps/ringweld/"]')
+                assert card.count() == 1, "ringweld must be discoverable in the public gamehall"
+                card.click()
+                page.wait_for_url("**/apps/ringweld/")
+                page.wait_for_load_state("networkidle")
+                response = True
+            else:
+                response = page.goto(base, wait_until="networkidle")
+            assert response and (response is True or response.status == 200)
             page.wait_for_function("document.querySelector('#start').disabled === false")
             assert page.title().startswith("环铸灵境")
             assert page.locator("#arena").get_attribute("data-engine") == "three"
@@ -124,10 +141,14 @@ def main():
             assert page.locator("#cards").is_visible()
             assert not errors, errors
             browser.close()
-            print("PASS ringweld browser smoke: Three.js, touch scan and wire, save/resume, captain drafts, 6 captures, three expansions, retry, five widths, return")
+            location = "public" if public else "local"
+            print(f"PASS {location} ringweld browser smoke: gamehall entry, Three.js, touch scan and wire, save/resume, captain drafts, 6 captures, three expansions, retry, five widths, return")
     finally:
-        server.shutdown()
+        if server:
+            server.shutdown()
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--public", action="store_true", help="play from the published GitHub Pages gamehall")
+    main(parser.parse_args().public)

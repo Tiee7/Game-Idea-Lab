@@ -157,7 +157,8 @@
     "gdd.sky-anvil",
     "gdd.blackrail",
     "gdd.starcable",
-    "gdd.forgeguild"
+    "gdd.forgeguild",
+    "gdd.ringweld"
   ],
   "reserved_slots": [
     {
@@ -377,7 +378,5 @@
       "game_id": "gdd.ringweld"
     }
   ],
-  "in_progress_ids": [
-    "gdd.ringweld"
-  ]
+  "in_progress_ids": []
 }
