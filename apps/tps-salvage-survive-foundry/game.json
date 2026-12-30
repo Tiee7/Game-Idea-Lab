@@ -1,0 +1,28 @@
+{
+  "slug": "tps-salvage-survive-foundry",
+  "title": "肩后视角·铸炉·战场回收·生存",
+  "perspective": "tps",
+  "mechanic": "salvage",
+  "objective": "survive",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731283,
+  "enemyCount": 10,
+  "waves": 6,
+  "duration": 56,
+  "goalCount": 56,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover",
+    "gene.count"
+  ]
+}

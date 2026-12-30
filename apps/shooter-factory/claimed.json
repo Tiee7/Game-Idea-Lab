@@ -1696,5 +1696,11 @@
     "game_slug": "tps-salvage-survive-orbital",
     "reason": "在轨道站的肩后视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要在 55 秒倒计时中保住装甲。核心取舍是：Salvaging improves damage but requires leaving safe cover. Holding a defensible position is safer but reduces access to supplies.",
     "title": "肩后视角·轨道站·战场回收·生存"
+  },
+  {
+    "matrix_slug": "tps-salvage-survive-foundry",
+    "game_slug": "tps-salvage-survive-foundry",
+    "reason": "在铸炉的肩后视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要在 56 秒倒计时中保住装甲。核心取舍是：Salvaging improves damage but requires leaving safe cover. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "肩后视角·铸炉·战场回收·生存"
   }
 ]
