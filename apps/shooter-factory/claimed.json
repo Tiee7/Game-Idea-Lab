@@ -1402,5 +1402,11 @@
     "game_slug": "tps-pressure-survive-dock",
     "reason": "在盐港的肩后视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要在 84 秒倒计时中保住装甲。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. Holding a defensible position is safer but reduces access to supplies.",
     "title": "肩后视角·盐港·压力阀控·生存"
+  },
+  {
+    "matrix_slug": "tps-pressure-survive-orbital",
+    "game_slug": "tps-pressure-survive-orbital",
+    "reason": "在轨道站的肩后视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要在 85 秒倒计时中保住装甲。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "肩后视角·轨道站·压力阀控·生存"
   }
 ]
