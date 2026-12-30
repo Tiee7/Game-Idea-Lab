@@ -1,0 +1,28 @@
+{
+  "slug": "fps-salvage-survive-dock",
+  "title": "第一视角·盐港·战场回收·生存",
+  "perspective": "fps",
+  "mechanic": "salvage",
+  "objective": "survive",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731131,
+  "enemyCount": 8,
+  "waves": 6,
+  "duration": 48,
+  "goalCount": 48,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover",
+    "gene.count"
+  ]
+}
