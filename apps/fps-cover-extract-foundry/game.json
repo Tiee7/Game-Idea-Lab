@@ -1,0 +1,27 @@
+{
+  "slug": "fps-cover-extract-foundry",
+  "title": "第一视角·铸炉·掩体推进·撤离",
+  "perspective": "fps",
+  "mechanic": "cover",
+  "objective": "extract",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731123,
+  "enemyCount": 10,
+  "waves": 6,
+  "duration": 126,
+  "goalCount": 1,
+  "tradeoff": "Placed cover protects the objective but narrows your own firing lane. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape"
+  ]
+}
