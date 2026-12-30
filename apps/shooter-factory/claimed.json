@@ -1036,5 +1036,11 @@
     "game_slug": "tps-echo-collect-orbital",
     "reason": "在轨道站的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要沿左右与纵深路线穿过全部 7 个补给缓存。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Extra crates improve the payout but expose you to another patrol.",
     "title": "肩后视角·轨道站·回声扫描·收集"
+  },
+  {
+    "matrix_slug": "tps-echo-collect-foundry",
+    "game_slug": "tps-echo-collect-foundry",
+    "reason": "在铸炉的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要沿左右与纵深路线穿过全部 4 个补给缓存。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Extra crates improve the payout but expose you to another patrol.",
+    "title": "肩后视角·铸炉·回声扫描·收集"
   }
 ]
