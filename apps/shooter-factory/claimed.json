@@ -1648,5 +1648,11 @@
     "game_slug": "tps-cover-extract-ice",
     "reason": "在冰原的肩后视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要削减巡逻队并在 139 秒窗口内进入撤离门。核心取舍是：Placed cover protects the objective but narrows your own firing lane. The direct route is exposed; the longer flank costs time and ammunition.",
     "title": "肩后视角·冰原·掩体推进·撤离"
+  },
+  {
+    "matrix_slug": "tps-cover-extract-temple",
+    "game_slug": "tps-cover-extract-temple",
+    "reason": "在古庙的肩后视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要削减巡逻队并在 140 秒窗口内进入撤离门。核心取舍是：Placed cover protects the objective but narrows your own firing lane. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "肩后视角·古庙·掩体推进·撤离"
   }
 ]
