@@ -158,7 +158,8 @@
     "gdd.blackrail",
     "gdd.starcable",
     "gdd.forgeguild",
-    "gdd.ringweld"
+    "gdd.ringweld",
+    "gdd.mistcrown"
   ],
   "reserved_slots": [
     {
@@ -382,7 +383,5 @@
       "game_id": "gdd.mistcrown"
     }
   ],
-  "in_progress_ids": [
-    "gdd.mistcrown"
-  ]
+  "in_progress_ids": []
 }

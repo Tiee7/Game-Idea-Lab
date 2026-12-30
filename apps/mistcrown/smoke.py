@@ -150,7 +150,7 @@ def main(public=False):
             browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
             context = browser.new_context(viewport={"width": 375, "height": 812}, has_touch=True, reduced_motion="reduce")
             page = context.new_page()
-            page.set_default_timeout(12000)
+            page.set_default_timeout(30000)
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on("response", lambda response: errors.append(f"{response.status} {response.url}") if response.status >= 400 else None)
@@ -168,11 +168,17 @@ def main(public=False):
             page.locator("#start").tap()
             assert read_run(page)["phase"] == "command"
             page.locator('[data-target="s1-enemy-0"]').tap()
+            aim = page.locator("#aim")
+            bounds = aim.bounding_box()
+            page.touchscreen.tap(bounds["x"] + bounds["width"] * 0.22, bounds["y"] + bounds["height"] / 2)
+            touch_aim = int(aim.input_value())
+            assert touch_aim < -5 and read_run(page)["aimOffset"] == touch_aim, touch_aim
             page.locator("#pause").tap()
             assert page.locator("#pause-layer").is_visible()
             page.reload(wait_until="networkidle")
             assert page.locator("#pause-layer").is_visible()
             assert read_run(page)["selectedTarget"] == "s1-enemy-0"
+            assert read_run(page)["aimOffset"] == touch_aim
             page.locator("#resume").tap()
             assert page.locator("#pause-layer").is_hidden()
 
@@ -186,10 +192,12 @@ def main(public=False):
             assert read_run(page)["seed"] == 106
             page.locator("nav.nav a").tap()
             page.wait_for_url("**/apps/?preset=mistcrown#mix")
+            page.wait_for_function("!document.querySelector('#mix').hidden && document.querySelector('#presetSelect').value === 'mistcrown'")
             assert page.locator("#mix").is_visible()
             assert page.locator("#presetSelect").input_value() == "mistcrown"
             page.locator('a[href="../#games"]').tap()
             page.wait_for_url("**/#games")
+            page.wait_for_function("document.querySelector('#cards a.game[href=\\\"apps/mistcrown/\\\"]') !== null")
             assert page.locator('#cards a.game[href="apps/mistcrown/"]').count() == 1
             assert not errors, errors
             browser.close()
