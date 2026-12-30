@@ -1,0 +1,27 @@
+{
+  "slug": "tps-wind-collect-temple",
+  "title": "肩后视角·古庙·风偏射击·收集",
+  "perspective": "tps",
+  "mechanic": "wind",
+  "objective": "collect",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731220,
+  "enemyCount": 6,
+  "waves": 3,
+  "duration": 131,
+  "goalCount": 4,
+  "tradeoff": "The gust boosts traversal while making distant shots less reliable. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
