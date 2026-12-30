@@ -1,0 +1,27 @@
+{
+  "slug": "tps-cover-protect-ice",
+  "title": "肩后视角·冰原·掩体推进·守护",
+  "perspective": "tps",
+  "mechanic": "cover",
+  "objective": "protect",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731264,
+  "enemyCount": 12,
+  "waves": 3,
+  "duration": 129,
+  "goalCount": 77,
+  "tradeoff": "Placed cover protects the objective but narrows your own firing lane. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
