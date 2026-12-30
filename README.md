@@ -32,7 +32,7 @@
 
 ## 开始使用
 
-在仓库根目录运行 `python -m http.server 3000 --bind 127.0.0.1`，访问 [游戏厅](http://127.0.0.1:3000/) 或 [组合台](http://127.0.0.1:3000/apps/)。使用 [应用说明及测试命令](apps/README.md)、[分类规范](taxonomy/README.md)、[研究与拆解方法](docs/method.md) 和 [开发路线图](docs/ROADMAP.md)。
+在仓库根目录运行 `python -m http.server 3000 --bind 127.0.0.1`，访问 [游戏厅](http://127.0.0.1:3000/) 或 [组合台](http://127.0.0.1:3000/apps/)。开发与贡献前推荐先读 [51 款原型复盘与避坑指南](docs/LESSONS.md) 与 [贡献与二次开发指南](CONTRIBUTING.md)；其余参考：[应用说明及测试命令](apps/README.md)、[分类规范](taxonomy/README.md)、[研究与拆解方法](docs/method.md) 和 [开发路线图](docs/ROADMAP.md)。
 
 ## 授权
 

@@ -1,5 +1,16 @@
 # 开发与验收记录
 
+## 2026-12-29 · 经验复盘、社区贡献规范、CI 与脚手架
+
+提交并推送前一批改动（`1cc4be2`）后，补齐面向后续开发与社区协作的基础设施：
+
+- 新增 [docs/LESSONS.md](LESSONS.md)：诚实复盘 51 款原型的六个常见反模式、开工前五问乐趣门禁，以及给社区开发者的阅读分层。
+- 新增 [CONTRIBUTING.md](../CONTRIBUTING.md)、[.github/workflows/ci.yml](../.github/workflows/ci.yml)、[.github/PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md) 及两份 Issue 模板（案例/基因/关系边、Bug/自愿试玩感受）。
+- 新增零依赖脚手架 [tools/scaffold.mjs](../tools/scaffold.mjs)，一键生成遵循 `apps/game.css`（`.deck > .hud + .stage`）的最小原型、纯逻辑 `game.js`、移动端防误选 CSS、全屏/玩法折叠、单测、375px 触屏 smoke 与带 `parent_ids` 的 `spec.json` 模板。实测过程中修复了脚手架初版 `.hud` 置于 `.stage` 内导致 375px 下按钮被 `.playfield` 遮挡的问题。
+- 更新 [skills/build-game/SKILL.md](../skills/build-game/SKILL.md)（不再强制从 `ideas/draws.json` 盲抽，接入乐趣门禁与脚手架）、[README.md](../README.md) 与 [docs/README.md](README.md)。
+
+验证：脚手架端到端 `node --test`（3/3）与 Playwright 375px 触屏 smoke 通过后已清理临时目录；`tools/*.mjs` 语法检查、`python3 apps/check.py`、`python3 -m unittest discover -s apps`（4/4）与 `node --test apps/*.test.mjs`（200/200）全部通过。
+
 ## 2026-12-29 · 冻结潮汐邮路、沉淀白俄罗斯方块并派生三份演化提案
 
 按作者真实试玩判断记录 [决策 0010](../decisions/0010-reef-focus.md)：冻结《潮汐邮路》（保留历史数据与反例），重心转向《白俄罗斯方块》。新增 `source.reef` 与 `case.reef`，为 9 个核心基因补充来源并新增 6 条 `fits`/`conflicts` 关系边。`idea.reef` 升至 v7、`gdd.reef` 升至 v9，保留原 AI 预测 73.0 对照《潮汐邮路》74.2。同步更新 README、路线图、方法论与游戏目录。

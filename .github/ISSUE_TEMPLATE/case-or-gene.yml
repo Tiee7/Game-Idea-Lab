@@ -1,0 +1,41 @@
+name: 补充案例 / 基因 / 关系边
+description: 提交新的游戏拆解、反例复盘，或为基因库补充 fits / conflicts 关系边
+title: "[知识] "
+labels: ["knowledge"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前可参考 [taxonomy/README.md](../../blob/main/taxonomy/README.md) 与 [docs/LESSONS.md](../../blob/main/docs/LESSONS.md)。请严格区分**可观察事实**与**设计推断**，并附上公开可核对的来源。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 贡献类型
+      options:
+        - 新游戏案例（外部开源/独立/桌游等）
+        - 自制原型正例或反例复盘
+        - 新基因定义（优先 mechanism/growth/failure/mood/duration）
+        - 基因间 fits / conflicts 关系边
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: 来源链接与许可说明
+      placeholder: https://...（注明开源许可、官方手册或仓库提交）
+    validations:
+      required: true
+  - type: textarea
+    id: facts
+    attributes:
+      label: 可观察事实（observations）
+      description: 只写条件、动作、结果等可核对事实，不混入主观喜好。
+    validations:
+      required: true
+  - type: textarea
+    id: inference
+    attributes:
+      label: 设计推断与涉及基因 ID
+      description: 写明可被反驳的假设、拟关联的 gene.* ID，以及为何适配或冲突。
+    validations:
+      required: true

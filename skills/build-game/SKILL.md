@@ -5,7 +5,7 @@ description: 将一次 16 维随机抽样做成有独立玩法、美术和验收
 
 ## 输入
 
-从仓库根目录读取 AGENTS.md、decisions/0008-action.md、apps/README.md、taxonomy/dimensions.json 与相应基因的定义。只从尚未登记的 ideas/draws.json 记录中选择本轮编号。用 `node tools/draw.mjs` 复核种子、各维、冲突和重复类型。抽签序号与上架顺序独立。保留整组选择，在策划里解释看似矛盾的组合如何在操作中成立。
+从仓库根目录读取 AGENTS.md、docs/LESSONS.md、decisions/0008-action.md、decisions/0010-reef-focus.md、apps/README.md、taxonomy/dimensions.json 与相应基因的定义。优先从已评估或带 `parent_ids` 的演化提案（如 `ideas/catalog.json` 中的 `idea.reef-*`）或经作者确认的自建提案选题；**不再强制**从 `ideas/draws.json` 盲抽开工。若要新建目录，可先运行 `node tools/scaffold.mjs <slug> --title "游戏名" [--parent idea.<id>] [--category 分类]` 生成规范底座。开工前必须先过 docs/LESSONS.md 的「开工前乐趣门禁」。
 
 ## 设计和制作
 
