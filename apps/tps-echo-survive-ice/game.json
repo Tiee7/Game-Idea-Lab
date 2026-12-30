@@ -1,0 +1,27 @@
+{
+  "slug": "tps-echo-survive-ice",
+  "title": "肩后视角·冰原·回声扫描·生存",
+  "perspective": "tps",
+  "mechanic": "echo",
+  "objective": "survive",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731159,
+  "enemyCount": 11,
+  "waves": 6,
+  "duration": 60,
+  "goalCount": 60,
+  "tradeoff": "Firing marks your position; wait for the pulse to locate targets. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
