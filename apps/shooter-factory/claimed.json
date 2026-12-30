@@ -904,5 +904,11 @@
     "game_slug": "fps-salvage-collect-temple",
     "reason": "在古庙的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要沿左右与纵深路线穿过全部 5 个补给缓存。核心取舍是：Salvaging improves damage but requires leaving safe cover. Extra crates improve the payout but expose you to another patrol.",
     "title": "第一视角·古庙·战场回收·收集"
+  },
+  {
+    "matrix_slug": "fps-salvage-extract-dock",
+    "game_slug": "fps-salvage-extract-dock",
+    "reason": "在盐港的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要削减巡逻队并在 103 秒窗口内进入撤离门。核心取舍是：Salvaging improves damage but requires leaving safe cover. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "第一视角·盐港·战场回收·撤离"
   }
 ]

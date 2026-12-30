@@ -1,0 +1,28 @@
+{
+  "slug": "fps-salvage-extract-dock",
+  "title": "第一视角·盐港·战场回收·撤离",
+  "perspective": "fps",
+  "mechanic": "salvage",
+  "objective": "extract",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731146,
+  "enemyCount": 8,
+  "waves": 5,
+  "duration": 103,
+  "goalCount": 1,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape",
+    "gene.count"
+  ]
+}
