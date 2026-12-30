@@ -1,0 +1,27 @@
+{
+  "slug": "tps-pressure-survive-dock",
+  "title": "肩后视角·盐港·压力阀控·生存",
+  "perspective": "tps",
+  "mechanic": "pressure",
+  "objective": "survive",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731231,
+  "enemyCount": 8,
+  "waves": 6,
+  "duration": 84,
+  "goalCount": 52,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}

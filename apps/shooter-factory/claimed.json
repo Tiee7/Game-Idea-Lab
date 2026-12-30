@@ -1396,5 +1396,11 @@
     "game_slug": "tps-pressure-clear-temple",
     "reason": "在古庙的肩后视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要在 5 波中逐波清除每名敌人。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. A fast clear earns the bonus cache but leaves less time to recover.",
     "title": "肩后视角·古庙·压力阀控·清场"
+  },
+  {
+    "matrix_slug": "tps-pressure-survive-dock",
+    "game_slug": "tps-pressure-survive-dock",
+    "reason": "在盐港的肩后视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要在 84 秒倒计时中保住装甲。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "肩后视角·盐港·压力阀控·生存"
   }
 ]
