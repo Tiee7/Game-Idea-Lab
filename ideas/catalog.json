@@ -415,5 +415,36 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.tetherfall",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "坠索",
+    "description": "用锚索摆荡到高位角度，赶在敌人压垮核心前清除阵列。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.sight",
+      "gene.aim",
+      "gene.solo",
+      "gene.budget",
+      "gene.clear",
+      "gene.exhausted",
+      "gene.commander",
+      "gene.arena",
+      "gene.protect",
+      "gene.tension",
+      "gene.volume",
+      "gene.fast",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
