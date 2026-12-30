@@ -2,17 +2,17 @@
 export const SIZE = 9;
 export const CORE = Object.freeze({ x: 4, y: 4 });
 export const WAVES = Object.freeze([
-  { name: "雾门初响", count: 5, spawnEvery: 10, interval: 9 },
-  { name: "灰烬巡礼", count: 7, spawnEvery: 9, interval: 8 },
-  { name: "誓约终战", count: 8, spawnEvery: 8, interval: 8 },
+  { name: "雾门初响", count: 5, spawnEvery: 8, interval: 8 },
+  { name: "灰烬巡礼", count: 7, spawnEvery: 7, interval: 7 },
+  { name: "誓约终战", count: 8, spawnEvery: 6, interval: 6 },
 ]);
 
 export const HEROES = Object.freeze([
-  { id: "rune", name: "符文枪卫", title: "守门人", mark: "盾", color: "#d7ae70", range: 2, interval: 8, damage: 1, trait: "每波第一次核心受击减免 1 点。" },
-  { id: "lysa", name: "璃莎·远灯", title: "巡夜弓手", mark: "弓", color: "#77d3c3", range: 4, interval: 12, damage: 1, trait: "远距覆盖；命中蓄力敌人额外造成 1 点。" },
+  { id: "rune", name: "符文枪卫", title: "守门人", mark: "盾", color: "#d7ae70", range: 2, interval: 18, damage: 1, trait: "每波第一次核心受击减免 1 点。" },
+  { id: "lysa", name: "璃莎·远灯", title: "巡夜弓手", mark: "弓", color: "#77d3c3", range: 4, interval: 22, damage: 1, trait: "远距覆盖；命中蓄力敌人额外造成 1 点。" },
   { id: "morrow", name: "莫罗·灰钟", title: "钟誓医师", mark: "钟", color: "#b8a7e7", range: 3, interval: 18, damage: 1, trait: "每 24 秒为核心恢复 1 点耐久。" },
-  { id: "vesper", name: "维斯珀·缚影", title: "缚雾术士", mark: "链", color: "#87a9e2", range: 3, interval: 14, damage: 1, trait: "命中后拖慢目标，给近身战留出时间。" },
-  { id: "kael", name: "凯尔·断冠", title: "逐锋骑士", mark: "锋", color: "#df8d78", range: 2, interval: 6, damage: 1, trait: "近身迅击；对首领伤害翻倍。" },
+  { id: "vesper", name: "维斯珀·缚影", title: "缚雾术士", mark: "链", color: "#87a9e2", range: 3, interval: 22, damage: 1, trait: "命中后拖慢目标，给近身战留出时间。" },
+  { id: "kael", name: "凯尔·断冠", title: "逐锋骑士", mark: "锋", color: "#df8d78", range: 2, interval: 14, damage: 1, trait: "近身迅击；对首领伤害翻倍。" },
 ]);
 
 export const BUILDS = Object.freeze([
@@ -82,10 +82,10 @@ function spawn(state) {
   if (state.wave === 2 && n === WAVES[2].count - 1) kind = "oathbreaker";
   else if (state.wave === 2 && n % 3 === 1) kind = "warden";
   const data = {
-    raider: { hp: 1, maxHp: 1, speed: 8, damage: 1, score: 100 },
-    sapper: { hp: 2, maxHp: 2, speed: 10, damage: 2, score: 160 },
-    warden: { hp: 2, maxHp: 2, speed: 11, damage: 2, score: 170 },
-    oathbreaker: { hp: 7, maxHp: 7, speed: 10, damage: 3, score: 1000 },
+    raider: { hp: state.wave === 0 ? 1 : 2, maxHp: state.wave === 0 ? 1 : 2, speed: 8, damage: 1, score: 100 },
+    sapper: { hp: 3, maxHp: 3, speed: 9, damage: 2, score: 160 },
+    warden: { hp: 3, maxHp: 3, speed: 10, damage: 2, score: 170 },
+    oathbreaker: { hp: 10, maxHp: 10, speed: 8, damage: 3, score: 1000 },
   }[kind];
   state.enemies.push({ id: `w${state.wave}-e${n}`, kind, x, y, ...data, moveCd: 1, windup: 0, snared: 0 });
   state.message = kind === "oathbreaker" ? "雾门深处现身：誓约破坏者正在逼近。" : "敌影穿过雾门。";
@@ -164,7 +164,7 @@ function attack(state) {
     const y = p.y + vector[1] * range;
     const enemy = state.enemies.find((item) => item.x === x && item.y === y);
     if (enemy) {
-      damageEnemy(state, enemy, 1);
+      damageEnemy(state, enemy, 2);
       p.attackCd = 7;
       return;
     }
@@ -223,7 +223,7 @@ function allyAct(state, hero) {
     .sort((a, b) => distance(hero, a) - distance(hero, b) || a.hp - b.hp || a.id.localeCompare(b.id));
   const target = targets[0];
   if (!target) return;
-  const bonus = hero.id === "lysa" && target.windup > 0 ? 1 : hero.id === "kael" && target.kind === "oathbreaker" ? 2 : hero.damage;
+  const bonus = hero.id === "lysa" && target.windup > 0 ? hero.damage + 1 : hero.id === "kael" && target.kind === "oathbreaker" ? 2 : hero.damage;
   damageEnemy(state, target, bonus, "ally");
   if (hero.id === "vesper" && target.hp > 0) target.snared = 2;
   hero.cooldown = hero.interval;

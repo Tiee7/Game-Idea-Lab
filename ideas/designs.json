@@ -5309,7 +5309,7 @@
             "#hero-select .hero-card:nth-child(1)",
             "#hero-select .hero-card:nth-child(2)",
             "#deploy",
-            "delay:1800"
+            "delay:1450"
           ]
         },
         {
@@ -5318,7 +5318,7 @@
           "steps": [
             "key:ArrowLeft",
             "key:Space",
-            "delay:2600"
+            "delay:1800"
           ]
         }
       ]
