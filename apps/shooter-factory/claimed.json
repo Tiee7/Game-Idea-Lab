@@ -1,0 +1,56 @@
+[
+  {
+    "matrix_slug": "fps-echo-clear-dock",
+    "game_slug": "echo-breach",
+    "reason": "First-person echo scans reveal and help clear a dark dock.",
+    "title": "回声破口"
+  },
+  {
+    "matrix_slug": "fps-cover-protect-dock",
+    "game_slug": "tetherfall",
+    "reason": "First-person anchor movement trades exposed high ground for cover while defending the core.",
+    "title": "坠索"
+  },
+  {
+    "matrix_slug": "tps-phase-clear-ice",
+    "game_slug": "glasswake",
+    "reason": "Third-person prism timing exposes a guard for a clean takedown in a cold arena.",
+    "title": "玻璃潮汐"
+  },
+  {
+    "matrix_slug": "fps-phase-protect-orbital",
+    "game_slug": "phase",
+    "reason": "First-person phase switching protects a relay through successive drone waves.",
+    "title": "相位前哨"
+  },
+  {
+    "matrix_slug": "fps-wind-clear-dock",
+    "game_slug": "crosscurrent",
+    "reason": "First-person wind drift alters shots while clearing a cargo dock.",
+    "title": "横流"
+  },
+  {
+    "matrix_slug": "tps-cover-clear-temple",
+    "game_slug": "breakwall",
+    "reason": "Third-person destructible cover opens firing lanes to clear guards.",
+    "title": "BREAKWALL"
+  },
+  {
+    "matrix_slug": "tps-salvage-extract-foundry",
+    "game_slug": "kiln-runner",
+    "reason": "Third-person salvage recovery brings reactor cores back through a foundry.",
+    "title": "窑炉疾行"
+  },
+  {
+    "matrix_slug": "tps-wind-survive-ice",
+    "game_slug": "slipstream",
+    "reason": "Third-person movement management and precision shots keep the runner alive across enemy waves.",
+    "title": "Slipstream"
+  },
+  {
+    "matrix_slug": "fps-pressure-protect-foundry",
+    "game_slug": "pressure-vault",
+    "reason": "First-person vent control protects the suit operator while pressurized drones close in.",
+    "title": "PRESSURE VAULT"
+  }
+]

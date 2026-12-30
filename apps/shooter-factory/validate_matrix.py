@@ -8,6 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 MATRIX = HERE / 'matrix.json'
+CLAIMED = HERE / 'claimed.json'
 CATALOG = ROOT / 'genes' / 'catalog.json'
 EXPECTED_FIELDS = {'slug','title','perspective','mechanic','objective','world','palette','seed','enemyCount','waves','duration','goalCount','tradeoff','gene_refs'}
 EXPECTED_PALETTE = {'sky','ground','accent','hazard'}
@@ -23,6 +24,7 @@ def require(ok, message):
 
 def main():
     rows = json.loads(MATRIX.read_text())
+    claimed = json.loads(CLAIMED.read_text()) if CLAIMED.exists() else []
     catalog = json.loads(CATALOG.read_text())
     genes = {g['id']: g for g in catalog if g.get('kind') == 'gene' and g.get('status') == 'active'}
     expected = set(itertools.product(PERSPECTIVES, MECHANICS, OBJECTIVES, WORLDS))
@@ -52,7 +54,19 @@ def main():
         require(len(dims) == len(set(dims)), f'row {index}: gene_refs repeat a dimension')
         require('gene.' + row['perspective'] in refs, f'row {index}: missing perspective gene')
     require(tuples == expected, f'matrix does not cover full product; missing {len(expected-tuples)} combinations')
-    print(f'OK: {len(rows)} rows, 300 unique combinations/slugs/titles/seeds, active genes and unique gene dimensions')
+    row_by_slug = {row['slug']: row for row in rows}
+    claimed_matrix, claimed_games = set(), set()
+    for entry in claimed:
+        require(set(entry) == {'matrix_slug','game_slug','reason','title'}, 'invalid claim fields')
+        require(entry['matrix_slug'] in row_by_slug, f"unknown claimed matrix row {entry['matrix_slug']}")
+        require(entry['matrix_slug'] not in claimed_matrix, f"duplicate claimed row {entry['matrix_slug']}")
+        require(entry['game_slug'] not in claimed_games, f"duplicate claimed game {entry['game_slug']}")
+        require((ROOT / 'apps' / entry['game_slug'] / 'index.html').is_file(), f"missing claimed game {entry['game_slug']}")
+        require(entry['title'] and len(entry['reason']) >= 30, 'claim needs title and rationale')
+        claimed_matrix.add(entry['matrix_slug'])
+        claimed_games.add(entry['game_slug'])
+    require(len(claimed) == 9, f'expected 9 earlier shooters to count toward the 300-game target, found {len(claimed)}')
+    print(f'OK: {len(rows)} unique matrix combinations; {len(claimed)} earlier shooters claimed, {len(rows)-len(claimed)} remaining games to build')
 
 if __name__ == '__main__':
     main()
