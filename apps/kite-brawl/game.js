@@ -11,10 +11,10 @@ const distance = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.lane - b.lane);
 
 const ARENAS = [
   { name: "云骨初庭", walls: [[3, 0], [3, 2]], baseHazard: [4, 0], enemy: "铜翼客" },
-  { name: "断桥风口", walls: [[2, 1], [4, 0]], baseHazard: [3, 2], enemy: "裂帆守" },
-  { name: "浮炉回廊", walls: [[2, 0], [4, 2]], baseHazard: [3, 1], enemy: "炉星拳师" },
+  { name: "断桥风口", walls: [[2, 1], [5, 0]], baseHazard: [3, 2], enemy: "裂帆守" },
+  { name: "浮炉回廊", walls: [[2, 0], [4, 2]], baseHazard: [3, 0], enemy: "炉星拳师" },
   { name: "云母王庭", walls: [[3, 1], [5, 2]], baseHazard: [4, 0], enemy: "银面行者" },
-  { name: "风楔终擂", walls: [[2, 1], [4, 1]], baseHazard: [3, 0], enemy: "裂界武尊" },
+  { name: "风楔终擂", walls: [[2, 1], [5, 0]], baseHazard: [3, 2], enemy: "裂界武尊" },
 ];
 
 export function arenaFor(run) {
@@ -294,6 +294,12 @@ export function guardLane(run, lane = run.intent?.lane ?? 1) {
   run.guardCharges -= 1;
   run.guardLane = lane;
   run.event = `护阵者封住 ${lane + 1} 号入口，本回合可挡一次对应方向的攻击。`;
+  return endCommand(run, "warden");
+}
+
+export function observe(run) {
+  if (!live(run) || run.status !== "playing" || run.wardenUsed) return run;
+  run.event = "护阵者读过招势后保留风芯；本回合预告招式将自行结算。";
   return endCommand(run, "warden");
 }
 

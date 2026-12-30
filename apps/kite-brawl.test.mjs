@@ -11,6 +11,7 @@ import {
   holdPosition,
   lineCrosses,
   movePilot,
+  observe,
   pauseRun,
   previewPath,
   quickStrike,
@@ -33,6 +34,36 @@ test("glide preview ends before the rival and brake limits travel to one tile", 
   movePilot(run, 1, 0);
   assert.deepEqual(run.pilot, { x: 2, lane: 1, hp: 3 });
   assert.equal(run.pilotUsed, true);
+});
+
+test("every safe and storm route leaves a walkable way to reach striking distance", () => {
+  for (const route of ["safe", "storm"]) {
+    for (let duel = 0; duel < 5; duel++) {
+      const run = playing();
+      if (duel > 0) {
+        run.status = "intermission";
+        run.routePicked = false;
+        run.duel = duel - 1;
+        run.scrap = 2;
+        chooseRoute(run, route);
+        continueRun(run);
+      }
+      const queue = [[run.pilot.x, run.pilot.lane]];
+      const visited = new Set([queue[0].join(",")]);
+      while (queue.length) {
+        const [x, lane] = queue.shift();
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = x + dx, nextLane = lane + dy, key = `${nx},${nextLane}`;
+          if (nx < 0 || nx >= 7 || nextLane < 0 || nextLane >= 3 || visited.has(key)) continue;
+          if (run.walls.some((cell) => cell.x === nx && cell.lane === nextLane)) continue;
+          if (run.hazards.some((cell) => cell.x === nx && cell.lane === nextLane)) continue;
+          if (nx === run.enemy.x && nextLane === run.enemy.lane) continue;
+          visited.add(key); queue.push([nx, nextLane]);
+        }
+      }
+      assert.equal(visited.has("4,1"), true, `${route} route, duel ${duel + 1}`);
+    }
+  }
 });
 
 test("hazard preview marks the fatal tile and moving into it ends the duel", () => {
@@ -98,6 +129,17 @@ test("the warden can absorb the announced core strike or miss it and lose integr
   exposed.pilotUsed = true;
   guardLane(exposed, 0);
   assert.equal(exposed.core, 2);
+});
+
+test("accepting an announced hit is a free action and resolves the visible consequence", () => {
+  const run = playing();
+  run.intent = { type: "core", lane: 1, x: 3, name: "坠星冲门" };
+  run.pilotUsed = true;
+  observe(run);
+  assert.equal(run.guardCharges, 2);
+  assert.equal(run.charge, 3);
+  assert.equal(run.core, 2);
+  assert.equal(run.round, 1);
 });
 
 test("route and forge choice persist into the next arena", () => {

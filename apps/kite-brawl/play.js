@@ -14,6 +14,7 @@ import {
   guardLane,
   holdPosition,
   movePilot,
+  observe,
   pauseRun,
   previewPath,
   quickStrike,
@@ -129,6 +130,7 @@ function render() {
   $("jab").disabled = !playing || run.pilotUsed;
   $("lance").disabled = !playing || run.pilotUsed || run.charge <= 0;
   $("guard").disabled = !(playing || sealing) || run.wardenUsed || run.guardCharges <= 0;
+  $("observe").disabled = !playing || run.wardenUsed;
   $("weave").disabled = !(playing || sealing) || run.wardenUsed || run.charge <= 0;
   $("hold").hidden = !sealing;
   $("hold").disabled = !sealing || run.pilotUsed;
@@ -196,6 +198,7 @@ $("brake").addEventListener("click", () => action(toggleBrake));
 $("jab").addEventListener("click", () => action(quickStrike));
 $("lance").addEventListener("click", () => action(chargedStrike));
 $("guard").addEventListener("click", () => action((s) => guardLane(s)));
+$("observe").addEventListener("click", () => action(observe));
 $("weave").addEventListener("click", () => action((s) => weave(s, Number($("fromAnchor").value), Number($("toAnchor").value))));
 $("hold").addEventListener("click", () => action(holdPosition));
 $("safeRoute").addEventListener("click", () => action((s) => chooseRoute(s, "safe")));
@@ -218,7 +221,7 @@ $("reset").addEventListener("click", () => { run = createRun(); saved = null; sa
 $("pause").addEventListener("click", () => { if (["playing", "paused"].includes(run.status)) action(pauseRun); });
 addEventListener("keydown", (event) => {
   if (event.target instanceof Element && event.target.closest("input,textarea,select,summary")) return;
-  const map = { ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right", ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", KeyJ: "jab", KeyK: "lance", KeyG: "guard", KeyL: "weave", Space: "brake", KeyP: "pause", KeyR: "reset" };
+  const map = { ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right", ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", KeyJ: "jab", KeyK: "lance", KeyG: "guard", KeyH: "observe", KeyL: "weave", Space: "brake", KeyP: "pause", KeyR: "reset" };
   const key = map[event.code];
   if (!key) return;
   event.preventDefault();
@@ -227,6 +230,7 @@ addEventListener("keydown", (event) => {
   else if (key === "jab") action(quickStrike);
   else if (key === "lance") action(chargedStrike);
   else if (key === "guard") action((s) => guardLane(s));
+  else if (key === "observe") action(observe);
   else if (key === "weave") $("weave").click();
   else if (key === "brake") action(toggleBrake);
   else if (key === "pause") $("pause").click();
@@ -243,9 +247,13 @@ try {
   world.hidden = true; fallback.hidden = false; ctx = fallback.getContext("2d");
 }
 
+let lastFrame = 0;
 function frame(time) {
-  if (view) view.render(run, preview, time);
-  else paintFallback();
+  if (time - lastFrame >= 33) {
+    if (view) view.render(run, preview, time);
+    else paintFallback();
+    lastFrame = time;
+  }
   requestAnimationFrame(frame);
 }
 render();

@@ -36,7 +36,7 @@
           <div class="manual-copy">
             <p>每回合车手与护阵者各行动一次，然后对手执行已经公开的招式。五场之间选择安全旧栈桥或高风险风暴捷径，再花风屑制作一次升级。</p>
             <p>方向键或 WASD 让车手沿格线滑到墙、对手或边界；刹车接合后只滑一格。J 是同线相邻快拳，K 是同线相隔 2–3 格的蓄力枪，消耗 1 枚风芯并造成 2 点伤害。掩体挡住滑行和枪线。</p>
-            <p>G 让护阵者封住当前预告的入口，能挡一次招式。也可用锚点选择器和 L 织结界，结界消耗 1 枚风芯、能挡一次冲门；线段内部不许交叉。最终场必须让三条入口各有结界再获胜。</p>
+            <p>G 让护阵者封住当前预告的入口，能挡一次招式；H 可放行本次招式并保留资源。也可用锚点选择器和 L 织结界，结界消耗 1 枚风芯、能挡一次冲门；线段内部不许交叉。最终场必须让三条入口各有结界再获胜。</p>
             <p>红色熔风格会让车手立即坠场。悬停方向按钮可先查看轨迹；手机上可切换刹车后点方向，避免滑过危险格。P 暂停，R 重开；五场进度保存在本机。</p>
           </div>
         </details>
@@ -85,6 +85,7 @@
         <div class="command-row warden-row" aria-label="护阵者命令">
           <strong>护阵者</strong>
           <button id="guard" class="ward" type="button">G <span>护住预告线</span></button>
+          <button id="observe" class="toggle" type="button">H <span>放行本招</span></button>
           <label>西锚<select id="fromAnchor" aria-label="结界起点"><option value="0">北</option><option value="1" selected>中</option><option value="2">南</option></select></label>
           <label>东锚<select id="toAnchor" aria-label="结界终点"><option value="0">北</option><option value="1" selected>中</option><option value="2">南</option></select></label>
           <button id="weave" class="ward" type="button">L <span>织结界</span></button>
