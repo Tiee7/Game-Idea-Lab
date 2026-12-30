@@ -5287,5 +5287,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.tps-wind-collect-orbital",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "肩后视角·轨道站·风偏射击·收集",
+    "description": "在轨道站的肩后视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要沿左右与纵深路线穿过全部 5 个补给缓存。核心取舍是：The gust boosts traversal while making distant shots less reliable. Extra crates improve the payout but expose you to another patrol.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.collect"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]

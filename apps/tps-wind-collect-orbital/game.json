@@ -1,0 +1,27 @@
+{
+  "slug": "tps-wind-collect-orbital",
+  "title": "肩后视角·轨道站·风偏射击·收集",
+  "perspective": "tps",
+  "mechanic": "wind",
+  "objective": "collect",
+  "world": "orbital",
+  "palette": {
+    "sky": "#10132e",
+    "ground": "#343967",
+    "accent": "#8be9fd",
+    "hazard": "#ff4d8d"
+  },
+  "seed": 731217,
+  "enemyCount": 8,
+  "waves": 4,
+  "duration": 128,
+  "goalCount": 5,
+  "tradeoff": "The gust boosts traversal while making distant shots less reliable. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
