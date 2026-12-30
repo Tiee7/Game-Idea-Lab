@@ -55,6 +55,9 @@ def run(browser, base):
         page.set_viewport_size({"width": width, "height": 850})
         page.wait_for_timeout(60)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+    page.locator('a[href="../../#games"]').click()
+    page.wait_for_url("**/#games")
+    page.wait_for_selector('#cards a.game[href="apps/fogpledge/"]')
     assert not errors, errors
     context.close()
 

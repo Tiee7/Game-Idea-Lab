@@ -152,7 +152,8 @@
     "gdd.nightpack",
     "gdd.windchain",
     "gdd.foldrail",
-    "gdd.blindshift"
+    "gdd.blindshift",
+    "gdd.fogpledge"
   ],
   "reserved_slots": [
     {
@@ -352,7 +353,5 @@
       "game_id": "gdd.fogpledge"
     }
   ],
-  "in_progress_ids": [
-    "gdd.fogpledge"
-  ]
+  "in_progress_ids": []
 }
