@@ -1830,5 +1830,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.fps-wind-clear-temple",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "第一视角·古庙·风偏射击·清场",
+    "description": "在古庙的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要在 6 波中逐波清除每名敌人。核心取舍是：The gust boosts traversal while making distant shots less reliable. A fast clear earns the bonus cache but leaves less time to recover.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.clear"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
