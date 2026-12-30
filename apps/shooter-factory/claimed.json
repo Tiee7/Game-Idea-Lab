@@ -1186,5 +1186,11 @@
     "game_slug": "tps-phase-collect-ice",
     "reason": "在冰原的肩后视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要沿左右与纵深路线穿过全部 6 个补给缓存。核心取舍是：Phasing bypasses cover but briefly disables your weapon. Extra crates improve the payout but expose you to another patrol.",
     "title": "肩后视角·冰原·相位切换·收集"
+  },
+  {
+    "matrix_slug": "tps-phase-collect-temple",
+    "game_slug": "tps-phase-collect-temple",
+    "reason": "在古庙的肩后视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要沿左右与纵深路线穿过全部 7 个补给缓存。核心取舍是：Phasing bypasses cover but briefly disables your weapon. Extra crates improve the payout but expose you to another patrol.",
+    "title": "肩后视角·古庙·相位切换·收集"
   }
 ]
