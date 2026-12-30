@@ -1,0 +1,27 @@
+{
+  "slug": "tps-pressure-survive-foundry",
+  "title": "肩后视角·铸炉·压力阀控·生存",
+  "perspective": "tps",
+  "mechanic": "pressure",
+  "objective": "survive",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731233,
+  "enemyCount": 10,
+  "waves": 4,
+  "duration": 86,
+  "goalCount": 54,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
