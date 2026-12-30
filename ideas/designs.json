@@ -8308,5 +8308,46 @@
         }
       ]
     }
+  },
+  {
+    "id": "gdd.tps-phase-collect-foundry",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.tps-phase-collect-foundry",
+    "idea_version": 1,
+    "title": "肩后视角·铸炉·相位切换·收集",
+    "core": "在铸炉肩后视角战场中运用相位切换，完成收集目标：触碰 5 个补给点即完成收集；每个点都需要对准横向与纵深位置。",
+    "loop": "读取透视场景和任务状态，移动并瞄准威胁或目标，决定何时使用相位切换，观察敌人/资源/目标条变化，再调整路线与开火节奏。",
+    "rules": "肩后视角、铸炉场景。短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险。同时沿左右和纵深移动，逐个穿过补给缓存。每局有 9 名敌人；使用 12 发弹匣，R 换弹；清场波次之间自动补满弹匣。方向键或 WASD 移动，鼠标拖动调整横向准星，Space 开火，Q 使用特殊能力，P 暂停。",
+    "resources": "单人浏览器短局；9 名敌人，4 波配置，12 发弹匣，100 点玩家装甲；任务时长 104 秒，目标数 5。",
+    "outcome": "触碰 5 个补给点即完成收集；每个点都需要对准横向与纵深位置。失败时可重新开始，并改变目标优先级、移动路线或特殊能力时机。",
+    "input": "WASD/方向键移动；鼠标拖动调整准星；Space 开火；R 换弹；Q 特殊能力；P 暂停；触屏可使用 FIRE、RELOAD、SPECIAL 按钮。",
+    "scope": "单人肩后视角伪 3D Canvas 射击原型，铸炉主题由 CSS 和矢量绘制；无第三方素材。读取同目录 game.json 并共享 shooter-factory runtime。",
+    "risks": "容易忽略的选择是如何把特殊能力留给关键窗口：Phasing bypasses cover but briefly disables your weapon. Extra crates improve the payout but expose you to another patrol.。准星、敌人数、装甲/资产条、弹药和 相位切换 状态同时显示，让误判的代价可读；重试时可改变射击顺序、掩护时机或路线。",
+    "prototype": "tps-phase-collect-foundry/index.html",
+    "acceptance": [
+      "启动后呈现肩后视角前向透视场景、铸炉色彩环境、准星、武器/角色剪影与可读状态栏。",
+      "触发 相位切换 后可见其状态变化和实际战斗后果；重新选择时能看到代价或收益改变。",
+      "触碰 5 个补给点即完成收集；每个点都需要对准横向与纵深位置。",
+      "WASD 与方向键可移动，鼠标拖动可调整瞄准，Space 开火，R 换弹，Q 特殊动作，P 暂停；暂停期间模拟停止。"
+    ],
+    "arcade": {
+      "categories": [
+        "射击",
+        "动作"
+      ],
+      "mode": "单人 · 肩后视角 · 4 波配置",
+      "pitch": "在铸炉的肩后视角战场中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险，再完成收集。",
+      "screens": [
+        {
+          "file": "shots/tps-phase-collect-foundry-1.png",
+          "caption": "肩后视角·铸炉·相位切换·收集 · 特殊动作触发后的实机画面",
+          "steps": [
+            "#start",
+            "#special"
+          ]
+        }
+      ]
+    }
   }
 ]
