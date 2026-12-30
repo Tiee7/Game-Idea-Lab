@@ -286,5 +286,11 @@
     "game_slug": "fps-phase-protect-foundry",
     "reason": "在铸炉的第一视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要防守任务资产直到 133 秒时限结束。核心取舍是：Phasing bypasses cover but briefly disables your weapon. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
     "title": "第一视角·铸炉·相位切换·守护"
+  },
+  {
+    "matrix_slug": "fps-phase-protect-ice",
+    "game_slug": "fps-phase-protect-ice",
+    "reason": "在冰原的第一视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要防守任务资产直到 134 秒时限结束。核心取舍是：Phasing bypasses cover but briefly disables your weapon. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "title": "第一视角·冰原·相位切换·守护"
   }
 ]

@@ -1,0 +1,27 @@
+{
+  "slug": "fps-phase-protect-ice",
+  "title": "第一视角·冰原·相位切换·守护",
+  "perspective": "fps",
+  "mechanic": "phase",
+  "objective": "protect",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731039,
+  "enemyCount": 12,
+  "waves": 6,
+  "duration": 134,
+  "goalCount": 83,
+  "tradeoff": "Phasing bypasses cover but briefly disables your weapon. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
