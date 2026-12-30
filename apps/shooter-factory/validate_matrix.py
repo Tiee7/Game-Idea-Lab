@@ -78,7 +78,26 @@ def main():
         claimed_matrix.add(entry['matrix_slug'])
         claimed_games.add(entry['game_slug'])
     require(len(claimed) == 12, f'expected 12 completed shooters to count toward the 300-game target, found {len(claimed)}')
-    print(f'OK: {len(rows)} unique matrix combinations; {len(claimed)} earlier shooters claimed, {len(rows)-len(claimed)} remaining games to build')
+    generated = set()
+    for row in rows:
+        slug = row['slug']
+        if slug in claimed_matrix:
+            continue
+        design = designs_by_prototype.get(slug + '/index.html')
+        if not design:
+            require(not (ROOT / 'apps' / slug / 'index.html').exists(), f'{slug} exists but is not registered')
+            continue
+        idea = ideas_by_id.get(design['idea_id'])
+        require(idea is not None and 'gene.' + row['perspective'] in idea['gene_refs'], f'{slug} has an invalid perspective gene')
+        config_path = ROOT / 'apps' / slug / 'game.json'
+        require(config_path.is_file(), f'{slug} is missing game.json')
+        config = json.loads(config_path.read_text())
+        require(set(config) == EXPECTED_FIELDS, f'{slug} game.json fields differ from matrix schema')
+        require(all(config[key] == row[key] for key in EXPECTED_FIELDS if key != 'title'), f'{slug} game.json differs from its matrix row')
+        require(isinstance(config['title'], str) and config['title'].strip(), f'{slug} is missing its display title')
+        generated.add(slug)
+    built = len(claimed) + len(generated)
+    print(f'OK: {len(rows)} unique matrix combinations; {built}/300 shooters complete ({len(claimed)} existing, {len(generated)} generated), {len(rows)-built} remaining')
 
 if __name__ == '__main__':
     main()
