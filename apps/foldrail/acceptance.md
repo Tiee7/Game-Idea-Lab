@@ -1,6 +1,6 @@
 # 折轨断锋 · 逐款验收
 
-制作编号：#97 · 主分类：砍杀 · 游戏厅标签：动作 / 策略 · 状态：本地验收通过，公开验收待完成；暂不计入 300 款。
+制作编号：#97 · 主分类：砍杀 · 游戏厅标签：动作 / 策略 · 验收日期：2026-12-30 · 状态：已验收，公开可玩。
 
 ## 当前实现
 
@@ -16,12 +16,15 @@
 - `python apps/portrait_smoke.py foldrail`：320、375、430px 竖屏返回入口和全屏触控热区均至少 44px，画面位置与横向溢出通过。
 - `python apps/series_smoke.py foldrail`：游戏厅目录、16 维组合、两张截图、撤回、选择与返回档案通过。
 - `python apps/arcade_smoke.py`：本地游戏厅目录、分类筛选、收藏、截图浏览、关卡与白俄罗斯方块商店流程通过。
+- `python apps/arcade_smoke.py --public`：公开游戏厅目录、分类筛选、收藏、截图、组合台返回、海岛战役和白俄罗斯方块无尽模式/18 行炸弹流程通过。
+- 公网 Chromium 直接打开本作：HTTP 200；修线、铆钉射击、暂停与 375px 触控通过；320、375、430、768、1280px 无横向溢出，返回热区不小于 44px，无页面异常。
 - `python apps/capture.py foldrail` 与 `node tools/covers.mjs`：两张真实游玩图和 WebP 封面生成成功。
 - `node tools/engines/pack.mjs /workspace/Game-Idea-Lab-300-offline.html` 构建收录 101 款的离线包；`python tools/offline_smoke.py /workspace/Game-Idea-Lab-300-offline.html foldrail` 断网启动 Foldrail 与组合台返回流程通过。
 - `node --test apps/*.test.mjs`：全仓 438 项通过；`python -m unittest discover -s apps`：4 项通过；`python apps/check.py` 与 `node tools/production300.mjs` 通过。
-- 进度为 96/300、覆盖 63/76，#97 保持制作中。
+- GitHub Actions CI `52770773650` 与 Pages 部署 `52770771042` 成功；公开游戏厅和本作入口已发布。
+- 进度更新为 97/300，分类覆盖与配额报告由 `node tools/production300.mjs --write` 生成。
 
-## 待完成与边界
+## 验收边界
 
-- 推送后还要运行 `python apps/arcade_smoke.py --public`，确认公开游戏厅目录和本游戏加载成功；公开结果出来后再改为已验收并计入 300 款。
+- 已发布入口：[折轨断锋](https://tiee7.github.io/Game-Idea-Lab/apps/foldrail/)；游戏厅目录与公开 Pages 版本均通过 Chromium 验证。
 - 实体手机和真人试玩尚未执行；当前记录不声称真实设备帧率或主观乐趣已验证。

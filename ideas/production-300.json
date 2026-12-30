@@ -150,7 +150,8 @@
     "gdd.sunsplit",
     "gdd.whaleguard",
     "gdd.nightpack",
-    "gdd.windchain"
+    "gdd.windchain",
+    "gdd.foldrail"
   ],
   "reserved_slots": [
     {
@@ -342,7 +343,5 @@
       "game_id": "gdd.foldrail"
     }
   ],
-  "in_progress_ids": [
-    "gdd.foldrail"
-  ]
+  "in_progress_ids": []
 }
