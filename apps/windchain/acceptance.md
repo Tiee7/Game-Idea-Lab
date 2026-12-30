@@ -1,6 +1,6 @@
 # 风链群岛 · 逐款验收
 
-制作编号：#96 · 主分类：清版动作 · 游戏厅标签：动作 / 策略 · 状态：开发中
+制作编号：#96 · 主分类：清版动作 · 游戏厅标签：动作 / 策略 · 状态：已验收，公开可玩
 
 ## 当前实现
 
@@ -16,9 +16,11 @@
 - python apps/capture.py windchain：两张游戏厅图由实际运行画面和指定操作捕获，未合成；封面从第一张实机图生成。
 - python apps/series_smoke.py windchain：游戏厅记录、16 维回填、两张截图、撤销、筛选与档案检查通过。
 - python apps/arcade_smoke.py：100 款游戏厅目录、白俄罗斯方块商店流程和返回路径通过。
+- python apps/arcade_smoke.py --public：公开游戏厅目录、筛选、截图、游戏入口、白俄罗斯方块无尽模式与 18 行炸弹流程通过；公开风链群岛在 Chromium 返回 HTTP 200，起航并铺链后状态正常、无页面异常。
+- node tools/engines/pack.mjs 构建离线版，收录 100 个游戏入口；python tools/offline_smoke.py 对 100 款入口、组合台与返回流程逐个启动通过。
 - 全仓 node --test apps/*.test.mjs：427 项通过；python -m unittest discover -s apps：4 项通过；python apps/check.py 与 node tools/production300.mjs 通过。
 
-## 尚未完成
+## 验收边界
 
-- 代码已登记在本地游戏厅，真实截图和封面已生成；离线包运行检查与 GitHub Pages 公网复验仍待完成。
-- 本记录是开发进度，不代表逐款验收完成，也不计入 300 款已验收数量。
+- 已登记并发布到 GitHub Pages： https://tiee7.github.io/Game-Idea-Lab/apps/windchain/ 。
+- 本地浏览器、触屏模拟、完整三波战役、公网启动与离线启动均已验证；实体手机与真人试玩尚未执行，不据此推断真实设备帧率或主观乐趣评分。

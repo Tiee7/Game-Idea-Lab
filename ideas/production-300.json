@@ -149,7 +149,8 @@
     "gdd.sporefall",
     "gdd.sunsplit",
     "gdd.whaleguard",
-    "gdd.nightpack"
+    "gdd.nightpack",
+    "gdd.windchain"
   ],
   "reserved_slots": [
     {
@@ -337,7 +338,5 @@
       "game_id": "gdd.windchain"
     }
   ],
-  "in_progress_ids": [
-    "gdd.windchain"
-  ]
+  "in_progress_ids": []
 }
