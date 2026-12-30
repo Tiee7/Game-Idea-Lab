@@ -118,7 +118,8 @@
     "gdd.lonecoil",
     "gdd.spanward",
     "gdd.iron-loop",
-    "gdd.kiln-oath"
+    "gdd.kiln-oath",
+    "gdd.kite-brawl"
   ],
   "reserved_slots": [
     {
@@ -176,6 +177,10 @@
     {
       "slot": 64,
       "game_id": "gdd.kiln-oath"
+    },
+    {
+      "slot": 65,
+      "game_id": "gdd.kite-brawl"
     }
   ],
   "in_progress_ids": []

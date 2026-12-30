@@ -249,7 +249,8 @@ try {
 
 let lastFrame = 0;
 function frame(time) {
-  if (time - lastFrame >= 33) {
+  const renderInterval = world.dataset.renderer === "three-software" ? 50 : 33;
+  if (time - lastFrame >= renderInterval) {
     if (view) view.render(run, preview, time);
     else paintFallback();
     lastFrame = time;

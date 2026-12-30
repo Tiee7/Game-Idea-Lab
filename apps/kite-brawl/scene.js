@@ -38,13 +38,17 @@ function wornMetal() {
 
 export function createView(canvas) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
-  canvas.dataset.renderer = "three";
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  const gl = renderer.getContext();
+  const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+  const gpuName = debugInfo ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) : "";
+  const software = /swiftshader|llvmpipe|software/i.test(gpuName);
+  canvas.dataset.renderer = software ? "three-software" : "three";
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, software ? 1 : 1.5));
+  renderer.shadowMap.enabled = !software; renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.38;
   const scene = new T.Scene(); scene.background = new T.Color(0x0b1020); scene.fog = new T.Fog(0x0b1020, 18, 44);
-  const camera = new T.PerspectiveCamera(39, 1, .1, 90);
-  camera.position.set(0, 12.8, 9.4); camera.lookAt(0, .25, 0);
+  const camera = new T.PerspectiveCamera(42, 1, .1, 90);
+  camera.position.set(0, 10.2, 7.2); camera.lookAt(0, .25, 0);
   scene.add(new T.HemisphereLight(0xc9e6f1, 0x34253b, 1.7));
   const key = new T.DirectionalLight(0xffdbad, 3.6); key.position.set(-7, 14, 6); key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = -12; key.shadow.camera.right = 12; key.shadow.camera.top = 10; key.shadow.camera.bottom = -10; key.shadow.bias = -.00035; scene.add(key);
@@ -52,9 +56,9 @@ export function createView(canvas) {
   const rose = new T.PointLight(0xd466ff, 2.4, 20, 2); rose.position.set(5, 4, 3); scene.add(rose);
   const texture = wornMetal();
   const materials = {
-    plate: mat(0x74828e, .54, .45, { map: texture }),
-    tileA: mat(0x394358, .58, .38, { map: texture }),
-    tileB: mat(0x495365, .5, .4, { map: texture }),
+    plate: mat(0xc3ced1, .52, .24, { map: texture }),
+    tileA: mat(0x9caab5, .62, .17, { map: texture }),
+    tileB: mat(0xb5c0c6, .58, .15, { map: texture }),
     dark: mat(0x192131, .72, .2),
     steel: mat(0x8997a4, .37, .68),
     gold: mat(0xeab86c, .34, .56, { emissive: 0x713d12, emissiveIntensity: .34 }),
@@ -62,6 +66,7 @@ export function createView(canvas) {
     red: mat(0xff6255, .3, .25, { emissive: 0xe42024, emissiveIntensity: 1.7 }),
     blue: mat(0x77aaff, .29, .43, { emissive: 0x244caa, emissiveIntensity: .8 }),
     white: mat(0xf4e6c9, .32, .26),
+    warningBand: mat(0xd84d52, .66, .08, { emissive: 0x79202b, emissiveIntensity: .7, transparent: true, opacity: .32, depthWrite: false }),
   };
   const floor = new T.Group(); scene.add(floor);
   box(floor, [0, -.42, 0], [13.1, .72, 6.8], materials.dark);
@@ -70,9 +75,7 @@ export function createView(canvas) {
     tile.userData.x = x; tile.userData.lane = lane;
     box(floor, [xAt(x), .065, zAt(lane) - .69], [1.22, .045, .045], materials.gold, false);
   }
-  for (let lane = 0; lane < LANES; lane++) {
-    const rail = new T.Mesh(new T.TorusGeometry(5.8, .07, 8, 64), materials.blue); rail.rotation.x = Math.PI / 2; rail.position.set(0, -.08, zAt(lane)); floor.add(rail);
-  }
+  for (const z of [-2.45, 2.45]) box(floor, [0, .12, z], [11.3, .06, .055], materials.blue, false);
   const wallGroup = new T.Group(); scene.add(wallGroup);
   const hazardGroup = new T.Group(); scene.add(hazardGroup);
   const warningGroup = new T.Group(); scene.add(warningGroup);
@@ -95,6 +98,7 @@ export function createView(canvas) {
   const coreRing = new T.Mesh(new T.TorusGeometry(.96, .08, 9, 42), materials.blue); coreRing.position.set(-6.8, .55, 0); coreRing.rotation.x = Math.PI / 2; core.add(coreRing);
 
   const sled = new T.Group(); scene.add(sled);
+  sled.scale.setScalar(1.18);
   const chassis = box(sled, [0, .35, 0], [1.25, .28, .72], materials.plate);
   box(sled, [.02, .57, 0], [.66, .22, .57], materials.gold);
   const cockpit = new T.Mesh(new T.SphereGeometry(.27, 18, 12), materials.teal); cockpit.position.set(.12, .76, 0); cockpit.scale.z = .72; sled.add(cockpit);
@@ -127,7 +131,7 @@ export function createView(canvas) {
     }
   }
   function laneMark(group, lane, material, width = 1.38) {
-    const mesh = box(group, [0, .2, zAt(lane)], [10.5, .035, width], material, false); return mesh;
+    const mesh = box(group, [0, .2, zAt(lane)], [10.5, .035, width], materials.warningBand, false); return mesh;
   }
   let lastDynamicKey = "";
   function drawDynamic(run, path, time) {
@@ -197,7 +201,7 @@ export function createView(canvas) {
   function resize() {
     const width = Math.max(1, canvas.clientWidth), height = Math.max(1, canvas.clientHeight);
     renderer.setSize(width, height, false); camera.aspect = width / height;
-    camera.position.set(0, width / height < 1.1 ? 14 : 12.8, width / height < 1.1 ? 10.8 : 9.4);
+    camera.position.set(0, width / height < 1.1 ? 14 : 10.2, width / height < 1.1 ? 10.8 : 7.2);
     camera.updateProjectionMatrix(); camera.lookAt(0, .28, 0);
   }
   const observer = new ResizeObserver(resize); observer.observe(canvas); resize();

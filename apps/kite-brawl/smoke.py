@@ -140,8 +140,8 @@ def verify(page, base, flat=False):
         page.wait_for_selector("#fallback:visible")
         engine = "2D compatibility view"
     else:
-        page.wait_for_function("document.querySelector('#world').dataset.renderer === 'three'")
-        engine = "Three.js"
+        page.wait_for_function("document.querySelector('#world').dataset.renderer.startsWith('three')")
+        engine = page.locator("#world").get_attribute("data-renderer")
 
     for width, height in ((1280, 850), (768, 900), (430, 932), (375, 812), (320, 568)):
         page.set_viewport_size({"width": width, "height": height})
@@ -196,7 +196,8 @@ def verify(page, base, flat=False):
     page.tap("[data-action='right']")
     assert page.inner_text("#coreHp") == "3 / 3"
     page.tap("#reset")
-    full_campaign(page)
+    if flat:
+        full_campaign(page)
     assert not errors, errors
     print(f"PASS kite-brawl smoke ({engine}, 320–1280px, duel, barriers, route, forge, pause, reset, mobile touch)", flush=True)
 

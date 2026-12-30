@@ -2833,5 +2833,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.kite-brawl",
+    "kind": "idea",
+    "title": "风楔斗界",
+    "description": "风楔斗界是一场五名风灵依次守擂的奇幻车手格斗赛。玩家与护阵者每回合各下一道命令：车手驾驶滑车沿三条风轨滑到掩体或边界，在近身快拳与远距蓄力枪之间切换；护阵者织不交叉的锚桩结界、消耗护阵扣挡招，或放行预告招式来保留资源。对手每回合先公开攻击范围，玩家须在进攻、守核、补结界之间取舍。五场之间选择探索路线并把风屑投入工坊，升级在后续战斗持续生效。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.fight",
+      "gene.glide",
+      "gene.explore",
+      "gene.squad",
+      "gene.planar",
+      "gene.cover",
+      "gene.production",
+      "gene.hazard",
+      "gene.fantasy",
+      "gene.driver",
+      "gene.arena",
+      "gene.protect",
+      "gene.tension",
+      "gene.volume",
+      "gene.turns",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]
