@@ -1,0 +1,28 @@
+{
+  "slug": "tps-salvage-survive-ice",
+  "title": "肩后视角·冰原·战场回收·生存",
+  "perspective": "tps",
+  "mechanic": "salvage",
+  "objective": "survive",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731284,
+  "enemyCount": 11,
+  "waves": 3,
+  "duration": 57,
+  "goalCount": 57,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover",
+    "gene.count"
+  ]
+}
