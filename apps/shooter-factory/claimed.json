@@ -1276,5 +1276,11 @@
     "game_slug": "tps-wind-survive-temple",
     "reason": "在古庙的肩后视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要在 47 秒倒计时中保住装甲。核心取舍是：The gust boosts traversal while making distant shots less reliable. Holding a defensible position is safer but reduces access to supplies.",
     "title": "肩后视角·古庙·风偏射击·生存"
+  },
+  {
+    "matrix_slug": "tps-wind-protect-dock",
+    "game_slug": "tps-wind-protect-dock",
+    "reason": "在盐港的肩后视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要防守任务资产直到 122 秒时限结束。核心取舍是：The gust boosts traversal while making distant shots less reliable. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "title": "肩后视角·盐港·风偏射击·守护"
   }
 ]
