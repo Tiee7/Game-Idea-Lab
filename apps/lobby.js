@@ -1,3 +1,4 @@
+import { salvo } from "./salvo/collection.js";
 import { arcadeOrder } from "./arcade-order.js";
 
 const $ = (s) => document.querySelector(s);
@@ -19,13 +20,30 @@ const mobile = matchMedia("(max-width: 700px)");
 const kinds = $("#kind-picker");
 const viewer = $("#viewer");
 let games = [];
+const sets = ["salvo", "fps", "tps"];
+const initialSet = new URLSearchParams(location.search).get("set");
+let collection = sets.includes(initialSet) ? initialSet : "";
+function selectSet(value) {
+  collection = value;
+  const address = new URL(location.href);
+  if (value) address.searchParams.set("set", value);
+  else address.searchParams.delete("set");
+  history.replaceState(null, "", address);
+}
+$("#salvo-tabs").onclick = e => {
+  if (e.target.dataset.set === undefined) return;
+  selectSet(e.target.dataset.set);
+  search.value = "";
+  render();
+  browse();
+};
 
 // Restore a visit only on the way back to this tab's catalog, never on a fresh homepage.
 const returnKey = "gil-catalog-return";
 function remember(g) {
   const card = $(`#cards [data-view="${g.id}"]`)?.closest("article");
   if (!card) return;
-  const state = { id: g.id, saved: onlySaved, category, query: $("#search").value, top: card.getBoundingClientRect().top };
+  const state = { id: g.id, saved: onlySaved, category, collection, query: $("#search").value, top: card.getBoundingClientRect().top };
   try {
     sessionStorage.setItem(returnKey, JSON.stringify(state));
   } catch {}
@@ -65,12 +83,17 @@ function render() {
   const term = q.replace("第三人人称", "第三人称").replace("动作肉鸽", "肉鸽动作").replace(/游戏$/, "") || q;
   const found = games.filter(
     (g) =>
+      (!collection || (collection === "salvo" ? salvo.has(g.id) : salvo.get(g.id) === collection)) &&
       (!onlySaved || favorites.has(g.id)) &&
       (category === "全部" || g.arcade.categories.includes(category)) &&
       [g.title, ...g.arcade.categories, g.arcade.pitch, g.arcade.mode].join(" ").toLowerCase().includes(term),
   );
   $("#favs").setAttribute("aria-pressed", onlySaved);
-  $("#list-title").textContent = onlySaved ? "我的收藏" : "可玩 DEMO";
+  $("#filters").hidden = !!collection;
+  $("#salvo-tabs").hidden = !collection;
+  for (const tab of document.querySelectorAll("#salvo-tabs button"))
+    tab.setAttribute("aria-pressed", String(tab.dataset.set === collection));
+  $("#list-title").textContent = collection ? "射击专场" : onlySaved ? "我的收藏" : "可玩 DEMO";
   $("#count").textContent = found.length + " 款";
   for (const btn of document.querySelectorAll("[data-kind]"))
     btn.setAttribute("aria-pressed", btn.dataset.kind === category);
@@ -119,6 +142,7 @@ function show(index) {
   if (!$("#viewer").open) $("#viewer").showModal();
 }
 function filter(saved) {
+  if (collection) selectSet("");
   onlySaved = saved;
   category = "全部";
   $("#search").value = "";
@@ -254,8 +278,9 @@ try {
   more.setAttribute("aria-haspopup", "dialog");
   more.setAttribute("aria-expanded", "false");
   $("#filters").append(more);
-  const visit = takeVisit();
+  const visit = initialSet && performance.getEntriesByType("navigation")[0]?.type !== "back_forward" ? null : takeVisit();
   if (visit) {
+    if (sets.includes(visit.collection)) selectSet(visit.collection);
     onlySaved = visit.saved;
     category = visit.category;
     search.value = visit.query;

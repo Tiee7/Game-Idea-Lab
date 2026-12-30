@@ -1,8 +1,8 @@
 # 游戏目录
 
-共收录 75 款原型。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
+共收录 105 款原型。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
 
-本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 9 款独立实现的射击原型，以及 #63–65 三款新作。新增作品编号为 51 至 65；组合、完整规则、实机图与验收记录逐款存档。游戏厅采用多种分类标签，便于查找。
+本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 9 款独立实现的射击原型，以及 #63–65 三款新作。下方的[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)收录 #66–95，按视角分别列出 15 款单人即时战斗。游戏厅采用多种分类标签，便于查找。
 
 |抽签号|作品|分类|技术|模式|玩法|实机图|
 |---|---|---|---|---|---|---|
@@ -88,3 +88,49 @@
 |60|[织星守庭](https://tiee7.github.io/Game-Idea-Lab/apps/starward/)|[动作 / 生存 / 策略](../apps/starward/spec.json) · [验收](../apps/starward/acceptance.md)|单人统筹两名守庭者 · 三庭六波连续战役 · 本机自动续战|走位对准来袭方向，逐拍调整引星人的节点，让那条线穿过敌阵；你会先追求完美斩击，还是先保住星炉与余烬？|[1](../apps/shots/starward-1.png) · [2](../apps/shots/starward-2.png)|
 |61|[孤环机房](https://tiee7.github.io/Game-Idea-Lab/apps/lonecoil/)|[解谜 / 策略](../apps/lonecoil/spec.json) · [验收](../apps/lonecoil/acceptance.md)|单人三庭扩张 · 轮值管网闭环 · 本机存档|隐藏管线里有泄压孔，也有炉心的生路。先把哪一组管段吊转到位？|[1](../apps/shots/lonecoil-1.png) · [2](../apps/shots/lonecoil-2.png)|
 |62|[跨脊群岛](https://tiee7.github.io/Game-Idea-Lab/apps/spanward/)|[动作 / 解谜 / 策略](../apps/spanward/spec.json) · [验收](../apps/spanward/acceptance.md)|单人三章战役 · 回合制路线竞速 · 本机续战|对手的航线已经亮起。你会先从哪里吊下两段栈桥，才能赶在它之前跳到炉心？|[1](../apps/shots/spanward-1.png) · [2](../apps/shots/spanward-2.png)|
+
+## 动作射击专场 #66–95
+
+[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)　·　[第一人称 15 款](https://tiee7.github.io/Game-Idea-Lab/?set=fps#games)　·　[第三人称 15 款](https://tiee7.github.io/Game-Idea-Lab/?set=tps#games)
+
+手机左手控制摇杆，右手按住射击或拖动瞄准。每款都有独立的技能、胜负条件和重试入口。完整按键见[操作说明](../apps/README.md#动作射击专场)。
+
+### 第一人称 FPS
+
+|编号|试玩|模式|取舍|记录|实机图|
+|---:|---|---|---|---|---|
+|66|[落日防空](https://tiee7.github.io/Game-Idea-Lab/apps/emberflak/)|港湾防空|截击金港上空的轰炸机，瞄准机体阻止投弹，或在弹雨中布下滞留的破片网。|[策划](../apps/emberflak/spec.json) · [验收](../apps/emberflak/acceptance.md)|[1](../apps/shots/emberflak-1.png) · [2](../apps/shots/emberflak-2.png)|
+|67|[雪脊远镜](https://tiee7.github.io/Game-Idea-Lab/apps/ridgeline/)|雪山对狙|守住高山索道，稳住镜头穿透护板。红线合拢时坚持瞄准，还是先换位保命？|[策划](../apps/ridgeline/spec.json) · [验收](../apps/ridgeline/acceptance.md)|[1](../apps/shots/ridgeline-1.png) · [2](../apps/shots/ridgeline-2.png)|
+|68|[蓝渊猎潜](https://tiee7.github.io/Game-Idea-Lab/apps/glassfin/)|猎杀潜艇|鱼雷穿过海沟需要时间。抢先击穿潜艇的引擎，还是拦截越来越近的追击水雷？|[策划](../apps/glassfin/spec.json) · [验收](../apps/glassfin/acceptance.md)|[1](../apps/shots/glassfin-1.png) · [2](../apps/shots/glassfin-2.png)|
+|69|[赤廊突入](https://tiee7.github.io/Game-Idea-Lab/apps/breachline/)|破门突击|端起泵动霰弹枪闯过四间封锁室。贴身轰散冲锋队，或退回远端逐发装填？|[策划](../apps/breachline/spec.json) · [验收](../apps/breachline/acceptance.md)|[1](../apps/shots/breachline-1.png) · [2](../apps/shots/breachline-2.png)|
+|70|[酸巢喷焰](https://tiee7.github.io/Game-Idea-Lab/apps/hivefire/)|焚巢生存|在生长的酸蚀洞穴里喷出火墙。拖动虫群让火势传开，还是强攻不断孵化的巢穴？|[策划](../apps/hivefire/spec.json) · [验收](../apps/hivefire/acceptance.md)|[1](../apps/shots/hivefire-1.png) · [2](../apps/shots/hivefire-2.png)|
+|71|[飞轨拦截](https://tiee7.github.io/Game-Idea-Lab/apps/skyrail/)|列车追击|在峡谷高速列车上用激光割断拖钩。是斩断绳索保住速度，还是拆掉飞行器永绝后患？|[策划](../apps/skyrail/spec.json) · [验收](../apps/skyrail/acceptance.md)|[1](../apps/shots/skyrail-1.png) · [2](../apps/shots/skyrail-2.png)|
+|72|[月背引弧](https://tiee7.github.io/Game-Idea-Lab/apps/moonsling/)|陨石穿越|陨石被击中会裂变。趁它远时先轰碎，还是留到撞击前一秒彻底蒸发？|[策划](../apps/moonsling/spec.json) · [验收](../apps/moonsling/acceptance.md)|[1](../apps/shots/moonsling-1.png) · [2](../apps/shots/moonsling-2.png)|
+|73|[雷暴炮台](https://tiee7.github.io/Game-Idea-Lab/apps/stormcoil/)|电弧阻击|用连锁电弧拦住驶向灯塔的快艇。越发烫的炮管能引出越强的雷击，也会反噬塔身。|[策划](../apps/stormcoil/spec.json) · [验收](../apps/stormcoil/acceptance.md)|[1](../apps/shots/stormcoil-1.png) · [2](../apps/shots/stormcoil-2.png)|
+|82|[赤岩围城](https://tiee7.github.io/Game-Idea-Lab/apps/bastion-red/)|巨炮攻坚|横移扫射攻城巨蟹。放任机炮过热会卡膛，主动泄压也能吹散即将命中的炮弹。|[策划](../apps/bastion-red/spec.json) · [验收](../apps/bastion-red/acceptance.md)|[1](../apps/shots/bastion-red-1.png) · [2](../apps/shots/bastion-red-2.png)|
+|83|[荆棘回刃](https://tiee7.github.io/Game-Idea-Lab/apps/sawgarden/)|回旋猎场|射出贯穿花巢的飞锯，再横移接刀。提早召回保命，还是等更多刺蛛排成一线？|[策划](../apps/sawgarden/spec.json) · [验收](../apps/sawgarden/acceptance.md)|[1](../apps/shots/sawgarden-1.png) · [2](../apps/shots/sawgarden-2.png)|
+|84|[墓园霆链](https://tiee7.github.io/Game-Idea-Lab/apps/cryptvolt/)|连锁灭魂|引诱游魂挤向避雷针，再开火引发连锁闪电。多等半秒能多电几只，也可能被围。|[策划](../apps/cryptvolt/spec.json) · [验收](../apps/cryptvolt/acceptance.md)|[1](../apps/shots/cryptvolt-1.png) · [2](../apps/shots/cryptvolt-2.png)|
+|85|[潮港夺箱](https://tiee7.github.io/Game-Idea-Lab/apps/brinevault/)|重载撤离|击坠运货艇，抢三箱黄金回码头。多背一箱就慢一截，留着磁吸在掩体后隔空抢货。|[策划](../apps/brinevault/spec.json) · [验收](../apps/brinevault/acceptance.md)|[1](../apps/shots/brinevault-1.png) · [2](../apps/shots/brinevault-2.png)|
+|86|[熔厂突围](https://tiee7.github.io/Game-Idea-Lab/apps/ironrush/)|熔潮追逃|熔潮紧追，举起霰弹枪撞开铸铁守卫。贴脸才能一枪重创，冲得太快却会撞上齐射。|[策划](../apps/ironrush/spec.json) · [验收](../apps/ironrush/acceptance.md)|[1](../apps/shots/ironrush-1.png) · [2](../apps/shots/ironrush-2.png)|
+|87|[雪原堡垒](https://tiee7.github.io/Game-Idea-Lab/apps/starfrost/)|冰箭守核|用冰弩迟滞扑向反应堆的飞翼。集中打掉领头机，或给两翼都挂霜再一并引爆。|[策划](../apps/starfrost/spec.json) · [验收](../apps/starfrost/acceptance.md)|[1](../apps/shots/starfrost-1.png) · [2](../apps/shots/starfrost-2.png)|
+|88|[暮城夺冠](https://tiee7.github.io/Game-Idea-Lab/apps/hollowcrown/)|暮色决圈|七名骑士争夺最后的安全圈。隐身转移能躲开锁定，提前开火则给敌人反击机会。|[策划](../apps/hollowcrown/spec.json) · [验收](../apps/hollowcrown/acceptance.md)|[1](../apps/shots/hollowcrown-1.png) · [2](../apps/shots/hollowcrown-2.png)|
+
+### 第三人称 TPS
+
+|编号|试玩|模式|取舍|记录|实机图|
+|---:|---|---|---|---|---|
+|74|[赤沙劫车](https://tiee7.github.io/Game-Idea-Lab/apps/dustjack/)|荒漠追缉|咬住装甲油罐车的尾部开火。喷氮贴近后火力翻倍，飞雷也会更快砸向前挡。|[策划](../apps/dustjack/spec.json) · [验收](../apps/dustjack/acceptance.md)|[1](../apps/shots/dustjack-1.png) · [2](../apps/shots/dustjack-2.png)|
+|75|[卷云僚猎](https://tiee7.github.io/Game-Idea-Lab/apps/cirruswing/)|双机空战|以机头追踪云端双机。咬住尾翼攒够导弹锁定时间，或翻滚躲开逐渐收紧的炮线。|[策划](../apps/cirruswing/spec.json) · [验收](../apps/cirruswing/acceptance.md)|[1](../apps/shots/cirruswing-1.png) · [2](../apps/shots/cirruswing-2.png)|
+|76|[珊瑚猎雷](https://tiee7.github.io/Game-Idea-Lab/apps/reefskiff/)|舰队反击|驾驶水翼艇冲进舰队。迎着鱼雷开启脉冲，反送一枚重雷，或侧滑远离交叉火网。|[策划](../apps/reefskiff/spec.json) · [验收](../apps/reefskiff/acceptance.md)|[1](../apps/shots/reefskiff-1.png) · [2](../apps/shots/reefskiff-2.png)|
+|77|[铜轨列炮](https://tiee7.github.io/Game-Idea-Lab/apps/copperline/)|三轨守车|操纵矿车尾炮阻击越线的劫轨车。是立刻用穿甲炮清除近敌，还是稍等一秒贯穿整列？|[策划](../apps/copperline/spec.json) · [验收](../apps/copperline/acceptance.md)|[1](../apps/shots/copperline-1.png) · [2](../apps/shots/copperline-2.png)|
+|78|[霓虹飞轮](https://tiee7.github.io/Game-Idea-Lab/apps/driftbyte/)|武装竞速|在雨夜高架紧跟对手攒尾流，再超频冲线。击退落雷的前车，还是留住它为自己挡风？|[策划](../apps/driftbyte/spec.json) · [验收](../apps/driftbyte/acceptance.md)|[1](../apps/shots/driftbyte-1.png) · [2](../apps/shots/driftbyte-2.png)|
+|79|[碎星引力](https://tiee7.github.io/Game-Idea-Lab/apps/voidkite/)|碎星回收|射碎浮岩再回收青晶。引力井可以瞬间吸来一大群晶体，也会让红色爆雷加速扑向你。|[策划](../apps/voidkite/spec.json) · [验收](../apps/voidkite/acceptance.md)|[1](../apps/shots/voidkite-1.png) · [2](../apps/shots/voidkite-2.png)|
+|80|[雪岭破围](https://tiee7.github.io/Game-Idea-Lab/apps/frostfang/)|雪坡突袭|驾驶雪橇冲下山坡，射开冰障。趁腾跃瞄准上空的围猎机，还是留着跳跃应付下一面冰墙？|[策划](../apps/frostfang/spec.json) · [验收](../apps/frostfang/acceptance.md)|[1](../apps/shots/frostfang-1.png) · [2](../apps/shots/frostfang-2.png)|
+|81|[雾泽空骑](https://tiee7.github.io/Game-Idea-Lab/apps/marshbell/)|低空营救|在沼泽火网中悬停拉起落水机师。用诱饵骗过追踪弹，或先扫掉两侧的导弹塔再下绳。|[策划](../apps/marshbell/spec.json) · [验收](../apps/marshbell/acceptance.md)|[1](../apps/shots/marshbell-1.png) · [2](../apps/shots/marshbell-2.png)|
+|89|[霜喉坠猎](https://tiee7.github.io/Game-Idea-Lab/apps/drakewake/)|空中猎龙|驾冰翼追击山脊巨龙，瞄准燃烧的咽喉抢断吐息，或收枪冲出火海。|[策划](../apps/drakewake/spec.json) · [验收](../apps/drakewake/acceptance.md)|[1](../apps/shots/drakewake-1.png) · [2](../apps/shots/drakewake-2.png)|
+|90|[废港磁暴](https://tiee7.github.io/Game-Idea-Lab/apps/magnecho/)|磁轨反攻|用磁盾截获飞来的炮弹，放开盾把废铁轰回发射它们的炮台。|[策划](../apps/magnecho/spec.json) · [验收](../apps/magnecho/acceptance.md)|[1](../apps/shots/magnecho-1.png) · [2](../apps/shots/magnecho-2.png)|
+|91|[绯门对决](https://tiee7.github.io/Game-Idea-Lab/apps/redshroud/)|近身决斗|短铳对刀刃。鬼将看见枪火会格挡，等他出刀时错步还击，或迎刃弹反后连射。|[策划](../apps/redshroud/spec.json) · [验收](../apps/redshroud/acceptance.md)|[1](../apps/shots/redshroud-1.png) · [2](../apps/shots/redshroud-2.png)|
+|92|[荧苔猎场](https://tiee7.github.io/Game-Idea-Lab/apps/sporefall/)|菌巢清剿|荧光孢子飘向营地，打爆它们能给净焰充能。集中烧穿母巢，或把火力留给飘落的孢子。|[策划](../apps/sporefall/spec.json) · [验收](../apps/sporefall/acceptance.md)|[1](../apps/shots/sporefall-1.png) · [2](../apps/shots/sporefall-2.png)|
+|93|[砂行裂甲](https://tiee7.github.io/Game-Idea-Lab/apps/sunsplit/)|牵引攻坚|横穿巨型步行机的炮线，用拖索拉倒它，趁机扫射露出的动力舱。|[策划](../apps/sunsplit/spec.json) · [验收](../apps/sunsplit/acceptance.md)|[1](../apps/shots/sunsplit-1.png) · [2](../apps/shots/sunsplit-2.png)|
+|94|[云鲸护航](https://tiee7.github.io/Game-Idea-Lab/apps/whaleguard/)|天鲸护送|猎艇的钩索正在拖慢云鲸。扫射快艇，或从空中掠过，用翼刃斩断成束的钩索。|[策划](../apps/whaleguard/spec.json) · [验收](../apps/whaleguard/acceptance.md)|[1](../apps/shots/whaleguard-1.png) · [2](../apps/shots/whaleguard-2.png)|
+|95|[鸦巷夜巡](https://tiee7.github.io/Game-Idea-Lab/apps/nightpack/)|霰弹狩猎|雨夜追猎机械狼。双管霰弹在近处能轰穿整群，换弹的空当留下诱饵让狼扑空。|[策划](../apps/nightpack/spec.json) · [验收](../apps/nightpack/acceptance.md)|[1](../apps/shots/nightpack-1.png) · [2](../apps/shots/nightpack-2.png)|

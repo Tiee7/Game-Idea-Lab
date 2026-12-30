@@ -86,7 +86,7 @@ iframe,#load{position:fixed;inset:0;width:100%;height:100%;border:0;background:#
 <iframe id="play" title="游戏画面" hidden allow="fullscreen"></iframe>
 <div id="load" hidden role="status">正在打开游戏…</div>
 <script>
-const {manifests,thumbs,phaser,library}=%%PAYLOAD%%;
+const {manifests,thumbs,phaser,library,collection,startCollection}=%%PAYLOAD%%;
 const frame=document.querySelector('iframe'),main=document.querySelector('main'),loader=document.querySelector('#load');
 const search=document.querySelector('input'),more=document.querySelector('#more');
 const filters=[...document.querySelectorAll('[data-kind]')];
@@ -95,7 +95,11 @@ const games=[...document.querySelectorAll('article')].map(card=>{
   const caption=card.querySelector('small');
   const labels=caption.textContent.split('　/　');
   caption.textContent=labels.join(' / ');
-  return {card,text:card.querySelector('.launch').textContent.toLowerCase(),tags:labels.slice(0,-1)};
+  const game=card.querySelector('.launch');
+  const view=collection['gdd.'+game.hash.slice(1)];
+  const tags=labels.slice(0,-1);
+  if(view)tags.push('射击专场',view==='fps'?'第一人称专场':'第三人称专场');
+  return {card,text:game.textContent.toLowerCase(),tags};
 });
 const tags=new Set(games.flatMap(g=>g.tags));
 for(const b of filters)tags.delete(b.dataset.kind);
@@ -117,6 +121,7 @@ function filter(kind){
   document.querySelector('#empty').hidden=count>0;
   window.scrollTo(0,0);
 }
+if(startCollection)filter('射击专场');
 search.oninput=()=>filter(category);
 for(const b of filters)b.onclick=()=>filter(b.dataset.kind);
 more.onchange=()=>filter(more.value);

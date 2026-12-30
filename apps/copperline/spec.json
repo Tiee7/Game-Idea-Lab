@@ -1,0 +1,69 @@
+{
+  "title": "铜轨列炮",
+  "parent_ids": [],
+  "description": "操纵矿车尾炮阻击越线的劫轨车。是立刻用穿甲炮清除近敌，还是稍等一秒贯穿整列？",
+  "core": "抵御十九辆劫轨车，保住运矿列车",
+  "loop": "操纵矿车尾炮阻击越线的劫轨车。是立刻用穿甲炮清除近敌，还是稍等一秒贯穿整列？ 射击命中可以给贯轨炮充能。近处轨道亮红时，那辆车马上就要撞上你。",
+  "rules": "左右控制炮塔或按住目标所在轨道射击。机炮打最近一辆，贯轨炮清空一条轨道。 射击命中可以给贯轨炮充能。近处轨道亮红时，那辆车马上就要撞上你。",
+  "resources": "初始耐久 7。贯轨的可用状态显示在按钮下方。远处车阵相当密集，要在保护列车和攒穿甲炮多杀之间做决定。重型劫轨车撞击会损失两格耐久。",
+  "outcome": "抵御十九辆劫轨车，保住运矿列车。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用贯轨，P 暂停，R 重开。手机左杆转炮，按住目标拖动射击。",
+  "scope": "第三人称 TPS，单人实时战斗。深铜色矿井中有三条发光索轨，黄铜火车尾部的转炮守住满仓矿石。",
+  "risks": "远处车阵相当密集，要在保护列车和攒穿甲炮多杀之间做决定。重型劫轨车撞击会损失两格耐久。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证贯轨的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第三人称 TPS · 三轨守车",
+    "pitch": "操纵矿车尾炮阻击越线的劫轨车。是立刻用穿甲炮清除近敌，还是稍等一秒贯穿整列？",
+    "screens": [
+      {
+        "file": "shots/copperline-1.png",
+        "caption": "三条轨道上的突袭",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/copperline-2.png",
+        "caption": "车载机炮切换战线",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.tps",
+    "gene.group",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.clear",
+    "gene.production",
+    "gene.hazard",
+    "gene.factoryworld",
+    "gene.driver",
+    "gene.network",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.wave",
+    "gene.short"
+  ],
+  "production_slot": 77
+}

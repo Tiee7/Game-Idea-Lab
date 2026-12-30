@@ -20,12 +20,19 @@ def verify(p,file,slugs):
         else:route.abort()
     p.route('**/*',serve)
     p.goto(root)
-    p.wait_for_selector('article')
+    p.wait_for_selector('article:visible')
+    if p.input_value('#more') == '射击专场':
+        for kind,count in [('第一人称专场',15),('第三人称专场',15),('射击专场',30)]:
+            p.select_option('#more',kind)
+            assert p.locator('article:visible').count() == count
+        print('PASS offline shooting filters',flush=True)
     docs=[d for d in jsonfile('designs') if d.get('prototype')]
     assert len(docs)==p.locator('article').count()
     for d in reversed(docs):
         key=d['prototype'].split('/')[0]
         if slugs and key not in slugs:continue
+        if p.locator(f'.launch[href="#{key}"]').is_hidden():
+            p.click('[data-kind=""]')
         print('Testing',key,flush=True)
         p.locator(f'.launch[href="#{key}"]').click()
         f=p.frame_locator('#play')
@@ -34,6 +41,8 @@ def verify(p,file,slugs):
         for step in d['arcade']['screens'][0]['steps']:
             if step.startswith('key:'):
                 p.keyboard.press(step[4:])
+            elif step.startswith('delay:'):
+                p.wait_for_timeout(int(step[6:]))
             elif step.startswith('down:'):
                 p.keyboard.down(step[5:])
             elif step.startswith('up:'):

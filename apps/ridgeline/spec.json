@@ -1,0 +1,69 @@
+{
+  "title": "雪脊远镜",
+  "parent_ids": [],
+  "description": "守住高山索道，稳住镜头穿透护板。红线合拢时坚持瞄准，还是先换位保命？",
+  "core": "在四处雪脊歼灭十二名机械狙击手",
+  "loop": "守住高山索道，稳住镜头穿透护板。红线合拢时坚持瞄准，还是先换位保命？ 狙击手头顶黄环将满时先按烟幕，移动会让自动瞄准变慢。",
+  "rules": "按住目标稳定瞄准，满环自动射击。红线变实后移动脱离锁定，烟幕能打断全场瞄准。 狙击手头顶黄环将满时先按烟幕，移动会让自动瞄准变慢。",
+  "resources": "初始耐久 5。烟幕的可用状态显示在按钮下方。边移边射可以避开刚锁死的射线，却让瞄准耗时变长。优先打掉黄环增长最快的狙击手。",
+  "outcome": "在四处雪脊歼灭十二名机械狙击手。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用烟幕，P 暂停，R 重开。手机左杆换位，按住目标拖动射击。",
+  "scope": "第一人称 FPS，单人实时战斗。墨蓝山巅上飘着雪粒，风电塔、山脊掩体与青色索道跨过峡谷。",
+  "risks": "边移边射可以避开刚锁死的射线，却让瞄准耗时变长。优先打掉黄环增长最快的狙击手。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证烟幕的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第一人称 FPS · 雪山对狙",
+    "pitch": "守住高山索道，稳住镜头穿透护板。红线合拢时坚持瞄准，还是先换位保命？",
+    "screens": [
+      {
+        "file": "shots/ridgeline-1.png",
+        "caption": "积雪山坡上的敌方火线",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/ridgeline-2.png",
+        "caption": "烟幕遮住索道下方的射界",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.tactical",
+    "gene.sight",
+    "gene.aim",
+    "gene.solo",
+    "gene.hidden",
+    "gene.clear",
+    "gene.expand",
+    "gene.hazard",
+    "gene.factoryworld",
+    "gene.commander",
+    "gene.arena",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 67
+}

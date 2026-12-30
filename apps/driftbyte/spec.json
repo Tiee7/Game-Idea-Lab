@@ -1,0 +1,70 @@
+{
+  "title": "霓虹飞轮",
+  "parent_ids": [],
+  "description": "在雨夜高架紧跟对手攒尾流，再超频冲线。击退落雷的前车，还是留住它为自己挡风？",
+  "core": "让对手打滑两次并在高架赛道率先冲线",
+  "loop": "在雨夜高架紧跟对手攒尾流，再超频冲线。击退落雷的前车，还是留住它为自己挡风？ 被你打滑的车辆无法提供尾流。等青条满了再开火，冲刺到下一辆车身后。",
+  "rules": "左右压车，按住射击使前车打滑。跟入青色尾流可充能，攒满后开启超频。 被你打滑的车辆无法提供尾流。等青条满了再开火，冲刺到下一辆车身后。",
+  "resources": "初始耐久 6。超频的可用状态显示在按钮下方。先射击能防止对手拉开距离，在尾流区克制射击则更快攒满冲刺。冲刺中可追下一辆。",
+  "outcome": "让对手打滑两次并在高架赛道率先冲线。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用超频，P 暂停，R 重开。手机左杆压弯，按住开火，移动校准射线。",
+  "scope": "第三人称 TPS，单人实时战斗。紫红落日和霓虹楼群掠过，三辆竞速机车在高架桥留下尾流光带。",
+  "risks": "先射击能防止对手拉开距离，在尾流区克制射击则更快攒满冲刺。冲刺中可追下一辆。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证超频的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作",
+      "竞速体育"
+    ],
+    "mode": "第三人称 TPS · 武装竞速",
+    "pitch": "在雨夜高架紧跟对手攒尾流，再超频冲线。击退落雷的前车，还是留住它为自己挡风？",
+    "screens": [
+      {
+        "file": "shots/driftbyte-1.png",
+        "caption": "霓虹高架发车",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/driftbyte-2.png",
+        "caption": "在霓虹赛道上变线追击",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.race",
+    "gene.glide",
+    "gene.aim",
+    "gene.solo",
+    "gene.beatclock",
+    "gene.escape",
+    "gene.expand",
+    "gene.exhausted",
+    "gene.factoryworld",
+    "gene.driver",
+    "gene.track",
+    "gene.industry",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 78
+}

@@ -1,0 +1,70 @@
+{
+  "title": "鸦巷夜巡",
+  "parent_ids": [],
+  "description": "雨夜追猎机械狼。双管霰弹在近处能轰穿整群，换弹的空当留下诱饵让狼扑空。",
+  "core": "用双管霰弹歼灭十八头机械狼",
+  "loop": "雨夜追猎机械狼。双管霰弹在近处能轰穿整群，换弹的空当留下诱饵让狼扑空。 弹丸会同时打中准星附近的几头狼。等它们靠近诱饵再打，少把两发子弹都浪费在远处。",
+  "rules": "瞄准狼群开火，两枪后自动装填。点诱饵吸引追击，再移动到安全位置。 弹丸会同时打中准星附近的几头狼。等它们靠近诱饵再打，少把两发子弹都浪费在远处。",
+  "resources": "初始耐久 6。诱饵的可用状态显示在按钮下方。远距离安全却要花两发，等狼聚集后再开火更划算。过晚诱敌可能来不及躲扑击。",
+  "outcome": "用双管霰弹歼灭十八头机械狼。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用诱饵，P 暂停，R 重开。手机左杆游走，按住目标拖动射击。",
+  "scope": "第三人称 TPS，单人实时战斗。紫色商店灯牌和积水倒影映亮屋顶雨巷。猎手转身开枪，金属猎犬跃过天台。",
+  "risks": "远距离安全却要花两发，等狼聚集后再开火更划算。过晚诱敌可能来不及躲扑击。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证诱饵的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作",
+      "生存"
+    ],
+    "mode": "第三人称 TPS · 霰弹狩猎",
+    "pitch": "雨夜追猎机械狼。双管霰弹在近处能轰穿整群，换弹的空当留下诱饵让狼扑空。",
+    "screens": [
+      {
+        "file": "shots/nightpack-1.png",
+        "caption": "雨夜天台的机械狼",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/nightpack-2.png",
+        "caption": "换弹时部署诱饵",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.survivors",
+    "gene.group",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.clear",
+    "gene.production",
+    "gene.hazard",
+    "gene.fantasy",
+    "gene.commander",
+    "gene.arena",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.wave",
+    "gene.short"
+  ],
+  "production_slot": 95
+}

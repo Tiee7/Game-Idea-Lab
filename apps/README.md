@@ -52,13 +52,28 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [75 款原型](../docs/ARCADE.md)。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 65 款、覆盖 61/76 分类，配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [105 款原型](../docs/ARCADE.md)。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 95 款、覆盖 62/76 分类，配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
 3. 每张截图指定 shots/ 下唯一的 PNG 文件、说明 caption、从上一张继续的操作 steps。选择器表示点击，wait: 前缀表示等该选择器可见。只使用游戏内控件。运行 `python apps/capture.py` 由 Chromium 操作并截取每个游戏区域，检查实际构图后提交。实时游戏的截图会随帧时序变化。
 4. 运行上述检查与 `python apps/arcade_smoke.py`。校验器检查所有游戏子目录均已登记、截图齐全、创意引用和版本有效。新玩法补单元测试和从目录进入试玩的浏览器步骤。发布后可用 `python apps/arcade_smoke.py --public` 复验。
 5. 潮汐邮路 v2 的反馈仅在第一关开放，v1 记录单独导出或删除。其他关卡和游戏没有采集入口。
+
+## 动作射击专场
+
+在[射击专场](http://127.0.0.1:3000/?set=salvo#games)按第一人称和第三人称切换各 15 款单人短局。手机用左侧摇杆移动，右侧按住开火或拖动瞄准，点技能键发动各作的专属能力。自由移动的第一人称游戏横拖转身，追车和飞行游戏可用移动对准火线。上方可全屏、暂停或返回目录。电脑使用 WASD、鼠标或方向键、空格开火、E 技能、P 暂停、R 重试。
+
+各作的 `game.js` 处理战斗，`salvo/flight.js` 管理输入、暂停与结算。浏览器测试使用 [30 段操作记录](salvo/routes.json)控制键鼠，固定动画时钟来验证通关。再用实时动画和两根模拟手指检查竖屏移动、开火和松手。以下命令可在仓库根运行。
+
+```sh
+python apps/salvo_smoke.py
+python apps/salvo_catalog_smoke.py
+node tools/engines/pack.mjs /tmp/动作射击专场.html --salvo
+python tools/offline_smoke.py /tmp/动作射击专场.html
+```
+
+`--salvo` 让离线包默认打开射击专场，点「全部」恢复完整游戏厅。省略该参数会直接显示完整游戏厅。
 
 ## 手机竖屏
 

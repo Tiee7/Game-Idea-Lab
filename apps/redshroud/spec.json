@@ -1,0 +1,65 @@
+{
+  "title": "绯门对决",
+  "parent_ids": [],
+  "description": "短铳对刀刃。鬼将看见枪火会格挡，等他出刀时错步还击，或迎刃弹反后连射。",
+  "core": "趁鬼将拔刀和失衡时开火，破尽六层刃甲",
+  "loop": "短铳对刀刃。鬼将看见枪火会格挡，等他出刀时错步还击，或迎刃弹反后连射。 每次收刀前都能补枪。弹反失败会有冷却，先向红线外横移，再抓收刀时机。",
+  "rules": "按住目标连射，金光出现时轻点弹反。退步避斩，靠近能打出双倍伤害。 每次收刀前都能补枪。弹反失败会有冷却，先向红线外横移，再抓收刀时机。",
+  "resources": "初始耐久 5。弹反的可用状态显示在按钮下方。侧闪比弹反安全，近身弹反则换来更长的开火窗口。鬼将失去一半刃甲后会加快出刀。",
+  "outcome": "趁鬼将拔刀和失衡时开火，破尽六层刃甲。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用弹反，P 暂停，R 重开。手机左杆错步，按住目标拖动射击。",
+  "scope": "第三人称 TPS，单人实时战斗。暮色里的朱漆鸟居和石灯，披斗笠的铳士与面具刀客隔着飘落的红叶对峙。",
+  "risks": "侧闪比弹反安全，近身弹反则换来更长的开火窗口。鬼将失去一半刃甲后会加快出刀。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证弹反的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第三人称 TPS · 近身决斗",
+    "pitch": "短铳对刀刃。鬼将看见枪火会格挡，等他出刀时错步还击，或迎刃弹反后连射。",
+    "screens": [
+      {
+        "file": "shots/redshroud-1.png",
+        "caption": "石灯与鸟居间的对决",
+        "steps": [
+          "#start",
+          "delay:350"
+        ]
+      },
+      {
+        "file": "shots/redshroud-2.png",
+        "caption": "鬼将锁定斩击范围",
+        "steps": [
+          "down:Space",
+          "delay:1030",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.third-person-action",
+    "gene.parry",
+    "gene.aim",
+    "gene.duel",
+    "gene.beatclock",
+    "gene.clear",
+    "gene.production",
+    "gene.hazard",
+    "gene.fantasy",
+    "gene.commander",
+    "gene.arena",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 91
+}

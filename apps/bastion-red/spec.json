@@ -1,0 +1,67 @@
+{
+  "title": "赤岩围城",
+  "parent_ids": [],
+  "description": "横移扫射攻城巨蟹。放任机炮过热会卡膛，主动泄压也能吹散即将命中的炮弹。",
+  "core": "击毁两侧炮台，再打穿巨蟹的中央炉心",
+  "loop": "横移扫射攻城巨蟹。放任机炮过热会卡膛，主动泄压也能吹散即将命中的炮弹。 炮口变红时横向移动，机炮快过热就松手，留着泄压对付密集齐射。",
+  "rules": "摇杆移动，左右拖动转向连射，泄压可立即降温并清除身边炮弹。 炮口变红时横向移动，机炮快过热就松手，留着泄压对付密集齐射。",
+  "resources": "初始耐久 100。泄压的可用状态显示在按钮下方。把泄压用在连续输出会失去下一次近身清弹的机会，先拆速射炮或重炮都会改变第二轮弹幕。",
+  "outcome": "击毁两侧炮台，再打穿巨蟹的中央炉心。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用泄压，P 暂停，R 重开。手机左杆走位，左右滑动转向开火。",
+  "scope": "第一人称 FPS，单人实时战斗。烈日下的赤岩峡谷，六足攻城炮从黄沙和断墙之间逼近。",
+  "risks": "把泄压用在连续输出会失去下一次近身清弹的机会，先拆速射炮或重炮都会改变第二轮弹幕。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证泄压的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第一人称 FPS · 巨炮攻坚",
+    "pitch": "横移扫射攻城巨蟹。放任机炮过热会卡膛，主动泄压也能吹散即将命中的炮弹。",
+    "screens": [
+      {
+        "file": "shots/bastion-red-1.png",
+        "caption": "火炮巨蟹正面迫近",
+        "steps": [
+          "#start",
+          "delay:420"
+        ]
+      },
+      {
+        "file": "shots/bastion-red-2.png",
+        "caption": "移动瞄准侧炮",
+        "steps": [
+          "down:ArrowLeft",
+          "down:Space",
+          "delay:220",
+          "up:ArrowLeft",
+          "delay:840"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.fps",
+    "gene.sight",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.clear",
+    "gene.expand",
+    "gene.hazard",
+    "gene.factoryworld",
+    "gene.commander",
+    "gene.arena",
+    "gene.industry",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 82
+}

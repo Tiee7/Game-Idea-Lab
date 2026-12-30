@@ -1,0 +1,69 @@
+{
+  "title": "雾泽空骑",
+  "parent_ids": [],
+  "description": "在沼泽火网中悬停拉起落水机师。用诱饵骗过追踪弹，或先扫掉两侧的导弹塔再下绳。",
+  "core": "飞越七个救援点，至少救回五名机师",
+  "loop": "在沼泽火网中悬停拉起落水机师。用诱饵骗过追踪弹，或先扫掉两侧的导弹塔再下绳。 机下绳索变绿就松开方向。离开后救援进度会回退，来弹快到时再投诱饵。",
+  "rules": "左右飞行并拖动扫射炮塔，悬停在绿环上方自动营救。诱饵能引爆飞行中的追踪弹。 机下绳索变绿就松开方向。离开后救援进度会回退，来弹快到时再投诱饵。",
+  "resources": "初始耐久 7。诱饵的可用状态显示在按钮下方。稳住机身才能吊起机师。抢时间下绳会暴露在炮火下，先灭掉导弹塔则会损失一段救援时间。",
+  "outcome": "飞越七个救援点，至少救回五名机师。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用诱饵，P 暂停，R 重开。手机左杆横飞，按住目标拖动射击。",
+  "scope": "第三人称 TPS，单人实时战斗。墨绿沼泽里浮着苔藓和芦苇，红白双旋翼救援机沿夕阳的倒影低飞。",
+  "risks": "稳住机身才能吊起机师。抢时间下绳会暴露在炮火下，先灭掉导弹塔则会损失一段救援时间。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证诱饵的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第三人称 TPS · 低空营救",
+    "pitch": "在沼泽火网中悬停拉起落水机师。用诱饵骗过追踪弹，或先扫掉两侧的导弹塔再下绳。",
+    "screens": [
+      {
+        "file": "shots/marshbell-1.png",
+        "caption": "沼泽救援区与防空炮塔",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/marshbell-2.png",
+        "caption": "机枪扫射沿线威胁",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.flight",
+    "gene.sight",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.collect",
+    "gene.expand",
+    "gene.exhausted",
+    "gene.factoryworld",
+    "gene.driver",
+    "gene.islands",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 81
+}

@@ -1,0 +1,70 @@
+{
+  "title": "暮城夺冠",
+  "parent_ids": [],
+  "description": "七名骑士争夺最后的安全圈。隐身转移能躲开锁定，提前开火则给敌人反击机会。",
+  "core": "在缩小的暮色结界内击败最后一名骑士",
+  "loop": "七名骑士争夺最后的安全圈。隐身转移能躲开锁定，提前开火则给敌人反击机会。 红线外持续扣血。对手之间也会交火，亲自补枪击倒可回二十点生命。",
+  "rules": "移动并横拖转向射击，隐身解除所有锁定，可隐蔽三秒或提前开火现身。 红线外持续扣血。对手之间也会交火，亲自补枪击倒可回二十点生命。",
+  "resources": "初始耐久 100。隐身的可用状态显示在按钮下方。隐身等对手厮杀更安全，但会错失补枪回血；抢占内圈能躲过缩圈，也会陷入多方火线。",
+  "outcome": "在缩小的暮色结界内击败最后一名骑士。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用隐身，P 暂停，R 重开。手机左杆游击，左右滑动转向开火。",
+  "scope": "第一人称 FPS，单人实时战斗。残阳笼罩紫金城堡，暮色结界从四周向散落的石柱和王座广场逼近。",
+  "risks": "隐身等对手厮杀更安全，但会错失补枪回血；抢占内圈能躲过缩圈，也会陷入多方火线。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证隐身的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作",
+      "生存"
+    ],
+    "mode": "第一人称 FPS · 暮色决圈",
+    "pitch": "七名骑士争夺最后的安全圈。隐身转移能躲开锁定，提前开火则给敌人反击机会。",
+    "screens": [
+      {
+        "file": "shots/hollowcrown-1.png",
+        "caption": "结界中的竞技场",
+        "steps": [
+          "#start",
+          "delay:420"
+        ]
+      },
+      {
+        "file": "shots/hollowcrown-2.png",
+        "caption": "转身寻找新的射击角度",
+        "steps": [
+          "#skill",
+          "down:ArrowRight",
+          "down:d",
+          "delay:520",
+          "up:ArrowRight",
+          "up:d",
+          "delay:680"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.br",
+    "gene.partition",
+    "gene.aim",
+    "gene.solo",
+    "gene.beatclock",
+    "gene.clear",
+    "gene.expand",
+    "gene.hazard",
+    "gene.fantasy",
+    "gene.commander",
+    "gene.arena",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 88
+}

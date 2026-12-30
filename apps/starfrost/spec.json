@@ -1,0 +1,68 @@
+{
+  "title": "雪原堡垒",
+  "parent_ids": [],
+  "description": "用冰弩迟滞扑向反应堆的飞翼。集中打掉领头机，或给两翼都挂霜再一并引爆。",
+  "core": "拦住三波飞翼，守住身后的反应堆",
+  "loop": "用冰弩迟滞扑向反应堆的飞翼。集中打掉领头机，或给两翼都挂霜再一并引爆。 橙色警示条越长，敌机离反应堆越近。先给最快的一架挂霜，转火时再碎冰。",
+  "rules": "移动并横拖转向射冰箭，命中减速三秒。碎冰会击碎所有挂霜的飞翼。 橙色警示条越长，敌机离反应堆越近。先给最快的一架挂霜，转火时再碎冰。",
+  "resources": "初始耐久 100。碎冰的可用状态显示在按钮下方。连续射中同一目标能稳妥击落它，分散射击则能用碎冰收割整群，过早引爆会错过下一批俯冲。",
+  "outcome": "拦住三波飞翼，守住身后的反应堆。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用碎冰，P 暂停，R 重开。手机左杆换位，左右滑动转向开火。",
+  "scope": "第一人称 FPS，单人实时战斗。冷蓝雪山之间的冻湖防线，赤红飞翼迎着极光滑翔，背后是蓝色反应堆。",
+  "risks": "连续射中同一目标能稳妥击落它，分散射击则能用碎冰收割整群，过早引爆会错过下一批俯冲。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证碎冰的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第一人称 FPS · 冰箭守核",
+    "pitch": "用冰弩迟滞扑向反应堆的飞翼。集中打掉领头机，或给两翼都挂霜再一并引爆。",
+    "screens": [
+      {
+        "file": "shots/starfrost-1.png",
+        "caption": "冰原反应堆与飞翼群",
+        "steps": [
+          "#start",
+          "delay:420"
+        ]
+      },
+      {
+        "file": "shots/starfrost-2.png",
+        "caption": "冰箭命中后转向",
+        "steps": [
+          "down:Space",
+          "delay:760",
+          "down:ArrowLeft",
+          "delay:170",
+          "up:ArrowLeft",
+          "delay:220"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.defense",
+    "gene.group",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.clear",
+    "gene.production",
+    "gene.hazard",
+    "gene.fantasy",
+    "gene.commander",
+    "gene.arena",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.wave",
+    "gene.short"
+  ],
+  "production_slot": 87
+}

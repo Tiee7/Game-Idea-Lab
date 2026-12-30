@@ -1,0 +1,69 @@
+{
+  "title": "赤廊突入",
+  "parent_ids": [],
+  "description": "端起泵动霰弹枪闯过四间封锁室。贴身轰散冲锋队，或退回远端逐发装填？",
+  "core": "击退甲兵，用霰弹枪突破四道封锁",
+  "loop": "端起泵动霰弹枪闯过四间封锁室。贴身轰散冲锋队，或退回远端逐发装填？ 红色照射带锁死后横移。只剩一发时，等敌人靠近或主动逼近再开火。",
+  "rules": "前推近身增伤，横移避开火线。拖动扫射，停火逐发装填，强装填瞬间补满。 红色照射带锁死后横移。只剩一发时，等敌人靠近或主动逼近再开火。",
+  "resources": "初始耐久 6。强装填的可用状态显示在按钮下方。逼近能打出散射加成，却缩短敌人的出枪时间。保留一次强装填给最后两名重装兵。",
+  "outcome": "击退甲兵，用霰弹枪突破四道封锁。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用强装填，P 暂停，R 重开。手机左杆进退，按住目标拖动射击。",
+  "scope": "第一人称 FPS，单人实时战斗。透视红廊里排列着警示斜纹、层叠发光门框与戴面甲的突击机甲。",
+  "risks": "逼近能打出散射加成，却缩短敌人的出枪时间。保留一次强装填给最后两名重装兵。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证强装填的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第一人称 FPS · 破门突击",
+    "pitch": "端起泵动霰弹枪闯过四间封锁室。贴身轰散冲锋队，或退回远端逐发装填？",
+    "screens": [
+      {
+        "file": "shots/breachline-1.png",
+        "caption": "红廊第一道封锁线",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/breachline-2.png",
+        "caption": "近身使用霰弹枪",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.fps",
+    "gene.sight",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.clear",
+    "gene.expand",
+    "gene.hazard",
+    "gene.factoryworld",
+    "gene.commander",
+    "gene.arena",
+    "gene.industry",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 69
+}

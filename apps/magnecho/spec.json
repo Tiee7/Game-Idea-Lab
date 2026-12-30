@@ -1,0 +1,66 @@
+{
+  "title": "废港磁暴",
+  "parent_ids": [],
+  "description": "用磁盾截获飞来的炮弹，放开盾把废铁轰回发射它们的炮台。",
+  "core": "接住红色磁弹，摧毁三座岸炮",
+  "loop": "用磁盾截获飞来的炮弹，放开盾把废铁轰回发射它们的炮台。 治疗不了的损伤会累积。看准红色落点再开盾，尽量在弹道交汇时接住两发。",
+  "rules": "横移对准弹道，按住磁盾吸收近身炮弹，松盾瞄准射出穿甲弹。空仓可用轻枪。 治疗不了的损伤会累积。看准红色落点再开盾，尽量在弹道交汇时接住两发。",
+  "resources": "初始耐久 6。磁盾的可用状态显示在按钮下方。蓄盾不能开火。磁场用尽会留下缺口，保留部分电力比全程举盾更安全。",
+  "outcome": "接住红色磁弹，摧毁三座岸炮。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用磁盾，P 暂停，R 重开。手机左杆接弹，按住目标拖动射击。",
+  "scope": "第三人称 TPS，单人实时战斗。工厂岸线布满吊钩、废旧集装箱和浮动废铁。铜壳巨炮对着岸边黄黑条纹平台齐射。",
+  "risks": "蓄盾不能开火。磁场用尽会留下缺口，保留部分电力比全程举盾更安全。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证磁盾的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第三人称 TPS · 磁轨反攻",
+    "pitch": "用磁盾截获飞来的炮弹，放开盾把废铁轰回发射它们的炮台。",
+    "screens": [
+      {
+        "file": "shots/magnecho-1.png",
+        "caption": "磁弹飞过废港平台",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/magnecho-2.png",
+        "caption": "开盾迎击岸炮",
+        "steps": [
+          "down:e",
+          "delay:911",
+          "up:e",
+          "down:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.hero",
+    "gene.parry",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.clear",
+    "gene.production",
+    "gene.hazard",
+    "gene.factoryworld",
+    "gene.driver",
+    "gene.arena",
+    "gene.industry",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 90
+}

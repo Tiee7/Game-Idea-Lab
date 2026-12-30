@@ -1,0 +1,69 @@
+{
+  "title": "碎星引力",
+  "parent_ids": [],
+  "description": "射碎浮岩再回收青晶。引力井可以瞬间吸来一大群晶体，也会让红色爆雷加速扑向你。",
+  "core": "在跃迁前射碎小行星并回收十八枚青晶",
+  "loop": "射碎浮岩再回收青晶。引力井可以瞬间吸来一大群晶体，也会让红色爆雷加速扑向你。 先开火打掉附近的红雷，再开启引力。无引力时，也能直接飞向晶体拾取。",
+  "rules": "驾驶滑翔翼接取青晶，点击拖动射击岩石和爆雷。开启引力能把所有晶体拉到身边。 先开火打掉附近的红雷，再开启引力。无引力时，也能直接飞向晶体拾取。",
+  "resources": "初始耐久 6。引力的可用状态显示在按钮下方。标红的爆雷会乘引力冲来。耐久充足可用剩余装甲换最后一批晶体，或先清雷再捡。",
+  "outcome": "在跃迁前射碎小行星并回收十八枚青晶。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用引力，P 暂停，R 重开。手机左杆飞行，按住目标拖动射击。",
+  "scope": "第三人称 TPS，单人实时战斗。碎裂卫星横在蓝紫行星和采矿飞翼之间，电青矿脉嵌在棱角分明的褐色浮岩里。",
+  "risks": "标红的爆雷会乘引力冲来。耐久充足可用剩余装甲换最后一批晶体，或先清雷再捡。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证引力的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第三人称 TPS · 碎星回收",
+    "pitch": "射碎浮岩再回收青晶。引力井可以瞬间吸来一大群晶体，也会让红色爆雷加速扑向你。",
+    "screens": [
+      {
+        "file": "shots/voidkite-1.png",
+        "caption": "进入陨石带",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/voidkite-2.png",
+        "caption": "击碎矿石回收青晶",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.extraction",
+    "gene.glide",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.collect",
+    "gene.expand",
+    "gene.exhausted",
+    "gene.fantasy",
+    "gene.driver",
+    "gene.islands",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 79
+}

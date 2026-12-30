@@ -1,0 +1,69 @@
+{
+  "title": "卷云僚猎",
+  "parent_ids": [],
+  "description": "以机头追踪云端双机。咬住尾翼攒够导弹锁定时间，或翻滚躲开逐渐收紧的炮线。",
+  "core": "在穿出云层前击落三对巡航战斗机",
+  "loop": "以机头追踪云端双机。咬住尾翼攒够导弹锁定时间，或翻滚躲开逐渐收紧的炮线。 大红圈会标记敌机齐射的落点。移动出圈再折返追击，可保住大半锁定进度。",
+  "rules": "上下左右飞行，机炮打击准心内敌机。持续贴准后按导弹重创目标。 大红圈会标记敌机齐射的落点。移动出圈再折返追击，可保住大半锁定进度。",
+  "resources": "初始耐久 8。导弹的可用状态显示在按钮下方。持续压住同一架能发射导弹，贪锁定也会被集火。先击落频繁开炮的领机更稳。",
+  "outcome": "在穿出云层前击落三对巡航战斗机。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用导弹，P 暂停，R 重开。手机左杆飞行，按住开火，移动校准射线。",
+  "scope": "第三人称 TPS，单人实时战斗。暖白卷云覆盖靛蓝高原，双引擎截击机在橙红色无人机后紧追。",
+  "risks": "持续压住同一架能发射导弹，贪锁定也会被集火。先击落频繁开炮的领机更稳。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证导弹的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第三人称 TPS · 双机空战",
+    "pitch": "以机头追踪云端双机。咬住尾翼攒够导弹锁定时间，或翻滚躲开逐渐收紧的炮线。",
+    "screens": [
+      {
+        "file": "shots/cirruswing-1.png",
+        "caption": "云海机群交错",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/cirruswing-2.png",
+        "caption": "机炮追射前方目标",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.flight",
+    "gene.sight",
+    "gene.aim",
+    "gene.solo",
+    "gene.beatclock",
+    "gene.clear",
+    "gene.expand",
+    "gene.hazard",
+    "gene.factoryworld",
+    "gene.driver",
+    "gene.arena",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 75
+}
