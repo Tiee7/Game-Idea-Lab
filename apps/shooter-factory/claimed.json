@@ -160,5 +160,11 @@
     "game_slug": "fps-echo-collect-dock",
     "reason": "在盐港的第一视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要沿左右与纵深路线穿过全部 4 个补给缓存。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Extra crates improve the payout but expose you to another patrol.",
     "title": "第一视角·盐港·回声扫描·收集"
+  },
+  {
+    "matrix_slug": "fps-echo-collect-orbital",
+    "game_slug": "fps-echo-collect-orbital",
+    "reason": "在轨道站的第一视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要沿左右与纵深路线穿过全部 5 个补给缓存。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Extra crates improve the payout but expose you to another patrol.",
+    "title": "第一视角·轨道站·回声扫描·收集"
   }
 ]
