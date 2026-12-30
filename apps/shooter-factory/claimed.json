@@ -832,5 +832,11 @@
     "game_slug": "fps-salvage-survive-foundry",
     "reason": "在铸炉的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要在 50 秒倒计时中保住装甲。核心取舍是：Salvaging improves damage but requires leaving safe cover. Holding a defensible position is safer but reduces access to supplies.",
     "title": "第一视角·铸炉·战场回收·生存"
+  },
+  {
+    "matrix_slug": "fps-salvage-survive-ice",
+    "game_slug": "fps-salvage-survive-ice",
+    "reason": "在冰原的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要在 51 秒倒计时中保住装甲。核心取舍是：Salvaging improves damage but requires leaving safe cover. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "第一视角·冰原·战场回收·生存"
   }
 ]
