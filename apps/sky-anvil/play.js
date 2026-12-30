@@ -6,7 +6,7 @@ import { createView } from "./scene.js";
 const $ = (id) => document.getElementById(id);
 const SAVE_KEY = "game-idea-lab.sky-anvil.record.v1";
 let run = create(); let paused = false; let view; let renderedRoster = ""; let lastDraw = 0;
-const held = { x: 0, y: 0, mine: false }; let targetPoint = null;
+const held = { x: 0, y: 0, mine: false, attack: false }; let targetPoint = null;
 try { run.record = Math.max(0, Number(localStorage.getItem(SAVE_KEY)) || 0); } catch {}
 
 const active = () => run.crew.find((u) => u.id === run.activeId && u.hp > 0);
@@ -50,7 +50,7 @@ function renderActions(){
     if(action==="mine")disabled||=!nearNode();
     if(action==="extract")disabled||=!canExtract();
     button.disabled=disabled;
-    if(action==="mine")button.setAttribute("aria-pressed",String(held.mine));
+    if(action==="mine"||action==="attack")button.setAttribute("aria-pressed",String(held[action]));
   }
 }
 function renderOverlay(){
@@ -80,17 +80,17 @@ function doAction(action){if(paused||run.phase!=="live")return;const before=run;
   if(next.kills>before.kills)sound(next.phase==="won"?"win":"kill");else if(next.phase!==before.phase)sound(next.phase==="lost"?"loss":"rune");else sound(action==="dash"?"dodge":action==="attack"?"slash":"cast");
   run=next;if(run.phase==="won"){run.record=Math.max(run.record,run.score);try{localStorage.setItem(SAVE_KEY,String(run.record));}catch{}}render();
 }
-function reset(){let record=run.record;try{record=Math.max(record,Number(localStorage.getItem(SAVE_KEY))||0);}catch{}run=create();run.record=record;paused=false;held.x=held.y=0;held.mine=false;targetPoint=null;renderedRoster="";render();}
+function reset(){let record=run.record;try{record=Math.max(record,Number(localStorage.getItem(SAVE_KEY))||0);}catch{}run=create();run.record=record;paused=false;held.x=held.y=0;held.mine=false;held.attack=false;targetPoint=null;renderedRoster="";render();}
 function setDirection(x,y){held.x=x;held.y=y;targetPoint=null;}
 function onCell(x,y){if(run.phase!=="live"||paused)return;targetPoint={x,y};}
 
 view=createView($("world"),$("fallback"),onCell);
 $("deploy").addEventListener("click",()=>{run=start(run);sound("rune");render();});$("again").addEventListener("click",reset);$("reset").addEventListener("click",reset);
-$("pause").addEventListener("click",()=>{if(run.phase==="live"){paused=!paused;held.x=held.y=0;held.mine=false;targetPoint=null;render();}});
+$("pause").addEventListener("click",()=>{if(run.phase==="live"){paused=!paused;held.x=held.y=0;held.mine=false;held.attack=false;targetPoint=null;render();}});
 document.querySelectorAll("[data-action]").forEach(button=>{
   const action=button.dataset.action;
-  if(button.dataset.hold){button.addEventListener("pointerdown",event=>{if(button.disabled)return;event.preventDefault();held.mine=true;button.setPointerCapture(event.pointerId);renderActions();});
-    const release=()=>{held.mine=false;renderActions();};button.addEventListener("pointerup",release);button.addEventListener("pointercancel",release);button.addEventListener("lostpointercapture",release);
+  if(button.dataset.hold){const input=button.dataset.hold;button.addEventListener("pointerdown",event=>{if(button.disabled)return;event.preventDefault();held[input]=true;button.setPointerCapture(event.pointerId);renderActions();});
+    const release=()=>{held[input]=false;renderActions();};button.addEventListener("pointerup",release);button.addEventListener("pointercancel",release);button.addEventListener("lostpointercapture",release);
   }else button.addEventListener("click",()=>doAction(action));
 });
 document.querySelectorAll("[data-step]").forEach(button=>{
@@ -103,17 +103,19 @@ window.addEventListener("keydown",event=>{
   if(event.target instanceof HTMLElement&&["INPUT","TEXTAREA","SELECT"].includes(event.target.tagName))return;const key=event.key.toLowerCase();
   if(keyMap[key]){setDirection(...keyMap[key]);event.preventDefault();return;}
   if(key==="p"){ $("pause").click();event.preventDefault();return;}if(key==="x"){reset();event.preventDefault();return;}
-  if(key===" "&&!event.repeat){doAction("attack");event.preventDefault();return;}if(key==="shift"&&!event.repeat){doAction("dash");event.preventDefault();return;}
+  if(key===" "){held.attack=true;event.preventDefault();return;}if(key==="shift"&&!event.repeat){doAction("dash");event.preventDefault();return;}
   if(key==="e"){held.mine=true;event.preventDefault();return;}if(key==="q"&&!event.repeat){doAction("guard");event.preventDefault();return;}if(key==="h"&&!event.repeat){doAction("heal");event.preventDefault();return;}
   if(key==="enter"&&!event.repeat){doAction("extract");event.preventDefault();}
 });
-window.addEventListener("keyup",event=>{const key=event.key.toLowerCase();if(keyMap[key]){setDirection(0,0);event.preventDefault();}if(key==="e"){held.mine=false;event.preventDefault();}});
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&run.phase==="live"&&!paused){paused=true;held.x=held.y=0;held.mine=false;targetPoint=null;render();}});
+window.addEventListener("keyup",event=>{const key=event.key.toLowerCase();if(keyMap[key]){setDirection(0,0);event.preventDefault();}if(key==="e"){held.mine=false;event.preventDefault();}if(key===" "){held.attack=false;event.preventDefault();}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&run.phase==="live"&&!paused){paused=true;held.x=held.y=0;held.mine=false;held.attack=false;targetPoint=null;render();}});
 window.addEventListener("pagehide",()=>view?.dispose());
 let lastTime=performance.now();let lastRender=0;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.08,(now-lastTime)/1000);lastTime=now;
   if(run.phase==="live"&&!paused){let dx=held.x,dy=held.y;if(targetPoint){const unit=active();if(unit){const vx=targetPoint.x-unit.x,vy=targetPoint.y-unit.y,d=Math.hypot(vx,vy);if(d<.19)targetPoint=null;else{dx=vx/d;dy=vy/d;}}else targetPoint=null;}
-    run=tick(run,{dx,dy,mine:held.mine},dt);if(run.phase==="lost"){sound("loss");}
+    const previous=run;run=tick(run,{dx,dy,mine:held.mine,attack:held.attack},dt);
+    if(run.kills>previous.kills)sound("kill");else if(run.enemies.some(enemy=>previous.enemies.find(old=>old.id===enemy.id)?.hp>enemy.hp))sound("slash");
+    if(run.phase==="lost")sound("loss");
   }
   if(now-lastRender>105){lastRender=now;render();}
 }

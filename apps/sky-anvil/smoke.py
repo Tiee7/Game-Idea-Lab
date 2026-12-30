@@ -52,7 +52,10 @@ def main():
                 page.click("#deploy")
                 assert page.get_attribute("#stage", "data-phase") == "live"
                 page.keyboard.down("ArrowUp"); page.wait_for_timeout(250); page.keyboard.up("ArrowUp")
-                page.click('[data-action="attack"]')
+                attack = page.locator('[data-action="attack"]'); attack.hover(); page.mouse.down()
+                assert attack.get_attribute("aria-pressed") == "true"
+                page.wait_for_timeout(520); page.mouse.up()
+                assert attack.get_attribute("aria-pressed") == "false"
                 page.click('[data-action="dash"]')
                 page.click("#pause"); assert "继续" in page.inner_text("#pause")
                 page.click("#pause"); assert "暂停" in page.inner_text("#pause")

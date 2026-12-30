@@ -20,5 +20,38 @@
   ],
   "parent_ids": [],
   "description": "组建三人云砧远征队，亲自指挥一名队员实时走位、闪避和攻击；同伴自动跟进协战。玩家要在敌人逼近与风暴倒计时之间，决定先清敌还是冒险停留采矿，再用晶脉合金锻造下一段空中航路。",
-  "production_slot": 100
+  "production_slot": 100,
+  "arcade": {
+    "categories": [
+      "动作",
+      "策略"
+    ],
+    "mode": "单人 · 3 座浮岛",
+    "pitch": "两名同伴会自动协战，主控队员亲自闪过红色落点。你要决定先清敌，还是停下来采矿。",
+    "screens": [
+      {
+        "file": "shots/sky-anvil-1.png",
+        "caption": "三人小队刚抵达铜帆栈岛，晶脉、敌人和航路闸已显现。",
+        "steps": [
+          "#roster .crew-card:nth-child(1)",
+          "#roster .crew-card:nth-child(2)",
+          "#roster .crew-card:nth-child(3)",
+          "#deploy",
+          "delay:1600"
+        ]
+      },
+      {
+        "file": "shots/sky-anvil-2.png",
+        "caption": "前线交战中，队员走位闪避并向浮晶弩台还击。",
+        "steps": [
+          "key:ArrowUp",
+          "delay:900",
+          "down:Space",
+          "delay:700",
+          "up:Space",
+          "delay:500"
+        ]
+      }
+    ]
+  }
 }

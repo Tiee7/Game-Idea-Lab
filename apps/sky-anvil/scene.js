@@ -81,14 +81,14 @@ function figure(parent, unit, active, heroMaterial) {
 function enemyModel(parent, enemy) {
   const p = world(enemy); const root = new T.Group(); root.position.set(p.x, 0.12, p.z); parent.add(root);
   const boss = enemy.kind === "breaker"; const turret = enemy.kind === "sentry";
-  flatRing(root, 0, 0.08, 0, boss ? 0.54 : 0.39, enemy.windup ? M.enemyGlow : M.trim);
+  flatRing(root, 0, 0.08, 0, boss ? 0.54 : 0.39, enemy.flash > 0 ? M.pale : enemy.windup > 0 ? M.enemyGlow : M.trim);
   mesh(root, G.cylinder, M.dark, 0, 0.19, 0, boss ? 0.57 : 0.42, 1, boss ? 0.57 : 0.42);
   if (turret) {
-    mesh(root, G.octa, M.enemy, 0, 0.65, 0, 0.56, 0.48, 0.56);
+    mesh(root, G.octa, enemy.flash > 0 ? M.pale : M.enemy, 0, 0.65, 0, 0.56, 0.48, 0.56);
     mesh(root, G.cone, M.enemyGlow, 0.37, 0.66, 0, 0.6, 1.4, 0.6, -Math.PI / 2);
     mesh(root, G.small, M.enemyGlow, 0, 0.87, 0.12, 0.7, 0.7, 0.7);
   } else {
-    mesh(root, G.sphere, M.enemy, 0, boss ? 0.77 : 0.57, 0, boss ? 0.46 : 0.31, boss ? 0.51 : 0.36, boss ? 0.4 : 0.28);
+    mesh(root, G.sphere, enemy.flash > 0 ? M.pale : M.enemy, 0, boss ? 0.77 : 0.57, 0, boss ? 0.46 : 0.31, boss ? 0.51 : 0.36, boss ? 0.4 : 0.28);
     mesh(root, G.octa, M.enemyGlow, 0, boss ? 1.2 : 0.84, 0.05, boss ? 0.28 : 0.16, boss ? 0.34 : 0.2, boss ? 0.26 : 0.15);
     box(root, -0.23, 0.52, 0.02, 0.17, boss ? 0.67 : 0.4, 0.13, M.enemyGlow, -0.35);
     box(root, 0.21, 0.49, 0.02, 0.16, boss ? 0.56 : 0.33, 0.12, M.enemy, 0.34);

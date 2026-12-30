@@ -120,10 +120,25 @@ function clearRay(a, b, rocks) {
 function damageEnemy(state, enemy, amount, source) {
   if (!state.enemies.includes(enemy)) return;
   enemy.hp -= amount; enemy.flash = 0.16;
+  if (enemy.hp > 0) state.message = `${source}命中${enemy.name}，剩余 ${enemy.hp} 点耐久。`;
   if (enemy.hp <= 0) {
     state.enemies = state.enemies.filter((e) => e.id !== enemy.id); state.kills += 1; state.score += enemy.score;
     state.message = `${source}击毁${enemy.name}。`;
   }
+}
+
+function attackWithUnit(state, unit) {
+  if (unit.attackCd > 0) return false;
+  const range = unit.range;
+  const target = state.enemies.filter((enemy) => {
+    const dx = enemy.x - unit.x; const dy = enemy.y - unit.y; const d = Math.hypot(dx, dy);
+    const dot = d < 0.001 ? 1 : (dx * unit.facingX + dy * unit.facingY) / d;
+    return d <= range && dot >= 0.08 && (unit.id !== "yara" || clearRay(unit, enemy, mapOf(state).rocks));
+  }).sort((a, b) => dist(unit, a) - dist(unit, b))[0];
+  if (!target) return false;
+  damageEnemy(state, target, unit.damage + (unit.id === "tor" ? 1 : 0), unit.name);
+  unit.attackCd = unit.id === "tor" ? 0.72 : 0.48;
+  return true;
 }
 
 export function act(state, action) {
@@ -132,16 +147,7 @@ export function act(state, action) {
   if (!unit) return state;
   const map = mapOf(next);
   if (action === "attack") {
-    const range = unit.range; const candidates = next.enemies.filter((e) => {
-      const dx = e.x - unit.x; const dy = e.y - unit.y; const d = Math.hypot(dx, dy);
-      const dot = d < 0.001 ? 1 : (dx * unit.facingX + dy * unit.facingY) / d;
-      return d <= range && dot >= 0.08 && (unit.id !== "yara" || clearRay(unit, e, map.rocks));
-    }).sort((a, b) => dist(unit, a) - dist(unit, b));
-    const target = candidates[0];
-    if (!target || unit.attackCd > 0) return state;
-    const amount = unit.damage + (unit.id === "tor" ? 1 : 0);
-    damageEnemy(next, target, amount, unit.name); unit.attackCd = unit.id === "tor" ? 0.72 : 0.48;
-    return next;
+    return attackWithUnit(next, unit) ? next : state;
   }
   if (action === "dash") {
     if (unit.dashCd > 0) return state;
@@ -259,6 +265,7 @@ export function tick(state, input = {}, dt = 0.05) {
     } else { next.mining = 0; next.mineNode = null; }
   }
   for (const unit of [...next.crew]) companionStep(next, unit, delta, map, active);
+  if (input.attack) attackWithUnit(next, active);
   for (const enemy of [...next.enemies]) enemyStep(next, enemy, delta, map);
   warn(next);
   if (!alive(next).length) { next.phase = "lost"; next.message = "小队全员倒下。换编队、强化装备，或调整清敌与采矿顺序。"; }

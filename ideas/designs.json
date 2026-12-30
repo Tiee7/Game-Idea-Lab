@@ -5372,8 +5372,10 @@
           "steps": [
             "key:ArrowUp",
             "delay:900",
-            "key:Space",
-            "delay:1200"
+            "down:Space",
+            "delay:700",
+            "up:Space",
+            "delay:500"
           ]
         }
       ]
