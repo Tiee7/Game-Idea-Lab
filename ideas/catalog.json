@@ -2446,5 +2446,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.fps-pressure-survive-foundry",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "第一视角·铸炉·压力阀控·生存",
+    "description": "在铸炉的第一视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要在 91 秒倒计时中保住装甲。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. Holding a defensible position is safer but reduces access to supplies.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.cover"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
