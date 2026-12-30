@@ -634,5 +634,11 @@
     "game_slug": "fps-pressure-extract-foundry",
     "reason": "在铸炉的第一视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要削减巡逻队并在 75 秒窗口内进入撤离门。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. The direct route is exposed; the longer flank costs time and ammunition.",
     "title": "第一视角·铸炉·压力阀控·撤离"
+  },
+  {
+    "matrix_slug": "fps-pressure-extract-ice",
+    "game_slug": "fps-pressure-extract-ice",
+    "reason": "在冰原的第一视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要削减巡逻队并在 76 秒窗口内进入撤离门。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "第一视角·冰原·压力阀控·撤离"
   }
 ]
