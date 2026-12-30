@@ -874,5 +874,11 @@
     "game_slug": "fps-salvage-protect-temple",
     "reason": "在古庙的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要防守任务资产直到 97 秒时限结束。核心取舍是：Salvaging improves damage but requires leaving safe cover. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
     "title": "第一视角·古庙·战场回收·守护"
+  },
+  {
+    "matrix_slug": "fps-salvage-collect-dock",
+    "game_slug": "fps-salvage-collect-dock",
+    "reason": "在盐港的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要沿左右与纵深路线穿过全部 5 个补给缓存。核心取舍是：Salvaging improves damage but requires leaving safe cover. Extra crates improve the payout but expose you to another patrol.",
+    "title": "第一视角·盐港·战场回收·收集"
   }
 ]
