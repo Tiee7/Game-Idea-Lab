@@ -1456,5 +1456,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.fps-phase-protect-dock",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "第一视角·盐港·相位切换·守护",
+    "description": "在盐港的第一视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要防守任务资产直到 131 秒时限结束。核心取舍是：Phasing bypasses cover but briefly disables your weapon. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.cover"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
