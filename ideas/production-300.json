@@ -156,7 +156,8 @@
     "gdd.fogpledge",
     "gdd.sky-anvil",
     "gdd.blackrail",
-    "gdd.starcable"
+    "gdd.starcable",
+    "gdd.forgeguild"
   ],
   "reserved_slots": [
     {
@@ -372,5 +373,5 @@
       "game_id": "gdd.forgeguild"
     }
   ],
-  "in_progress_ids": ["gdd.forgeguild"]
+  "in_progress_ids": []
 }
