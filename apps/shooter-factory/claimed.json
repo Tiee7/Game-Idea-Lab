@@ -1660,5 +1660,11 @@
     "game_slug": "tps-salvage-clear-dock",
     "reason": "在盐港的肩后视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要在 3 波中逐波清除每名敌人。核心取舍是：Salvaging improves damage but requires leaving safe cover. A fast clear earns the bonus cache but leaves less time to recover.",
     "title": "肩后视角·盐港·战场回收·清场"
+  },
+  {
+    "matrix_slug": "tps-salvage-clear-orbital",
+    "game_slug": "tps-salvage-clear-orbital",
+    "reason": "在轨道站的肩后视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要在 4 波中逐波清除每名敌人。核心取舍是：Salvaging improves damage but requires leaving safe cover. A fast clear earns the bonus cache but leaves less time to recover.",
+    "title": "肩后视角·轨道站·战场回收·清场"
   }
 ]
