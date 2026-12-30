@@ -1,6 +1,6 @@
 # 游戏目录
 
-共收录 75 款原型。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
+共收录 76 款原型。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
 
 本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 9 款独立实现的射击原型，以及 #63–65 三款新作。新增作品编号为 51 至 65；组合、完整规则、实机图与验收记录逐款存档。游戏厅采用多种分类标签，便于查找。
 
@@ -69,6 +69,7 @@
 |63|[锈环回声](https://tiee7.github.io/Game-Idea-Lab/apps/iron-loop/)|[动作](../apps/iron-loop/)|Phaser|三片区短程关卡|驾驶工业环轨，在铺设继电器与弹回脉冲之间分配电荷；解锁铸造区后折返旧环港。|[1](../apps/shots/iron-loop-1.png) · [2](../apps/shots/iron-loop-2.png) · [3](../apps/shots/iron-loop-3.png)|
 |64|[炉誓回环](https://tiee7.github.io/Game-Idea-Lab/apps/kiln-oath/)|[动作 / 策略](../apps/kiln-oath/spec.json) · [验收](../apps/kiln-oath/acceptance.md)|Three.js|单人 · 三炉次短战役|读招换轨或转动钢幕，抓住炉卫过冲后的散热窗口；逐炉扩大的场地会改变安全路线与闪避资源安排。|[1](../apps/shots/kiln-oath-1.png) · [2](../apps/shots/kiln-oath-2.png)|
 |65|[风楔斗界](https://tiee7.github.io/Game-Idea-Lab/apps/kite-brawl/)|[动作 / 策略](../apps/kite-brawl/spec.json) · [验收](../apps/kite-brawl/acceptance.md)|Three.js|单人 · 五场风灵决斗|车手靠惯性滑进攻势范围，护阵者同时在挡招、织线和留资源间取舍。|[1](../apps/shots/kite-brawl-1.png) · [2](../apps/shots/kite-brawl-2.png)|
+|66|[黑白熔线](https://tiee7.github.io/Game-Idea-Lab/apps/dualforge/)|[动作 / 策略](../apps/dualforge/spec.json) · [验收](../apps/dualforge/acceptance.md)|Phaser|单人 · 三段熔炉撤离|切换黑白两手破开对应护甲，旋转中央炉台改写热口和通路，带炉工一起撤出扩张厂区。|[1](../apps/shots/dualforge-1.png) · [2](../apps/shots/dualforge-2.png)|
 
 ## 制作批次 #51–62
 

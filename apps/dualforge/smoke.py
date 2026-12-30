@@ -290,11 +290,17 @@ def verify(page, base):
 
 
 if __name__ == "__main__":
-    with ThreadingHTTPServer(("127.0.0.1", 0), Project) as server, sync_playwright() as pw:
-        Thread(target=server.serve_forever, daemon=True).start()
+    public = "--public" in sys.argv
+    with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
         try:
-            verify(browser.new_page(viewport={"width": 375, "height": 812}, has_touch=True), f"http://127.0.0.1:{server.server_port}/Game-Idea-Lab/")
+            page = browser.new_page(viewport={"width": 375, "height": 812}, has_touch=True)
+            if public:
+                verify(page, "https://tiee7.github.io/Game-Idea-Lab/")
+            else:
+                with ThreadingHTTPServer(("127.0.0.1", 0), Project) as server:
+                    Thread(target=server.serve_forever, daemon=True).start()
+                    verify(page, f"http://127.0.0.1:{server.server_port}/Game-Idea-Lab/")
+                    server.shutdown()
         finally:
             browser.close()
-            server.shutdown()
