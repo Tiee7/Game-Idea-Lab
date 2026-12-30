@@ -1354,5 +1354,11 @@
     "game_slug": "tps-wind-extract-foundry",
     "reason": "在铸炉的肩后视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要削减巡逻队并在 134 秒窗口内进入撤离门。核心取舍是：The gust boosts traversal while making distant shots less reliable. The direct route is exposed; the longer flank costs time and ammunition.",
     "title": "肩后视角·铸炉·风偏射击·撤离"
+  },
+  {
+    "matrix_slug": "tps-wind-extract-ice",
+    "game_slug": "tps-wind-extract-ice",
+    "reason": "在冰原的肩后视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要削减巡逻队并在 135 秒窗口内进入撤离门。核心取舍是：The gust boosts traversal while making distant shots less reliable. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "肩后视角·冰原·风偏射击·撤离"
   }
 ]

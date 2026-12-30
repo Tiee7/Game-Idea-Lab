@@ -1,0 +1,27 @@
+{
+  "slug": "tps-wind-extract-ice",
+  "title": "肩后视角·冰原·风偏射击·撤离",
+  "perspective": "tps",
+  "mechanic": "wind",
+  "objective": "extract",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731224,
+  "enemyCount": 11,
+  "waves": 3,
+  "duration": 135,
+  "goalCount": 1,
+  "tradeoff": "The gust boosts traversal while making distant shots less reliable. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape"
+  ]
+}
