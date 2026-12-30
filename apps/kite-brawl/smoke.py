@@ -140,7 +140,7 @@ def verify(page, base, flat=False):
         page.wait_for_selector("#fallback:visible")
         engine = "2D compatibility view"
     else:
-        page.wait_for_function("document.querySelector('#world').dataset.renderer.startsWith('three')")
+        page.wait_for_function("document.querySelector('#world')?.dataset.renderer?.startsWith('three')")
         engine = page.locator("#world").get_attribute("data-renderer")
 
     for width, height in ((1280, 850), (768, 900), (430, 932), (375, 812), (320, 568)):
@@ -204,12 +204,20 @@ def verify(page, base, flat=False):
 
 if __name__ == "__main__":
     flat = "--flat" in sys.argv
-    with ThreadingHTTPServer(("127.0.0.1", 0), Project) as server, sync_playwright() as pw:
-        Thread(target=server.serve_forever, daemon=True).start()
-        args = ["--disable-webgl"] if flat else ["--enable-webgl", "--use-gl=swiftshader"]
+    public = "--public" in sys.argv
+    if public and flat:
+        raise SystemExit("--public uses the deployed Three.js view; omit --flat")
+    args = ["--disable-webgl"] if flat else ["--enable-webgl", "--use-gl=swiftshader"]
+    with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which("chromium"), args=args)
         try:
-            verify(browser.new_page(viewport={"width": 375, "height": 812}, has_touch=True), f"http://127.0.0.1:{server.server_port}/Game-Idea-Lab/", flat)
+            page = browser.new_page(viewport={"width": 375, "height": 812}, has_touch=True)
+            if public:
+                verify(page, "https://tiee7.github.io/Game-Idea-Lab/", False)
+            else:
+                with ThreadingHTTPServer(("127.0.0.1", 0), Project) as server:
+                    Thread(target=server.serve_forever, daemon=True).start()
+                    verify(page, f"http://127.0.0.1:{server.server_port}/Game-Idea-Lab/", flat)
+                    server.shutdown()
         finally:
             browser.close()
-            server.shutdown()

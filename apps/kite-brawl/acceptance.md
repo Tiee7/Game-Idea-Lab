@@ -14,10 +14,12 @@
 
 - `node --test apps/kite-brawl.test.mjs`：11 项规则测试通过，包含轨迹与刹车、危险格、近远攻击、资源、护阵线交叉、五场路线可达性和最终三线封印。
 - `python apps/kite-brawl/smoke.py`：Three.js 软件 WebGL 渲染器下通过 320–1280px 视口、首场操作、护阵、路线、工坊、暂停、重开和移动触控。此环境报告为 `three-software`，不代表实体显卡性能。
+- `python apps/kite-brawl/smoke.py --public`：同一组 Three.js 与移动操作检查在已部署的 GitHub Pages 页面通过。
 - `python apps/kite-brawl/smoke.py --flat`：二维兼容渲染下完整打通五场战役，并通过战斗、暂停、重开和移动触控。
 - `python apps/capture.py kite-brawl`：按策划步骤捕获两张实际游戏画面；检查了画面构图。
 - `python apps/series_smoke.py kite-brawl`：游戏厅入口、截图、组合台往返、选择、撤销和创意档案流程通过。
 - `python apps/arcade_smoke.py`：本地游戏厅筛选、收藏、游戏入口、返回路径、移动端以及白俄罗斯方块无尽与商店流程通过。
+- `python apps/arcade_smoke.py --public`：公网目录 75 款入口、筛选、截图、移动导航和白俄罗斯方块商店流程通过。
 - `node tools/engines/pack.mjs /workspace/Game-Idea-Lab-offline-check.html` 与 `python tools/offline_smoke.py /workspace/Game-Idea-Lab-offline-check.html`：单文件包收录 75 款游戏；全部入口、工作室抽取、锁定、编辑和返回流程断网通过。
 - `python apps/check.py`：来源、基因、案例、创意 schema 和跨库引用检查通过（107 条来源、148 个基因、106 个案例、78 份创意）。
 - `node --test apps/*.test.mjs`：353 项通过；`python -m unittest discover -s apps`：4 项通过。

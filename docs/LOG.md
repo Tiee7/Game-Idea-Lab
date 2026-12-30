@@ -236,4 +236,4 @@ Three.js 场景使用程序化石材纹理、悬空残柱、日月门环与几�
 
 测试发现部分路线会把墙和危险格同时堵在靠近对手的通道上，已调整地图并增加五场可达性规则测试。11 项独立规则测试通过；Three.js 软件 WebGL 视图通过五档屏宽、战斗、护阵、路线、工坊、暂停与移动触控，二维兼容视图完整通关五场。两张实际游玩图、游戏厅/组合台往返、数据校验、整仓 353 项 Node 测试和 4 项 Python 测试通过。27,221 KiB 的离线包收录 75 款，所有入口及灵感工作室断网流程逐项通过。见[风楔斗界验收记录](../apps/kite-brawl/acceptance.md)。
 
-#65 计入后为 65/300，分类覆盖 61/76。下一空位 #66 是清版动作，固定组合可由 `node tools/production300.mjs --draw 66` 复现；本作已加入游戏目录，公网发布待部署核验。未验证实体手机、实体显卡性能或真人试玩。
+#65 计入后为 65/300，分类覆盖 61/76。下一空位 #66 是清版动作，固定组合可由 `node tools/production300.mjs --draw 66` 复现。本作已从[线上游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)进入；`python apps/kite-brawl/smoke.py --public` 验证 Three.js 页面、首场战斗、路线选择、护阵和移动触控通过，`python apps/arcade_smoke.py --public` 验证 75 款目录与《白俄罗斯方块》商店流程通过。GitHub [CI](https://github.com/Tiee7/Game-Idea-Lab/actions/runs/52747758193) 与 [Pages 部署](https://github.com/Tiee7/Game-Idea-Lab/actions/runs/52747756107)均成功。未验证实体手机、实体显卡性能或真人试玩。
