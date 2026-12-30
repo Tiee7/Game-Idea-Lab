@@ -14,6 +14,7 @@ const uri = (name, mime) => "data:" + mime + ";base64," + readFileSync(name).toS
 const clean = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const mark = uri("apps/assets/mark.svg", "image/svg+xml");
+const fullscreen = read("apps/fullscreen.js");
 const collections = [
   "ideas/catalog",
   "ideas/designs",
@@ -59,6 +60,7 @@ async function pack(slug, base) {
       /<link\s+rel="stylesheet"\s+href="([^"]+)"\s*\/?\s*>/g,
       (_, file) => "<style>" + css(join(base, file)) + "</style>",
     )
+    .replace(/<script src="\.\.\/fullscreen\.js"><\/script>/g, () => "<script>" + fullscreen + "</script>")
     .replace(/<script src="..\/vendor\/phaser.min.js"><\/script>/g, "__PHASER__");
   if (slug === "reef") {
     // Reef calls the shared Arcade font Pixel and uses the ocean only in CSS.

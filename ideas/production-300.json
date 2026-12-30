@@ -385,9 +385,14 @@
     {
       "slot": 106,
       "game_id": "gdd.bipolar"
+    },
+    {
+      "slot": 107,
+      "game_id": "gdd.glowrail"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.glowrail"
   ]
 }

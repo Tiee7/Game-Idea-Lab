@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07141d">
+  <title>星渡驿网 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="glowrail">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span>游戏厅</a>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=glowrail#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">IDLE ROUTE MANAGEMENT · 107</p>
+        <h1>星渡驿网 <span>STAR FERRY DISPATCH</span></h1>
+        <p class="lead">接通星井，让灵使自动巡航；在线越多，辉光涨得越快。北线高产但会穿过裂隙，南线安稳却要多铺几段。</p>
+      </div>
+      <div class="journey"><small>本趟航程</small><b id="chapter">第一层 · 雾庭</b><span id="boundary">边界 5 × 5</span></div>
+    </section>
+
+    <section class="desk" aria-label="星渡驿网调度台">
+      <div class="chart-column">
+        <div class="chart-head">
+          <span><i class="status-dot"></i><b id="runState">待值守</b></span>
+          <span>巡航 <b id="pulseCount">00</b> · 外缘星门 <b id="gateName">西侧</b></span>
+        </div>
+        <div id="arena" class="stage map-stage" data-phase="ready">
+          <div id="map" class="map" aria-label="星渡驿网线路图"></div>
+          <div id="startVeil" class="veil">
+            <div class="brief">
+              <span class="eyebrow">THE LANTERN NETWORK</span>
+              <h2>把灯火送过雾海</h2>
+              <p>先连一座星井，让它开始自动产出。再把杳星派去星门；巡航前可以观测未知星井、改线或给危险节点设结界。</p>
+              <button id="start" class="primary" type="button" disabled>开始值守</button>
+            </div>
+          </div>
+          <div id="resultVeil" class="veil result-veil" hidden>
+            <div class="brief result-card">
+              <span class="eyebrow" id="resultLabel">航程结束</span>
+              <h2 id="resultTitle">星图熄灭</h2>
+              <p id="resultCopy"></p>
+              <button id="newRun" class="primary" type="button">抽取新星图</button>
+            </div>
+          </div>
+        </div>
+        <div class="chart-legend" aria-label="线路图图例">
+          <span><i class="legend-home"></i>灯塔</span>
+          <span><i class="legend-well"></i>星井 · 自动产出</span>
+          <span><i class="legend-gate"></i>本层星门</span>
+          <span><i class="legend-rift"></i>裂隙轨迹</span>
+          <span><i class="legend-crew"></i>灵使位置</span>
+        </div>
+      </div>
+
+      <aside class="dispatch">
+        <section class="economy panel">
+          <div class="section-head"><div><span class="panel-label">STATION OUTPUT</span><h2>驿网收益</h2></div><span class="rate" id="rate">+0 / 巡航</span></div>
+          <div class="totals">
+            <div><small>辉光</small><strong id="lumen">6</strong></div>
+            <div><small>星图记忆</small><strong id="memory">0</strong></div>
+            <div><small>护灯结界</small><strong id="wards">1</strong></div>
+          </div>
+          <div class="meter" aria-label="裂隙逼近度"><i id="riftMeter"></i></div>
+          <p id="riftCopy" class="subline">裂隙在外缘，下一脉冲位置可预判。</p>
+        </section>
+
+        <section class="panel crew-panel">
+          <div class="section-head"><div><span class="panel-label">UNIQUE CREW</span><h2>灵使岗位</h2></div><span class="micro">目的站不能重复</span></div>
+          <button class="crew selected" id="seerCard" type="button" aria-pressed="true">
+            <span class="portrait seer">杳</span>
+            <span class="crew-info"><b>杳星</b><small>观测灵使 · 每脉冲走两格</small><em id="seerRoute">未派任务</em></span>
+            <i class="crew-pos" id="seerPos"></i>
+          </button>
+          <button class="crew" id="keeperCard" type="button" aria-pressed="false">
+            <span class="portrait keeper">烛</span>
+            <span class="crew-info"><b>烛心</b><small>守护灵使 · 每层一枚结界</small><em id="keeperRoute">未派任务</em></span>
+            <i class="crew-pos" id="keeperPos"></i>
+          </button>
+        </section>
+
+        <section class="panel operations">
+          <div class="section-head"><div><span class="panel-label">DISPATCH ACTIONS</span><h2>调度线路</h2></div></div>
+          <div class="tool-grid">
+            <button id="linkMode" class="tool active" type="button"><b>织线</b><small>点亮节点 → 邻格</small></button>
+            <button id="dispatchMode" class="tool" type="button"><b>派遣</b><small>选择星井或星门</small></button>
+            <button id="scanMode" class="tool" type="button"><b>观测</b><small>沿直线辨认未知收益</small></button>
+            <button id="wardMode" class="tool" type="button"><b>护灯</b><small>守住一处关键节点</small></button>
+          </div>
+          <p id="actionHint" class="action-hint" role="status">点亮一个已接入节点，再点相邻节点铺线；每段消耗 1 点辉光。</p>
+          <div class="run-buttons">
+            <button id="pulse" class="primary pulse" type="button" disabled>推进一脉冲</button>
+            <button id="auto" class="secondary" type="button" disabled aria-pressed="false">自动巡航</button>
+            <button id="pause" class="secondary pause" type="button" disabled aria-pressed="false">暂停</button>
+          </div>
+          <p id="status" class="status" aria-live="polite">接通星井会持续产出；启用自动巡航后也可随时暂停改线。</p>
+        </section>
+
+        <section class="panel atlas">
+          <div class="section-head"><div><span class="panel-label">PERSISTENT ATLAS</span><h2>星图改良</h2></div><span class="micro">每项 2 记忆</span></div>
+          <div class="upgrade-grid">
+            <button id="upgradeLumen" class="upgrade" type="button"><b>预装灯芯</b><small>新航程 +2 辉光</small><em id="lumenLevel">0 / 2</em></button>
+            <button id="upgradeWard" class="upgrade" type="button"><b>备用结界</b><small>每层 +1 护灯</small><em id="wardLevel">0 / 2</em></button>
+          </div>
+          <p class="micro-note">完成一层星门交付会保存 1 点星图记忆；重开时星井分布和产量会随种子变化。</p>
+        </section>
+      </aside>
+    </section>
+
+    <details class="rules" id="rules">
+      <summary>完整规则与触屏操作</summary>
+      <div class="rules-grid">
+        <p><b>目标：</b>把三层星门的货物送回中央灯塔。星图从 5×5 扩大到 7×7、9×9；每层都要先把星门接入路网，再派一名灵使完成往返。三层都送达即胜。</p>
+        <p><b>连线与收益：</b>开局有 6 点辉光，每铺一段相邻星线消耗 1 点。被接入网络的星井每个脉冲自动产出 1–4 点辉光；灵使每次回灯塔另交付 2 点。点数最多存 36。</p>
+        <p><b>岗位：</b>杳星每脉冲沿线路走两格，能沿无暗云的直线观测 3 格内的未知星井；烛心每层可在一个已接入节点布下结界。两位灵使不能跑同一个目的站，离站后要回到灯塔才能改派。</p>
+        <p><b>裂隙：</b>每三次巡航沿图中的红色路径推进一格。灵使步入裂隙当前格，或裂隙抵达灯塔，若该格没有结界就立刻失败。结界吸收一次碰撞；也可以铺南线避开北侧高产星井与裂隙重合的航路。</p>
+        <p><b>计划与自动巡航：</b>点「推进一脉冲」手动试行；点「自动巡航」每 1.5 秒推进一次。改线、观测或派遣会停下自动航行。暂停时可安心规划，输入错误不会扣除资源。</p>
+        <p><b>持久成长：</b>每成功交付一层星门，星图记忆永久保存。花 2 点记忆，可为之后的航程增加 2 点开局辉光，或每层多带 1 枚护灯结界。失败不会回收已经送达星门获得的记忆。</p>
+        <p><b>操作：</b>点「织线」后先点已点亮节点，再点相邻节点；点「派遣」选择灵使后点已接入星井或本层星门；点「观测」再点可见的未知星井；点「护灯」后点已接入节点。方向键可移动键盘焦点，Enter 选择，P 暂停。</p>
+      </div>
+    </details>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script src="../fullscreen.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

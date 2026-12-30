@@ -4219,5 +4219,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.glowrail",
+    "kind": "idea",
+    "title": "星渡驿网",
+    "description": "作为雾海驿站经营者，搭建一张会自动产出辉光的星渡网络。让观测灵使杳星和守护灵使烛心跑不同航线，三次接通外缘星门；每层边界扩大，雾区产量和裂隙路线随星图种子变化。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.idle",
+      "gene.sight",
+      "gene.step",
+      "gene.squad",
+      "gene.unique",
+      "gene.link",
+      "gene.expand",
+      "gene.hazard",
+      "gene.fantasy",
+      "gene.operator",
+      "gene.network",
+      "gene.protect",
+      "gene.insight",
+      "gene.diagram",
+      "gene.deliberate",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]
