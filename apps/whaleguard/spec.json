@@ -1,0 +1,67 @@
+{
+  "title": "云鲸护航",
+  "parent_ids": [],
+  "description": "猎艇的钩索正在拖慢云鲸。扫射快艇，或从空中掠过，用翼刃斩断成束的钩索。",
+  "core": "护送云鲸飞越一千米高空猎场",
+  "loop": "猎艇的钩索正在拖慢云鲸。扫射快艇，或从空中掠过，用翼刃斩断成束的钩索。 蓝鲸越慢，下一批猎艇越容易追上。优先击落已经挂索的目标，清空拖索即可恢复航速。",
+  "rules": "瞄准两侧飞艇射击。向挂索的飞艇靠近再点掠切，能切断附近的拖索并击落飞艇。 蓝鲸越慢，下一批猎艇越容易追上。优先击落已经挂索的目标，清空拖索即可恢复航速。",
+  "resources": "初始耐久 9。掠切的可用状态显示在按钮下方。提前击落一侧猎艇，另一侧可能已经挂索。留住翼刃来救回速度，避免鲸背持续受伤。",
+  "outcome": "护送云鲸飞越一千米高空猎场。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用掠切，P 暂停，R 重开。手机左杆掠翼，按住目标拖动射击。",
+  "scope": "第三人称 TPS，单人实时战斗。暖粉天空下成群浮岛从鲸腹下方掠过。淡蓝鲸背拖着流光，两边海盗飞艇亮起红灯。",
+  "risks": "提前击落一侧猎艇，另一侧可能已经挂索。留住翼刃来救回速度，避免鲸背持续受伤。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证掠切的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第三人称 TPS · 天鲸护送",
+    "pitch": "猎艇的钩索正在拖慢云鲸。扫射快艇，或从空中掠过，用翼刃斩断成束的钩索。",
+    "screens": [
+      {
+        "file": "shots/whaleguard-1.png",
+        "caption": "云鲸与两侧捕猎艇",
+        "steps": [
+          "#start",
+          "delay:463"
+        ]
+      },
+      {
+        "file": "shots/whaleguard-2.png",
+        "caption": "飞近猎艇切断钩索",
+        "steps": [
+          "down:d",
+          "delay:631",
+          "up:d",
+          "delay:2000",
+          "down:e"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.flight",
+    "gene.group",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.escape",
+    "gene.production",
+    "gene.exhausted",
+    "gene.fantasy",
+    "gene.driver",
+    "gene.islands",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.wave",
+    "gene.short"
+  ],
+  "production_slot": 94
+}

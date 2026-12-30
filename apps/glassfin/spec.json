@@ -1,0 +1,69 @@
+{
+  "title": "蓝渊猎潜",
+  "parent_ids": [],
+  "description": "鱼雷穿过海沟需要时间。抢先击穿潜艇的引擎，还是拦截越来越近的追击水雷？",
+  "core": "在深海击穿猎鲸号的五十四层装甲",
+  "loop": "鱼雷穿过海沟需要时间。抢先击穿潜艇的引擎，还是拦截越来越近的追击水雷？ 瞄准猎鲸号的前进方向，鱼雷需要半秒抵达。红圈转绿表示威胁已避开。",
+  "rules": "按住发射鱼雷，四发后装填。移动潜艇避开水雷终点，震荡清雷但会停火。 瞄准猎鲸号的前进方向，鱼雷需要半秒抵达。红圈转绿表示威胁已避开。",
+  "resources": "初始耐久 5。震荡的可用状态显示在按钮下方。装填时靠走位躲开已锁定的水雷。打掉攻势能争到连射时间，先攻母舰则会更快触发密集布雷。",
+  "outcome": "在深海击穿猎鲸号的五十四层装甲。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用震荡，P 暂停，R 重开。手机左杆潜航，按住目标拖动射击。",
+  "scope": "第一人称 FPS，单人实时战斗。蓝绿光束穿过水下峡谷，珊瑚礁和巨大机械潜艇交错游过舷窗。",
+  "risks": "装填时靠走位躲开已锁定的水雷。打掉攻势能争到连射时间，先攻母舰则会更快触发密集布雷。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证震荡的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第一人称 FPS · 猎杀潜艇",
+    "pitch": "鱼雷穿过海沟需要时间。抢先击穿潜艇的引擎，还是拦截越来越近的追击水雷？",
+    "screens": [
+      {
+        "file": "shots/glassfin-1.png",
+        "caption": "潜艇穿过珊瑚海沟",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/glassfin-2.png",
+        "caption": "鱼雷与水雷交错的航道",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.vehicle",
+    "gene.sight",
+    "gene.aim",
+    "gene.duel",
+    "gene.count",
+    "gene.clear",
+    "gene.expand",
+    "gene.hazard",
+    "gene.factoryworld",
+    "gene.driver",
+    "gene.islands",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 68
+}

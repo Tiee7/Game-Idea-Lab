@@ -1,0 +1,67 @@
+{
+  "title": "砂行裂甲",
+  "parent_ids": [],
+  "description": "横穿巨型步行机的炮线，用拖索拉倒它，趁机扫射露出的动力舱。",
+  "core": "击毁两台沙漠步行机的动力舱",
+  "loop": "横穿巨型步行机的炮线，用拖索拉倒它，趁机扫射露出的动力舱。 在场边挂索，朝另一头跑。倒地后的步行机无法开炮，抓紧时间输出。",
+  "rules": "点拖索自动挂腿，横移拉满索绳使巨机跪倒。扫射橙核，提前躲开红色激光。 在场边挂索，朝另一头跑。倒地后的步行机无法开炮，抓紧时间输出。",
+  "resources": "初始耐久 6。拖索的可用状态显示在按钮下方。横穿时可抢先掀翻步行机，但会暴露在扫射下。也能在安全位置耐心射击小散热口。",
+  "outcome": "击毁两台沙漠步行机的动力舱。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用拖索，P 暂停，R 重开。手机左杆奔跑，按住目标拖动射击。",
+  "scope": "第三人称 TPS，单人实时战斗。层叠流沙与巨大神庙残柱之间，六足装甲机拖行着黑烟，白金猎手拉出青色索绳。",
+  "risks": "横穿时可抢先掀翻步行机，但会暴露在扫射下。也能在安全位置耐心射击小散热口。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证拖索的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第三人称 TPS · 牵引攻坚",
+    "pitch": "横穿巨型步行机的炮线，用拖索拉倒它，趁机扫射露出的动力舱。",
+    "screens": [
+      {
+        "file": "shots/sunsplit-1.png",
+        "caption": "神庙前的巨型步行机",
+        "steps": [
+          "#start",
+          "delay:340"
+        ]
+      },
+      {
+        "file": "shots/sunsplit-2.png",
+        "caption": "挂索横移拉倒装甲",
+        "steps": [
+          "down:e",
+          "down:d",
+          "delay:1060",
+          "up:e",
+          "up:d"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.tps",
+    "gene.sight",
+    "gene.aim",
+    "gene.solo",
+    "gene.beatclock",
+    "gene.clear",
+    "gene.expand",
+    "gene.hazard",
+    "gene.factoryworld",
+    "gene.driver",
+    "gene.arena",
+    "gene.industry",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 93
+}

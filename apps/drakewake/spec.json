@@ -1,0 +1,66 @@
+{
+  "title": "霜喉坠猎",
+  "parent_ids": [],
+  "description": "驾冰翼追击山脊巨龙，瞄准燃烧的咽喉抢断吐息，或收枪冲出火海。",
+  "core": "击落霜龙，躲开标红的吐息航道",
+  "loop": "驾冰翼追击山脊巨龙，瞄准燃烧的咽喉抢断吐息，或收枪冲出火海。 喷火预告出现后才锁定航道。打断来不及时立刻向两侧飞，或在火柱落下前瞬飞。",
+  "rules": "按住龙头连发冰枪，喷火前连续四枪打断蓄力，瞬飞可穿过火线。 喷火预告出现后才锁定航道。打断来不及时立刻向两侧飞，或在火柱落下前瞬飞。",
+  "resources": "初始耐久 5。瞬飞的可用状态显示在按钮下方。开火时滑翔减速。吐息中断后能打出高伤害，提前横移则可以节省瞬飞。",
+  "outcome": "击落霜龙，躲开标红的吐息航道。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用瞬飞，P 暂停，R 重开。手机左杆滑翔，按住目标拖动射击。",
+  "scope": "第三人称 TPS，单人实时战斗。雪峰峡谷上空，巨型蓝龙收翼俯冲，背负喷射冰翼的猎人在云层间追击。",
+  "risks": "开火时滑翔减速。吐息中断后能打出高伤害，提前横移则可以节省瞬飞。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证瞬飞的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第三人称 TPS · 空中猎龙",
+    "pitch": "驾冰翼追击山脊巨龙，瞄准燃烧的咽喉抢断吐息，或收枪冲出火海。",
+    "screens": [
+      {
+        "file": "shots/drakewake-1.png",
+        "caption": "冰翼猎手追击霜龙",
+        "steps": [
+          "#start",
+          "delay:260"
+        ]
+      },
+      {
+        "file": "shots/drakewake-2.png",
+        "caption": "龙喉蓄力时机动",
+        "steps": [
+          "down:Space",
+          "down:a",
+          "delay:1420",
+          "up:a"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.tps",
+    "gene.sight",
+    "gene.aim",
+    "gene.duel",
+    "gene.beatclock",
+    "gene.clear",
+    "gene.expand",
+    "gene.hazard",
+    "gene.fantasy",
+    "gene.driver",
+    "gene.islands",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 89
+}

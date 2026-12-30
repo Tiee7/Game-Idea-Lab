@@ -1,0 +1,70 @@
+{
+  "title": "潮港夺箱",
+  "parent_ids": [],
+  "description": "击坠运货艇，抢三箱黄金回码头。多背一箱就慢一截，留着磁吸在掩体后隔空抢货。",
+  "core": "取回三只金箱并回到青色的撤离光柱",
+  "loop": "击坠运货艇，抢三箱黄金回码头。多背一箱就慢一截，留着磁吸在掩体后隔空抢货。 雷达金点是货物，青点是码头。红灯预告双发导弹，利用货柜阻挡火线。",
+  "rules": "移动靠近金箱自动拾取，横拖转向射击，磁吸会牵引七米内的全部金箱。 雷达金点是货物，青点是码头。红灯预告双发导弹，利用货柜阻挡火线。",
+  "resources": "初始耐久 100。磁吸的可用状态显示在按钮下方。击落首批运输艇后增援会逼近，携带黄金减速。下次可先移动到回程路线旁再击落目标。",
+  "outcome": "取回三只金箱并回到青色的撤离光柱。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用磁吸，P 暂停，R 重开。手机左杆穿行，左右滑动转向开火。",
+  "scope": "第一人称 FPS，单人实时战斗。日光照亮蓝湾栈桥，集装箱切分航路，浮空艇在港口起重机下巡弋。",
+  "risks": "击落首批运输艇后增援会逼近，携带黄金减速。下次可先移动到回程路线旁再击落目标。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证磁吸的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第一人称 FPS · 重载撤离",
+    "pitch": "击坠运货艇，抢三箱黄金回码头。多背一箱就慢一截，留着磁吸在掩体后隔空抢货。",
+    "screens": [
+      {
+        "file": "shots/brinevault-1.png",
+        "caption": "港口货箱与哨兵",
+        "steps": [
+          "#start",
+          "delay:420"
+        ]
+      },
+      {
+        "file": "shots/brinevault-2.png",
+        "caption": "掩体间突入取货",
+        "steps": [
+          "down:Space",
+          "down:w",
+          "delay:900",
+          "up:w",
+          "up:Space",
+          "down:ArrowLeft",
+          "delay:280",
+          "up:ArrowLeft"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.extraction",
+    "gene.sight",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.escape",
+    "gene.expand",
+    "gene.exhausted",
+    "gene.factoryworld",
+    "gene.commander",
+    "gene.network",
+    "gene.industry",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 85
+}

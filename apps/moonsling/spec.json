@@ -1,0 +1,69 @@
+{
+  "title": "月背引弧",
+  "parent_ids": [],
+  "description": "陨石被击中会裂变。趁它远时先轰碎，还是留到撞击前一秒彻底蒸发？",
+  "core": "在月球背面穿越二十四颗大陨石的轨迹",
+  "loop": "陨石被击中会裂变。趁它远时先轰碎，还是留到撞击前一秒彻底蒸发？ 紫环大陨石会分裂，红环大陨石能一炮蒸发。侧喷躲开危险红线。",
+  "rules": "侧喷改变航线，点射轨道炮。引力井把场上陨石拉向准星，便于一炮连消。 紫环大陨石会分裂，红环大陨石能一炮蒸发。侧喷躲开危险红线。",
+  "resources": "初始耐久 6。引力井的可用状态显示在按钮下方。早开炮能获得更长反应时间，也会制造额外碎片；放到近处再击破需要更快的目标切换。",
+  "outcome": "在月球背面穿越二十四颗大陨石的轨迹。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用引力井，P 暂停，R 重开。手机左杆侧喷，按住目标拖动射击。",
+  "scope": "第一人称 FPS，单人实时战斗。星环横跨月球暗面，熔岩陨石与耀眼的紫色引力井在星光中旋转。",
+  "risks": "早开炮能获得更长反应时间，也会制造额外碎片；放到近处再击破需要更快的目标切换。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证引力井的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第一人称 FPS · 陨石穿越",
+    "pitch": "陨石被击中会裂变。趁它远时先轰碎，还是留到撞击前一秒彻底蒸发？",
+    "screens": [
+      {
+        "file": "shots/moonsling-1.png",
+        "caption": "月背陨石迎面飞来",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/moonsling-2.png",
+        "caption": "引力井将陨石拉到一起",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.bullet",
+    "gene.group",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.escape",
+    "gene.production",
+    "gene.exhausted",
+    "gene.fantasy",
+    "gene.driver",
+    "gene.islands",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.wave",
+    "gene.short"
+  ],
+  "production_slot": 72
+}

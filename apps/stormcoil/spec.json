@@ -1,0 +1,69 @@
+{
+  "title": "雷暴炮台",
+  "parent_ids": [],
+  "description": "用连锁电弧拦住驶向灯塔的快艇。越发烫的炮管能引出越强的雷击，也会反噬塔身。",
+  "core": "阻止二十八艘突袭艇登陆海上灯塔",
+  "loop": "用连锁电弧拦住驶向灯塔的快艇。越发烫的炮管能引出越强的雷击，也会反噬塔身。 把电极放在最密集的船群旁。接近满热时泄雷，过热会损伤塔身并停火。",
+  "rules": "持续射击令雷电跳到邻艇。移动电极扩大附近传导范围，泄雷会消耗热量轰击全场。 把电极放在最密集的船群旁。接近满热时泄雷，过热会损伤塔身并停火。",
+  "resources": "初始耐久 7。泄雷的可用状态显示在按钮下方。等船队接近可提高连锁覆盖，最前排也会更快着陆。适时松手让炮管降温，或保留热量等下轮突袭。",
+  "outcome": "阻止二十八艘突袭艇登陆海上灯塔。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用泄雷，P 暂停，R 重开。手机左杆布极，按住目标拖动射击。",
+  "scope": "第一人称 FPS，单人实时战斗。暴雨中的青黑色海峡，铆钉炮台、岸边航标与敌方汽艇被树枝状闪电照亮。",
+  "risks": "等船队接近可提高连锁覆盖，最前排也会更快着陆。适时松手让炮管降温，或保留热量等下轮突袭。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证泄雷的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第一人称 FPS · 电弧阻击",
+    "pitch": "用连锁电弧拦住驶向灯塔的快艇。越发烫的炮管能引出越强的雷击，也会反噬塔身。",
+    "screens": [
+      {
+        "file": "shots/stormcoil-1.png",
+        "caption": "灯塔外的突袭艇",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/stormcoil-2.png",
+        "caption": "电弧跨艇传导",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.defense",
+    "gene.group",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.clear",
+    "gene.production",
+    "gene.hazard",
+    "gene.factoryworld",
+    "gene.commander",
+    "gene.islands",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.wave",
+    "gene.short"
+  ],
+  "production_slot": 73
+}

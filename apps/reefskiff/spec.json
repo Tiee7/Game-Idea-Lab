@@ -1,0 +1,69 @@
+{
+  "title": "珊瑚猎雷",
+  "parent_ids": [],
+  "description": "驾驶水翼艇冲进舰队。迎着鱼雷开启脉冲，反送一枚重雷，或侧滑远离交叉火网。",
+  "core": "在潮汐封锁前击沉海峡里的三艘战舰",
+  "loop": "驾驶水翼艇冲进舰队。迎着鱼雷开启脉冲，反送一枚重雷，或侧滑远离交叉火网。 白色尾迹指向来雷，亮起金圈时最适合反击。反雷充能期间走位避开下一波。",
+  "rules": "左右掌舵，拖动开炮。鱼雷接近时按反雷，脉冲能把鱼雷弹回敌舰。 白色尾迹指向来雷，亮起金圈时最适合反击。反雷充能期间走位避开下一波。",
+  "resources": "初始耐久 6。反雷的可用状态显示在按钮下方。反雷不消耗弹药但有冷却，故意撞向密集鱼雷能一次打回多发，也可能挨炸。",
+  "outcome": "在潮汐封锁前击沉海峡里的三艘战舰。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用反雷，P 暂停，R 重开。手机左杆掌舵，按住目标拖动射击。",
+  "scope": "第三人称 TPS，单人实时战斗。绿松石浅海中的断崖和灯塔，白色水翼艇身后涌出两股浪花。",
+  "risks": "反雷不消耗弹药但有冷却，故意撞向密集鱼雷能一次打回多发，也可能挨炸。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证反雷的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第三人称 TPS · 舰队反击",
+    "pitch": "驾驶水翼艇冲进舰队。迎着鱼雷开启脉冲，反送一枚重雷，或侧滑远离交叉火网。",
+    "screens": [
+      {
+        "file": "shots/reefskiff-1.png",
+        "caption": "珊瑚礁上的封锁舰队",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/reefskiff-2.png",
+        "caption": "绕开敌舰鱼雷",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.vehicle",
+    "gene.parry",
+    "gene.aim",
+    "gene.solo",
+    "gene.beatclock",
+    "gene.clear",
+    "gene.production",
+    "gene.hazard",
+    "gene.factoryworld",
+    "gene.driver",
+    "gene.islands",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 76
+}

@@ -1,5 +1,6 @@
 // Build a local, network-independent arcade. Only registered games are included.
 // Usage from repository root: node tools/engines/pack.mjs /tmp/game-lab.html
+import { salvo } from "../../apps/salvo/collection.js";
 import { arcadeOrder } from "../../apps/arcade-order.js";
 import { build } from "esbuild";
 import { gzipSync } from "node:zlib";
@@ -125,6 +126,8 @@ const shared = read("apps/arcade.css").replace(
   (_, f) => "url(" + uri("apps/assets/font/" + f, "font/woff2") + ")",
 );
 const payload = JSON.stringify({
+  collection: Object.fromEntries(salvo),
+  startCollection: process.argv.includes("--salvo"),
   manifests,
   thumbs,
   phaser: encode(read("apps/vendor/phaser.min.js")),

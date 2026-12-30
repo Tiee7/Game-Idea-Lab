@@ -1,0 +1,69 @@
+{
+  "title": "落日防空",
+  "parent_ids": [],
+  "description": "截击金港上空的轰炸机，瞄准机体阻止投弹，或在弹雨中布下滞留的破片网。",
+  "core": "守住金港，撑过十二架重型轰炸机的空袭",
+  "loop": "截击金港上空的轰炸机，瞄准机体阻止投弹，或在弹雨中布下滞留的破片网。 机腹亮起即将投弹。让快降到城里的炸弹先进入破片网，空袭密集时再清空。",
+  "rules": "移动炮座可缩短同侧弹道，按住开炮布网，清空可瞬间引爆所有落弹。 机腹亮起即将投弹。让快降到城里的炸弹先进入破片网，空袭密集时再清空。",
+  "resources": "初始耐久 7。清空的可用状态显示在按钮下方。每架轰炸机都能投下两轮炸弹。提前打飞机可减少威胁，等投弹后再防守能用一发拦下多枚炸弹。",
+  "outcome": "守住金港，撑过十二架重型轰炸机的空袭。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用清空，P 暂停，R 重开。手机左杆调炮，按住目标拖动射击。",
+  "scope": "第一人称 FPS，单人实时战斗。夕照中的橘色港口，成列工业吊车和黑色机翼从港湾上空掠过。",
+  "risks": "每架轰炸机都能投下两轮炸弹。提前打飞机可减少威胁，等投弹后再防守能用一发拦下多枚炸弹。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证清空的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第一人称 FPS · 港湾防空",
+    "pitch": "截击金港上空的轰炸机，瞄准机体阻止投弹，或在弹雨中布下滞留的破片网。",
+    "screens": [
+      {
+        "file": "shots/emberflak-1.png",
+        "caption": "轰炸编队与港口岸炮",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/emberflak-2.png",
+        "caption": "迎击轰炸机投下的炸弹",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.defense",
+    "gene.group",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.clear",
+    "gene.production",
+    "gene.hazard",
+    "gene.factoryworld",
+    "gene.commander",
+    "gene.islands",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.wave",
+    "gene.short"
+  ],
+  "production_slot": 66
+}

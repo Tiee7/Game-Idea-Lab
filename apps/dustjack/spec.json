@@ -1,0 +1,69 @@
+{
+  "title": "赤沙劫车",
+  "parent_ids": [],
+  "description": "咬住装甲油罐车的尾部开火。喷氮贴近后火力翻倍，飞雷也会更快砸向前挡。",
+  "core": "在油罐车驶离峡谷前击穿它的装甲",
+  "loop": "咬住装甲油罐车的尾部开火。喷氮贴近后火力翻倍，飞雷也会更快砸向前挡。 车尾红灯亮起就要撒雷。先偏开，再加速贴近打出短连射。",
+  "rules": "左右追车，按住开火沿车头直射。喷氮两秒内伤害翻倍。 车尾红灯亮起就要撒雷。先偏开，再加速贴近打出短连射。",
+  "resources": "初始耐久 6。氮气的可用状态显示在按钮下方。提早冲刺能打满输出，也会压缩躲雷时间。留到车尾的爆雷经过再贴近更安全。",
+  "outcome": "在油罐车驶离峡谷前击穿它的装甲。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用氮气，P 暂停，R 重开。手机左杆转向，按住开火，移动校准射线。",
+  "scope": "第三人称 TPS，单人实时战斗。朱红岩柱围绕黄沙公路，双排气管的蓝色越野车追击橙红油罐。",
+  "risks": "提早冲刺能打满输出，也会压缩躲雷时间。留到车尾的爆雷经过再贴近更安全。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证氮气的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第三人称 TPS · 荒漠追缉",
+    "pitch": "咬住装甲油罐车的尾部开火。喷氮贴近后火力翻倍，飞雷也会更快砸向前挡。",
+    "screens": [
+      {
+        "file": "shots/dustjack-1.png",
+        "caption": "追进赤色峡谷",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/dustjack-2.png",
+        "caption": "加速驶向外侧车道",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.vehicle",
+    "gene.glide",
+    "gene.aim",
+    "gene.duel",
+    "gene.beatclock",
+    "gene.clear",
+    "gene.expand",
+    "gene.hazard",
+    "gene.factoryworld",
+    "gene.driver",
+    "gene.track",
+    "gene.industry",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 74
+}

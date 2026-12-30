@@ -901,3 +901,33 @@ dialog {
     font-size: 13px;
   }
 }
+
+#salvo-entry {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  color: #99eff6;
+  font-weight: 700;
+}
+#salvo-entry:hover { text-decoration: underline; }
+#salvo-tabs {
+  display: flex;
+  gap: 4px;
+}
+#salvo-tabs button {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font: 600 15px system-ui;
+}
+#salvo-tabs button[aria-pressed=true] { color: #9bf3e7; background: #13414a; }
+#salvo-tabs button:last-child { color: var(--gold); }
+@media (max-width:1000px) {
+  #salvo-tabs { order:3; width:100%; }
+  #salvo-tabs button { flex:1; padding:0 2px; font-size:14px; }
+}
+@media (max-width:520px) {
+  #salvo-entry { width:100%; margin-top:6px; }
+}

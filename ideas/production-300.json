@@ -119,7 +119,37 @@
     "gdd.spanward",
     "gdd.iron-loop",
     "gdd.kiln-oath",
-    "gdd.kite-brawl"
+    "gdd.kite-brawl",
+    "gdd.emberflak",
+    "gdd.ridgeline",
+    "gdd.glassfin",
+    "gdd.breachline",
+    "gdd.hivefire",
+    "gdd.skyrail",
+    "gdd.moonsling",
+    "gdd.stormcoil",
+    "gdd.dustjack",
+    "gdd.cirruswing",
+    "gdd.reefskiff",
+    "gdd.copperline",
+    "gdd.driftbyte",
+    "gdd.voidkite",
+    "gdd.frostfang",
+    "gdd.marshbell",
+    "gdd.bastion-red",
+    "gdd.sawgarden",
+    "gdd.cryptvolt",
+    "gdd.brinevault",
+    "gdd.ironrush",
+    "gdd.starfrost",
+    "gdd.hollowcrown",
+    "gdd.drakewake",
+    "gdd.magnecho",
+    "gdd.redshroud",
+    "gdd.sporefall",
+    "gdd.sunsplit",
+    "gdd.whaleguard",
+    "gdd.nightpack"
   ],
   "reserved_slots": [
     {
@@ -184,10 +214,124 @@
     },
     {
       "slot": 66,
-      "game_id": "gdd.dualforge"
+      "game_id": "gdd.emberflak"
+    },
+    {
+      "slot": 67,
+      "game_id": "gdd.ridgeline"
+    },
+    {
+      "slot": 68,
+      "game_id": "gdd.glassfin"
+    },
+    {
+      "slot": 69,
+      "game_id": "gdd.breachline"
+    },
+    {
+      "slot": 70,
+      "game_id": "gdd.hivefire"
+    },
+    {
+      "slot": 71,
+      "game_id": "gdd.skyrail"
+    },
+    {
+      "slot": 72,
+      "game_id": "gdd.moonsling"
+    },
+    {
+      "slot": 73,
+      "game_id": "gdd.stormcoil"
+    },
+    {
+      "slot": 74,
+      "game_id": "gdd.dustjack"
+    },
+    {
+      "slot": 75,
+      "game_id": "gdd.cirruswing"
+    },
+    {
+      "slot": 76,
+      "game_id": "gdd.reefskiff"
+    },
+    {
+      "slot": 77,
+      "game_id": "gdd.copperline"
+    },
+    {
+      "slot": 78,
+      "game_id": "gdd.driftbyte"
+    },
+    {
+      "slot": 79,
+      "game_id": "gdd.voidkite"
+    },
+    {
+      "slot": 80,
+      "game_id": "gdd.frostfang"
+    },
+    {
+      "slot": 81,
+      "game_id": "gdd.marshbell"
+    },
+    {
+      "slot": 82,
+      "game_id": "gdd.bastion-red"
+    },
+    {
+      "slot": 83,
+      "game_id": "gdd.sawgarden"
+    },
+    {
+      "slot": 84,
+      "game_id": "gdd.cryptvolt"
+    },
+    {
+      "slot": 85,
+      "game_id": "gdd.brinevault"
+    },
+    {
+      "slot": 86,
+      "game_id": "gdd.ironrush"
+    },
+    {
+      "slot": 87,
+      "game_id": "gdd.starfrost"
+    },
+    {
+      "slot": 88,
+      "game_id": "gdd.hollowcrown"
+    },
+    {
+      "slot": 89,
+      "game_id": "gdd.drakewake"
+    },
+    {
+      "slot": 90,
+      "game_id": "gdd.magnecho"
+    },
+    {
+      "slot": 91,
+      "game_id": "gdd.redshroud"
+    },
+    {
+      "slot": 92,
+      "game_id": "gdd.sporefall"
+    },
+    {
+      "slot": 93,
+      "game_id": "gdd.sunsplit"
+    },
+    {
+      "slot": 94,
+      "game_id": "gdd.whaleguard"
+    },
+    {
+      "slot": 95,
+      "game_id": "gdd.nightpack"
     }
   ],
-  "in_progress_ids": [
-    "gdd.dualforge"
-  ]
+  "in_progress_ids": []
 }

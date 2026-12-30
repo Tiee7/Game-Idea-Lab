@@ -1,0 +1,69 @@
+{
+  "title": "飞轨拦截",
+  "parent_ids": [],
+  "description": "在峡谷高速列车上用激光割断拖钩。是斩断绳索保住速度，还是拆掉飞行器永绝后患？",
+  "core": "保护列车，穿过一千米封锁线抵达隧道",
+  "loop": "在峡谷高速列车上用激光割断拖钩。是斩断绳索保住速度，还是拆掉飞行器永绝后患？ 拖钩落在所在轨道就会挂车。换轨可避开落钩，速度过低时车体持续受损。",
+  "rules": "前推提速，左右换轨，持续照射机体或亮黄钩头。甩钩全解，但会损失速度。 拖钩落在所在轨道就会挂车。换轨可避开落钩，速度过低时车体持续受损。",
+  "resources": "初始耐久 100。甩钩的可用状态显示在按钮下方。割钩快却不能消灭追兵。拖拽会导致失速，判断何时牺牲当前速度解开所有拖钩。",
+  "outcome": "保护列车，穿过一千米封锁线抵达隧道。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用甩钩，P 暂停，R 重开。手机左杆驾驶，按住目标拖动射击。",
+  "scope": "第一人称 FPS，单人实时战斗。高速穿过赭红砂岩峡谷，悬浮列车在三条钢轨上疾驰，捕猎旋翼机从两侧迫近。",
+  "risks": "割钩快却不能消灭追兵。拖拽会导致失速，判断何时牺牲当前速度解开所有拖钩。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证甩钩的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第一人称 FPS · 列车追击",
+    "pitch": "在峡谷高速列车上用激光割断拖钩。是斩断绳索保住速度，还是拆掉飞行器永绝后患？",
+    "screens": [
+      {
+        "file": "shots/skyrail-1.png",
+        "caption": "疾行的轨道列车",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/skyrail-2.png",
+        "caption": "换轨追踪机械飞钩",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.driving",
+    "gene.glide",
+    "gene.aim",
+    "gene.solo",
+    "gene.beatclock",
+    "gene.escape",
+    "gene.expand",
+    "gene.exhausted",
+    "gene.factoryworld",
+    "gene.driver",
+    "gene.track",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 71
+}

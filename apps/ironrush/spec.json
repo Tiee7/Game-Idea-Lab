@@ -1,0 +1,67 @@
+{
+  "title": "熔厂突围",
+  "parent_ids": [],
+  "description": "熔潮紧追，举起霰弹枪撞开铸铁守卫。贴脸才能一枪重创，冲得太快却会撞上齐射。",
+  "core": "击破三道防线的铸铁守卫，冲到通道终点",
+  "loop": "熔潮紧追，举起霰弹枪撞开铸铁守卫。贴脸才能一枪重创，冲得太快却会撞上齐射。 贴近四米内霰弹火力翻倍，铸铁守卫启动齐射时迎着弹雨冲撞。",
+  "rules": "向前移动，横拖转向打出扇形霰弹，冲撞时穿过子弹并伤害路径上的守卫。 贴近四米内霰弹火力翻倍，铸铁守卫启动齐射时迎着弹雨冲撞。",
+  "resources": "初始耐久 100。冲撞的可用状态显示在按钮下方。停步清敌会被熔潮追上，空放冲撞则难以规避齐射；可以变换进场距离，或先拉开角度让霰弹覆盖两名守卫。",
+  "outcome": "击破三道防线的铸铁守卫，冲到通道终点。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用冲撞，P 暂停，R 重开。手机左杆突进，左右滑动转向开火。",
+  "scope": "第一人称 FPS，单人实时战斗。锻造厂烟囱间的狭窄直道，热浪追身，红色铠甲巨像守在通道上。",
+  "risks": "停步清敌会被熔潮追上，空放冲撞则难以规避齐射；可以变换进场距离，或先拉开角度让霰弹覆盖两名守卫。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证冲撞的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第一人称 FPS · 熔潮追逃",
+    "pitch": "熔潮紧追，举起霰弹枪撞开铸铁守卫。贴脸才能一枪重创，冲得太快却会撞上齐射。",
+    "screens": [
+      {
+        "file": "shots/ironrush-1.png",
+        "caption": "熔炉通道的封锁守卫",
+        "steps": [
+          "#start",
+          "delay:420"
+        ]
+      },
+      {
+        "file": "shots/ironrush-2.png",
+        "caption": "朝前冲刺越过弹道",
+        "steps": [
+          "down:w",
+          "down:Space",
+          "delay:440",
+          "#skill",
+          "delay:1190"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.action",
+    "gene.glide",
+    "gene.aim",
+    "gene.solo",
+    "gene.beatclock",
+    "gene.escape",
+    "gene.expand",
+    "gene.exhausted",
+    "gene.factoryworld",
+    "gene.commander",
+    "gene.arena",
+    "gene.industry",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 86
+}

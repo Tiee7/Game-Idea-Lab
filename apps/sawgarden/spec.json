@@ -1,0 +1,67 @@
+{
+  "title": "荆棘回刃",
+  "parent_ids": [],
+  "description": "射出贯穿花巢的飞锯，再横移接刀。提早召回保命，还是等更多刺蛛排成一线？",
+  "core": "孢子铺满林地之前摧毁四座花巢",
+  "loop": "射出贯穿花巢的飞锯，再横移接刀。提早召回保命，还是等更多刺蛛排成一线？ 飞锯回程伤害翻倍，来回共命中两次还能回血。用脚步牵引回程轨迹。",
+  "rules": "移动摇杆走位，横拖屏幕发射三枚飞锯，召回让所有飞锯立即折返。 飞锯回程伤害翻倍，来回共命中两次还能回血。用脚步牵引回程轨迹。",
+  "resources": "初始耐久 100。召回的可用状态显示在按钮下方。飞锯未回收就不能再发射，同时召回会出现短暂无刀可用的空当。换一个移动方向就能改变回程穿透的目标。",
+  "outcome": "孢子铺满林地之前摧毁四座花巢。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用召回，P 暂停，R 重开。手机左杆穿林，左右滑动转向开火。",
+  "scope": "第一人称 FPS，单人实时战斗。林间绿光从密叶间穿过，玫红荆棘从四座巨花中不断孵化。",
+  "risks": "飞锯未回收就不能再发射，同时召回会出现短暂无刀可用的空当。换一个移动方向就能改变回程穿透的目标。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证召回的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作"
+    ],
+    "mode": "第一人称 FPS · 回旋猎场",
+    "pitch": "射出贯穿花巢的飞锯，再横移接刀。提早召回保命，还是等更多刺蛛排成一线？",
+    "screens": [
+      {
+        "file": "shots/sawgarden-1.png",
+        "caption": "荆棘花巢包围猎场",
+        "steps": [
+          "#start",
+          "delay:420"
+        ]
+      },
+      {
+        "file": "shots/sawgarden-2.png",
+        "caption": "投出飞锯后改变回程",
+        "steps": [
+          "down:Space",
+          "down:a",
+          "delay:490",
+          "up:a",
+          "#skill"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.hero",
+    "gene.glide",
+    "gene.aim",
+    "gene.solo",
+    "gene.beatclock",
+    "gene.clear",
+    "gene.expand",
+    "gene.hazard",
+    "gene.fantasy",
+    "gene.commander",
+    "gene.arena",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 83
+}

@@ -1,0 +1,69 @@
+{
+  "title": "墓园霆链",
+  "parent_ids": [],
+  "description": "引诱游魂挤向避雷针，再开火引发连锁闪电。多等半秒能多电几只，也可能被围。",
+  "core": "游走躲过自爆，在四十秒内击破二十四只游魂",
+  "loop": "引诱游魂挤向避雷针，再开火引发连锁闪电。多等半秒能多电几只，也可能被围。 发红的游魂将要自爆，倒退保持距离。射击聚集的幽灵能快速充回聚魂。",
+  "rules": "移动并横拖转向，雷枪最多串联五只游魂。聚魂会在前方放下诱饵。 发红的游魂将要自爆，倒退保持距离。射击聚集的幽灵能快速充回聚魂。",
+  "resources": "初始耐久 100。聚魂的可用状态显示在按钮下方。游魂稀疏时先开火可能只击伤一只。绕过墓碑重新聚拢敌群，连杀可更早放下下一根诱饵。",
+  "outcome": "游走躲过自爆，在四十秒内击破二十四只游魂。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用聚魂，P 暂停，R 重开。手机左杆游走，左右滑动转向开火。",
+  "scope": "第一人称 FPS，单人实时战斗。紫月下的墓碑与尖顶教堂，游魂从四周飘来，蓝色电流在墓园跳跃。",
+  "risks": "游魂稀疏时先开火可能只击伤一只。绕过墓碑重新聚拢敌群，连杀可更早放下下一根诱饵。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证聚魂的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作",
+      "生存"
+    ],
+    "mode": "第一人称 FPS · 连锁灭魂",
+    "pitch": "引诱游魂挤向避雷针，再开火引发连锁闪电。多等半秒能多电几只，也可能被围。",
+    "screens": [
+      {
+        "file": "shots/cryptvolt-1.png",
+        "caption": "墓碑间出现的游魂",
+        "steps": [
+          "#start",
+          "delay:420"
+        ]
+      },
+      {
+        "file": "shots/cryptvolt-2.png",
+        "caption": "电弧枪压制聚集的敌人",
+        "steps": [
+          "#skill",
+          "down:d",
+          "delay:380",
+          "up:d",
+          "down:Space",
+          "delay:550"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.survivors",
+    "gene.group",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.clear",
+    "gene.production",
+    "gene.hazard",
+    "gene.fantasy",
+    "gene.commander",
+    "gene.arena",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.wave",
+    "gene.short"
+  ],
+  "production_slot": 84
+}

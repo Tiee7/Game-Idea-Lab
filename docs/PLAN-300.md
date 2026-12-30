@@ -1,6 +1,6 @@
 # 300 款游戏制作配额与进度
 
-目标：300 款不同玩法，覆盖 76 个主要分类。当前已验收 65/300，分类覆盖 61/76；另有 1 款制作中。
+目标：300 款不同玩法，覆盖 76 个主要分类。当前已验收 95/300，分类覆盖 62/76；另有 0 款制作中。
 
 ## 可复现规则
 
@@ -16,18 +16,18 @@
 |---|---|---:|---:|---:|
 | `gene.puzzle` | 推理解谜 | 3 | 2 | 1 |
 | `gene.strategy` | 战术策略 | 4 | 1 | 3 |
-| `gene.race` | 竞速 | 4 | 1 | 3 |
-| `gene.defense` | 据点防守 | 4 | 1 | 3 |
+| `gene.race` | 竞速 | 4 | 2 | 2 |
+| `gene.defense` | 据点防守 | 4 | 4 | 0 |
 | `gene.simulation` | 经营模拟 | 4 | 1 | 3 |
-| `gene.fps` | 第一人称射击 | 4 | 1 | 3 |
-| `gene.tps` | 第三人称射击 | 4 | 1 | 3 |
-| `gene.tactical` | 战术射击 | 4 | 3 | 1 |
-| `gene.hero` | 英雄射击 | 4 | 1 | 3 |
-| `gene.extraction` | 撤离射击 | 4 | 1 | 3 |
-| `gene.br` | 大逃杀 | 4 | 1 | 3 |
+| `gene.fps` | 第一人称射击 | 4 | 3 | 1 |
+| `gene.tps` | 第三人称射击 | 4 | 4 | 0 |
+| `gene.tactical` | 战术射击 | 4 | 4 | 0 |
+| `gene.hero` | 英雄射击 | 4 | 3 | 1 |
+| `gene.extraction` | 撤离射击 | 4 | 3 | 1 |
+| `gene.br` | 大逃杀 | 4 | 2 | 2 |
 | `gene.topdown` | 俯视射击 | 4 | 1 | 3 |
-| `gene.bullet` | 弹幕射击 | 4 | 1 | 3 |
-| `gene.action` | 动作 | 4 | 1 | 3 |
+| `gene.bullet` | 弹幕射击 | 4 | 2 | 2 |
+| `gene.action` | 动作 | 4 | 2 | 2 |
 | `gene.adventure` | 冒险 | 4 | 1 | 3 |
 | `gene.platform` | 平台跳跃 | 4 | 1 | 3 |
 | `gene.metroid` | 类银河战士恶魔城 | 4 | 1 | 3 |
@@ -52,11 +52,11 @@
 | `gene.auto` | 自走棋 | 4 | 1 | 3 |
 | `gene.open` | 开放世界 | 4 | 1 | 3 |
 | `gene.sandbox` | 沙盒 | 4 | 1 | 3 |
-| `gene.survival` | 生存 | 4 | 1 | 3 |
+| `gene.survival` | 生存 | 4 | 3 | 1 |
 | `gene.craft` | 生存建造 | 4 | 1 | 3 |
 | `gene.rogue` | 肉鸽地牢 | 4 | 1 | 3 |
 | `gene.lite` | 轻度肉鸽 | 4 | 1 | 3 |
-| `gene.survivors` | 幸存者类 | 4 | 1 | 3 |
+| `gene.survivors` | 幸存者类 | 4 | 3 | 1 |
 | `gene.farm` | 农场模拟 | 4 | 1 | 3 |
 | `gene.life` | 生活模拟 | 4 | 1 | 3 |
 | `gene.city` | 城市建设 | 4 | 1 | 3 |
@@ -64,8 +64,8 @@
 | `gene.resource` | 资源管理 | 4 | 1 | 3 |
 | `gene.automation` | 自动化工厂 | 4 | 1 | 3 |
 | `gene.transport` | 运输模拟 | 4 | 1 | 3 |
-| `gene.flight` | 飞行模拟 | 4 | 1 | 3 |
-| `gene.driving` | 驾驶模拟 | 4 | 1 | 3 |
+| `gene.flight` | 飞行模拟 | 4 | 4 | 0 |
+| `gene.driving` | 驾驶模拟 | 4 | 2 | 2 |
 | `gene.card` | 卡牌对战 | 4 | 1 | 3 |
 | `gene.deck` | 牌组构筑 | 4 | 1 | 3 |
 | `gene.tcg` | 集换式卡牌 | 4 | 1 | 3 |
@@ -81,21 +81,21 @@
 | `gene.psych` | 心理恐怖 | 4 | 1 | 3 |
 | `gene.sport` | 体育竞技 | 4 | 1 | 3 |
 | `gene.football` | 足球 | 4 | 1 | 3 |
-| `gene.vehicle` | 载具战斗 | 4 | 1 | 3 |
+| `gene.vehicle` | 载具战斗 | 4 | 4 | 0 |
 | `gene.rhythm` | 音乐节奏 | 4 | 1 | 3 |
-| `gene.runner` | 跑酷 | 4 | 0 | 4 |
+| `gene.runner` | 跑酷 | 4 | 1 | 3 |
 | `gene.idle` | 放置增量 | 4 | 0 | 4 |
 | `gene.social` | 社交推理 | 4 | 0 | 4 |
 | `gene.party` | 派对游戏 | 4 | 0 | 4 |
 | `gene.coop` | 多人合作 | 3 | 1 | 2 |
-| `gene.third-person-action` | 第三人称动作 | 3 | 1 | 2 |
+| `gene.third-person-action` | 第三人称动作 | 3 | 2 | 1 |
 | `gene.action-roguelike` | 肉鸽动作 | 3 | 2 | 1 |
 
 ## 制作队列
 
-- 制作中：黑白熔线（gdd.dualforge，清版动作）。
-- 下一空位：#67 砍杀（`gene.slash`）。
-- 尚未达配额的分类按当前完成数优先为：清版动作、砍杀、潜行、角色扮演、动作角色扮演、日式角色扮演、战棋、大型多人在线角色扮演、宠物收集、回合制策略、多人在线战术竞技、跑酷。
+- 当前没有制作中的作品。
+- 下一空位：#96 清版动作（`gene.beat`）。
+- 尚未达配额的分类按当前完成数优先为：清版动作、砍杀、潜行、角色扮演、动作角色扮演、日式角色扮演、战棋、大型多人在线角色扮演、宠物收集、回合制策略、多人在线战术竞技、放置增量。
 
 ## 验收底线
 

@@ -1,0 +1,70 @@
+{
+  "title": "雪岭破围",
+  "parent_ids": [],
+  "description": "驾驶雪橇冲下山坡，射开冰障。趁腾跃瞄准上空的围猎机，还是留着跳跃应付下一面冰墙？",
+  "core": "抵达山脚前，在空中击落八架围猎机",
+  "loop": "驾驶雪橇冲下山坡，射开冰障。趁腾跃瞄准上空的围猎机，还是留着跳跃应付下一面冰墙？ 跳起后横向转弯较慢。先对正敌机，再按腾跃。冰墙逼近时也可用跳跃躲避。",
+  "rules": "左右滑行，按住开火击碎冰墙。腾跃时自动仰射前方敌机并飞越冰墙。 跳起后横向转弯较慢。先对正敌机，再按腾跃。冰墙逼近时也可用跳跃躲避。",
+  "resources": "初始耐久 6。腾跃的可用状态显示在按钮下方。起跳能闪过冰墙并瞄准高处，落地后需要等到弹簧复位。提早起跳可以追击更多敌机。",
+  "outcome": "抵达山脚前，在空中击落八架围猎机。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用腾跃，P 暂停，R 重开。手机左杆滑行，按住开火，移动校准射线。",
+  "scope": "第三人称 TPS，单人实时战斗。雾紫雪坡穿过松林，橙色雪橇在晶蓝冰棱之间飞起，头顶掠过巡逻旋翼。",
+  "risks": "起跳能闪过冰墙并瞄准高处，落地后需要等到弹簧复位。提早起跳可以追击更多敌机。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证腾跃的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作",
+      "竞速体育"
+    ],
+    "mode": "第三人称 TPS · 雪坡突袭",
+    "pitch": "驾驶雪橇冲下山坡，射开冰障。趁腾跃瞄准上空的围猎机，还是留着跳跃应付下一面冰墙？",
+    "screens": [
+      {
+        "file": "shots/frostfang-1.png",
+        "caption": "从雪山高处出发",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/frostfang-2.png",
+        "caption": "滑过冰墙拦截无人机",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.runner",
+    "gene.jump",
+    "gene.aim",
+    "gene.solo",
+    "gene.beatclock",
+    "gene.escape",
+    "gene.expand",
+    "gene.exhausted",
+    "gene.fantasy",
+    "gene.driver",
+    "gene.track",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.fast",
+    "gene.short"
+  ],
+  "production_slot": 80
+}

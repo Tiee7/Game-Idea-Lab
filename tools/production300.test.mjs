@@ -1,20 +1,37 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { salvo } from "../apps/salvo/collection.js";
 import { buildPlan, drawSlot, renderReport } from "./production300.mjs";
 
-test("production plan gives all 76 genres a stable quota totaling 300 with 64 accepted", () => {
+test("production plan gives all 76 genres a stable quota totaling 300", () => {
   const plan = buildPlan();
   assert.equal(plan.quota.size, 76);
   assert.equal([...plan.quota.values()].reduce((a, b) => a + b, 0), 300);
   assert.ok([...plan.quota.values()].every((n) => n === 3 || n === 4));
-  assert.equal(plan.completed.size, 64);
-  assert.deepEqual([...plan.inProgress], []);
+  // Later batches can be underway without changing the status of earlier games.
+  for (let slot = 1; slot <= 65; slot++) {
+    const { game_id } = drawSlot(slot, plan);
+    assert.ok(plan.completed.has(game_id), game_id);
+  }
   assert.equal(plan.schedule.get(63), "gene.metroid");
   assert.equal(drawSlot(63, plan).game_id, "gdd.iron-loop");
   assert.equal(plan.schedule.get(64), "gene.souls");
   assert.equal(drawSlot(64, plan).genre_id, "gene.souls");
   assert.equal(drawSlot(64, plan).game_id, "gdd.kiln-oath");
+  assert.equal(drawSlot(65, plan).game_id, "gdd.kite-brawl");
   assert.equal(renderReport(plan).endsWith("\n"), false);
+});
+
+test("the 30 accepted shooters keep their reserved production slots", () => {
+  const plan = buildPlan();
+  const batch = new Set();
+  for (let slot = 66; slot <= 95; slot++) {
+    const { game_id } = drawSlot(slot, plan);
+    assert.ok(plan.completed.has(game_id), game_id);
+    assert.equal(plan.registry.get(game_id).spec.production_slot, slot);
+    batch.add(game_id);
+  }
+  assert.deepEqual(batch, new Set(salvo.keys()));
 });
 
 test("reserved games hold their slots and the next queued genre fills a gap", () => {

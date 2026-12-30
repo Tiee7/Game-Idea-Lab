@@ -1,0 +1,70 @@
+{
+  "title": "酸巢喷焰",
+  "parent_ids": [],
+  "description": "在生长的酸蚀洞穴里喷出火墙。拖动虫群让火势传开，还是强攻不断孵化的巢穴？",
+  "core": "喷射火焰，烧毁四座不断孵化的虫巢",
+  "loop": "在生长的酸蚀洞穴里喷出火墙。拖动虫群让火势传开，还是强攻不断孵化的巢穴？ 起火的虫会点燃周围同伴和巢穴，趁火势蔓延时松手回气。",
+  "rules": "拖动喷火，松手回气；移动引开虫群，气浪将虫群吹回并补充燃料。 起火的虫会点燃周围同伴和巢穴，趁火势蔓延时松手回气。",
+  "resources": "初始耐久 7。气浪的可用状态显示在按钮下方。持续喷射会耗尽燃料。先烧巢能降低孵化压力，也能让追兵聚在一起再一口气引燃。",
+  "outcome": "喷射火焰，烧毁四座不断孵化的虫巢。耐久耗尽或未能在本局限制内完成任务时失败，可立即重开。",
+  "input": "WASD 移动，方向键或鼠标控制，空格开火，E 使用气浪，P 暂停，R 重开。手机左杆引虫，按住目标拖动射击。",
+  "scope": "第一人称 FPS，单人实时战斗。绿紫荧光真菌与黑曜石钟乳交织，琥珀色虫卵在裂隙间呼吸。",
+  "risks": "持续喷射会耗尽燃料。先烧巢能降低孵化压力，也能让追兵聚在一起再一口气引燃。",
+  "acceptance": [
+    "开局能根据画面发现目标并主动开火",
+    "在战斗中验证气浪的效果与代价",
+    "从初始状态以实际操作取胜，检查不操作时的失败和重试",
+    "手机同时移动和射击，切后台后暂停"
+  ],
+  "arcade": {
+    "categories": [
+      "射击",
+      "动作",
+      "生存"
+    ],
+    "mode": "第一人称 FPS · 焚巢生存",
+    "pitch": "在生长的酸蚀洞穴里喷出火墙。拖动虫群让火势传开，还是强攻不断孵化的巢穴？",
+    "screens": [
+      {
+        "file": "shots/hivefire-1.png",
+        "caption": "虫巢开始孵化",
+        "steps": [
+          "#start",
+          "delay:530"
+        ]
+      },
+      {
+        "file": "shots/hivefire-2.png",
+        "caption": "气浪将虫群推向后方",
+        "steps": [
+          "down:Space",
+          "down:d",
+          "delay:625",
+          "up:d",
+          "#skill",
+          "delay:245",
+          "up:Space"
+        ]
+      }
+    ]
+  },
+  "gene_refs": [
+    "gene.survival",
+    "gene.group",
+    "gene.aim",
+    "gene.solo",
+    "gene.count",
+    "gene.clear",
+    "gene.production",
+    "gene.hazard",
+    "gene.fantasy",
+    "gene.commander",
+    "gene.arena",
+    "gene.protect",
+    "gene.tension",
+    "gene.volume",
+    "gene.wave",
+    "gene.short"
+  ],
+  "production_slot": 70
+}
