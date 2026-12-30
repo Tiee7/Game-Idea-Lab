@@ -4120,5 +4120,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.ringweld",
+    "kind": "idea",
+    "title": "环铸灵境",
+    "description": "在三层奇幻铸造园中收录灵兽双生体。每场有三组可选目标，只能围捕其中两组；先挑哪种、怎样围、谁领队会改变下一阶段的线材和情报。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.creature",
+      "gene.pair",
+      "gene.build",
+      "gene.solo",
+      "gene.planar",
+      "gene.loop",
+      "gene.expand",
+      "gene.hazard",
+      "gene.fantasy",
+      "gene.commander",
+      "gene.arena",
+      "gene.industry",
+      "gene.insight",
+      "gene.volume",
+      "gene.wave",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

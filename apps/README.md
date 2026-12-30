@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [107 款原型](../docs/ARCADE.md)，其中 103 款已计入 300 款验收；#103《炉盟远征》已公开可玩。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；《黑炉白轨》《星缆守夜》等均有可玩入口。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 103 款，覆盖 70/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [108 款原型](../docs/ARCADE.md)，其中 103 款已计入 300 款验收；#103《炉盟远征》已公开验收，#104《环铸灵境》开放试玩、验收中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；《黑炉白轨》《星缆守夜》等均有可玩入口。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 103 款，覆盖 70/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -159,6 +159,12 @@ python tools/offline_smoke.py /tmp/动作射击专场.html
 手机可拖动队员卡或使用卡片旁箭头，点操作按钮与地图格执行命令。方向键 / WASD 移动地图焦点，Enter 执行；P 暂停，R 在结算后重开。完整操作规则在游戏内「完整规则与操作」中。
 
 固定 #103 组合由 `node tools/production300.mjs --draw 103` 复现。`node --test apps/forgeguild.test.mjs` 检查规则和固定种子战役，`python apps/forgeguild/smoke.py` 检查触屏排序、自动保存、扩场、战役通关与五档宽度；`python apps/forgeguild/smoke.py --public` 已从线上游戏厅核验入口并打完整战役。
+
+## 环铸灵境 · #104 制作中
+
+试玩入口：[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/ringweld/)；本地服务打开 `apps/ringweld/`。用 Three.js 呈现三层逐渐扩大的奇幻铸造园：选中一组双生灵兽后，沿格点逐步布出不交叉的闭环，准确围住两只同谱伙伴。铜炉返还线材，红色热口会惩罚冒险路线；每波收录两组后还要为下一层挑领队。
+
+键盘方向键 / WASD 或下方方向按钮搭线，Backspace 退一步，Escape 撤线，Enter 闭环；P 暂停，结算后 R 换种子重开。固定 #104 组合由 `node tools/production300.mjs --draw 104` 复现。`node --test apps/ringweld.test.mjs` 检查围捕、危险、资源与完整战役；`python apps/ringweld/smoke.py` 检查触屏续战、三波通关和五档布局。当前本机规则、游戏厅往返、实机截图和三波烟测已过，公网与离线检查仍在验收中。
 
 ## 锈环回声
 

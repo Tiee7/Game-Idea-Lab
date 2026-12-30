@@ -371,7 +371,13 @@
     {
       "slot": 103,
       "game_id": "gdd.forgeguild"
+    },
+    {
+      "slot": 104,
+      "game_id": "gdd.ringweld"
     }
   ],
-  "in_progress_ids": []
+  "in_progress_ids": [
+    "gdd.ringweld"
+  ]
 }
