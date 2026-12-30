@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [106 款原型](../docs/ARCADE.md)，其中 101 款已计入 300 款验收，#102《星缆守夜》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；《黑炉白轨》《星缆守夜》等均有可玩入口。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 101 款、另有 1 款制作中，覆盖 68/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [106 款原型](../docs/ARCADE.md)，其中 102 款已计入 300 款验收；#102《星缆守夜》有完整战役和公开入口。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；《黑炉白轨》《星缆守夜》等均有可玩入口。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 102 款，覆盖 69/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -137,9 +137,9 @@ python tools/offline_smoke.py /tmp/动作射击专场.html
 
 逐款验收记录见 [acceptance.md](blackrail/acceptance.md)。运行 `node --test apps/blackrail.test.mjs`、`python apps/blackrail/smoke.py` 和 `python apps/blackrail/smoke.py --public`，分别检查规则、本机操作与线上游戏厅入口，并用实际页面控件通关四章。
 
-## 星缆守夜 · 制作中
+## 星缆守夜 · 已验收
 
-从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/starcable/)进入，或本地服务打开 `apps/starcable/`。这是 10 节点分岔星图上的三波短战役：舟手驶向星芯，测绘师扫描未知航点或压制敌影，守夜人攻击近敌或为归灯塔架盾。每轮三人各行动一次，次序由玩家决定；公开红色断纹是驶入即失败的裂隙。该作固定为 #102 战棋，完整组合可由 `node tools/production300.mjs --draw 102` 复现，目前制作中，尚未计入完成数。
+从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/starcable/)进入，或本地服务打开 `apps/starcable/`。这是 10 节点分岔星图上的三波短战役：舟手驶向星芯，测绘师扫描未知航点或压制敌影，守夜人攻击近敌或为归灯塔架盾。每轮三人各行动一次，次序由玩家决定；公开红色断纹是驶入即失败的裂隙。该作固定为 #102 战棋，完整组合可由 `node tools/production300.mjs --draw 102` 复现，已完成公开浏览器通关和逐款验收。详情见[验收记录](starcable/acceptance.md)。
 
 |按键|操作|
 |---|---|

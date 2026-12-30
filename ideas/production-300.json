@@ -155,7 +155,8 @@
     "gdd.blindshift",
     "gdd.fogpledge",
     "gdd.sky-anvil",
-    "gdd.blackrail"
+    "gdd.blackrail",
+    "gdd.starcable"
   ],
   "reserved_slots": [
     {
@@ -367,7 +368,5 @@
       "game_id": "gdd.starcable"
     }
   ],
-  "in_progress_ids": [
-    "gdd.starcable"
-  ]
+  "in_progress_ids": []
 }
