@@ -1,0 +1,27 @@
+{
+  "slug": "fps-pressure-clear-temple",
+  "title": "第一视角·古庙·压力阀控·清场",
+  "perspective": "fps",
+  "mechanic": "pressure",
+  "objective": "clear",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731080,
+  "enemyCount": 10,
+  "waves": 3,
+  "duration": 88,
+  "goalCount": 8,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. A fast clear earns the bonus cache but leaves less time to recover.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.clear"
+  ]
+}
