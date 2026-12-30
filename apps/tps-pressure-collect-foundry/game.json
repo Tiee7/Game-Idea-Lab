@@ -1,0 +1,27 @@
+{
+  "slug": "tps-pressure-collect-foundry",
+  "title": "肩后视角·铸炉·压力阀控·收集",
+  "perspective": "tps",
+  "mechanic": "pressure",
+  "objective": "collect",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731243,
+  "enemyCount": 9,
+  "waves": 6,
+  "duration": 96,
+  "goalCount": 7,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
