@@ -1,0 +1,27 @@
+{
+  "slug": "fps-wind-protect-orbital",
+  "title": "第一视角·轨道站·风偏射击·守护",
+  "perspective": "fps",
+  "mechanic": "wind",
+  "objective": "protect",
+  "world": "orbital",
+  "palette": {
+    "sky": "#10132e",
+    "ground": "#343967",
+    "accent": "#8be9fd",
+    "hazard": "#ff4d8d"
+  },
+  "seed": 731062,
+  "enemyCount": 10,
+  "waves": 5,
+  "duration": 111,
+  "goalCount": 85,
+  "tradeoff": "The gust boosts traversal while making distant shots less reliable. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
