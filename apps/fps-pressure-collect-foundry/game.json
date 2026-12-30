@@ -1,0 +1,27 @@
+{
+  "slug": "fps-pressure-collect-foundry",
+  "title": "第一视角·铸炉·压力阀控·收集",
+  "perspective": "fps",
+  "mechanic": "pressure",
+  "objective": "collect",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731093,
+  "enemyCount": 9,
+  "waves": 4,
+  "duration": 70,
+  "goalCount": 5,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
