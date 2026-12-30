@@ -1156,5 +1156,11 @@
     "game_slug": "tps-phase-protect-ice",
     "reason": "在冰原的肩后视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要防守任务资产直到 100 秒时限结束。核心取舍是：Phasing bypasses cover but briefly disables your weapon. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
     "title": "肩后视角·冰原·相位切换·守护"
+  },
+  {
+    "matrix_slug": "tps-phase-protect-temple",
+    "game_slug": "tps-phase-protect-temple",
+    "reason": "在古庙的肩后视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要防守任务资产直到 101 秒时限结束。核心取舍是：Phasing bypasses cover but briefly disables your weapon. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "title": "肩后视角·古庙·相位切换·守护"
   }
 ]
