@@ -370,5 +370,11 @@
     "game_slug": "fps-wind-clear-foundry",
     "reason": "在铸炉的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要在 4 波中逐波清除每名敌人。核心取舍是：The gust boosts traversal while making distant shots less reliable. A fast clear earns the bonus cache but leaves less time to recover.",
     "title": "第一视角·铸炉·风偏射击·清场"
+  },
+  {
+    "matrix_slug": "fps-wind-clear-ice",
+    "game_slug": "fps-wind-clear-ice",
+    "reason": "在冰原的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要在 5 波中逐波清除每名敌人。核心取舍是：The gust boosts traversal while making distant shots less reliable. A fast clear earns the bonus cache but leaves less time to recover.",
+    "title": "第一视角·冰原·风偏射击·清场"
   }
 ]
