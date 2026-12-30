@@ -1768,5 +1768,11 @@
     "game_slug": "tps-salvage-collect-ice",
     "reason": "在冰原的肩后视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要沿左右与纵深路线穿过全部 6 个补给缓存。核心取舍是：Salvaging improves damage but requires leaving safe cover. Extra crates improve the payout but expose you to another patrol.",
     "title": "肩后视角·冰原·战场回收·收集"
+  },
+  {
+    "matrix_slug": "tps-salvage-collect-temple",
+    "game_slug": "tps-salvage-collect-temple",
+    "reason": "在古庙的肩后视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要沿左右与纵深路线穿过全部 7 个补给缓存。核心取舍是：Salvaging improves damage but requires leaving safe cover. Extra crates improve the payout but expose you to another patrol.",
+    "title": "肩后视角·古庙·战场回收·收集"
   }
 ]
