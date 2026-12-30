@@ -1564,5 +1564,11 @@
     "game_slug": "tps-cover-survive-temple",
     "reason": "在古庙的肩后视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要在 49 秒倒计时中保住装甲。核心取舍是：Placed cover protects the objective but narrows your own firing lane. Holding a defensible position is safer but reduces access to supplies.",
     "title": "肩后视角·古庙·掩体推进·生存"
+  },
+  {
+    "matrix_slug": "tps-cover-protect-dock",
+    "game_slug": "tps-cover-protect-dock",
+    "reason": "在盐港的肩后视角遭遇战中，躲进掩体可大幅降低来袭伤害，但更窄的射击窗口会增加失准；玩家需要防守任务资产直到 126 秒时限结束。核心取舍是：Placed cover protects the objective but narrows your own firing lane. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "title": "肩后视角·盐港·掩体推进·守护"
   }
 ]
