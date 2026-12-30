@@ -1,0 +1,28 @@
+{
+  "slug": "tps-salvage-clear-foundry",
+  "title": "肩后视角·铸炉·战场回收·清场",
+  "perspective": "tps",
+  "mechanic": "salvage",
+  "objective": "clear",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731278,
+  "enemyCount": 13,
+  "waves": 5,
+  "duration": 97,
+  "goalCount": 11,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. A fast clear earns the bonus cache but leaves less time to recover.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.clear",
+    "gene.count"
+  ]
+}
