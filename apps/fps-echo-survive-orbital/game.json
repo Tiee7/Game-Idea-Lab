@@ -1,0 +1,27 @@
+{
+  "slug": "fps-echo-survive-orbital",
+  "title": "第一视角·轨道站·回声扫描·生存",
+  "perspective": "fps",
+  "mechanic": "echo",
+  "objective": "survive",
+  "world": "orbital",
+  "palette": {
+    "sky": "#10132e",
+    "ground": "#343967",
+    "accent": "#8be9fd",
+    "hazard": "#ff4d8d"
+  },
+  "seed": 731007,
+  "enemyCount": 9,
+  "waves": 6,
+  "duration": 52,
+  "goalCount": 52,
+  "tradeoff": "Firing marks your position; wait for the pulse to locate targets. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
