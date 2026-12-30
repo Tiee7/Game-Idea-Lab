@@ -10,7 +10,18 @@
     "license": "reserved",
     "sources": [],
     "relations": [],
-    "gene_refs": ["gene.tps", "gene.cover", "gene.aim", "gene.tension", "gene.deliberate", "gene.short", "gene.solo"],
+    "gene_refs": [
+      "gene.tps",
+      "gene.sight",
+      "gene.aim",
+      "gene.solo",
+      "gene.clear",
+      "gene.exhausted",
+      "gene.arena",
+      "gene.tension",
+      "gene.deliberate",
+      "gene.short"
+    ],
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
@@ -37,10 +48,21 @@
       "Clear all three two-hit guards to win, or let armor reach zero to lose; reset permits another lane choice."
     ],
     "arcade": {
-      "categories": ["射击", "动作"],
+      "categories": [
+        "射击",
+        "动作"
+      ],
       "mode": "单人 · 3个守卫",
       "pitch": "开一条枪线，也拆掉自己的掩护。",
-      "screens": [{"file": "shots/breakwall-1.png", "caption": "破墙突入 · 实机画面", "steps": ["#start"]}]
+      "screens": [
+        {
+          "file": "shots/breakwall-1.png",
+          "caption": "破墙突入 · 实机画面",
+          "steps": [
+            "#start"
+          ]
+        }
+      ]
     }
   }
 }

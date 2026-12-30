@@ -532,5 +532,32 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.breakwall",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "BREAKWALL",
+    "description": "A third-person breach where a shot can open a lane to a guarded objective, but every broken panel also removes the player's shelter.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.sight",
+      "gene.aim",
+      "gene.solo",
+      "gene.clear",
+      "gene.exhausted",
+      "gene.arena",
+      "gene.tension",
+      "gene.deliberate",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
