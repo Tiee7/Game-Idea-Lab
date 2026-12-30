@@ -1,0 +1,27 @@
+{
+  "slug": "fps-cover-extract-dock",
+  "title": "第一视角·盐港·掩体推进·撤离",
+  "perspective": "fps",
+  "mechanic": "cover",
+  "objective": "extract",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731121,
+  "enemyCount": 8,
+  "waves": 4,
+  "duration": 124,
+  "goalCount": 1,
+  "tradeoff": "Placed cover protects the objective but narrows your own firing lane. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape"
+  ]
+}
