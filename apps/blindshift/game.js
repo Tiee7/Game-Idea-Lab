@@ -159,7 +159,9 @@ export function move(run, cell) {
   if (level.relays.includes(cell) && !run.found.includes(cell)) run.found.push(cell);
   if (cell === level.exit) {
     run.status = run.wave === LEVELS.length - 1 ? "won" : "cleared";
-    run.message = run.status === "won" ? "三班黑匣全部送出，巡灯没有抓到你。" : "本班黑匣已送出。可整备后进入扩建工段。";
+    finishAction(run);
+    if (run.status === "cleared") run.message = "本班黑匣已送出。可整备后进入扩建工段。";
+    if (run.status === "won") run.message = "三班黑匣全部送出，巡灯没有抓到你。";
     return true;
   }
   finishAction(run);

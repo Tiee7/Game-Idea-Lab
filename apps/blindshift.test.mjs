@@ -31,6 +31,23 @@ test("blindshift: extraction stays locked until every black box is collected", (
   assert.equal(run.status, "playing");
 });
 
+test("blindshift: extraction advances the sweep and a final exposed hit can catch the operator", () => {
+  const run = createRun();
+  start(run);
+  run.position = "3,2";
+  run.route = ["0,2", "0,1", "1,1", "1,2", "2,2", "3,2"];
+  run.found = [...LEVELS[0].relays];
+  run.alert = 2;
+  run.shutters[0].orientation = 1;
+  run.scanIndex = LEVELS[0].scans.indexOf(LEVELS[0].exit);
+  const turn = run.turn;
+  assert.equal(move(run, LEVELS[0].exit), true);
+  assert.equal(run.turn, turn + 1);
+  assert.equal(run.lastScan, LEVELS[0].exit);
+  assert.equal(run.status, "caught");
+  assert.equal(run.alert, ALERT_LIMIT);
+});
+
 test("blindshift: a shadow tile clears alert even when the scan lands there", () => {
   const run = createRun();
   start(run);

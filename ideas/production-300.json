@@ -151,7 +151,8 @@
     "gdd.whaleguard",
     "gdd.nightpack",
     "gdd.windchain",
-    "gdd.foldrail"
+    "gdd.foldrail",
+    "gdd.blindshift"
   ],
   "reserved_slots": [
     {
@@ -347,7 +348,5 @@
       "game_id": "gdd.blindshift"
     }
   ],
-  "in_progress_ids": [
-    "gdd.blindshift"
-  ]
+  "in_progress_ids": []
 }
