@@ -124,5 +124,11 @@
     "game_slug": "fps-echo-survive-ice",
     "reason": "在冰原的第一视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要在 54 秒倒计时中保住装甲。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Holding a defensible position is safer but reduces access to supplies.",
     "title": "第一视角·冰原·回声扫描·生存"
+  },
+  {
+    "matrix_slug": "fps-echo-survive-temple",
+    "game_slug": "fps-echo-survive-temple",
+    "reason": "在古庙的第一视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要在 55 秒倒计时中保住装甲。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "第一视角·古庙·回声扫描·生存"
   }
 ]
