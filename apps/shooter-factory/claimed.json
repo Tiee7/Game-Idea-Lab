@@ -100,5 +100,11 @@
     "game_slug": "fps-echo-clear-temple",
     "reason": "在古庙的第一视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要在 4 波中逐波清除每名敌人。核心取舍是：Firing marks your position; wait for the pulse to locate targets. A fast clear earns the bonus cache but leaves less time to recover.",
     "title": "第一视角·古庙·回声扫描·清场"
+  },
+  {
+    "matrix_slug": "fps-echo-survive-dock",
+    "game_slug": "fps-echo-survive-dock",
+    "reason": "在盐港的第一视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要在 51 秒倒计时中保住装甲。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "第一视角·盐港·回声扫描·生存"
   }
 ]
