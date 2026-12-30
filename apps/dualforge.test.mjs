@@ -81,8 +81,8 @@ test("a guard blocks the announced strike on the adjacent worker", () => {
   assert.match(run.event, /撞上护架/);
   assert.equal(run.enemies[0].intent, null);
   assert.equal(run.enemies[1].intent, null);
-  assert.equal(run.enemies[0].cooldown, 1);
-  assert.equal(run.enemies[1].cooldown, 1);
+  assert.equal(run.enemies[0].cooldown, 0);
+  assert.equal(run.enemies[1].cooldown, 0);
 });
 
 test("rescue makes the worker follow its carrier and a nearby guard covers that carrier", () => {

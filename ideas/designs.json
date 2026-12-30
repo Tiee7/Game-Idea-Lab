@@ -3831,8 +3831,7 @@
           "file": "shots/dualforge-1.png",
           "caption": "首段炉区的敌群预告与热口布局",
           "steps": [
-            "#start",
-            "delay:200"
+            "#start"
           ]
         },
         {
@@ -3840,8 +3839,7 @@
           "caption": "双人小队推进到中央炉工附近",
           "steps": [
             "[data-move='right']",
-            "[data-move='right']",
-            "delay:200"
+            "[data-move='right']"
           ]
         }
       ]

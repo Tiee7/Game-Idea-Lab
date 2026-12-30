@@ -22,8 +22,8 @@
     "mode": "单人 · 三段熔炉撤离",
     "pitch": "黑白两手合力拆解敌群，再转动中央炉台，把热口与墙换到安全的位置。",
     "screens": [
-      { "file": "shots/dualforge-1.png", "caption": "首段炉区的敌群预告与热口布局", "steps": ["#start", "delay:200"] },
-      { "file": "shots/dualforge-2.png", "caption": "双人小队推进到中央炉工附近", "steps": ["[data-move='right']", "[data-move='right']", "delay:200"] }
+      { "file": "shots/dualforge-1.png", "caption": "首段炉区的敌群预告与热口布局", "steps": ["#start"] },
+      { "file": "shots/dualforge-2.png", "caption": "双人小队推进到中央炉工附近", "steps": ["[data-move='right']", "[data-move='right']"] }
     ]
   },
   "gene_refs": [

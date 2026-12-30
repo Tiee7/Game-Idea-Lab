@@ -238,6 +238,50 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && run.status === "playing") { togglePause(run); sync(); }
 });
 
+const fullscreenButton = $("fullscreen");
+let previousScrollY = 0;
+const nativeFullscreen = () => document.fullscreenElement || document.webkitFullscreenElement;
+function displayFullscreen(active) {
+  const root = document.documentElement;
+  const wasActive = root.classList.contains("play-focus");
+  if (active && !wasActive) previousScrollY = window.scrollY;
+  root.classList.toggle("play-focus", active);
+  root.classList.toggle("page-focus", active && !nativeFullscreen());
+  fullscreenButton.setAttribute("aria-pressed", String(active));
+  fullscreenButton.title = active ? "退出全屏" : "全屏";
+  fullscreenButton.setAttribute("aria-label", fullscreenButton.title);
+  fullscreenButton.querySelector("[data-fullscreen-text]").textContent = active ? "退出" : "全屏";
+  if (!active && wasActive) window.scrollTo(0, previousScrollY);
+}
+function syncFullscreen() {
+  displayFullscreen(nativeFullscreen() === document.documentElement);
+}
+fullscreenButton.addEventListener("click", async () => {
+  if (nativeFullscreen()) {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    try { await exit.call(document); } catch { /* The system may already have exited. */ }
+    syncFullscreen();
+  } else if (document.documentElement.classList.contains("play-focus")) displayFullscreen(false);
+  else {
+    displayFullscreen(true);
+    const enter = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+    if (!enter || (document.fullscreenEnabled ?? document.webkitFullscreenEnabled) === false) return;
+    try { await enter.call(document.documentElement, { navigationUI: "hide" }); if (nativeFullscreen()) syncFullscreen(); }
+    catch { /* The in-page view already fills the available viewport. */ }
+  }
+});
+document.addEventListener("fullscreenchange", syncFullscreen);
+document.addEventListener("webkitfullscreenchange", syncFullscreen);
+window.addEventListener("pagehide", () => displayFullscreen(false));
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && document.documentElement.classList.contains("page-focus") &&
+      !document.querySelector("dialog[open]")) {
+    event.stopImmediatePropagation();
+    displayFullscreen(false);
+  }
+}, true);
+syncFullscreen();
+
 function repeatMoves(time) {
   if (heldMove && run.status === "playing" && time - lastMoveAt >= 165) {
     lastMoveAt = time;
