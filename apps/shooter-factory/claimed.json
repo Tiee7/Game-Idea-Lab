@@ -64,5 +64,11 @@
     "game_slug": "shard-circuit",
     "reason": "A shoulder-view shooter breaks linked shields and times exposed-core damage in an orbital arena.",
     "title": "碎链回路"
+  },
+  {
+    "matrix_slug": "fps-echo-protect-orbital",
+    "game_slug": "quiet-meridian",
+    "reason": "A first-person signal pulse protects an orbital convoy while scan pressure and rifle cooldown compete.",
+    "title": "静默子午线"
   }
 ]

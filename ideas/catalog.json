@@ -680,5 +680,29 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.quiet-meridian",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "静默子午线",
+    "description": "在敌方扫描锁定的护送走廊中射击通讯信标：短脉冲让步枪尽快恢复但路线迅速暴露，深度干扰替车队争取安全时间却让枪管冷却。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.sight",
+      "gene.protect",
+      "gene.solo",
+      "gene.tension",
+      "gene.deliberate",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
