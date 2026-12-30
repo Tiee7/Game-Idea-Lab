@@ -856,5 +856,11 @@
     "game_slug": "fps-salvage-protect-orbital",
     "reason": "在轨道站的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要防守任务资产直到 140 秒时限结束。核心取舍是：Salvaging improves damage but requires leaving safe cover. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
     "title": "第一视角·轨道站·战场回收·守护"
+  },
+  {
+    "matrix_slug": "fps-salvage-protect-foundry",
+    "game_slug": "fps-salvage-protect-foundry",
+    "reason": "在铸炉的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要防守任务资产直到 95 秒时限结束。核心取舍是：Salvaging improves damage but requires leaving safe cover. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "title": "第一视角·铸炉·战场回收·守护"
   }
 ]
