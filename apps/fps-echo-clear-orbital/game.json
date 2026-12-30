@@ -1,0 +1,27 @@
+{
+  "slug": "fps-echo-clear-orbital",
+  "title": "第一视角·轨道站·回声扫描·清场",
+  "perspective": "fps",
+  "mechanic": "echo",
+  "objective": "clear",
+  "world": "orbital",
+  "palette": {
+    "sky": "#10132e",
+    "ground": "#343967",
+    "accent": "#8be9fd",
+    "hazard": "#ff4d8d"
+  },
+  "seed": 731002,
+  "enemyCount": 12,
+  "waves": 5,
+  "duration": 97,
+  "goalCount": 10,
+  "tradeoff": "Firing marks your position; wait for the pulse to locate targets. A fast clear earns the bonus cache but leaves less time to recover.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.clear"
+  ]
+}
