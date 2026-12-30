@@ -1,0 +1,46 @@
+{
+  "idea": {
+    "id": "idea.breakwall",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "BREAKWALL",
+    "description": "A third-person breach where a shot can open a lane to a guarded objective, but every broken panel also removes the player's shelter.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": ["gene.tps", "gene.cover", "gene.aim", "gene.tension", "gene.deliberate", "gene.short", "gene.solo"],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
+  },
+  "design": {
+    "id": "gdd.breakwall",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.breakwall",
+    "idea_version": 1,
+    "title": "BREAKWALL",
+    "core": "Clear three guards by opening selected firing lanes through destructible cover, then survive their exposed return fire.",
+    "loop": "Read the guards and panels from an over-the-shoulder view, reposition or fire twice into a panel, exploit the new lane, and move again when return fire starts.",
+    "rules": "WASD moves. Aim with the mouse or arrow keys. Space or Fire shoots, with a 0.32-second shot cadence. Panels take two hits and block shots both ways until broken. Enemies take two hits. Once a panel is broken, guards with a clear lane deal 12 armor damage every 2.3 seconds. Clear all three guards to win; armor at zero loses.",
+    "resources": "One 3-guard breach, three destructible panels, 100 armor, unlimited single shots.",
+    "outcome": "Eliminate all guards to secure the breach; lose all armor and the run ends. Reset or replay to choose a different cover lane and approach.",
+    "input": "WASD move, mouse aim, left/right arrows turn, Space or Fire shoot, P pause, Reset run restarts.",
+    "scope": "Playable browser Canvas third-person arena with original vector and CSS art; no third-party assets.",
+    "risks": "The tempting mistake is finishing a damaged panel while still lined up behind it: the same opening that exposes the guard exposes the player. Panel damage feedback, guard silhouettes and armor loss let players learn when to reposition first.",
+    "prototype": "breakwall/index.html",
+    "acceptance": [
+      "Start a run and shoot an intact panel twice: its visual state changes on the first hit and it breaks on the second, opening the firing lane.",
+      "Shoot a guard through an open lane and observe that exposed guards can damage the player; moving out of that lane avoids the next attack.",
+      "Clear all three two-hit guards to win, or let armor reach zero to lose; reset permits another lane choice."
+    ],
+    "arcade": {
+      "categories": ["射击", "动作"],
+      "mode": "单人 · 3个守卫",
+      "pitch": "开一条枪线，也拆掉自己的掩护。",
+      "screens": [{"file": "shots/breakwall-1.png", "caption": "破墙突入 · 实机画面", "steps": ["#start"]}]
+    }
+  }
+}
