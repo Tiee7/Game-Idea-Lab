@@ -484,5 +484,11 @@
     "game_slug": "fps-wind-extract-orbital",
     "reason": "在轨道站的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要削减巡逻队并在 121 秒窗口内进入撤离门。核心取舍是：The gust boosts traversal while making distant shots less reliable. The direct route is exposed; the longer flank costs time and ammunition.",
     "title": "第一视角·轨道站·风偏射击·撤离"
+  },
+  {
+    "matrix_slug": "fps-wind-extract-foundry",
+    "game_slug": "fps-wind-extract-foundry",
+    "reason": "在铸炉的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要削减巡逻队并在 122 秒窗口内进入撤离门。核心取舍是：The gust boosts traversal while making distant shots less reliable. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "第一视角·铸炉·风偏射击·撤离"
   }
 ]
