@@ -1,0 +1,48 @@
+{
+  "idea": {
+    "id": "idea.echo-breach",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "回声破口",
+    "description": "在潜伏哨兵封锁的舱段中，用高风险声呐换取短暂敌情，或保持安静摸索射击角度。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {"genre": "第一人称射击", "tradeoff": "扫描提高警戒并加快敌人逼近"}
+  },
+  "design": {
+    "id": "gdd.echo-breach",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.echo-breach",
+    "idea_version": 1,
+    "title": "回声破口",
+    "core": "在黑暗舱段定位并清除六台哨兵，利用扫描获得情报但承受更强追击。",
+    "loop": "选择移动路线和转向，决定何时发射回声脉冲，依照短暂轮廓开火或继续静默移动。",
+    "rules": "WASD移动，方向键或拖动画面转向，空格/开火键射击，E/扫描键发射脉冲。每台哨兵需两发命中；扫描显示所有存活哨兵并推高警戒，警戒期间哨兵更快追击且攻击更频繁。",
+    "resources": "单人单局，六台双命中哨兵，12发弹药，脉冲冷却5.2秒。",
+    "outcome": "清除全部哨兵获胜；装甲归零失败；可随时重置再试。",
+    "input": "WASD移动，左右方向键或鼠标拖动转向，空格或开火按钮射击，E或扫描按钮扫描，P暂停。",
+    "scope": "浏览器Canvas伪3D第一人称短局；矢量绘制，无第三方素材。",
+    "risks": "玩家可能把扫描当作无代价侦察；观察警戒提示与敌人逼近能否促使玩家改变扫描时机。容易选错的判断是在敌人集中时连续扫描，玩家可利用警戒期结束后再发脉冲。",
+    "prototype": "echo-breach/index.html",
+    "acceptance": [
+      "扫描立即显现存活哨兵并提高警戒，重复扫描受冷却限制。",
+      "未扫描且警戒低时保持移动并用瞄准线射击；扫描后观察哨兵逼近，再重置尝试更谨慎的扫描时机。",
+      "清除六台哨兵可获胜，装甲归零会失败，暂停不推进模拟。"
+    ],
+    "arcade": {
+      "categories": ["射击", "动作"],
+      "mode": "单人 · 6个目标",
+      "pitch": "回声能看见敌人，也会让敌人找到你。",
+      "screens": [
+        {"file": "shots/echo-breach-1.png", "caption": "舱段渗透 · 实机画面", "steps": ["#start"]}
+      ]
+    }
+  }
+}
