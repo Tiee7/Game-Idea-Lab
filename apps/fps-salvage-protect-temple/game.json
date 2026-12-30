@@ -1,0 +1,28 @@
+{
+  "slug": "fps-salvage-protect-temple",
+  "title": "第一视角·古庙·战场回收·守护",
+  "perspective": "fps",
+  "mechanic": "salvage",
+  "objective": "protect",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731140,
+  "enemyCount": 8,
+  "waves": 3,
+  "duration": 97,
+  "goalCount": 79,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover",
+    "gene.count"
+  ]
+}
