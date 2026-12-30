@@ -1,0 +1,27 @@
+{
+  "slug": "fps-echo-clear-foundry",
+  "title": "第一视角·铸炉·回声扫描·清场",
+  "perspective": "fps",
+  "mechanic": "echo",
+  "objective": "clear",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731003,
+  "enemyCount": 13,
+  "waves": 6,
+  "duration": 98,
+  "goalCount": 11,
+  "tradeoff": "Firing marks your position; wait for the pulse to locate targets. A fast clear earns the bonus cache but leaves less time to recover.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.clear"
+  ]
+}
