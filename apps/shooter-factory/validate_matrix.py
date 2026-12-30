@@ -10,6 +10,8 @@ ROOT = HERE.parents[1]
 MATRIX = HERE / 'matrix.json'
 CLAIMED = HERE / 'claimed.json'
 CATALOG = ROOT / 'genes' / 'catalog.json'
+IDEAS = ROOT / 'ideas' / 'catalog.json'
+DESIGNS = ROOT / 'ideas' / 'designs.json'
 EXPECTED_FIELDS = {'slug','title','perspective','mechanic','objective','world','palette','seed','enemyCount','waves','duration','goalCount','tradeoff','gene_refs'}
 EXPECTED_PALETTE = {'sky','ground','accent','hazard'}
 PERSPECTIVES = {'fps','tps'}
@@ -26,7 +28,11 @@ def main():
     rows = json.loads(MATRIX.read_text())
     claimed = json.loads(CLAIMED.read_text()) if CLAIMED.exists() else []
     catalog = json.loads(CATALOG.read_text())
+    ideas = json.loads(IDEAS.read_text())
+    designs = json.loads(DESIGNS.read_text())
     genes = {g['id']: g for g in catalog if g.get('kind') == 'gene' and g.get('status') == 'active'}
+    ideas_by_id = {row['id']: row for row in ideas}
+    designs_by_prototype = {row['prototype']: row for row in designs if row.get('prototype')}
     expected = set(itertools.product(PERSPECTIVES, MECHANICS, OBJECTIVES, WORLDS))
     tuples = set()
     slugs, titles, seeds = set(), set(), set()
@@ -63,6 +69,12 @@ def main():
         require(entry['game_slug'] not in claimed_games, f"duplicate claimed game {entry['game_slug']}")
         require((ROOT / 'apps' / entry['game_slug'] / 'index.html').is_file(), f"missing claimed game {entry['game_slug']}")
         require(entry['title'] and len(entry['reason']) >= 30, 'claim needs title and rationale')
+        design = designs_by_prototype.get(entry['game_slug'] + '/index.html')
+        idea = ideas_by_id.get(design['idea_id']) if design else None
+        require(idea is not None and design is not None, f"claimed game {entry['game_slug']} is not registered")
+        require(design['prototype'] == entry['game_slug'] + '/index.html', f"invalid claimed prototype {entry['game_slug']}")
+        perspective = row_by_slug[entry['matrix_slug']]['perspective']
+        require('gene.' + perspective in idea['gene_refs'], f"claimed game {entry['game_slug']} is not {perspective.upper()}")
         claimed_matrix.add(entry['matrix_slug'])
         claimed_games.add(entry['game_slug'])
     require(len(claimed) == 10, f'expected 10 completed shooters to count toward the 300-game target, found {len(claimed)}')
