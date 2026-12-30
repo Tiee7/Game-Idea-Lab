@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d0f" />
+  <meta name="description" content="回合制工业近战：修复断轨、导开炉芯威胁、斩杀机器并完成闭环返程。" />
+  <title>折轨断锋 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="foldrail">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=foldrail#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="cabinet">
+      <aside class="briefing">
+        <p class="eyebrow">回合制近战 · Three.js</p>
+        <h1>折轨断锋</h1>
+        <p class="lead">先封住进炉线，再把追兵领到弧刃前。</p>
+        <div class="mission-card">
+          <span>当前班次</span>
+          <strong id="chapter-label">铆线下班 · 1 / 3</strong>
+          <p id="objective">旋转断开的道岔，完成闭环巡线并斩杀配额。</p>
+        </div>
+        <div class="meters" aria-label="线路状态">
+          <div class="meter"><span>闭合道岔</span><b id="circuit">0 / 4</b></div>
+          <div class="meter"><span>斩杀配额</span><b id="quota">0 / 4</b></div>
+          <div class="meter"><span>货心</span><b id="core">5 / 5</b></div>
+          <div class="meter"><span>车体</span><b id="hull">3 / 3</b></div>
+        </div>
+        <details id="manual" class="manual">
+          <summary>操作与完整规则</summary>
+          <div class="manual-copy">
+            <p>每一章是一条被切断的工业货运环线。断口两端有同编号道岔；开局先选一端，把检修车开到断口旁，再旋转道岔四分之一圈。道岔接通外环后，通往炉芯的进攻线会关闭，来袭机被导进可斩的外圈。</p>
+            <p>线路全部接通后，从当前轨位开始记录一整圈。至少经过每个站点一次并回到起点，才算完成闭环。还要击毁本章配额；货心或车体归零都会失败。</p>
+            <p><strong>弧刃沿车头方向扫同站和前两站。</strong>盾牌机正面受 1 点伤害，绕到它背后可一刀击毁。点选目标后按 F 或点「铆钉枪」，射程 3 站；来袭 ETA 不超过 3 的目标也能射中，未击毁时会被钉停一回合。多目标连斩或从盾机背后击毁可回收一发铆钉弹。</p>
+            <p>每个有效动作都会推进来袭 ETA 和外圈敌机。红色短线通向炉芯；白色闭合道岔会把敌人转入外圈。若敌机下一步会撞上车体，可以抬护架挡一次撞击。三章会逐步扩展轨线、敌群与击杀配额，当前进度自动保存在本机浏览器。</p>
+          </div>
+        </details>
+        <p class="keyline"><kbd>A</kbd><kbd>D</kbd> 行驶　<kbd>E</kbd> 修线　<kbd>J</kbd> 挥刃　<kbd>F</kbd> 射击　<kbd>G</kbd> 护架　<kbd>P</kbd> 暂停</p>
+      </aside>
+
+      <section class="deck" aria-label="折轨断锋游戏区">
+        <div class="hud">
+          <span class="hud-title"><i></i><strong id="status">待开班</strong></span>
+          <span class="hud-stat">回合 <b id="turn">0</b></span>
+          <span class="hud-stat ammo">铆钉 <b id="ammo">3 / 3</b></span>
+          <button id="pause" class="chip" type="button" aria-pressed="false" disabled>暂停</button>
+          <button id="reset" class="chip" type="button">重开本章</button>
+        </div>
+
+        <div id="stage" class="stage" aria-label="工业货运环线三维战场">
+          <canvas id="world" aria-label="3D 工业战场"></canvas>
+          <canvas id="fallback" aria-label="战术轨道图" hidden></canvas>
+          <div class="stage-top" aria-live="polite">
+            <span id="chapter-kicker">NIGHT SHIFT / 01</span>
+            <span id="threat-readout">进炉线等待来袭</span>
+          </div>
+          <div class="stage-bottom">
+            <span id="event">启动检修车。每次有效行动后，所有敌人都会推进一步。</span>
+            <span id="position">轨位 1 / 12</span>
+          </div>
+          <div id="overlay" class="overlay">
+            <div class="overlay-card">
+              <p class="signal">FOUNDRY LOOP // SHIFT 01</p>
+              <h2 id="overlay-title">封住炉芯进线</h2>
+              <p id="overlay-copy">先修最近的断轨；红色 ETA 到零前必须把相应道岔接回外环。</p>
+              <button id="start" class="primary" type="button">启动检修车　▶</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="回合动作">
+          <div class="drive-cluster">
+            <button id="drive-back" class="control" type="button" aria-label="逆向行驶"><b>←</b><span>逆向行驶</span><kbd>A</kbd></button>
+            <button id="drive-forward" class="control" type="button" aria-label="顺向行驶"><b>→</b><span>顺向行驶</span><kbd>D</kbd></button>
+          </div>
+          <div class="action-cluster">
+            <button id="slash" class="control blade" type="button"><b>╱</b><span>挥刃</span><kbd>J</kbd></button>
+            <button id="fire" class="control nail" type="button"><b>◎</b><span>铆钉枪</span><kbd>F</kbd></button>
+            <button id="brace" class="control brace" type="button"><b>▰</b><span>抬护架</span><kbd>G</kbd></button>
+          </div>
+        </div>
+
+        <section class="target-panels" aria-label="可见目标">
+          <div class="panel-head"><h2>进炉预警</h2><span>按 ETA 选择优先级</span></div>
+          <div id="target-list" class="target-list" aria-live="polite"></div>
+          <div class="panel-head switches-head"><h2>断轨道岔</h2><span>停在缺口端点才能旋转</span></div>
+          <div id="switch-list" class="switch-list"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="play.js"></script>
+</body>
+</html>
