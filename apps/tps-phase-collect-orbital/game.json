@@ -1,0 +1,27 @@
+{
+  "slug": "tps-phase-collect-orbital",
+  "title": "肩后视角·轨道站·相位切换·收集",
+  "perspective": "tps",
+  "mechanic": "phase",
+  "objective": "collect",
+  "world": "orbital",
+  "palette": {
+    "sky": "#10132e",
+    "ground": "#343967",
+    "accent": "#8be9fd",
+    "hazard": "#ff4d8d"
+  },
+  "seed": 731192,
+  "enemyCount": 8,
+  "waves": 3,
+  "duration": 103,
+  "goalCount": 4,
+  "tradeoff": "Phasing bypasses cover but briefly disables your weapon. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
