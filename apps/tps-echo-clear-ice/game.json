@@ -1,0 +1,27 @@
+{
+  "slug": "tps-echo-clear-ice",
+  "title": "肩后视角·冰原·回声扫描·清场",
+  "perspective": "tps",
+  "mechanic": "echo",
+  "objective": "clear",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731154,
+  "enemyCount": 14,
+  "waves": 5,
+  "duration": 111,
+  "goalCount": 12,
+  "tradeoff": "Firing marks your position; wait for the pulse to locate targets. A fast clear earns the bonus cache but leaves less time to recover.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.clear"
+  ]
+}
