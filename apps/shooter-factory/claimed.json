@@ -406,5 +406,11 @@
     "game_slug": "fps-wind-survive-ice",
     "reason": "在冰原的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要在 56 秒倒计时中保住装甲。核心取舍是：The gust boosts traversal while making distant shots less reliable. Holding a defensible position is safer but reduces access to supplies.",
     "title": "第一视角·冰原·风偏射击·生存"
+  },
+  {
+    "matrix_slug": "fps-wind-survive-temple",
+    "game_slug": "fps-wind-survive-temple",
+    "reason": "在古庙的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要在 57 秒倒计时中保住装甲。核心取舍是：The gust boosts traversal while making distant shots less reliable. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "第一视角·古庙·风偏射击·生存"
   }
 ]
