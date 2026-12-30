@@ -976,5 +976,11 @@
     "game_slug": "tps-echo-survive-orbital",
     "reason": "在轨道站的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要在 58 秒倒计时中保住装甲。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Holding a defensible position is safer but reduces access to supplies.",
     "title": "肩后视角·轨道站·回声扫描·生存"
+  },
+  {
+    "matrix_slug": "tps-echo-survive-foundry",
+    "game_slug": "tps-echo-survive-foundry",
+    "reason": "在铸炉的肩后视角遭遇战中，发出回声脉冲，短暂显形敌人；射击也会暴露你的位置；玩家需要在 59 秒倒计时中保住装甲。核心取舍是：Firing marks your position; wait for the pulse to locate targets. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "肩后视角·铸炉·回声扫描·生存"
   }
 ]
