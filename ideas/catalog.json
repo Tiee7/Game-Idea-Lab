@@ -3922,5 +3922,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.blindshift",
+    "kind": "idea",
+    "title": "盲区工序",
+    "description": "单人指挥员潜入昼夜不停的工厂，用一条不能折返的路线带回各班黑匣。每次行动后巡灯都会移动到预告位置；玩家要决定走阴影长线、冒警戒抄近路，还是花一个动作调百叶或投下本班唯一的诱饵。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.stealth",
+      "gene.rotate",
+      "gene.draw",
+      "gene.solo",
+      "gene.planar",
+      "gene.cover",
+      "gene.expand",
+      "gene.stuck",
+      "gene.abstract",
+      "gene.commander",
+      "gene.track",
+      "gene.industry",
+      "gene.tension",
+      "gene.volume",
+      "gene.wave",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

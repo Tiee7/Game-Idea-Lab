@@ -341,7 +341,13 @@
     {
       "slot": 97,
       "game_id": "gdd.foldrail"
+    },
+    {
+      "slot": 98,
+      "game_id": "gdd.blindshift"
     }
   ],
-  "in_progress_ids": []
+  "in_progress_ids": [
+    "gdd.blindshift"
+  ]
 }

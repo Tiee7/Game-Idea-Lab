@@ -2,7 +2,7 @@
 
 游戏创意实验室：持续积累、组合、评估和演化游戏设计知识，而非单一游戏项目。
 
-[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 101 款原型与实机图](docs/ARCADE.md)　·　[灵感老虎机](https://tiee7.github.io/Game-Idea-Lab/apps/)　·　[进阶组合台](https://tiee7.github.io/Game-Idea-Lab/apps/#mix)
+[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 102 款原型与实机图](docs/ARCADE.md)　·　[灵感老虎机](https://tiee7.github.io/Game-Idea-Lab/apps/)　·　[进阶组合台](https://tiee7.github.io/Game-Idea-Lab/apps/#mix)
 
 **[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)**　[第一人称 15 款](https://tiee7.github.io/Game-Idea-Lab/?set=fps#games)　·　[第三人称 15 款](https://tiee7.github.io/Game-Idea-Lab/?set=tps#games)
 
@@ -46,7 +46,7 @@
 
 ## 当前实验
 
-已收录 148 个基因（其中 76 个类型）、106 个案例、107 条来源、109 份创意档案和 8 个 Skill。当前制作计划为 300 款独立游戏，已按完整玩法、实机截图和逐款验收记录确认 97 款，覆盖 64 个主要分类；分类配额与下一制作编号见[300 款计划](docs/PLAN-300.md)。《潮汐邮路》冻结为历史基线，保留作 AI 评分倒挂反例（详见 [决策 0010](decisions/0010-reef-focus.md)）。进展和验证范围见[开发记录](docs/LOG.md)。
+已收录 148 个基因（其中 76 个类型）、106 个案例、107 条来源、111 份创意档案和 8 个 Skill。当前制作计划为 300 款独立游戏，已按完整玩法、实机截图和逐款验收记录确认 97 款，覆盖 64 个主要分类；#98《盲区工序》已有可玩入口、真实截图和游戏厅记录，仍在验收中，不计入完成数。分类配额与复现编号见[300 款计划](docs/PLAN-300.md)。《潮汐邮路》冻结为历史基线，保留作 AI 评分倒挂反例（详见 [决策 0010](decisions/0010-reef-focus.md)）。进展和验证范围见[开发记录](docs/LOG.md)。
 
 [从第一人称射击开始组合](https://tiee7.github.io/Game-Idea-Lab/apps/?genre=fps#mix) · [浏览类型目录](https://tiee7.github.io/Game-Idea-Lab/apps/?genre=#mix)
 
@@ -62,7 +62,7 @@
 
 ## 游戏厅与组合方案
 
-[游戏目录](docs/ARCADE.md)收录 101 款可玩原型，包括首批 6 款、44 款抽签作品、本期精选《白俄罗斯方块》、独立射击原型和 #51–97 新制作批次；其中 #97《折轨断锋》已公开验收，当前已验收 97 款。各游戏从[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)进入，可按标题、分类或玩法搜索。
+[游戏目录](docs/ARCADE.md)收录 102 款可玩原型，包括首批 6 款、44 款抽签作品、本期精选《白俄罗斯方块》、独立射击原型和 #51–98 新制作批次；其中 #97《折轨断锋》已公开验收，#98《盲区工序》正在制作，当前已验收 97 款。各游戏从[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)进入，可按标题、分类或玩法搜索。
 
 已有离线版的玩家可直接在现代浏览器中打开 Game-Idea-Lab.html。构建和测试见[应用说明](apps/README.md)。
 

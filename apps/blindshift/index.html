@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090e12" />
+  <meta name="description" content="在工业照明下规划一条不回头的潜入路线，转动百叶、利用阴影、调开扫描并带回全部黑匣。" />
+  <title>盲区工序 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="blindshift">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=blindshift#mix">组合方案</a>
+        <button id="fullscreen" type="button" aria-label="切换全屏">全屏</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="brief-head">
+      <div>
+        <p class="eyebrow">INDUSTRIAL STEALTH · SHIFT OPERATIONS</p>
+        <h1>盲区工序</h1>
+        <p class="lead">规划一条不回头的路线。拿走黑匣，在扫描灯转向前穿过整座工厂。</p>
+      </div>
+      <div class="command-badge"><i></i><b>单人指挥</b><span>本机演算 · 无联网</span></div>
+    </section>
+
+    <div class="operation-layout">
+      <section class="field-column" aria-label="三维潜入工厂">
+        <div class="hud">
+          <div class="hud-stat"><span>班次</span><b id="wave">01 / 03</b></div>
+          <div class="hud-stat"><span>已取黑匣</span><b id="relays">0 / 2</b></div>
+          <div class="hud-stat alert-stat" id="alert-meter"><span>警戒</span><b id="alert">0 / 3</b></div>
+          <div class="hud-stat"><span>动作</span><b id="turn">00</b></div>
+          <button id="pause" class="chip" type="button" aria-pressed="false" disabled>暂停</button>
+          <button id="reset" class="chip" type="button">重开本班</button>
+        </div>
+        <div id="stage" class="stage" data-engine="loading" aria-label="盲区工序工厂平面与立体走廊">
+          <canvas id="world" aria-label="Three.js 工业潜入场景"></canvas>
+          <canvas id="fallback" aria-label="可操作的工厂平面图" hidden></canvas>
+          <div class="stage-heading"><span id="shift-title">静灯工段</span><span id="scan-readout">下一束扫描：等待启动</span></div>
+          <div class="stage-foot"><span id="event" aria-live="polite">选择相邻工段前进。已经走过的格子不可回走。</span><span id="position">入口 0,2</span></div>
+          <div id="overlay" class="overlay">
+            <div class="overlay-card">
+              <p class="signal">SHADOW ROUTE / SHIFT 01</p>
+              <h2 id="overlay-title">带回工厂黑匣</h2>
+              <p id="overlay-copy">点相邻地块前进。红光下一步会扫过指定位置；灰黑遮棚能挡光，警戒到 3 就会被捕。</p>
+              <button id="start" class="primary" type="button" disabled>部署操作员　→</button>
+              <button id="next" class="primary" type="button" hidden>进入下一班　→</button>
+            </div>
+          </div>
+        </div>
+        <div class="field-note"><span><i class="legend red"></i>即将扫描</span><span><i class="legend cyan"></i>黑匣</span><span><i class="legend shade"></i>阴影遮棚</span><span><i class="legend route"></i>已走路线</span></div>
+        <div id="move-list" class="move-list" aria-label="可行动的相邻工段"></div>
+      </section>
+
+      <aside class="command-column" aria-label="作战指令">
+        <section class="panel objective-panel">
+          <div class="panel-kicker">MISSION READOUT</div>
+          <h2 id="mission-title">静灯工段</h2>
+          <p id="mission-copy">先取上层黑匣，再穿过巡灯中线。百叶能遮住一个落点。</p>
+          <div id="relay-list" class="relay-list"></div>
+          <div class="exit-line"><span>撤离口</span><b id="exit-readout">4,2 · 黑匣未齐，尚未开放</b></div>
+        </section>
+        <section class="panel tools-panel">
+          <div class="panel-kicker">TACTICAL CONTROLS</div>
+          <h2>特种工具</h2>
+          <button id="rotate" class="tool-button" type="button" disabled><span class="tool-icon">↻</span><span><b>转动百叶</b><small id="rotate-hint">到控制台旁操作；转动会推进一次扫描</small></span></button>
+          <button id="decoy" class="tool-button" type="button" disabled><span class="tool-icon decoy-icon">◉</span><span><b>布置声诱饵</b><small id="decoy-hint">每班 1 枚；选中后点 3 格内的工段</small></span></button>
+          <div id="tool-status" class="tool-status">百叶暂时锁定在入口控制台；诱饵可把下一束光引开。</div>
+        </section>
+        <section class="panel route-panel">
+          <div class="panel-kicker">NO CROSSING · NO RETURN</div>
+          <h2>路线图</h2>
+          <div class="route-summary"><b id="route-length">01</b><span>段工序</span><span class="route-arrow">→</span><b id="remaining">2</b><span>枚黑匣未取</span></div>
+          <p>短路穿过扫描点会更快，但警戒会累积；绕行耗时，阴影能让警戒回落。每班只有一枚诱饵。</p>
+        </section>
+        <section class="panel record-panel">
+          <span>三班进度</span><b id="campaign">尚未出发</b>
+          <button id="resume" type="button" hidden>继续行动　P</button>
+        </section>
+      </aside>
+    </div>
+
+    <details id="manual" class="manual">
+      <summary>完整规则与操作</summary>
+      <div class="manual-copy">
+        <p><strong>路线。</strong>操作员一次走到相邻地块。蓝绿色路线会留下足迹，踩过的地块不能再次进入，因此路线不会折返或交叉。走到每枚黑匣地块自动收取；所有黑匣取齐后撤离口才开放。</p>
+        <p><strong>潜行。</strong>每次有效移动或工具使用后，扫描器转到界面标出的下一格。命中操作员且该格没有遮棚或百叶阴影时，警戒升 1；安全行动会让警戒降 1。警戒到 2 会显示锁定预警，到 3 被捕。黑匣和撤离口不会自动消除警戒。</p>
+        <p><strong>百叶与诱饵。</strong>站在控制台旁可旋转百叶，让阴影在两个标记格之间切换；操作本身也推进扫描。每班一枚声诱饵，选中后点 3 格内的地块，下一次扫描会被引过去。无效操作不耗回合或工具。</p>
+        <p><strong>扩建。</strong>三班地块从 5×5 扩到 6×5、7×6，黑匣从 2 枚增至 3、4 枚。路线走死、警戒到 3 或未完成目标就无法推进时失败；可以重开当前班。完成总装回廊后战役结束。</p>
+        <p><strong>操作。</strong>鼠标或触屏点相邻工段，也可点下方的路线按钮；WASD / 方向键移动，R 转百叶，F 选择诱饵，P 暂停，X 重开，回车开始或进入下一班。</p>
+      </div>
+    </details>
+  </main>
+  <script type="module" src="play.js"></script>
+</body>
+</html>
