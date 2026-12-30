@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101719">
+  <title>环铸灵境 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games">← 游戏厅</a>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=ringweld#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main class="cabinet" data-game="ringweld">
+    <aside>
+      <p class="eyebrow">奇幻工业 · 宠物收集</p>
+      <h1>环铸灵境</h1>
+      <p class="lead">为异兽双生体搭一座能呼吸的围场。</p>
+      <div class="how">
+        <p><strong>核心操作：</strong>选一组双生灵兽，沿格点搭出不交叉的铜环。环内必须刚好有这两只。</p>
+        <p><strong>取舍：</strong>短环保线材；把铜炉一并围进环里能回收更多。红色热口不能圈入，护栖队长能替本波挡一次。</p>
+        <p><strong>长线目标：</strong>三波各收录两组。每波从三组里放走一组；换一个种子，伙伴位置、铜炉、热口和领队路线都会改变。</p>
+        <p><strong>键盘：</strong>方向键搭线，Backspace 退一步，Escape 撤线，Enter 闭环，P 暂停。完整规则和补救方式见下方说明。</p>
+      </div>
+      <div class="aside-note"><span class="status-dot"></span><span>雾影是未知谱系；用「识纹」查看双生伙伴和队长被动。</span></div>
+    </aside>
+    <section class="deck" aria-label="游戏场地和操作">
+      <div class="hud">
+        <div class="hud-stat"><span>围场</span><strong id="wave">待启程</strong></div>
+        <div class="hud-stat"><span>线轴</span><strong><b id="wire">22</b><small>段</small></strong></div>
+        <div class="hud-stat"><span>灵契</span><strong id="collected-count">0 / 6</strong></div>
+        <div class="hud-actions">
+          <button id="pause" class="chip" type="button" aria-pressed="false" disabled>暂停</button>
+          <button id="reset" class="chip" type="button">重开</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="arena" aria-label="Three.js 立体异兽围场"></canvas>
+        <div class="stage-vignette" aria-hidden="true"></div>
+        <div id="start-layer" class="start-layer">
+          <div class="start-card">
+            <p class="start-kicker">远征日志 · 三个铸造层</p>
+            <h2>让双生灵兽<br>找到自己的环</h2>
+            <p>搭成闭环，围住一对同谱伙伴。别把红色热口圈进来。</p>
+            <button id="start" class="primary" type="button" disabled>加载立体围场…</button>
+          </div>
+        </div>
+        <div id="message" class="message" role="status" aria-live="polite">正在载入围场。</div>
+        <div id="pause-layer" class="pause-layer" hidden>
+          <strong>远征已暂停</strong>
+          <span>线材和当前路线都已保存。</span>
+          <button id="resume" class="primary" type="button">继续</button>
+        </div>
+        <div id="result-layer" class="result-layer" hidden>
+          <p class="result-kicker" id="result-kicker">栖境记录</p>
+          <h2 id="result-title">灵境已安置</h2>
+          <p id="result-copy"></p>
+          <button id="result-retry" class="primary" type="button">换种子再远征</button>
+        </div>
+      </div>
+      <div class="board-caption">
+        <span class="legend"><i class="legend-creature"></i>双生灵兽</span>
+        <span class="legend"><i class="legend-forge"></i>铜炉 · 围入返还线材</span>
+        <span class="legend"><i class="legend-vent"></i>热口 · 闭环围入会过载</span>
+      </div>
+      <section class="workbench" aria-label="围捕操作">
+        <div class="workbench-head">
+          <div>
+            <p class="section-kicker">本波目标 · 选两组收录</p>
+            <h2>双生灵契</h2>
+          </div>
+          <button id="scan" class="secondary" type="button" disabled>识纹 1 / 波</button>
+        </div>
+        <div id="pair-list" class="pair-list" aria-label="可收录灵契"></div>
+        <div class="routing">
+          <div class="routing-info">
+            <p id="route-label">选择谱系，再开始搭线。</p>
+            <p id="route-cost">闭环所需线材：—</p>
+          </div>
+          <div class="routing-actions">
+            <button id="build-loop" class="secondary" type="button" disabled>起环</button>
+            <button id="undo" class="utility" type="button" disabled>退一步</button>
+            <button id="cancel-loop" class="utility" type="button" disabled>撤线</button>
+            <button id="close-loop" class="primary close-loop" type="button" disabled>闭合铜环</button>
+          </div>
+          <div class="dpad" aria-label="搭线方向">
+            <button id="move-up" type="button" aria-label="向上搭线" disabled>↑</button>
+            <button id="move-left" type="button" aria-label="向左搭线" disabled>←</button>
+            <span class="dpad-center" aria-hidden="true">线头</span>
+            <button id="move-right" type="button" aria-label="向右搭线" disabled>→</button>
+            <button id="move-down" type="button" aria-label="向下搭线" disabled>↓</button>
+          </div>
+        </div>
+      </section>
+      <section id="captain-panel" class="captain-panel" hidden>
+        <div>
+          <p class="section-kicker">扩场前准备</p>
+          <h2>任命下一波队长</h2>
+          <p>选择一组已收录伙伴的被动能力，围场将扩大两格。</p>
+        </div>
+        <div id="captain-list" class="captain-list"></div>
+      </section>
+      <details class="rules">
+        <summary>完整规则与操作</summary>
+        <div class="rules-copy">
+          <p>每个围场里有三组双生灵兽。选一组后点「起环」，从该组外侧格点落下线头。用方向按钮、方向键或 WASD 逐段布线，完成一个首尾相接、不重复格点且不自交的闭环；起点旁出现「闭合铜环」后再确认。</p>
+          <p>环内必须正好是所选谱系的两只伙伴。多圈或错圈会损失两段线材，但不会立刻结束远征。有效环按边数消耗线材，捕获后回收六段；若环里包含铜炉，再回收四段。</p>
+          <p>红色热口的位置和边框始终可见。闭环把热口围入会过载并结束远征；若队长是影篁角兽、静潮飞鳐或青苔甲灵，本波第一次误围会由护栖能力挡下，损失六段线材后继续。</p>
+          <p>「识纹」每波一次，显示一组雾影双生体和它的队长被动。选中不同谱系可以改变本波的队长收益；识纹者会自动辨认下一波，铜炉者扩场时补更多线材，护栖者抵一次热口事故。</p>
+          <p>每波收录两组后，未选的一组离开，场地扩大到下一层；选择一组已收录伙伴领队。三波共收录六组即胜。线材、路线和灵兽册自动保存在此浏览器中，刷新页面可以续战。</p>
+          <p>按住页面空白处可滚动说明；棋盘和操作区不会选中文字。P 暂停，Escape 撤销当前路线，R 只在结果页换种子重开。</p>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script type="module" src="play.js"></script>
+</body>
+</html>
