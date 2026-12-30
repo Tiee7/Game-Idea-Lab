@@ -366,7 +366,11 @@
     {
       "slot": 102,
       "game_id": "gdd.starcable"
+    },
+    {
+      "slot": 103,
+      "game_id": "gdd.forgeguild"
     }
   ],
-  "in_progress_ids": []
+  "in_progress_ids": ["gdd.forgeguild"]
 }

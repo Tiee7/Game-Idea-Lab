@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [106 款原型](../docs/ARCADE.md)，其中 102 款已计入 300 款验收；#102《星缆守夜》有完整战役和公开入口。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；《黑炉白轨》《星缆守夜》等均有可玩入口。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 102 款，覆盖 69/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [107 款原型](../docs/ARCADE.md)，其中 102 款已计入 300 款验收；#103《炉盟远征》已登记并待线上战役核验。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；《黑炉白轨》《星缆守夜》等均有可玩入口。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 102 款，覆盖 69/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -151,6 +151,14 @@ python tools/offline_smoke.py /tmp/动作射击专场.html
 |R|结算后重开|
 
 手机点按队员卡、行动按钮和目标航点。`node --test apps/starcable.test.mjs` 检查种子星图、移动、扫描、护盾、敌影、改装和胜负规则；`python apps/starcable/smoke.py` 检查 375px 触屏上的驾驶、扫描、架盾、回合推进、暂停、重开与页面布局。
+
+## 炉盟远征 · 线上验收中
+
+试玩入口：[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/forgeguild/)；本地服务打开 `apps/forgeguild/`。这是一场三阶段公会副本：三名队员分别占据不同分区，玩家重排行动顺序，驾驶动力车穿门、斩手追击、护卫守住炉心。金色节拍窗强化动作；突击手推进、首领攻击和会亮红的熔口都公开预告。第 4、8 轮选择模块，战场从 7×7 扩大至 9×9、11×11。
+
+手机可拖动队员卡或使用卡片旁箭头，点操作按钮与地图格执行命令。方向键 / WASD 移动地图焦点，Enter 执行；P 暂停，R 在结算后重开。完整操作规则在游戏内「完整规则与操作」中。
+
+固定 #103 组合由 `node tools/production300.mjs --draw 103` 复现。`node --test apps/forgeguild.test.mjs` 检查规则和固定种子战役，`python apps/forgeguild/smoke.py` 检查触屏排序、自动保存、扩场、战役通关与五档宽度；`python apps/forgeguild/smoke.py --public` 从线上游戏厅核验发布入口与完整战役。
 
 ## 锈环回声
 

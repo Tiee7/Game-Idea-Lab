@@ -4087,5 +4087,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.forgeguild",
+    "kind": "idea",
+    "title": "炉盟远征",
+    "description": "作为持续世界里的一名公会团长，拖动三位队员排出行动序，在分区熔炉竞技场里同步攻坚，击败敌会铸星师并守住自家炉心。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.mmorpg",
+      "gene.partition",
+      "gene.drag",
+      "gene.squad",
+      "gene.beatclock",
+      "gene.order",
+      "gene.expand",
+      "gene.hazard",
+      "gene.factoryworld",
+      "gene.driver",
+      "gene.arena",
+      "gene.protect",
+      "gene.tension",
+      "gene.diagram",
+      "gene.turns",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

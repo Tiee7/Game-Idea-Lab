@@ -9,6 +9,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
+PUBLIC_URL = "https://tiee7.github.io/Game-Idea-Lab/apps/forgeguild/"
+PUBLIC_HOME_URL = "https://tiee7.github.io/Game-Idea-Lab/"
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -150,7 +152,7 @@ def capture_desktop_screenshots(browser):
     page.goto("http://127.0.0.1:" + str(server_address) + "/apps/forgeguild/", wait_until="networkidle")
     page.locator("#start").click()
     page.wait_for_function("document.querySelector('#board').dataset.phase === 'play'")
-    shots = ROOT / "apps" / "forgeguild" / "shots"
+    shots = ROOT / "apps" / "shots"
     shots.mkdir(parents=True, exist_ok=True)
     page.locator(".stage").screenshot(path=str(shots / "forgeguild-1.png"), animations="disabled")
     captured = False
@@ -190,12 +192,16 @@ def touch_reorder(page):
     client.detach()
 
 
-def run_smoke(capture=False):
-    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    global server_address
-    server_address = server.server_address[1]
-    base = f"http://127.0.0.1:{server.server_address[1]}/apps/forgeguild/"
+def run_smoke(capture=False, public=False):
+    server = None
+    if public:
+        base = PUBLIC_URL
+    else:
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        global server_address
+        server_address = server.server_address[1]
+        base = f"http://127.0.0.1:{server.server_port}/apps/forgeguild/"
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
@@ -205,7 +211,16 @@ def run_smoke(capture=False):
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on("response", lambda response: errors.append(f"{response.status} {response.url}") if response.status >= 400 else None)
-            response = page.goto(base, wait_until="networkidle")
+            if public:
+                response = page.goto(PUBLIC_HOME_URL, wait_until="networkidle")
+                assert response and response.status == 200
+                card = page.locator('#cards a.game[href="apps/forgeguild/"]')
+                assert card.count() == 1
+                card.click()
+                page.wait_for_url("**/apps/forgeguild/")
+                response = page.goto(base, wait_until="networkidle")
+            else:
+                response = page.goto(base, wait_until="networkidle")
             assert response and response.status == 200
             assert page.title().startswith("炉盟远征")
             assert page.locator("#world canvas").count() == 1
@@ -253,16 +268,21 @@ def run_smoke(capture=False):
                 page.wait_for_timeout(60)
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"horizontal overflow at {width}px"
             assert page.evaluate("String(getSelection()) === ''"), "touch actions should not select game text"
-            if capture:
+            if capture and not public:
                 capture_desktop_screenshots(browser)
             browser.close()
-            print("PASS forgeguild browser smoke: touch reorder, autosave resume, 9x9 expansion, full victory, five widths")
+            location = "public" if public else "local"
+            print(f"PASS forgeguild {location} browser smoke: catalog entry, touch reorder, autosave resume, 9x9 expansion, full victory, five widths")
     finally:
-        server.shutdown()
+        if server:
+            server.shutdown()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", action="store_true", help="save two genuine gameplay screenshots")
+    parser.add_argument("--public", action="store_true", help="enter through GitHub Pages and verify the deployed campaign")
     args = parser.parse_args()
-    run_smoke(args.capture)
+    if args.capture and args.public:
+        parser.error("--capture is only available for the local run")
+    run_smoke(args.capture, args.public)
