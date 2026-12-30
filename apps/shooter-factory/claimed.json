@@ -70,5 +70,11 @@
     "game_slug": "quiet-meridian",
     "reason": "A first-person signal pulse protects an orbital convoy while scan pressure and rifle cooldown compete.",
     "title": "静默子午线"
+  },
+  {
+    "matrix_slug": "fps-cover-protect-temple",
+    "game_slug": "decoy-lattice",
+    "reason": "A first-person hardlight decoy draws volleys away from a reactor, buying a short protection window in a temple-like facility.",
+    "title": "诱饵网格"
   }
 ]

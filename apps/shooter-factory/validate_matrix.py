@@ -77,7 +77,7 @@ def main():
         require('gene.' + perspective in idea['gene_refs'], f"claimed game {entry['game_slug']} is not {perspective.upper()}")
         claimed_matrix.add(entry['matrix_slug'])
         claimed_games.add(entry['game_slug'])
-    require(len(claimed) == 12, f'expected 12 completed shooters to count toward the 300-game target, found {len(claimed)}')
+    require(len(claimed) == 13, f'expected 13 completed shooters to count toward the 300-game target, found {len(claimed)}')
     generated = set()
     for row in rows:
         slug = row['slug']

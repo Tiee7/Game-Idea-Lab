@@ -704,5 +704,31 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.decoy-lattice",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "诱饵网格 · DECOY LATTICE",
+    "description": "在第一人称反应堆走廊射击硬光标记，引诱哨兵把齐射打向诱饵；安全窗结束后诱饵会反向抽取反应堆能量。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.aim",
+      "gene.sight",
+      "gene.protect",
+      "gene.hazard",
+      "gene.tension",
+      "gene.deliberate",
+      "gene.short",
+      "gene.solo"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
