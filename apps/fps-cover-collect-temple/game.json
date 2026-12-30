@@ -1,0 +1,27 @@
+{
+  "slug": "fps-cover-collect-temple",
+  "title": "第一视角·古庙·掩体推进·收集",
+  "perspective": "fps",
+  "mechanic": "cover",
+  "objective": "collect",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731120,
+  "enemyCount": 6,
+  "waves": 3,
+  "duration": 123,
+  "goalCount": 4,
+  "tradeoff": "Placed cover protects the objective but narrows your own firing lane. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
