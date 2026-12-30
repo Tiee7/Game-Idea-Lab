@@ -1,0 +1,27 @@
+{
+  "slug": "tps-pressure-protect-foundry",
+  "title": "肩后视角·铸炉·压力阀控·守护",
+  "perspective": "tps",
+  "mechanic": "pressure",
+  "objective": "protect",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731238,
+  "enemyCount": 11,
+  "waves": 5,
+  "duration": 91,
+  "goalCount": 72,
+  "tradeoff": "Keeping pressure high speeds damage but overheats the weapon. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
