@@ -1,0 +1,27 @@
+{
+  "slug": "fps-wind-protect-foundry",
+  "title": "第一视角·铸炉·风偏射击·守护",
+  "perspective": "fps",
+  "mechanic": "wind",
+  "objective": "protect",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731063,
+  "enemyCount": 11,
+  "waves": 6,
+  "duration": 112,
+  "goalCount": 65,
+  "tradeoff": "The gust boosts traversal while making distant shots less reliable. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
