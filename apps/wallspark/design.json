@@ -10,7 +10,16 @@
     "license": "reserved",
     "sources": [],
     "relations": [],
-    "gene_refs": ["gene.tps", "gene.aim", "gene.resource", "gene.cover", "gene.tension", "gene.short", "gene.deliberate", "gene.solo"],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.cover",
+      "gene.tension",
+      "gene.short",
+      "gene.deliberate",
+      "gene.solo"
+    ],
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
@@ -38,10 +47,21 @@
       "击破三个守卫获胜；暂停时状态不推进，重置会还原装甲、电芯和敌人。"
     ],
     "arcade": {
-      "categories": ["射击", "动作"],
+      "categories": [
+        "射击",
+        "动作"
+      ],
       "mode": "单人 · 3台守卫",
       "pitch": "花一枚电芯让弹道折过墙面，或等装甲露出破绽。",
-      "screens": [{"file": "shots/wallspark-1.png", "caption": "反应堆廊道 · 实机画面", "steps": ["#start"]}]
+      "screens": [
+        {
+          "file": "shots/wallspark-1.png",
+          "caption": "反应堆廊道 · 实机画面",
+          "steps": [
+            "#start"
+          ]
+        }
+      ]
     }
   }
 }

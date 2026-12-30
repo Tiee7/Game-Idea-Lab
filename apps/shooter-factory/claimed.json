@@ -52,5 +52,11 @@
     "game_slug": "pressure-vault",
     "reason": "First-person vent control protects the suit operator while pressurized drones close in.",
     "title": "PRESSURE VAULT"
+  },
+  {
+    "matrix_slug": "tps-cover-clear-foundry",
+    "game_slug": "wallspark",
+    "reason": "A shoulder-view coil rifle uses conductive cover routes and careful charges to clear a foundry reactor corridor.",
+    "title": "墙火线圈"
   }
 ]

@@ -628,5 +628,30 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.wallspark",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "墙火线圈",
+    "description": "在肩后视角的反应堆廊道中分配有限线圈电芯，给墙面中继充能以让弹道穿透重甲，或等敌人开火后抓住短暂破绽。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.cover",
+      "gene.tension",
+      "gene.short",
+      "gene.deliberate",
+      "gene.solo"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
