@@ -1,0 +1,64 @@
+{
+  "idea": {
+    "id": "idea.shard-circuit",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "碎链回路",
+    "description": "在肩后视角中射断两名守卫与核心之间的能量链，利用短暂暴露窗口攻击核心；连续失准会蓄积反击脉冲。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.clear",
+      "gene.solo",
+      "gene.budget",
+      "gene.tension",
+      "gene.deliberate",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
+  },
+  "design": {
+    "id": "gdd.shard-circuit",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.shard-circuit",
+    "idea_version": 1,
+    "title": "碎链回路 · SHARD CIRCUIT",
+    "core": "用肩后视角射断守卫与核心间的一条能量链，让核心短暂失去护盾；趁它重新连接前射击核心。",
+    "loop": "观察左右能量链，移动或转向对准一条链并开火；链断后瞄准暴露的核心连续射击；避开守卫锚点炮击并管理失准积累的反击脉冲。",
+    "rules": "WASD移动，左右方向键转向，鼠标点击或拖动瞄准射击，空格射击，P暂停。打断任一链路会使核心暴露3.8秒；核心需4次命中。链路5.2秒后重连并增加反击脉冲。失准射击增加24%脉冲，命中增加9%；脉冲满100%时守卫反击并造成22点护甲伤害。守卫定时发射锚点炮弹，每次造成8点护甲伤害。摧毁核心获胜，护甲耗尽失败。",
+    "resources": "一间带两名守卫和一个核心的单人遭遇战；100护甲，4点核心耐久，两个可重连护盾链路。",
+    "outcome": "摧毁核心即胜；护甲归零即败。重试时可先打断另一侧链路、侧向移动避开炮击，并控制失准次数。",
+    "input": "WASD移动；左右方向键转向；鼠标拖动改变准星，点击射击；空格射击；P暂停。触屏可拖动场景瞄准并点击FIRE。",
+    "scope": "浏览器 Canvas 伪3D肩后第三人称射击原型，场景、守卫、能量链与人物均由原生 Canvas 绘制。",
+    "risks": "打断链路会立刻引来锚点炮击，而暴露窗口有时限；乱射虽可尝试抢回窗口，却会快速触发反击脉冲。链路高亮、倒计时、护甲和脉冲条让取舍可见。",
+    "prototype": "shard-circuit/index.html",
+    "acceptance": [
+      "开始后可看见肩后人物、两个守卫、核心和两条发光链路；鼠标瞄准任一链路并射击后，链路熄灭，核心显示暴露和倒计时。",
+      "在暴露窗口内转向核心并命中四次即可获胜；未暴露时打中核心不会扣除核心耐久。",
+      "失准射击会提高反击脉冲；脉冲满时护甲下降22点。移动可躲过周期性锚点炮击，链路5.2秒后重连并增加脉冲。",
+      "P键或暂停按钮可冻结模拟；可重开遭遇战并更换先切断的链路。"
+    ],
+    "arcade": {
+      "categories": ["射击", "动作", "策略"],
+      "mode": "单人 · TPS · 1个核心",
+      "pitch": "射断能量链，抢在回路重连前击碎核心。",
+      "screens": [
+        {
+          "file": "shots/shard-circuit-1.png",
+          "caption": "链路断开后 · 实机肩后视角",
+          "steps": ["#start"]
+        }
+      ]
+    }
+  }
+}
