@@ -4737,5 +4737,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.tps-phase-collect-dock",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "肩后视角·盐港·相位切换·收集",
+    "description": "在盐港的肩后视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要沿左右与纵深路线穿过全部 7 个补给缓存。核心取舍是：Phasing bypasses cover but briefly disables your weapon. Extra crates improve the payout but expose you to another patrol.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.collect"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
