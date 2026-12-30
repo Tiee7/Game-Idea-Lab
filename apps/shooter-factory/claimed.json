@@ -922,5 +922,11 @@
     "game_slug": "fps-salvage-extract-foundry",
     "reason": "在铸炉的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要削减巡逻队并在 105 秒窗口内进入撤离门。核心取舍是：Salvaging improves damage but requires leaving safe cover. The direct route is exposed; the longer flank costs time and ammunition.",
     "title": "第一视角·铸炉·战场回收·撤离"
+  },
+  {
+    "matrix_slug": "fps-salvage-extract-ice",
+    "game_slug": "fps-salvage-extract-ice",
+    "reason": "在冰原的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要削减巡逻队并在 106 秒窗口内进入撤离门。核心取舍是：Salvaging improves damage but requires leaving safe cover. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "第一视角·冰原·战场回收·撤离"
   }
 ]
