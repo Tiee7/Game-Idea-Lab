@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>白塔飞骑 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="aether.css" />
+  <header>
+    <div class="top">
+      <a class="brand" href="../../"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games">← 游戏目录</a><a href="../?preset=aether#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">16　/　AETHER</div>
+        <h1>白塔飞骑</h1>
+        <p class="lead">三路军阵同时推进。守住城门，夺下至少十二分。</p>
+        <nav id="maps" aria-label="战场"></nav>
+        <div class="how">
+          选兵，点选赛道出击。每轮双方各调一队，右侧旗帜预告敌军。<strong>枪阵克翼骑，弩车克枪阵，翼骑克弩车。</strong>同类相抵。
+          <p>跃击得两分，抵达对岸得四分。抢到宝箱得一分，两个箱子可扩建工坊，增加每轮补给。</p>
+        </div>
+        <p id="best"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="round"></span><span id="score"></span><span id="guards"></span></div>
+        <div class="stage" data-state="loading">
+          <img id="scene" alt="飞马战车掠过白塔王城" />
+          <div id="clock"><i></i></div>
+          <div id="field" role="img" aria-label="三线进军，点按任一路派兵"></div>
+          <div id="end" hidden>
+            <strong></strong>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <b id="supply"></b>
+          <div id="units"></div>
+          <button id="build" class="chip" disabled></button>
+        </div>
+        <div class="controls">
+          <button id="pause" class="chip" disabled>暂停</button
+          ><button id="reset" class="chip" disabled>重试</button><span id="message"></span>
+        </div>
+        <p class="note">A S D 选兵　·　1 2 3 派往对应赛道　·　空格暂停　·　E 扩建</p>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>

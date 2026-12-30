@@ -222,12 +222,23 @@ body:has(#picker[open]) {
     gap: 5px;
   }
   #picker[open] {
+    height: 94dvh;
     width: 100%;
     max-width: none;
     margin: auto auto 0;
     border-radius: 14px 14px 0 0;
     max-height: 94dvh;
     padding-bottom: env(safe-area-inset-bottom);
+  }
+  #picker .pickHead {
+    padding-inline: 14px 8px;
+    gap: 8px;
+  }
+  #picker .pickHead strong {
+    font-size: 17px;
+  }
+  #picker #pickList {
+    min-width: 0;
   }
   #picker #families {
     flex: 0 0 94px;
@@ -244,20 +255,17 @@ body:has(#picker[open]) {
     gap: 4px;
   }
   #picker.large .pickRow strong span {
-    display: block;
-    margin: 2px 0 0;
+    margin-left: 8px;
     overflow-wrap: anywhere;
   }
   #picker.large .pickRow em {
-    font-size: 12px;
-  }
-  #picker.large .pickRow p {
     font-size: 13px;
   }
   #picker .queryWrap {
     margin: 0 12px 10px;
   }
-  #picker .pickFoot span {
+  #picker .pickFoot span,
+  #picker .pickFoot:has(button[hidden]) {
     display: none;
   }
   #picker .pickFoot {

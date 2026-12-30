@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>停炉调查 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="cipher.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a>
+        <a href="../?preset=cipher#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">12 / INCIDENT REVIEW</div>
+        <h1>停炉调查</h1>
+        <p class="lead">修复冷却环路，交叉核对两份物证。</p>
+        <nav id="cases" aria-label="切换案卷">
+          <button data-case="0" disabled>01　午夜冷却</button>
+          <button data-case="1" disabled>02　失踪的配重</button>
+          <button data-case="2" disabled>03　返工指令</button>
+        </nav>
+        <div class="how">
+          <p>点空位装机，填满各行各列的配额。上下左右相邻会自动连接，所有机组必须连成<strong>一个闭环</strong>。</p>
+          <p>点<strong>金箭头</strong>，从对面机组派车越过红封条，取证并免费装机。红叉是对手本回合封锁的格子。</p>
+          <p>装机耗电 3 点。回合末按产能回电，储电上限 9。每取一份证据，本案产能增加 1 点。</p>
+        </div>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="turn"></span>
+          <span>电量 <b id="charge"></b></span>
+          <span>产能 <b id="power"></b></span>
+          <span id="forecast"></span>
+        </div>
+        <div class="stage" id="investigation">
+          <div class="machine">
+            <canvas id="plant" width="1050" height="969" aria-label="五行五列的冷却机组"></canvas>
+            <div id="slots"></div>
+          </div>
+          <section class="sheet" aria-labelledby="unit">
+            <div class="casehead">
+              <span id="serial"></span><span id="stamp">调查中</span>
+            </div>
+            <h2 id="unit"></h2>
+            <p id="brief"></p>
+            <div id="tabs">
+              <button id="evidence">物证</button><button id="persons">人员档案</button>
+            </div>
+            <div id="records"></div>
+            <button id="submit" hidden>核对记录并指认 →</button>
+            <div class="filing">工安处 · 现场复核件<i aria-hidden="true"></i></div>
+          </section>
+          <div id="report" hidden>
+            <section>
+              <small id="reportCode"></small>
+              <h2 id="finding"></h2>
+              <p id="reason"></p>
+              <button id="confirm"></button><button id="redo">本案重来</button>
+            </section>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="undo" class="chip" disabled>撤销</button>
+          <button id="hint" class="chip" disabled>勘查建议</button>
+          <button id="reset" class="chip" disabled>重查本案</button>
+          <span id="count"></span>
+        </div>
+        <p id="log" role="status">正在接入工厂沙盘…</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

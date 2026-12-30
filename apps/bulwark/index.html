@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>岸防工事 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="yard.css" />
+  <header>
+    <div class="top">
+      <a class="brand" href="../../"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=bulwark#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">39　/　BULWARK</div>
+        <h1>岸防工事</h1>
+        <p class="lead">清出车道，按编号从小到大拼起海岸防线。</p>
+        <nav id="maps" aria-label="工区"></nav>
+        <div class="how">
+          点选一条轨道，再点另一条，把<strong>最左端</strong>的货柜推到对方车头。若正是所需编号，点「施工」直接卸货。每建三段返还一份动力。
+          <p>每调度三次会遭炮击。指针进入深色区时点「拦截」，失误会损失两份动力。</p>
+        </div>
+        <p id="record"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="port"></span><span id="wall"></span><span id="energy"></span></div>
+        <div class="stage" data-state="loading">
+          <img id="bay" alt="海岸炮台背后的盐雾储罐" />
+          <div id="blocks"></div>
+          <div id="rails"></div>
+          <div id="control">
+            <div id="dial"></div>
+            <button id="build" disabled>施工</button>
+          </div>
+          <div id="over" hidden>
+            <strong></strong>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="reset" class="chip" disabled>重试</button
+          ><button id="pause" class="chip" disabled>暂停</button
+          ><button id="ship" class="chip" hidden>支援 −1</button><span id="status" aria-live="polite"></span>
+        </div>
+        <p class="note">数字键选轨道　·　空格施工 / 拦截　·　P 暂停　·　R 重试</p>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>

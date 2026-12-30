@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>逆光圣所 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="vault.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=vault#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">46 / THE SUNLESS VAULT</div>
+        <h1>逆光圣所</h1>
+        <p class="lead">以三座浮岛的镜阵抵御守门人。</p>
+        <div class="how">
+          <p>先选接收符文的岛。岛上数字必须<strong>逐个增大</strong>，并恰好填满所有空位。点击「引咒」才会开战。</p>
+          <p>法球<strong>转金时弹反</strong>，将符文送入选中的镜阵。太早或太晚会损失一点护盾。</p>
+          <p>困住时可用镜砂调换前两枚符文。过关后在补充护盾和镜砂之间选一项。</p>
+        </div>
+        <select id="rooms" disabled aria-label="回访已开放的殿堂"></select>
+        <p id="save" class="note">自动保存当前殿堂。</p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="room"></span>
+          <span id="life"></span>
+          <button id="pause" class="chip" disabled>暂停</button>
+          <button id="retry" class="chip" disabled>重试</button>
+        </div>
+        <div class="stage" id="vault">
+          <canvas id="hall" width="930" height="600" aria-label="守门人悬浮在三座浮岛上空，左右为护手和圆盾"></canvas>
+          <div id="queue" aria-label="来袭顺序"></div>
+          <div id="islands"></div>
+          <div id="orb" hidden></div>
+          <div id="sigil" hidden></div>
+          <div id="banner" hidden>
+            <section><h2 id="result"></h2><p id="detail"></p><div id="supply"></div></section>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="cast" class="chip hot" disabled>载入中…</button>
+          <button id="exchange" class="chip" disabled>调序</button>
+          <label><input type="checkbox" id="slow" /> 舒缓节奏</label>
+        </div>
+        <p id="log" role="status"></p>
+        <p class="note">按 1、2、3 选岛，空格引咒或弹反。X 调序，P 暂停。触屏可直接点选浮岛和法球。</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

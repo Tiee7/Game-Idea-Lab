@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>霜环撤离 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="expanse.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=expanse#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">50 / EXPANSE</div>
+        <h1>霜环撤离</h1>
+        <p class="lead">率救援舰穿过交战星区，接回全部生舱，再撤离至母港。</p>
+        <div class="how">
+          <p><strong>青色</strong>为己方，红色为对手。点相邻地块后推进，开拓并揭开邻区。友方、中立、敌方地块分别耗 1、2、4 能源。</p>
+          <p>对手每回合夺取红色预警区。若与救援舰相遇，护甲减一。点已探明地块后可<strong>翻转</strong>该区和邻区已知据点的归属，切断对手补给。</p>
+          <p>占领矿区每回合多产一能源。每四块领地消耗一能源。基地不可翻转，不可进入敌方基地。</p>
+        </div>
+        <div id="economy"></div>
+        <p class="note" id="save"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="sector"></span><span id="energy"></span><span id="hull"></span><span id="time"></span>
+        </div>
+        <div class="stage" id="expanse">
+          <canvas id="orbit" width="930" height="600" aria-label="环形行星前由十九块六边形地块组成的霜环战场"></canvas>
+          <div id="regions"></div>
+          <div id="alarm"></div>
+          <div id="pods"></div>
+          <div id="result" hidden>
+            <article><h2></h2><p></p><button id="resume" class="chip hot"></button></article>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="move" class="chip hot" disabled>推进</button>
+          <button id="pulse" class="chip" disabled>翻转 −3</button>
+          <button id="build" class="chip">扩产 −5</button>
+          <button id="rest" class="chip">整备 +4</button>
+          <button id="reset" class="chip">重试</button>
+        </div>
+        <p id="route"></p>
+        <p id="log" role="status"></p>
+        <p class="note">选区后可查看翻转范围。所有指令均消耗一回合，敌方若再无相邻据点，预警行动取消。能源上限 14。</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

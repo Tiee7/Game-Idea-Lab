@@ -92,7 +92,13 @@ def check_design(design, idea):
         require(len(assets) == len(set(assets)), 'duplicate image')
         for asset in assets:
             path = ROOT / 'apps' / asset
-            require(path.is_file() and path.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'), asset)
+            require(path.is_file(), asset)
+            with path.open('rb') as image:
+                header = image.read(12)
+            if path.suffix == '.webp':
+                require(header[:4] == b'RIFF' and header[8:] == b'WEBP', asset)
+            else:
+                require(header.startswith(b'\x89PNG\r\n\x1a\n'), asset)
 
 
 def check_feedback(rows):

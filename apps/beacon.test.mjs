@@ -91,3 +91,19 @@ test("prism port: drones round cover and all three waves can be cleared from eit
     assert.equal(s.wave, 3);
   }
 });
+
+test("prism port: free aim respects elevation and centers the sight", () => {
+  const s = create();
+  toggle(s);
+  assert.equal(aimed(s), s.drones[0]);
+  run(s, 0.42, { tilt: 1 });
+  assert.equal(aimed(s), undefined);
+  shoot(s);
+  assert.equal(s.ammo, 7);
+  assert.equal(s.drones[0].hp, 2);
+  run(s, 0.42, { tilt: -1 });
+  shoot(s);
+  assert.equal(s.drones[0].hp, 1);
+  run(s, 2, { tilt: -1 });
+  assert.equal(s.player.pitch, -0.76);
+});

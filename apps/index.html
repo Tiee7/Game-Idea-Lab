@@ -9,7 +9,7 @@
       <a href="../" class="brand"
         ><img src="assets/mark.svg" alt="" />GAME IDEA LAB</a
       >
-      <nav>
+      <nav aria-label="实验室导航">
         <a href="../#games">游戏厅</a><a href="#mix">组合台</a
         ><a href="#library">知识库</a><a href="#archive">创意档案</a>
       </nav>
@@ -18,13 +18,21 @@
   <main>
     <section id="mix">
       <small>01 / COMPOSE</small>
-      <h1>游戏创意组合台</h1>
+      <div class="composeHead">
+        <h1>游戏创意组合台</h1>
+        <button class="jump" data-jump="settings">跳至生成 ↓</button>
+      </div>
       <div id="presets" hidden>
-        <p><strong>动作游戏示例</strong> <span id="presetStatus" role="status"></span></p>
+        <div class="presetHead">
+          <p><strong>游戏示例</strong> <span id="presetStatus" role="status"></span></p>
+          <select id="presetSelect" aria-label="游戏组合" hidden>
+            <option value="" disabled>选择其他作品</option>
+          </select>
+        </div>
         <div id="presetList"></div>
       </div>
       <article id="genreBox" data-id="genre"></article>
-      <div class="row">
+      <div id="settings" class="row">
         <select id="mode" aria-label="生成模式">
           <option value="random">随机生成 · 保留锁定</option>
           <option value="direct">定向生成 · 锁定维度</option>
@@ -56,6 +64,7 @@
           >数量<input
             id="count"
             type="number"
+            inputmode="numeric"
             aria-label="批量数量"
             min="1"
             max="50"
@@ -83,18 +92,21 @@
     <section id="library" hidden>
       <small>02 / LIBRARY</small>
       <h1>知识库</h1>
-      <input
-        type="search"
-        id="find"
-        placeholder="搜索基因、标签、案例或 ID"
-        aria-label="搜索知识"
-      />
+      <div class="searchBar">
+        <input
+          type="search"
+          id="find"
+          placeholder="基因、标签、案例或 ID"
+          aria-label="搜索知识"
+        />
+        <button class="jump" data-jump="cases">案例 ↓</button>
+      </div>
       <div id="catalog"></div>
     </section>
     <section id="archive" hidden>
       <small>03 / ARCHIVE</small>
       <h1>创意档案</h1>
-      <div class="row">
+      <div class="row searchBar">
         <input
           type="search"
           id="query"

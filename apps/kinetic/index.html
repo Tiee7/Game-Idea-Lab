@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>天穹球会 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="">GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games"><span class="wide">←</span>游戏目录</a><a href="../?preset=kinetic#mix">组合方案</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">29 / KINETIC</div>
+        <h1>天穹球会</h1>
+        <p class="lead">驾驶翼艇，为浮城赢回铸造权。</p>
+        <div class="how"><p>拖动画面驾驶下方的<b>青翼艇</b>，松手发球。红翼门将和石柱会挡球。</p>
+          <p>准线变青时球可直达<strong>金色球门</strong>。避开红刺，碰到就出局。</p>
+          <p>每次进球都会接通一座工坊，常驻动力随联赛晋级增长。</p></div>
+        <div id="stages" aria-label="进度"></div>
+
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="line">正在加载…</span>
+          <div class="row"><button class="chip" id="pause" disabled>暂停</button><button class="chip" id="reset" disabled>重开</button></div>
+        </div>
+        <div id="arena" class="stage">
+          <canvas id="field" aria-label="在下半场拖动青翼艇并松手射门。红色准线表示射门会被阻挡。"></canvas>
+          <div class="overlay">
+            <div id="primary"></div>
+            <div id="second"></div>
+            <div id="third"></div>
+
+          </div>
+          <div id="notice" hidden>
+            <h2 id="result"></h2><p id="reason"></p><button id="again" class="chip hot">继续</button>
+          </div>
+        </div>
+        <div class="keys"><button class="chip" id="left" disabled>左移</button>
+          <button class="chip" id="fire" disabled>发球</button>
+          <button class="chip" id="right" disabled>右移</button></div>
+        <p id="log" role="status"></p>
+        <p class="note">拖动松手射门　方向键或 WASD 驾驶　空格发球　P 暂停　R 重开</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

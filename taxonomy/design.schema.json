@@ -85,7 +85,21 @@
           "minItems": 1,
           "items": {
             "type": "string",
-            "pattern": "\\S"
+            "enum": [
+              "策略",
+              "解谜",
+              "动作",
+              "经营",
+              "竞速体育",
+              "射击",
+              "肉鸽",
+              "卡牌",
+              "节奏",
+              "合作",
+              "生存",
+              "叙事",
+              "消除"
+            ]
           },
           "uniqueItems": true
         },
@@ -129,7 +143,7 @@
         },
         "banner": {
           "type": "string",
-          "pattern": "^assets/[a-z0-9-]+[.]png$"
+          "pattern": "^assets/[a-z0-9-]+[.](png|webp)$"
         }
       },
       "required": [

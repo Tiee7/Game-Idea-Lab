@@ -1,14 +1,16 @@
 import { choose, dash, dt, newRun, rooms, runes, step } from "./game.js";
-import { renderer } from "./art.js";
+import { boot } from "./art.js";
+
+import { sound } from "../sound.js";
 
 const $ = (id) => document.getElementById(id);
-const canvas = document.querySelector("canvas");
-const render = renderer(canvas);
+const canvas = $("battle");
+const stick = $("stick");
 const keys = new Set();
 let run = newRun(),
   drag = null,
   remaining = 0,
-  last = 0,
+  ready = false,
   clock = 0;
 const titles = {
   paused: "已暂停",
@@ -26,21 +28,27 @@ const symbols = {
   step: "M14 2 5 14h6l-1 8L20 9h-7z",
 };
 function updateLog() {
-  const log = [
-    "生命 " + run.player.hp + "/" + run.player.max,
-    "击破 " + run.killed,
-  ];
-  if (run.build.length)
-    log.push(run.build.map((id) => runes[id][0]).join(" + "));
+  const log = ["生命 " + run.player.hp + "/" + run.player.max, "击破 " + run.killed];
+  if (run.build.length) log.push(run.build.map((id) => runes[id][0]).join(" + "));
+  $("health").hidden = false;
+  const bar = $("vitality");
+  bar.replaceChildren();
+  for (let i = 0; i < run.player.max; i++) {
+    const piece = document.createElement("i");
+    if (i < run.player.hp) piece.className = "alive";
+    bar.append(piece);
+  }
+  $("health").setAttribute("aria-label", log[0]);
   $("log").textContent =
-    run.state === "ready"
-      ? "每局敌阵与符印随机，生命在房间之间保留。"
-      : log.join("　");
+    run.state === "ready" ? "每局敌阵与符印随机，生命在房间之间保留。" : log.join("　");
 }
 function sync() {
   keys.clear();
-  drag = null;
+  clearDrag();
   const state = run.state;
+  if (state === "lost") sound("loss");
+  if (state === "won") sound("win");
+  $("boss").hidden = run.room !== 3;
   $("hall").dataset.state = state;
   $("hall").dataset.room = run.room;
   $("room").textContent = "0" + run.room + " / " + rooms[run.room - 1];
@@ -52,8 +60,8 @@ function sync() {
   $("retry").hidden = !["paused", "won", "lost"].includes(state);
   $("retry").classList.toggle("hot", state !== "paused");
   updateLog();
-  $("hint").textContent =
-    state === "choose" ? "点击符印，或按 1 / 2 / 3 选取" : "空格 闪身 · P 暂停";
+  $("hint").textContent = state === "choose" ? "点击符印，或按 1 / 2 / 3 选取" :
+    matchMedia("(pointer: coarse)").matches ? "拖动画面移动，点按闪身避开弹幕" : "空格 闪身 · P 暂停";
   $("offers").replaceChildren();
   for (const [i, id] of run.offers.entries()) {
     const button = document.createElement("button");
@@ -61,6 +69,7 @@ function sync() {
     button.style.setProperty("--rune", ["#ffad5b", "#81fff6", "#ec9dfc"][i]);
     button.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${symbols[id]}"/></svg><strong>${title}</strong>${text}`;
     button.onclick = () => {
+      sound("rune");
       choose(run, id);
       sync();
     };
@@ -70,9 +79,13 @@ function sync() {
 function updateHud() {
   const count = "敌人 " + run.enemies.length;
   if ($("count").textContent !== count) $("count").textContent = count;
+  if (run.room === 3) {
+    const king = run.enemies.find((e) => e.type === "king");
+    $("boss").hidden = !king;
+    if (king) $("boss").style.setProperty("--hp", king.hp / king.max);
+  }
   const cool = run.player.cooldown;
-  const text =
-    cool > 0 ? "闪身 " + (Math.ceil(cool * 10) / 10).toFixed(1) : "闪身";
+  const text = cool > 0 ? "闪身 " + (Math.ceil(cool * 10) / 10).toFixed(1) : "闪身";
   if ($("dash").textContent !== text) {
     $("dash").textContent = text;
     $("dash").disabled = cool > 0;
@@ -91,9 +104,11 @@ function direction() {
   ];
 }
 function hitDash() {
+  if (run.state === "play" && !run.player.cooldown) sound("dodge");
   dash(run, ...direction());
 }
 function toggle() {
+  if (!ready) return;
   if (run.state === "play") run.state = "paused";
   else if (run.state === "paused" || run.state === "ready") run.state = "play";
   else return;
@@ -133,54 +148,79 @@ window.addEventListener("blur", () => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && run.state === "play") toggle();
 });
-canvas.onpointerdown = (e) => {
+function clearDrag() {
+  drag = null;
+  stick.firstElementChild.style.transform = "";
+}
+function beginDrag(e) {
   if (run.state !== "play" || drag) return;
-  canvas.setPointerCapture(e.pointerId);
+  e.currentTarget.setPointerCapture(e.pointerId);
+  const pad = e.currentTarget === stick ? stick.getBoundingClientRect() : null;
   drag = {
     id: e.pointerId,
-    x: e.clientX,
-    y: e.clientY,
-    originX: e.clientX,
-    originY: e.clientY,
+    originX: pad ? pad.left + pad.width / 2 : e.clientX,
+    originY: pad ? pad.top + pad.height / 2 : e.clientY,
   };
-};
-canvas.onpointermove = (e) => {
+  moveDrag(e);
+}
+function moveDrag(e) {
   if (drag?.id !== e.pointerId) return;
   drag.x = e.clientX;
   drag.y = e.clientY;
-  // The thumb origin follows long swipes, allowing quick reversals.
   const dx = drag.x - drag.originX,
     dy = drag.y - drag.originY;
+  if (e.currentTarget === stick) {
+    const scale = Math.min(1, 21 / Math.hypot(dx, dy));
+    stick.firstElementChild.style.transform = `translate(${dx * scale}px, ${dy * scale}px)`;
+    return;
+  }
+  // The thumb origin follows long swipes, allowing quick reversals.
   const factor = 32 / Math.hypot(dx, dy);
   if (factor < 1) {
     drag.originX = drag.x - dx * factor;
     drag.originY = drag.y - dy * factor;
   }
-};
-canvas.onlostpointercapture = (e) => {
-  if (drag?.id === e.pointerId) drag = null;
-};
+}
+for (const region of [canvas, stick]) {
+  region.onpointerdown = beginDrag;
+  region.onpointermove = moveDrag;
+  region.onlostpointercapture = (e) => {
+    if (drag?.id === e.pointerId) clearDrag();
+  };
+}
 
-function frame(now) {
-  const elapsed = Math.min(0.1, (now - last) / 1000);
-  last = now;
+function advance(milliseconds) {
+  const elapsed = Math.min(0.2, milliseconds / 1000);
   if (run.state === "play" || run.state === "ready") clock += elapsed;
   if (run.state === "play") {
     remaining += elapsed;
     const [dx, dy] = direction();
-    const hp = run.player.hp,
-      killed = run.killed;
+    const { hp, fire } = run.player;
+    const killed = run.killed;
     while (remaining >= dt) {
       step(run, dx, dy);
       remaining -= dt;
     }
+    if (fire < run.player.fire) sound("cast");
+    if (killed < run.killed) sound("kill");
+    if (hp > run.player.hp) sound("hurt");
     if (run.state !== "play") sync();
     else if (hp !== run.player.hp || killed !== run.killed) updateLog();
+    updateHud();
   }
-  updateHud();
-  render(run, clock);
-  requestAnimationFrame(frame);
+  return { run, clock };
 }
-sync();
-frame(performance.now());
-$("start").disabled = false;
+
+boot(canvas, {
+  advance,
+  ready() {
+    ready = true;
+    sync();
+    updateHud();
+    $("start").disabled = false;
+  },
+  error() {
+    $("log").textContent = "地宫素材加载失败，请刷新页面重新加载。";
+    $("start").textContent = "无法进入";
+  },
+});

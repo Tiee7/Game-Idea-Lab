@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>脉冲车间 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="pulse.css" />
+  <header>
+    <div class="top">
+      <a class="brand" href="../../"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=impulse#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">45　/　IMPULSE</div>
+        <h1>脉冲车间</h1>
+        <p class="lead">拦下失控的锻锤，反推能量为 16 个工位供电。</p>
+        <nav id="maps" aria-label="切换车间"></nav>
+        <div class="how">
+          四拍预备后，光条抵达白线时敲击对应轨道。<strong>金色重锤</strong>充两格，漏接也扣两点耐久。
+          <p>间歇时左右推移整排电池，让空位接住重锤。完美弹反两次可换一次护盾。</p>
+        </div>
+        <div id="best"></div>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="area"></span><span id="count"></span><span id="life"></span></div>
+        <div class="stage" data-state="loading">
+          <div id="rail" role="img" aria-label="四条弹反轨道与工位组，轨道下方按键可触摸"></div>
+          <div id="cover" hidden>
+            <strong></strong>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="play" class="chip hot" disabled>开机</button>
+          <div class="pair">
+            <button id="left" class="chip" disabled aria-label="左移电池">←</button
+            ><button id="right" class="chip" disabled aria-label="右移电池">→</button>
+          </div>
+          <button id="shield" class="chip" disabled>护盾</button
+          ><button id="reset" class="chip" disabled>重试</button>
+        </div>
+        <div class="note">D F J K 或触摸弹反　·　空格开机 / 暂停　·　← → 推移　·　R 重试</div>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>

@@ -1,0 +1,85 @@
+body {
+  --accent: #a8ffe6;
+  --haze: #272052;
+}
+.stage {
+  background: radial-gradient(ellipse at 43% 5%, #295985, #10112c 70%);
+  color: #fff;
+  border: 1px solid #86b7f357;
+}
+#sky {
+  width: 100%;
+  height: 19.5cqw;
+  display: block;
+  object-fit: cover;
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+#orbits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  background-image: radial-gradient(#bbd0ff4a 0.7px, transparent 0.9px);
+  background-size: 21px 21px;
+}
+#orbits:before {
+  content: "";
+  position: absolute;
+  top: 49%;
+  left: 41%;
+  width: 18%;
+  height: 1cqw;
+  border-block: 1px solid #efe8ac;
+}
+.ring {
+  color: #ffafac;
+  transition: opacity 0.3s;
+}
+.ring:first-child {
+  color: #78ffe2;
+}
+.ring.idle {
+  opacity: 0.74;
+}
+.ring svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.ring svg text {
+  font: 600 20px system-ui;
+  letter-spacing: 2px;
+  text-anchor: middle;
+  fill: currentColor;
+}
+.ring .value {
+  font: 500 40px Georgia;
+  fill: #fff;
+}
+.ring .spark {
+  filter: drop-shadow(0 0 5px #f9cc6f);
+}
+.ring .plane {
+  filter: drop-shadow(0 0 10px currentColor);
+}
+#logbook {
+  padding: 0 2.8cqw 2cqw;
+  text-align: center;
+  font-size: max(13px, 2.1cqw);
+  color: #e7edff;
+}
+@media (max-width: 570px) {
+  .playroom .controls .chip {
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+  .ring svg text {
+    font-size: 26px;
+  }
+  #sky {
+    height: 22cqw;
+  }
+  #logbook {
+    min-height: 3.6em;
+    text-wrap: balance;
+  }
+}

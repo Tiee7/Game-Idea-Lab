@@ -1,99 +1,225 @@
 body {
-  --accent: #ffb276;
-  --haze: #49223a;
+  --accent: #f2c17b;
+  --haze: #3d2822;
 }
 #hall {
   aspect-ratio: 384 / 248;
+  background: #131217;
   box-shadow:
-    0 0 0 2px #905778,
-    0 0 0 8px #0e0d1d,
-    0 18px 30px #0004;
+    0 0 0 1px #b580485c,
+    0 18px 30px #0005;
 }
-canvas {
+#battle,
+#battle canvas {
   display: block;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
+  width: 100% !important;
+  height: 100% !important;
 }
-#hall[data-state="play"] canvas,
+#hall[data-state="play"] #battle,
 #dash {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
+#health,
+#boss {
+  position: absolute;
+  top: 3.5%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px #040407);
+}
+#health {
+  display: flex;
+  align-items: center;
+  left: 2.6%;
+}
+#health svg {
+  height: 4.4cqw;
+  position: relative;
+  z-index: 1;
+  fill: #241917;
+  stroke: #f5d49e;
+}
+#health svg path + path {
+  fill: #ffa84d;
+  stroke: none;
+}
+#vitality {
+  display: flex;
+  gap: 0.27cqw;
+  margin-left: -1cqw;
+  padding: 0.26cqw 0.27cqw 0.26cqw 0.95cqw;
+  background: #170e0c;
+  box-shadow: 0 0 0 1px #8a6539;
+  transform: skew(-18deg);
+}
+#vitality i {
+  width: 2.9cqw;
+  height: 1.2cqw;
+  background: #403132;
+}
+#vitality .alive {
+  background: linear-gradient(#ffcd88, #ff6a3d 30%, #ab231c 93%);
+}
+#boss {
+  text-align: center;
+  width: 38%;
+  left: 31%;
+  color: #ffecce;
+  font: 700 2cqw/1.3 serif;
+  letter-spacing: 0.25em;
+  text-shadow: 0 1px 3px black;
+}
+#boss div {
+  margin-top: 0.4cqw;
+  height: 0.78cqw;
+  box-shadow: 0 0 0 1px #c19058;
+  background: #200c18;
+}
+#boss div::after {
+  display: block;
+  height: 100%;
+  content: "";
+  background: linear-gradient(#ef8c6b, #a21a24);
+  transform: scaleX(var(--hp, 1));
+  transform-origin: left;
+}
 #modal {
   position: absolute;
   inset: 0;
-  background: #100b22c7;
+  background: linear-gradient(#0d0b0e99, #09080bd9 48%, #0e0a0acc);
+  backdrop-filter: blur(3px);
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: 3cqw;
+  gap: 4cqw;
 }
 #result {
   margin: 0;
-  font: clamp(19px, 5cqw, 36px) / 1.2 var(--pixel);
-  color: var(--gold);
+  text-shadow: 0 2px 10px #000;
+  font:
+    600 clamp(17px, 3.5cqw, 32px) / 1.3 "Songti SC",
+    SimSun,
+    serif;
+  color: #f9e4c5;
+  letter-spacing: 0.08em;
 }
 #offers {
   display: flex;
-  width: 94%;
-  gap: 2cqw;
+  width: 90%;
+  gap: 2.4cqw;
 }
 #offers:empty {
   display: none;
 }
 #offers button {
   flex: 1;
-  padding: 2cqw 1.7cqw;
-  border: 1px solid var(--rune);
-  box-shadow: 0 3px var(--rune);
-  border-radius: 5px;
-  background: #201933;
-  font-size: clamp(12px, 2.6cqw, 17px);
-  line-height: 1.4;
+  padding: 4cqw 2.5cqw;
+  color: #e6dfd7;
+  border: 1px solid color-mix(in srgb, var(--rune) 56%, transparent);
+  box-shadow:
+    inset 0 0 0 3px #100b0d,
+    inset 0 0 0 4px #ffffff16;
+  border-radius: 3px;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--rune) 19%, transparent),
+      transparent 75%
+    ),
+    #120f12ed;
+  font-size: clamp(12px, 1.99cqw, 17px);
+  line-height: 1.5;
   text-wrap: balance;
 }
 #offers svg {
   display: block;
-  margin: 0 auto 1.5cqw;
+  margin: 0 auto 1.6cqw;
   width: 6cqw;
   height: 6cqw;
   fill: none;
   stroke: var(--rune);
-  stroke-width: 2;
+  stroke-width: 1.3;
   stroke-linejoin: round;
   stroke-linecap: round;
+  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--rune) 45%, transparent));
 }
-#offers button:hover {
-  background: #3d284d;
+#offers button:hover,
+#offers button:focus-visible {
+  border-color: var(--rune);
+  background-color: #312423;
 }
 #offers strong {
   display: block;
-  font: clamp(17px, 4cqw, 28px) var(--pixel);
+  font:
+    600 clamp(16px, 3.1cqw, 27px) / 1.4 "Songti SC",
+    SimSun,
+    serif;
+  letter-spacing: 0.1em;
   margin-bottom: 1.3cqw;
   color: var(--rune);
 }
 #count {
-  color: #f5ebec;
+  color: #e2d9d1;
 }
 #dash {
   width: 7em;
 }
 #dash:disabled {
-  opacity: 0.75;
+  opacity: 0.72;
 }
 #log {
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #dbd0c6;
 }
-@media (max-width: 420px) {
-  .brand {
-    font-size: clamp(14px, 4.3vw, 18px);
+@container (max-width:450px) {
+  #modal {
+    gap: 2.4cqw;
   }
-  .top {
-    gap: 6px;
+  #offers {
+    width: 96%;
+    gap: 1.2cqw;
   }
-  .nav {
-    white-space: nowrap;
+  #offers button {
+    padding: 2.6cqw 1.5cqw;
+    line-height: 1.32;
   }
+  #offers svg {
+    margin-bottom: 1cqw;
+  }
+}
+#stick { display: none; }
+@media (max-width: 820px) and (orientation: portrait) {
+  .playroom main { margin-top: 12px; }
+  .cabinet { margin-top: 0; gap: 8px; }
+  aside { display: contents; }
+  h1 { order: -3; font-size: clamp(24px, 7vw, 32px); margin: 0; }
+  .lead { order: -2; margin: 0; }
+  .deck { order: -1; }
+  #log { margin: 8px 0; }
+  #tip { margin: 0; }
+  .controls { min-height: 80px; justify-content: center; }
+  .controls .chip { min-height: 52px; padding-inline: 14px; }
+  #hall[data-state="play"] + .controls #stick {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    margin-right: auto;
+    border-radius: 50%;
+    border: 2px solid #946d4c;
+    background: #221a16;
+    touch-action: none;
+    user-select: none;
+  }
+  #stick span {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #bf824a;
+    box-shadow: inset 0 2px #f2c17b, 0 3px #100b06;
+  }
+  #dash { order: 1; width: 6.5em; min-height: 60px; }
+  #hall[data-state="play"] + .controls #hint { display: none; }
 }

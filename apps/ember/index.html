@@ -6,11 +6,11 @@
   <link rel="icon" href="../assets/mark.svg" />
   <link rel="stylesheet" href="../game.css" />
   <link rel="stylesheet" href="ember.css" />
+  <link rel="preload" href="actors.webp" as="image" />
+  <link rel="preload" href="gate.webp" as="image" />
   <header>
     <div class="top">
-      <a href="../../" class="brand"
-        ><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a
-      >
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
       <nav class="nav">
         <a href="../../#games"><span class="wide">←</span>游戏目录</a>
         <a href="../?preset=ember#mix">组合方案</a>
@@ -18,7 +18,7 @@
     </div>
   </header>
   <main>
-    <div class="cabinet">
+    <div class="cabinet" data-action-controls>
       <aside>
         <div class="eyebrow">06 / EMBER HALL</div>
         <h1>烬火回廊</h1>
@@ -26,7 +26,7 @@
         <div class="how">
           火矢自动锁定最近的敌人。<strong>闪身能免伤并击穿敌群</strong>，也能留着躲避紫色弹幕。清场选一枚符印，阵亡后失去全部符印。
         </div>
-        <p id="tip">拖动场地移动，或按 WASD / 方向键。</p>
+        <p id="tip">按 WASD 或方向键移动，也可在场地拖动。注意脚下的金环，充满即可再次闪身。</p>
       </aside>
       <div class="deck">
         <div class="hud">
@@ -34,18 +34,26 @@
           <span id="count"></span>
         </div>
         <div class="stage" id="hall" data-room="1">
-          <canvas
-            width="384"
-            height="248"
-            aria-label="地宫战场，红色斗篷为玩家"
-          ></canvas>
+          <div id="battle" role="img" aria-label="地宫战场，红衣游侠为玩家"></div>
+          <div id="health" hidden>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 1 37 20 20 39 3 20z" />
+              <path d="M20 7c0 8-9 9-9 16 0 10 16 11 17-1 0-4-2-6-3-8l-2 5z" />
+            </svg>
+            <div id="vitality"></div>
+          </div>
+          <div id="boss" hidden>
+            <span>灰烬之王</span>
+            <div></div>
+          </div>
           <div id="modal" hidden>
             <h2 id="result"></h2>
             <div id="offers"></div>
           </div>
         </div>
         <div class="controls">
-          <button class="chip hot" id="start" disabled>进入回廊</button>
+          <div id="stick" role="group" aria-label="拖动摇杆移动"><span></span></div>
+          <button class="chip hot" id="start" disabled>地宫加载中…</button>
           <button class="chip hot" id="dash" hidden>闪身</button>
           <button class="chip" id="pause" hidden>暂停</button>
           <button class="chip" id="retry" hidden>再来一局</button>
@@ -55,5 +63,6 @@
       </div>
     </div>
   </main>
+  <script src="../vendor/phaser.min.js"></script>
   <script type="module" src="play.js"></script>
 </html>

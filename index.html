@@ -2,9 +2,9 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#0d101c" />
-    <title>Game Idea Lab · 游戏厅</title>
+    <title>Game Idea Lab · 游戏灵感库</title>
     <link rel="icon" href="apps/assets/mark.svg" />
     <link
       rel="preload"
@@ -64,8 +64,15 @@
         <a class="brand" href="./"
           ><img src="apps/assets/mark.svg" alt="" />GAME IDEA LAB</a
         >
-        <nav class="nav">
-          <a href="#games" class="active wide" id="all">游戏大厅</a>
+        <button id="find" aria-label="搜索 DEMO" class="mobile">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              d="M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/>
+          </svg>搜索
+        </button>
+        <nav class="nav" aria-label="灵感库导航">
+          <a href="#feature" id="home" class="mobile"><svg><use href="#star" /></svg>精选</a>
+          <a href="#games" class="active" id="all"><svg class="mobile"><use href="#grid" /></svg>灵感库</a>
           <button id="favs" aria-pressed="false">
             <svg><use href="#heart" /></svg>我的收藏
           </button>
@@ -75,13 +82,35 @@
         </nav>
       </header>
       <main>
+        <section class="lab-intro" aria-labelledby="lab-intro-title">
+          <div class="lab-intro__copy">
+            <p class="lab-intro__eyebrow">GAME IDEA LAB / PLAYABLE EXPERIMENTS</p>
+            <h1 id="lab-intro-title">这里是游戏灵感库</h1>
+            <p>
+              这不是一个以成品为目标的游戏库，而是一个游戏灵感库。这里收集大量机制有趣、完成度还很低的可玩 DEMO。试玩并拆解它们的规则，从中获得灵感，再做出自己的游戏——这才是仓库存在的意义。
+            </p>
+            <a class="lab-intro__action" href="#games">
+              <svg aria-hidden="true"><use href="#play" /></svg>
+              从 DEMO 中找灵感
+            </a>
+          </div>
+          <aside class="lab-method" aria-label="从试玩到创作">
+            <p class="lab-method__eyebrow">试玩 / 拆解 / 创作</p>
+            <h2>把机制带回自己的项目</h2>
+            <ol>
+              <li><span>01</span><span>试玩一个原型</span></li>
+              <li><span>02</span><span>拆解核心机制</span></li>
+              <li><span>03</span><span>改写成自己的玩法</span></li>
+            </ol>
+          </aside>
+        </section>
         <section id="feature" hidden></section>
         <section id="games">
           <div class="head">
             <h2>
-              <svg class="icon"><use href="#grid" /></svg>游戏目录
+              <svg class="icon"><use href="#grid" /></svg><span id="list-title">可玩 DEMO</span> <small id="count" aria-live="polite"></small>
             </h2>
-            <div id="filters" role="group" aria-label="游戏类别"></div>
+            <div id="filters" role="group" aria-label="DEMO 分类"></div>
             <label class="search"
               ><svg class="icon" viewBox="0 0 24 24">
                 <path
@@ -94,15 +123,24 @@
               <input
                 type="search"
                 id="search"
-                placeholder="搜索游戏"
-                aria-label="搜索游戏"
+                enterkeyhint="search"
+                autocomplete="off"
+                placeholder="搜索 DEMO"
+                aria-label="搜索 DEMO"
             /></label>
           </div>
-          <div id="cards" aria-live="polite">正在读取游戏目录…</div>
+          <dialog id="kind-picker" aria-labelledby="kind-title">
+            <div class="head">
+              <h2 id="kind-title">全部分类</h2>
+              <button class="close" aria-label="关闭分类">×</button>
+            </div>
+            <div id="kinds" role="group" aria-label="更多 DEMO 分类"></div>
+          </dialog>
+          <div id="cards" aria-live="polite">正在读取 DEMO 目录…</div>
         </section>
       </main>
       <footer>
-        <span>GAME IDEA LAB　/　独立网页游戏</span
+        <span>GAME IDEA LAB　/　机制实验与游戏灵感</span
         ><a href="https://github.com/Tiee7/Game-Idea-Lab">GitHub ↗</a>
       </footer>
     </div>
@@ -114,9 +152,9 @@
       <img id="shot" alt="" />
       <div class="head">
         <button class="chip prev" aria-label="上一张">←</button
-        ><span id="caption"></span
+        ><span id="caption" aria-live="polite"></span
         ><button class="chip next" aria-label="下一张">→</button
-        ><a class="chip hot" id="start">开始游戏</a>
+        ><a class="chip hot" id="start">试玩 DEMO</a>
       </div>
     </dialog>
     <output id="message"></output>

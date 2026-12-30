@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>失名群岛 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="book.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" /> GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games"><span class="wide">←</span>游戏目录</a>
+        <a href="../?preset=archivist#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="bar">
+      <h1>失名群岛</h1>
+      <span id="save"></span>
+      <button id="undo">撤回</button>
+      <button id="journal">航海日志</button>
+      <button id="restart">重开</button>
+    </div>
+    <section class="stage" id="book">
+      <div class="plate">
+        <figure id="art"><img id="engraving" alt="" /></figure>
+        <div class="voyage">
+          <div class="mast"><span>灰鸥号</span><span id="tide"></span></div>
+          <svg id="chart" viewBox="0 0 440 87" aria-label="六岛航线" role="img"></svg>
+          <div class="numbers" id="stats"></div>
+        </div>
+      </div>
+      <article id="paper" aria-live="polite"></article>
+    </section>
+    <div class="help">
+      <span>点亮航道需 18 灯时，尽力转移 15 户、补录 15 人。</span>
+      <span>数字键选项 · 回车开工</span>
+    </div>
+    <dialog>
+      <form method="dialog">
+        <button type="submit" value="cancel" aria-label="关闭" id="close">×</button>
+      </form>
+      <div id="inside"></div>
+    </dialog>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

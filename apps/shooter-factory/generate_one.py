@@ -89,6 +89,7 @@ def build_design(row: dict[str, Any]) -> dict[str, Any]:
     mechanic_name, mechanic_rule = MECHANICS[row['mechanic']]
     objective_name, objective_rule = OBJECTIVES[row['objective']]
     perspective = PERSPECTIVES[row['perspective']]
+    camera_mode = 'FPS · 第一人称' if row['perspective'] == 'fps' else 'TPS · 第三人称'
     world = WORLDS[row['world']]
     slug = row['slug']
     target_line = {
@@ -125,13 +126,20 @@ def build_design(row: dict[str, Any]) -> dict[str, Any]:
         'acceptance': acceptance,
         'arcade': {
             'categories': ['射击', '动作'],
-            'mode': f"单人 · {perspective} · {row['waves']} 波配置",
+            'mode': f"{camera_mode} · {row['waves']} 波配置",
             'pitch': f"在{world}的{perspective}战场中，{mechanic_rule}，再完成{objective_name}。",
-            'screens': [{
-                'file': f'shots/{slug}-1.png',
-                'caption': f'{title} · 特殊动作触发后的实机画面',
-                'steps': ['#start', '#special']
-            }]
+            'screens': [
+                {
+                    'file': f'shots/{slug}-1.png',
+                    'caption': f'{title} · 特殊动作触发后的实机画面',
+                    'steps': ['#start', '#special']
+                },
+                {
+                    'file': f'shots/{slug}-2.png',
+                    'caption': f'{title} · 开火后的实机战斗状态',
+                    'steps': ['key:Space']
+                }
+            ]
         }
     }
 

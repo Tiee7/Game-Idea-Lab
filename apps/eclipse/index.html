@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>双星照影 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="eclipse.css" />
+  <link rel="preload" href="sky.webp" as="image" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games"><span class="wide">←</span>游戏目录</a>
+        <a href="../?preset=eclipse#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">17 / ECLIPSE</div>
+        <h1>双星照影</h1>
+        <p class="lead">引舟绕月，照亮每一颗星。</p>
+        <nav id="maps" aria-label="选择星图"></nav>
+        <div class="how">
+          <strong>白鹤</strong
+          >与<strong>玄鸦</strong>从两侧轮流出航。点按星图改变航线，借黑月引力掠过空心星。每点亮一颗，护星范围就会扩大。
+        </div>
+        <p id="tip"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="turn"></span>
+          <span id="score"></span>
+          <span id="left"></span>
+        </div>
+        <div class="stage" id="field">
+          <div id="sky" role="img" aria-label="星图。虚线表示预计航线，空心星等待点亮。"></div>
+          <div id="end" hidden>
+            <small></small>
+            <h2></h2>
+            <p></p>
+            <button class="chip hot" id="advance"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <label for="pitch">仰角 <output id="angle">35°</output></label>
+          <div id="dial">
+            <button id="down" aria-label="降低一度" disabled>−</button>
+            <input type="range" id="pitch" min="-18" max="60" value="35" step="1" disabled />
+            <button id="up" aria-label="抬高一度" disabled>＋</button>
+          </div>
+          <button class="chip" id="dodge" aria-pressed="false" hidden>闪避</button>
+          <button class="chip hot" id="launch" disabled>加载中…</button>
+          <button class="chip" id="reset" disabled>重试</button>
+        </div>
+        <p id="log" role="status"></p>
+        <p class="note">拖动星图或用 ← → 调角度 · 空格出航 · E 闪避 · R 重试</p>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>

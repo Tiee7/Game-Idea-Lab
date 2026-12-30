@@ -1,3 +1,4 @@
+import {asset} from "./assets.js";
 import { picker } from "./picker.js";
 import { metrics, defaults, weightKey } from "./feedback.js";
 import { draft, sections } from "./design.js";
@@ -108,7 +109,7 @@ try {
 $("#weights").innerHTML = metrics
   .map(
     (m, i) =>
-      `<label>${m} <input type="number" min="0" max="100" step="any" value="${preference[i]}"></label>`,
+      `<label>${m} <input type="number" inputmode="decimal" min="0" max="100" step="any" value="${preference[i]}"></label>`,
   )
   .join("");
 const weights = () =>
@@ -158,21 +159,23 @@ function chooseGenre(value) {
 
 // Load a whole archived build explicitly. Ordinary genre changes keep the other fields.
 const presets = new Map();
-for (const slug of ["beacon", "blade", "ember"]) {
+for (const design of designs) {
+  if (!design.prototype) continue;
+  const slug = design.prototype.split("/")[0];
   const idea = examples.find((i) => i.id === "idea." + slug);
   if (!idea) continue;
-  const game = designs.find(
-    (d) => d.idea_id === idea.id && d.idea_version === idea.version,
-  );
-  if (!game?.prototype) continue;
+  const game = design;
+  if (game.idea_id !== idea.id || game.idea_version !== idea.version) continue;
   const build = restore(idea);
+  if (Object.keys(build).length !== dims.length) continue;
   presets.set(slug, { idea, build });
   const genre = label(build.genre);
+  $("#presetSelect").add(new Option(idea.title+" · "+genre,slug));
   $("#presetList").insertAdjacentHTML(
     "beforeend",
-    `<div class="preset">
+    `<div class="preset" ${presets.size>3?"hidden":""}>
       <button data-preset="${slug}" aria-label="载入${esc(genre)}组合 · ${esc(idea.title)}">
-        <img src="${esc(game.arcade.screens[0].file)}" alt="">
+        <img loading="lazy" src="${esc(asset(game.arcade.screens[0].file))}" alt="">
         <span><strong>${esc(genre)}</strong><span>${esc(label(build.mechanism))} · ${esc(label(build.action))}</span></span>
       </button>
       <a href="${esc(game.prototype)}" aria-label="试玩${esc(idea.title)}">试玩</a>
@@ -180,6 +183,9 @@ for (const slug of ["beacon", "blade", "ember"]) {
   );
 }
 $("#presets").hidden = !presets.size;
+$("#presetSelect").onchange=event=>{
+  if(event.target.value)loadPreset(event.target.value);
+};
 function loadPreset(slug) {
   const preset = presets.get(slug);
   if (!preset) return say("找不到这套组合");
@@ -232,15 +238,21 @@ function renderGenre() {
 }
 function render() {
   let presetStatus = "选一套填入全部 16 维，可撤销";
-  for (const button of $("#presetList").querySelectorAll("button")) {
+  let selected="";
+  const buttons=[...$("#presetList").querySelectorAll("button")];
+  for (const button of buttons) {
     const preset = presets.get(button.dataset.preset);
     const current =
       parents.length === 1 &&
       parents[0] === preset.idea.id &&
       signature(values) === signature(preset.build);
     button.setAttribute("aria-current", String(current));
+    if (current) selected=button.dataset.preset;
     if (current) presetStatus = `已载入《${preset.idea.title}》· 可撤销`;
   }
+  $("#presetSelect").value=selected;
+  const start=Math.max(0,Math.floor(buttons.findIndex(b=>b.dataset.preset===selected)/3)*3);
+  buttons.forEach((b,i)=>{ b.closest('.preset').hidden=i<start||i>=start+3; });
   $("#presetStatus").textContent = presetStatus;
   $("#lineage").textContent = parents.length
     ? "来自 " + parents.map((id) => lookup(id).title).join(" × ")
@@ -374,7 +386,8 @@ $("#genreBox").onclick = $("#board").onclick = (e) => {
 $("#results").onclick = (e) => {
   if (e.target.dataset.batch !== undefined) {
     update(batch[e.target.dataset.batch], batchLocks, batchParents);
-    scrollTo(0, 0);
+    if (innerWidth <= 700) $("#controls").scrollIntoView();
+    else scrollTo(0, 0);
   }
 };
 $("#roll").onclick = () => roll(1);
@@ -515,7 +528,6 @@ $("#saved").onclick = (e) => {
     }
   }
 };
-$("#query").oninput = archive;
 $("#export").onclick = () => download("ideas.json", saved);
 function library() {
   const q = $("#find").value.toLowerCase();
@@ -530,7 +542,7 @@ function library() {
       )
       .join("");
   $("#catalog").innerHTML =
-    `<h2>基因 · ${matchingGenes.length}</h2>` +
+    `<h2 id="genes">基因 · ${matchingGenes.length}</h2>` +
     cards(
       matchingGenes,
       (g) => `
@@ -543,7 +555,7 @@ function library() {
       .map((c) => `<button data-ref="${c.id}">${c.title}</button>`)
       .join(" ")}`,
     ) +
-    `<h2>案例 · ${matchingCases.length}</h2>` +
+    `<h2 id="cases">案例 · ${matchingCases.length}<button class="jump" data-jump="genes">基因 ↑</button></h2>` +
     cards(
       matchingCases,
       (c) => `
@@ -552,7 +564,17 @@ function library() {
     ${c.sources.map((s) => `<p><a href="${index[s].url}">原始来源</a> · <a href="${index[s].license_url}">${index[s].rights}</a></p>`).join("")}`,
     );
 }
-$("#find").oninput = library;
+// Keep the first match below the search bar even after scrolling a long list.
+for (const [selector, renderList] of [["#find", library], ["#query", archive]]) {
+  $(selector).oninput = () => {
+    renderList();
+    if (innerWidth <= 700) $(selector === "#query" ? "#saved" : "#genes").scrollIntoView();
+  };
+}
+$("main").addEventListener("click", (event) => {
+  const target = event.target.dataset.jump;
+  if (target) document.getElementById(target).scrollIntoView();
+});
 $("#catalog").onclick = (e) => {
   if (e.target.dataset.use) {
     chooseGenre(e.target.dataset.use);
@@ -577,8 +599,12 @@ function route() {
     )?.id || "mix";
   for (const s of document.querySelectorAll("section"))
     s.hidden = s.id !== page;
-  for (const a of document.querySelectorAll("nav a"))
-    a.classList.toggle("active", a.hash === "#" + page);
+  for (const a of document.querySelectorAll("nav a")) {
+    const active = a.hash === "#" + page;
+    a.classList.toggle("active", active);
+    if (active) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
   if (page === "archive") archive();
   if (page === "library") {
     library();
@@ -595,7 +621,7 @@ function route() {
 window.onhashchange = route;
 render();
 route();
-const request = new URLSearchParams(location.search);
+const request = new URLSearchParams(globalThis.gamePreset ? {preset:globalThis.gamePreset} : location.search);
 if (request.has("preset") && !$("#mix").hidden) {
   loadPreset(request.get("preset"));
 } else if (request.has("genre") && !$("#mix").hidden) {

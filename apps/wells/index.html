@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>雾海引泉 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="wells.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a>
+        <a href="../?preset=wells#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">07 / WELLS OF THE MIST</div>
+        <h1>雾海引泉</h1>
+        <p class="lead">为中央星塔引来所有青色灵泉。</p>
+        <div class="how">
+          <strong>点浮岛</strong>让飞舟前往探雾，显示造桥消耗。再点一次或按「架桥」，从已连接的岛向外铺路。
+        </div>
+        <p id="tip">每座桥用 1 步。日、月交替施工，同色岛少耗 1 点灵能，最低 1 点。灵泉免费，还能补充灵能。</p>
+        <div class="charts" role="group" aria-label="战场地图">
+          <button data-map="0" disabled>晨湾</button>
+          <button data-map="1" disabled>折光峡</button>
+          <button data-map="2" disabled>暮潮环</button>
+        </div>
+        <label class="crew"><input id="pair" type="checkbox" /> 同机双人 · 每建一座桥交换操作</label>
+        <div class="key"><i></i> 可连接 <i></i> 已连接 <i></i> 灵泉</div>
+        <p id="journal"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud" aria-label="资源">
+          <strong id="role"></strong>
+          <span>灵能 <b id="energy"></b></span>
+          <span>余步 <b id="steps"></b></span>
+          <span>灵泉 <b id="wells"></b></span>
+        </div>
+        <div class="stage" id="board" aria-label="雾海战场">
+          <canvas id="sky" aria-hidden="true"></canvas>
+          <canvas id="isles" aria-label="星塔、浮岛与飞舟"></canvas>
+          <div id="cells" tabindex="-1"></div>
+          <div id="loading">绘制雾海…</div>
+          <div id="overlay" hidden>
+            <section role="dialog" aria-labelledby="result">
+              <h2 id="result"></h2>
+              <p id="summary"></p>
+              <div id="options"></div>
+            </section>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="build" class="chip hot" disabled>架桥</button>
+          <button id="retry" class="chip" disabled>重来</button>
+          <button id="shuffle" class="chip" disabled>换一局</button>
+          <span id="code"></span>
+        </div>
+        <p id="log" role="status"></p>
+        <p class="note">点选目的地，或按 WASD / 方向键掌舵，空格架桥。探雾不计步。</p>
+        <div id="traits"></div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

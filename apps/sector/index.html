@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>分界调令 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="../field-kit.css" />
+  <link rel="stylesheet" href="sector.css" />
+  <header>
+    <div class="top">
+      <a class="brand" href="../../"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games">← 游戏目录</a><a href="../?preset=sector#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">24　/　SECTOR</div>
+        <h1>分界调令</h1>
+        <p class="lead">三线同时告急。用手里的十二到十八张牌，为每站组建双人防线。</p>
+        <nav id="maps" aria-label="选择关卡"></nav>
+        <div class="how">
+          选一张牌，再点选一条线。每站要<strong>两种不同的队伍</strong>，包含站牌指定的兵种，点数和达到门槛。
+          <p>两支队伍就位会搭建路障，前线随之向外推进。先看增援顺序，别让最后两张牌无法配合。</p>
+        </div>
+        <p id="best"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="area"></span><span id="left"></span><span id="right"></span></div>
+        <div class="stage" data-state="loading">
+          <div id="sector-head"><b>北站调度所</b><span></span></div>
+          <div id="rail"></div>
+          <div id="logbook" aria-live="polite"></div>
+          <div id="cards"></div>
+          <div id="result" hidden>
+            <strong></strong>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="chip" id="back" disabled>撤回一步</button
+          ><button class="chip" id="look" disabled>查看增援</button
+          ><button id="pause" class="chip" hidden disabled>暂停</button
+          ><button id="reset" class="chip" disabled>重试</button>
+        </div>
+        <p class="note">数字 1 到 4 选牌　·　Q W E 分配至北中南三线　·　P 暂停　·　Z 撤回</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

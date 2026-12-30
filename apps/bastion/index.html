@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>赤湾夜哨 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="../field-kit.css" />
+  <link rel="stylesheet" href="bastion.css" />
+  <header>
+    <div class="top">
+      <a class="brand" href="../../"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=bastion#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">37　/　BASTION</div>
+        <h1>赤湾夜哨</h1>
+        <p class="lead">同机分任观察员和驾驶员。在敌舰抵岸前清空四条航道。</p>
+        <nav id="maps" aria-label="选择关卡"></nav>
+        <div class="how">
+          <strong>观察员</strong>能看见所有舰艇的装甲格。点一艘放置水雷，交棒后扣一格装甲。
+          <p>
+            <strong>驾驶员</strong
+            >只能看见位置，点选航道跃过最近一艘舰艇，扣一格装甲。强袭扣两格。每消灭三艘，工厂补充一次强袭。
+          </p>
+        </div>
+        <p id="best"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="area"></span><span id="left"></span><span id="right"></span></div>
+        <div class="stage" data-state="loading">
+          <img id="coast" alt="红色云层下守卫海湾的巡逻艇" />
+          <div id="sonar"></div>
+          <div id="task"></div>
+          <section id="handoff" hidden>
+            <h2>水雷已就位</h2>
+            <p>请把设备交给驾驶员。装甲信息即将隐藏。</p>
+            <button id="helm" class="chip hot">接管快艇</button>
+          </section>
+          <div id="result" hidden>
+            <strong></strong>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="chip" id="boost" disabled>强袭</button
+          ><button class="chip" id="undo" disabled>撤回本轮</button
+          ><button id="pause" class="chip" hidden disabled>暂停</button
+          ><button id="reset" class="chip" disabled>重试</button>
+        </div>
+        <p class="note">观察员点选敌舰或用左右键与回车　·　驾驶员按 1 至 4 出击　·　空格交接或切换强袭</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

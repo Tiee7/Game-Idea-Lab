@@ -136,14 +136,15 @@
     "id": "gene.rotate",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "局部旋转",
     "description": "围绕中心改变朝向或排列",
     "status": "active",
     "license": "ODbL-1.0",
     "sources": [
       "source.net",
-      "source.twiddle"
+      "source.twiddle",
+      "source.reef"
     ],
     "relations": [
       {
@@ -450,7 +451,7 @@
     "id": "gene.place",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "放置",
     "description": "指定位置加入物件",
     "status": "active",
@@ -459,7 +460,8 @@
       "source.lightup",
       "source.tents",
       "source.towers",
-      "source.undead"
+      "source.undead",
+      "source.reef"
     ],
     "relations": [],
     "dimension": "action",
@@ -498,7 +500,7 @@
     "id": "gene.solo",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "单人演算",
     "description": "只有一个决策者",
     "status": "active",
@@ -543,7 +545,8 @@
       "source.undead",
       "source.unequal",
       "source.unruly",
-      "source.untangle"
+      "source.untangle",
+      "source.reef"
     ],
     "relations": [],
     "dimension": "interaction",
@@ -888,15 +891,22 @@
     "id": "gene.record",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 3,
     "title": "刷新纪录",
     "description": "超越历史最好成绩",
     "status": "active",
     "license": "ODbL-1.0",
     "sources": [
-      "source.kart"
+      "source.kart",
+      "source.reef"
     ],
-    "relations": [],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.fast",
+        "evidence": "无尽刷分目标配合连续操控，容易产生“再试一局破纪录”的动力，见 case.reef"
+      }
+    ],
     "dimension": "goal",
     "tags": [
       "目标",
@@ -1209,7 +1219,7 @@
     "id": "gene.grid",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "方格棋盘",
     "description": "用离散坐标组织交互",
     "status": "active",
@@ -1240,7 +1250,8 @@
       "source.towers",
       "source.undead",
       "source.unequal",
-      "source.unruly"
+      "source.unruly",
+      "source.reef"
     ],
     "relations": [],
     "dimension": "scene",
@@ -1361,16 +1372,23 @@
     "id": "gene.tension",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 3,
     "title": "紧张感",
     "description": "预期损失迫使玩家谨慎",
     "status": "active",
     "license": "ODbL-1.0",
     "sources": [
       "source.factory",
-      "source.mines"
+      "source.mines",
+      "source.reef"
     ],
-    "relations": [],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.hazard",
+        "evidence": "明确的触顶或触险边界让紧张感可被预判；配手动破局可把挫败转为翻盘，见 case.reef"
+      }
+    ],
     "dimension": "mood",
     "tags": [
       "情绪",
@@ -1405,7 +1423,7 @@
     "id": "gene.diagram",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "线框示意",
     "description": "用节点和线段突出结构",
     "status": "active",
@@ -1415,7 +1433,13 @@
       "source.map",
       "source.untangle"
     ],
-    "relations": [],
+    "relations": [
+      {
+        "type": "conflicts",
+        "target_id": "gene.fast",
+        "evidence": "纯线框示意缺少质感与即时动效反馈，不利于承载连续操控的爽感"
+      }
+    ],
     "dimension": "art",
     "tags": [
       "美术",
@@ -1475,7 +1499,7 @@
     "id": "gene.deliberate",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "自主思考",
     "description": "由玩家主动提交下一步",
     "status": "active",
@@ -1527,6 +1551,11 @@
         "type": "conflicts",
         "target_id": "gene.race",
         "evidence": "必须实时操控时不能无限停顿思考"
+      },
+      {
+        "type": "conflicts",
+        "target_id": "gene.tension",
+        "evidence": "纯静态自主思考缺少即时动作反馈与节奏压迫；若只剩穷举步数而无手感反转，易显得枯燥，见 case.tide 与 case.reef 对照"
       }
     ],
     "dimension": "pace",
@@ -1589,19 +1618,25 @@
     "id": "gene.fast",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 3,
     "title": "连续操控",
     "description": "需要持续跟随状态变化",
     "status": "active",
     "license": "ODbL-1.0",
     "sources": [
-      "source.kart"
+      "source.kart",
+      "source.reef"
     ],
     "relations": [
       {
         "type": "fits",
         "target_id": "gene.race",
         "evidence": "连续输入能直接修正线路"
+      },
+      {
+        "type": "fits",
+        "target_id": "gene.tension",
+        "evidence": "连续操控叠加堆高与触顶风险，直接拉高即时紧迫感，见 case.reef"
       }
     ],
     "dimension": "pace",
@@ -1616,14 +1651,15 @@
     "id": "gene.short",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 2,
     "title": "短局",
     "description": "目标是在短暂休息内完成一次尝试",
     "status": "active",
     "license": "ODbL-1.0",
     "sources": [
       "source.kart",
-      "source.intro"
+      "source.intro",
+      "source.reef"
     ],
     "relations": [],
     "dimension": "duration",
@@ -3035,15 +3071,22 @@
     "id": "gene.blocks",
     "kind": "gene",
     "schema_version": 1,
-    "version": 1,
+    "version": 3,
     "title": "下落方块",
     "description": "在有限空间预留后续方块的位置",
     "status": "active",
     "license": "ODbL-1.0",
     "sources": [
-      "source.steam-1003590"
+      "source.steam-1003590",
+      "source.reef"
     ],
-    "relations": [],
+    "relations": [
+      {
+        "type": "fits",
+        "target_id": "gene.grid",
+        "evidence": "细分方格棋盘放大了单格错位与旋转落点的取舍，见 case.reef"
+      }
+    ],
     "dimension": "genre",
     "tags": [
       "类型",

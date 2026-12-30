@@ -152,26 +152,22 @@ export function picker(index, cases) {
   window.addEventListener("hashchange", () => box.close());
   const resize = () => {
     if (!box.open) return;
-    box.style.maxHeight =
-      Math.floor((window.visualViewport?.height || innerHeight) * 0.94) + "px";
+    const viewport = window.visualViewport;
+    const height = viewport?.height || innerHeight;
+    box.style.maxHeight = Math.floor(height * 0.94) + "px";
     if (innerWidth <= 700) {
       box.style.top = "auto";
       box.style.left = "0";
       box.style.margin = "auto auto 0";
       box.style.bottom =
-        Math.max(
-          0,
-          innerHeight -
-            (window.visualViewport?.height || innerHeight) -
-            (window.visualViewport?.offsetTop || 0),
-        ) + "px";
+        Math.max(0, innerHeight - height - (viewport?.offsetTop || 0)) + "px";
     }
-    highlight(active);
   };
   window.visualViewport?.addEventListener("resize", resize);
+  window.visualViewport?.addEventListener("scroll", resize);
   query.oninput = () => {
     family = "";
-    groups.scrollLeft = 0;
+    groups.scrollTop = 0;
     filter();
   };
   groups.onclick = (e) => {
@@ -210,12 +206,12 @@ export function picker(index, cases) {
     box.className = genre ? "large" : "compact";
     box.querySelector("strong").textContent = "选择" + label;
     query.placeholder = genre
-      ? "搜索类型、缩写或游戏名，如 FPS"
+      ? "搜索类型、缩写或游戏名"
       : "搜索" + label;
     family = "";
     query.value = term;
     items = Array.from(select.options)
-      .filter((o) => o.value !== "+")
+      .filter((o) => !o.disabled && o.value !== "+")
       .map((o) => {
         const g = index[o.value],
           names = examples.get(o.value) || [];
@@ -258,6 +254,7 @@ export function picker(index, cases) {
     trigger.setAttribute("aria-expanded", "true");
     box.style.cssText = "";
     box.showModal();
+    resize();
     groups.scrollLeft = 0;
     groups.scrollTop = 0;
     if (!genre && innerWidth > 700) {

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>深渊珠歌 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="shoals.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">← 游戏目录</a><a href="../?preset=shoals#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">08 / NACRE BELOW</div>
+        <h1>深渊珠歌</h1>
+        <p class="lead">两人轮流潜入六座海底礁岛，护送母珠穿过五层深渊。</p>
+        <div class="how">
+          <p>每组三枚印记里，<strong>菱、月、日各取一次</strong>。岛名下方是潜入耗氧。点选后可用声呐探宝，每人每层一次。</p>
+          <p>青潮顺时针、琥珀逆时针。每跨一段耗一氧，逆流和深礁各多耗一氧。从母珠出发基础耗一氧。</p>
+          <p>潜入后自动产氧。集齐三印额外补一氧。每清空一层可选择一件遗物，为下一层做好准备。</p>
+        </div>
+        <div id="inventory"></div>
+        <p class="note" id="save"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="turn"></span><span id="air"></span><span id="score"></span><span id="best"></span>
+        </div>
+        <div class="stage" id="shoals">
+          <canvas width="930" height="600" id="deep" aria-label="深渊中的六座礁岛与母珠"></canvas>
+          <svg id="thread" viewBox="0 0 16 10.32" aria-hidden="true"><path/></svg>
+          <div id="layer"></div>
+          <div id="doors"></div>
+          <div id="marks"></div>
+          <div id="choice" hidden>
+            <section><h2></h2><p></p><div id="options"></div></section>
+          </div>
+        </div>
+        <div class="controls">
+          <span id="route"></span>
+          <button class="chip" id="sonar" disabled>声呐</button>
+          <button class="chip hot" id="dive" disabled>潜入</button>
+        </div>
+        <p id="log" role="status"></p>
+        <div class="controls setup">
+          <span id="code"></span>
+          <button class="chip" id="again">同图重试</button>
+          <button class="chip" id="shuffle">新海图</button>
+        </div>
+        <p class="note">点击或按 1 – 6 顺时针选岛，S 探测，回车潜入并交棒。逆流加 30 分，每层的印记与宝物随海图变化。</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

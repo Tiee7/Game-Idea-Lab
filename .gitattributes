@@ -1,0 +1,2 @@
+# Preserve the upstream Phaser license with its original CRLF line endings.
+apps/vendor/PHASER-LICENSE.txt -text whitespace=cr-at-eol

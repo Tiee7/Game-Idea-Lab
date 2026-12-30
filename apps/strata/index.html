@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>云穹守望 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="sky.css">
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="">GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games"><span class="wide">←</span>游戏目录</a><a href="../?preset=strata#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">21 / STRATA</div>
+        <h1>云穹守望</h1>
+        <p class="lead">驾翼巡航，为云城架起护盾。</p>
+        <div class="how">
+          拖动战机对准橙圈。外圈收缩<b>变金</b>时松手，或按「弹反」。白色虚环预告下一个目标。
+          <p>每次成功点亮一处。最多漏接两次，全部点亮即可过关。</p>
+        </div>
+        <div id="chapters" role="group" aria-label="选择章节"></div>
+        <div id="save">进度保存在本机</div>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="chapter">正在铺开云海…</span>
+          <div class="row">
+            <button id="pause" class="chip" disabled>暂停</button>
+            <button id="reset" class="chip" disabled>重开</button>
+          </div>
+        </div>
+        <div class="stage" id="realm">
+          <canvas id="air" aria-label="空域战场，拖动移动，收圈转金后松手弹反"></canvas>
+          <canvas id="sight" aria-hidden="true"></canvas>
+          <div class="overlay">
+            <div class="coverage"><span>守护</span> <strong id="count">0/3</strong><div id="lights"></div></div>
+            <div class="reserve"><span>剩余脉冲</span> <strong id="supply">5</strong></div>
+            <div id="badge">对准橙圈</div>
+            <div id="meter"><i id="window"></i><i id="needle"></i></div>
+            <div id="velocity"></div>
+          </div>
+          <div id="end" hidden>
+            <h2 id="result"></h2>
+            <p id="reason"></p>
+            <button id="next" class="chip hot">继续</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="launch" disabled class="chip hot">准备中…</button>
+          <button id="parry" hidden class="chip hot">弹反</button>
+          <button id="dash" disabled class="chip">按住加速</button>
+          <span class="note">方向键移动　空格弹反　Shift 加速</span>
+        </div>
+        <div id="log" role="status">首个信标就在机头，等待外圈转金。</div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

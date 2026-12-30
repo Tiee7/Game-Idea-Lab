@@ -1,3 +1,4 @@
+import "../game-guide.js";
 import { flight, swap, pulse, tick, rings } from "./game.js";
 const $ = (s) => document.querySelector(s),
   canvas = $("canvas"),

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>霜垒空战 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="rampart.css" />
+  <link rel="preload" href="city.webp" as="image" />
+  <link rel="preload" href="armada.webp" as="image" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" /> GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games"><span class="wide">←</span>游戏目录</a>
+        <a href="../?preset=rampart#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">40 / RAMPART</div>
+        <h1>霜垒空战</h1>
+        <p class="lead">回收城印，守住最后的白舰。</p>
+        <nav id="maps" aria-label="选择防线"></nav>
+        <div class="how">
+          <strong>开炮</strong>　点相邻浮雷瞄准。跃过浮雷可回收城印、扩大射程。每条航道只能走一次。
+        </div>
+        <p id="tip"><strong>迎击</strong>　黑舰从右侧反击。等弹丸进入斜纹区再按一次，护住白舰。</p>
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="title"></span>
+          <span id="armor"></span>
+          <span id="seal"></span>
+        </div>
+        <div id="battle" class="stage">
+          <div id="sky" role="img" aria-label="雪城上空，左侧白舰，右侧黑舰，下方是炮艇和浮雷。"></div>
+          <div class="signal" id="signal">装填中</div>
+          <div id="end" hidden>
+            <span id="medal"></span>
+            <h2></h2>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="switch" class="chip" disabled>换目标</button>
+          <button id="fire" class="chip hot" disabled>加载中…</button>
+          <button id="reset" class="chip" disabled>重试</button>
+          <span id="range"></span>
+        </div>
+        <p id="log" role="status"></p>
+        <p class="note">← → 切换目标 · 空格 开炮或迎击 · R 重试</p>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>

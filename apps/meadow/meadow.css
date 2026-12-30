@@ -1,0 +1,196 @@
+body {
+  --accent: #efd08f;
+  --haze: #123e33;
+}
+[hidden] {
+  display: none !important;
+}
+.how p {
+  margin: 1em 0;
+}
+#meadow {
+  background: #061e1d;
+  touch-action: manipulation;
+}
+#map,
+#chart,
+#cells {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#chart {
+  font-family: Georgia, "Songti SC", serif;
+}
+#cells button {
+  position: absolute;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+#cells button:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+#cells button:hover:not(:disabled),
+#cells button:focus-visible {
+  background: #fee19136;
+  box-shadow: inset 0 0 0 1px #d2d386;
+  outline: 0;
+}
+#workshop {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#workshop .controls {
+  margin: 0;
+  gap: 6px;
+}
+#workshop .chip {
+  padding: 0 14px;
+}
+#tools button[aria-pressed="true"] {
+  color: #142b27;
+  background: #a6e4ce;
+  border-color: transparent;
+}
+#tools span {
+  margin-right: 6px;
+}
+#shoot {
+  margin-left: auto;
+  min-width: 120px;
+}
+#log {
+  font: 500 15px/1.6 var(--pixel);
+  color: #deedd7;
+}
+#pilot {
+  font-size: 14px;
+  color: #99d6c6;
+}
+#curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #03100fad;
+}
+#curtain section {
+  width: min(85%, 500px);
+  padding: 3cqw;
+  background: #0b2420f5;
+  border: 1px solid #ceb476;
+  text-align: center;
+  box-shadow: 0 5px 25px #0007;
+}
+#curtain section > div {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+#curtain h2 {
+  font: 650 clamp(18px, 3.2cqw, 30px) system-ui;
+  margin: 0;
+  color: #f4d59e;
+}
+#curtain p {
+  font-size: clamp(12px, 1.8cqw, 18px);
+  margin: 0.7em 0 1.06em;
+}
+@media (max-width: 820px) {
+  .cabinet aside {
+    display: contents;
+  }
+  .playroom .cabinet {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .eyebrow,
+  h1,
+  .lead {
+    margin: 0;
+  }
+  .deck {
+    order: 4;
+  }
+  .how {
+    order: 3;
+    font-size: 13px;
+  }
+  .how p {
+    margin: 0;
+  }
+  aside + .note,
+  .cabinet > .note {
+    order: 5;
+    font-size: 13px;
+  }
+}
+@media (max-width: 600px) {
+  #meadow {
+    aspect-ratio: 1;
+  }
+  #map {
+    width: 167%;
+    left: -33.5%;
+    height: 107.72%;
+    top: -3.86%;
+  }
+  .playroom .hud {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .playroom .hud .chip {
+    font-size: 12px;
+    padding: 0 7px;
+    min-height: 34px;
+  }
+  #workshop .controls {
+    gap: 4px;
+    width: 100%;
+  }
+  #workshop .chip,
+  #steer .chip,
+  #curtain .chip {
+    font-size: 13px;
+    padding: 0 8px;
+    flex: 1;
+    white-space: nowrap;
+  }
+  #workshop #tools span {
+    display: none;
+  }
+  #shoot {
+    min-width: 68px;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .cabinet aside .note {
+    order: 5;
+  }
+  .hud {
+    margin-bottom: 3px;
+  }
+  #workshop, #steer {
+    margin-top: 7px;
+    gap: 6px;
+  }
+  #log {
+    margin: 7px 0;
+    font-size: 14px;
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  body.has-guide .cabinet aside .lead {
+    order: 5;
+  }
+}

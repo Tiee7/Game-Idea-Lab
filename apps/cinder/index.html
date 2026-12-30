@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>灰沼夜车 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="ticket.css" />
+  <header>
+    <div class="top">
+      <a class="brand" href="../../"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games">← 游戏目录</a><a href="../?preset=cinder#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">15　/　CINDER</div>
+        <h1>灰沼夜车</h1>
+        <p class="lead">月蚀将至。连消炉印，给最后一列夜车添足燃料。</p>
+        <nav id="lines" aria-label="线路"></nav>
+        <div class="how">
+          横竖拖动或依次点按两枚印记，交换后同图案三个成线即消除。跳过一格还能清除中间的印记。
+          <p>集齐三种不同炉印，锅炉升一级。首次连消后开始倒计时，无效交换会消耗机会。</p>
+        </div>
+        <p id="best"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="area"></span><span id="time"></span><span id="life"></span></div>
+        <div class="stage" data-state="loading">
+          <img id="rail" alt="灰沼高架上驶离乌鸦的黑色列车" />
+          <div class="track"><i></i></div>
+          <div class="body">
+            <div id="mint" aria-label="七列五行炉印阵，方向键移动，回车选择" role="img"></div>
+            <div class="stub">
+              <div><small>燃料</small><strong id="charge"></strong></div>
+              <div><small>锅炉</small><strong id="boiler"></strong></div>
+              <div id="stamp">夜车<br />凭证</div>
+              <span id="text" aria-live="polite">点按两枚炉印</span>
+            </div>
+          </div>
+          <div id="cover" hidden>
+            <strong></strong>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="chip" id="hint" disabled>提示</button
+          ><button class="chip" id="pause" disabled>暂停</button
+          ><button id="reset" class="chip" disabled>重试</button><span id="friend">单人行车</span>
+        </div>
+        <p class="note">方向键移动　·　回车选择　·　P 暂停　·　R 重试</p>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>

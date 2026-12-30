@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>极昼防线 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="">GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games"><span class="wide">←</span>游戏目录</a><a href="../?preset=citadel#mix">组合方案</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">49 / CITADEL</div>
+        <h1>极昼防线</h1>
+        <p class="lead">接通雪原上的最后一座防空阵地。</p>
+        <div class="how"><p>点任意炮位，连同上下左右一起翻转。把橙色叉号全部变成<b>青色炮塔</b>。</p>
+          <p>全塔亮起后开始防守。<strong>警报变金</strong>时按空格或点闪避，保护前方的指挥车。</p>
+          <p>每次中弹失去一点装甲。连续守住五个阵地，进度在本机保存。</p></div>
+        <div id="stages" aria-label="进度"></div>
+
+      </aside>
+      <div class="deck">
+        <div class="hud">
+          <span id="line">正在加载…</span>
+          <div class="row"><button class="chip" id="pause" disabled>暂停</button><button class="chip" id="reset" disabled>重开</button></div>
+        </div>
+        <div id="arena" class="stage">
+          <canvas id="field" aria-label="点击炮位翻转十字范围，点开始防守后在金色提示亮起时闪避。"></canvas>
+          <div class="overlay">
+            <div id="primary"></div>
+            <div id="second"></div>
+            <div id="third"></div>
+            <div id="signal"></div>
+          </div>
+          <div id="notice" hidden>
+            <h2 id="result"></h2><p id="reason"></p><button id="again" class="chip hot">继续</button>
+          </div>
+        </div>
+        <div class="keys"><button class="chip" id="undo" disabled>撤回</button>
+          <button class="chip" id="activate" disabled>翻转</button>
+          <button class="chip" id="launch" disabled>开始防守</button>
+          <button class="chip" id="dodge" disabled>闪避</button></div>
+        <p id="log" role="status"></p>
+        <p class="note">方向键选择　回车翻转或开战　空格闪避　P 暂停　R 重开</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="play.js"></script>
+</html>

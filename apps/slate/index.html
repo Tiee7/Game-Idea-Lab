@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>狼口末班 · Game Idea Lab</title
+  ><link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" /><link rel="stylesheet" href="slate.css" />
+  <header>
+    <div class="top">
+      <a href="../../" class="brand"><img src="../assets/mark.svg" alt="" /> GAME IDEA LAB</a>
+      <nav class="nav">
+        <a href="../../#games">游戏目录</a><a href="../?preset=slate#mix">组合方案</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">19 / LAST TRAIN</div>
+        <h1>狼口末班</h1>
+        <p class="lead">守住末班列车，攒足煤驶出狼谷。</p>
+        <nav id="maps" aria-label="选择路段"></nav>
+        <div class="how">
+          <strong>扳道员</strong>　选同轨或邻轨的下一格。每颗菱形加一煤，＋ 修甲，×
+          断轨。还可花一煤上下推移整列，每列一次。
+        </div>
+        <p id="tip">
+          <strong>守卫</strong>　冰矛进入斜纹区，按弹反前进。连过各列，最后有足够的煤才能进城。
+        </p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="name"></span><span id="hp"></span><span id="coal"></span></div>
+        <section id="board" class="stage">
+          <div id="art" role="img" aria-label="三条铁轨向右通往城门，上方是守卫弹反轨道"></div>
+          <div id="hint" role="status">列车进站中</div>
+          <div id="route"></div>
+          <div id="end" hidden>
+            <span id="score"></span>
+            <h2></h2>
+            <p></p>
+            <button id="again" class="chip hot"></button>
+          </div>
+        </section>
+        <div id="tracks" aria-label="目标轨道"></div>
+        <div class="controls">
+          <button class="chip" id="up" disabled>上移</button
+          ><button class="chip" id="down" disabled>下移</button>
+          <button class="chip hot" id="parry" disabled>装车中</button>
+          <button class="chip" id="pause" disabled>暂停</button
+          ><button class="chip" id="reset" disabled>重试</button>
+        </div>
+        <p id="log"></p>
+        <p class="note">1–3 选轨 · ↑ ↓ 移列 · 空格 发车 / 弹反 · P 暂停 · R 重试</p>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>

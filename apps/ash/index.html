@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>灰潮调度 · Game Idea Lab</title>
+<link rel="icon" href="../assets/mark.svg" />
+<link rel="stylesheet" href="../game.css" />
+<link rel="stylesheet" href="ash.css" />
+<header><div class="top">
+  <a href="../../" class="brand"><img src="../assets/mark.svg" alt="">GAME IDEA LAB</a>
+  <nav class="nav"><a href="../../#games">← 游戏目录</a><a href="../?preset=ash#mix">组合方案</a></nav>
+</div></header>
+<main><div class="cabinet">
+  <aside>
+    <div class="eyebrow">REGION / 47　·　EVACUATION</div>
+    <h1>灰潮调度</h1>
+    <select class="level" id="district" aria-label="选择撤离区域"></select>
+    <p class="lead">雾潮南下，接回所有工厂的工人。</p>
+    <div class="how">从<span class="mint">总站</span>向外点亮相邻的加号，每轮铺 3 格。接通<span class="gold">橙色工厂</span>后发车，整组撤离。<strong>倒计时 1</strong> 的工厂必须本轮接回。</div>
+    <p id="tip">每区一次加急，借用下一轮的 2 格。烟囱挡路，封锁后不能在雾区接驳。</p>
+    <div id="record"></div>
+  </aside>
+  <div class="deck">
+    <div class="hud"><span id="turn"></span><span id="rescued"></span><button id="reset" class="chip">重置</button></div>
+    <div class="stage" id="yard">
+      <canvas aria-hidden="true"></canvas>
+      <div id="board" role="group" aria-label="撤离调度图"></div>
+      <div class="compass" aria-hidden="true"><span>▲</span>北</div>
+      <div id="end" hidden><div class="eyebrow" id="report"></div><h2></h2><p></p><button id="again" class="chip hot"></button></div>
+    </div>
+    <div class="controls">
+      <button class="chip" id="undo">撤一步</button>
+      <button class="chip" id="boost" aria-pressed="false">加急 +2</button>
+      <button class="chip hot" id="send" disabled>发车</button>
+    </div>
+    <div role="status" id="log"></div>
+    <div class="note">点按格子或使用方向键与回车铺轨，空格发车。R 重置。</div>
+  </div>
+</div></main>
+<script type="module" src="play.js"></script>
+</html>

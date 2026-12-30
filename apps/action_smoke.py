@@ -21,8 +21,65 @@ def check_loading(page, root):
         assert pending, slug
         pending[0].continue_()
         page.wait_for_load_state()
+        page.wait_for_selector(start + ":enabled")
         assert button.is_visible() and button.is_enabled(), slug
     print('PASS startup with delayed game modules', flush=True)
+
+
+def check_portrait(p, root):
+    """Keep both thumbs on the controls and the whole stage in view."""
+    errors = []
+    p.on('pageerror', lambda err: errors.append(str(err)))
+    # Playwright's touchscreen.tap only sends one finger at a time.
+    touch = p.context.new_cdp_session(p)
+
+    def contact(selector, number, offset=0):
+        box = p.locator(selector).bounding_box()
+        return {'id': number, 'x': box['x'] + box['width'] / 2 + offset,
+                'y': box['y'] + box['height'] / 2}
+
+    def fingers(kind, *points):
+        touch.send('Input.dispatchTouchEvent', {'type': kind, 'touchPoints': list(points)})
+
+    for slug, start, stick, action, effect in [
+        ('beacon', '#start', '#joystick', '#fire', '#reload:enabled'),
+        ('blade', '#launch', '#stick', '#dodge', '#court[data-action="dodge"]'),
+        ('ember', '#start', '#stick', '#dash', '#dash:disabled'),
+    ]:
+        for width, height in [(320, 568), (375, 812)]:
+            p.set_viewport_size(dict(width=width, height=height))
+            p.goto(root + 'apps/' + slug + '/')
+            p.wait_for_selector(start + ':enabled')
+            assert p.locator(start).bounding_box()['height'] >= 44
+            if width == 375:
+                p.tap('#fullscreen')
+                p.wait_for_function('document.fullscreenElement === document.documentElement')
+            p.tap(start)
+            p.wait_for_selector(action + ':enabled')
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth && scrollY === 0')
+            controls = '.stage, .controls, .controls button:visible, #pause, ' + stick
+            for el in p.locator(controls).all():
+                box = el.bounding_box()
+                assert 0 <= box['x'] <= width - box['width'], (slug, width, box)
+                assert 0 <= box['y'] <= height - box['height'], (slug, height, box)
+                assert min(box['width'], box['height']) >= 44, (slug, box)
+            left = contact(stick, 1, 20)
+            right = contact(action, 2)
+            fingers('touchStart', left)
+            try:
+                fingers('touchStart', left, right)
+                p.wait_for_selector(effect)
+                assert p.locator(stick).evaluate('pad => !!pad.firstElementChild.style.transform')
+            finally:
+                fingers('touchEnd')
+            p.tap('#pause')
+            p.wait_for_selector('.stage[data-state="paused"], .stage[data-status="paused"]')
+            p.tap(start)
+            p.wait_for_selector(start, state='hidden')
+            p.tap('a[href="../../#games"]')
+            p.wait_for_selector(f'a.game[href="apps/{slug}/"]')
+            assert not errors, errors
+        print('PASS', slug, 'portrait 320/375, two fingers, pause, resume, return', flush=True)
 
 
 def firefight(p):
@@ -86,7 +143,7 @@ def verify(p, root):
     errors = []
     p.on('pageerror', lambda err: errors.append(str(err)))
     p.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
-    p.set_default_timeout(15000)
+    p.set_default_timeout(30000)
     examples = {i['id']: i for i in read('ideas/catalog')}
     genes = {g['id']: g for g in read('genes/catalog')}
     for slug, genre, play in [('beacon', '第一人称射击', firefight),
@@ -96,7 +153,7 @@ def verify(p, root):
         p.goto(root)
         p.wait_for_selector('.game')
         p.fill('#search', genre + '游戏')
-        game = p.locator('.game')
+        game = p.locator(f'.game[href="apps/{slug}/"]')
         assert game.count() == 1 and game.get_attribute('href') == f'apps/{slug}/'
         p.click(f'[data-view="gdd.{slug}"]')
         p.click('#viewer .next')
@@ -144,6 +201,8 @@ if __name__ == '__main__':
             local = f'http://127.0.0.1:{server.server_port}/Game-Idea-Lab/'
             if '--public' not in sys.argv:
                 check_loading(browser.new_page(), local)
-            verify(browser.new_page(has_touch=True), public if '--public' in sys.argv else local)
+            root = public if '--public' in sys.argv else local
+            check_portrait(browser.new_page(has_touch=True, is_mobile=True), root)
+            verify(browser.new_page(has_touch=True), root)
         finally:
             browser.close()

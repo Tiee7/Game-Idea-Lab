@@ -1,4 +1,5 @@
 @import "./arcade.css";
+@import "./playroom.css";
 main {
   width: min(1160px, 94%);
   margin: 20px auto 50px;
@@ -199,5 +200,295 @@ textarea {
   }
   .brand img {
     width: 25px;
+  }
+}
+
+#game-guide {
+  display: none;
+}
+@media (max-width: 820px) and (orientation: portrait) {
+  body > header .top {
+    width: 94%;
+    min-height: 50px;
+    height: auto;
+    gap: 4px;
+  }
+  body > header .nav {
+    gap: clamp(6px, 3vw, 18px);
+    font-size: 14px;
+  }
+  body > header .nav a {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  #game-guide {
+    display: inline-flex;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 52px;
+    gap: 6px;
+    color: var(--accent);
+    font-weight: 650;
+  }
+  #game-guide::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  #game-guide[aria-expanded=true]::after {
+    transform: rotate(225deg);
+    margin-top: 4px;
+  }
+  body.has-guide main {
+    margin-block: 10px max(16px, env(safe-area-inset-bottom));
+  }
+  body.has-guide main .cabinet {
+    margin: 0;
+    gap: 8px;
+  }
+  body.has-guide .cabinet > aside h1 {
+    font-size: clamp(22px, 6.8vw, 32px);
+    line-height: 1.25;
+    margin: 0 0 6px;
+  }
+  body.has-guide .cabinet aside .lead {
+    margin: 3px 0;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  body.has-guide .cabinet aside .how:not(.expanded) {
+    display: none;
+  }
+  body.has-guide .cabinet aside .how.expanded {
+    display: block;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 6px 0;
+    padding: 10px 12px;
+    background: #ffffff08;
+    border-left: 3px solid var(--accent);
+  }
+  body.has-guide .cabinet aside .how.expanded p {
+    display: block;
+    margin-block: 4px;
+  }
+  body.has-guide .deck .hud .chip,
+  body.has-guide .deck .controls .chip,
+  body.has-guide .deck .buttons .chip {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  body.has-guide .deck .controls,
+  body.has-guide .deck .keys,
+  body.has-guide .deck .buttons {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  body.has-guide .deck .chip:active:not(:disabled) {
+    filter: brightness(1.25);
+  }
+  body.has-guide:not(.playroom) .controls .chip {
+    flex: 1;
+    padding-inline: 6px;
+    min-height: 48px;
+  }
+  body.has-guide:not(.playroom) .controls .note {
+    font-size: 14px;
+  }
+  body.has-guide:not(.playroom) #log {
+    margin: 10px 0;
+  }
+  body.has-guide #tip {
+    margin-block: 5px;
+  }
+  body.has-guide main .level {
+    font-size: 16px;
+  }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  body > header .top .nav {
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+
+/* Fit the level switch next to the title on the three level-select games. */
+@media (max-width: 600px) and (orientation: portrait) {
+  body.has-guide:not(.playroom) .cabinet aside {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: center;
+  }
+  body.has-guide:not(.playroom) .cabinet aside h1 {
+    margin: 0;
+  }
+  body.has-guide:not(.playroom) .cabinet aside :is(.lead, .how, #tip) {
+    grid-column: 1 / -1;
+  }
+  body.has-guide:not(.playroom) .level {
+    font: 16px system-ui;
+  }
+  body.has-guide:not(.playroom) .controls {
+    gap: 8px;
+    margin-top: 10px;
+  }
+}
+
+/* Stop a gesture where it starts, including gaps between adjacent controls.
+   The book, case notes, deck lists, forms and instructions still scroll. */
+.cabinet[data-action-controls] .deck,
+body .deck .stage:not(#investigation),
+#investigation .machine,
+.cabinet :is(.controls, .keys, .buttons, .actions),
+.cabinet :is(#bar, #seeds, #crew, #hand, #draft, #tracks, #routes, #blueprints),
+.cabinet :is(.hud, #collection) button {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#fullscreen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 5px;
+  margin-inline-start: auto;
+  padding: 0 10px;
+  min-height: 44px;
+  border: 1px solid #ffffff38;
+  border-radius: 7px;
+  color: var(--accent);
+  background: #ffffff09;
+  font: 650 14px/1 system-ui, sans-serif;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#fullscreen svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+#fullscreen[aria-pressed=false] path:last-child,
+#fullscreen[aria-pressed=true] path:first-child {
+  display: none;
+}
+#fullscreen[aria-pressed=true] {
+  border-color: currentColor;
+}
+@media (max-width: 820px) {
+  body > header .top .brand {
+    display: none;
+  }
+  #fullscreen {
+    margin-inline-start: 0;
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 360px) {
+  #fullscreen { gap: 3px; padding-inline: 4px; font-size: 13px; }
+}
+
+/* Keep the exit button outside the scrollable area. Longer games and
+   expanded rules can scroll inside main, never moving the viewport. */
+html.play-focus,
+html.play-focus body {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html.play-focus body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+html.play-focus body > header {
+  flex: none;
+}
+html.play-focus body > main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: none;
+  margin-block: 0;
+  padding-block: 10px max(16px, env(safe-area-inset-bottom));
+}
+@media (max-width: 820px) {
+  html.play-focus body > header .top {
+    height: 50px;
+  }
+  html.play-focus body > header .nav a ~ a {
+    display: none;
+  }
+  html.play-focus body > main {
+    width: 100%;
+    padding-inline: 3%;
+  }
+  html.play-focus main .cabinet {
+    margin: 0;
+    gap: 8px;
+  }
+}
+
+@media (max-height: 650px) and (orientation: portrait) {
+  html.play-focus .cabinet aside .lead:not(:has(~ .expanded)) {
+    display: none;
+  }
+}
+
+/* Make room for the controls below the field on short, wide phones. */
+@media (min-width: 540px) and (max-height: 520px) and (orientation: landscape) {
+  html.play-focus body > header .top {
+    height: 48px;
+  }
+  html.play-focus body > main {
+    padding-block-start: 6px;
+  }
+  html.play-focus main .cabinet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+    align-items: start;
+    margin: 0;
+    gap: 16px;
+  }
+  html.play-focus main .cabinet > aside {
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  html.play-focus .cabinet h1 {
+    font-size: 24px;
+    margin: 0 0 8px;
+  }
+  html.play-focus .cabinet .hud { margin-bottom: 6px; }
+  /* Reserve space for the header, HUD and controls. Joysticks need a taller row. */
+  html.play-focus [data-action-controls] { --control-space: 190px; }
+  html.play-focus .deck > .stage:not(#investigation) {
+    max-width: max(222px, (100dvh - var(--control-space, 180px)) * 1.45);
+    margin-inline: auto;
+  }
+  html.play-focus .deck > :is(.controls, .keys, .buttons, .actions) {
+    gap: 6px;
+    margin-top: 8px;
+  }
+  html.play-focus .deck .controls { justify-content: center; }
+  html.play-focus .deck .chip {
+    padding-inline: 8px;
+    font-size: 14px;
   }
 }

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>雨港十一人 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="../field-kit.css" />
+  <link rel="stylesheet" href="derby.css" />
+  <header>
+    <div class="top">
+      <a class="brand" href="../../"><img src="../assets/mark.svg" alt="" />GAME IDEA LAB</a>
+      <nav class="nav"><a href="../../#games">← 游戏目录</a><a href="../?preset=derby#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="cabinet">
+      <aside>
+        <div class="eyebrow">36　/　DOCKLANDS</div>
+        <h1>雨港十一人</h1>
+        <p class="lead">接管码头联队，在六次触球内撕开对手的防线。</p>
+        <nav id="maps" aria-label="选择关卡"></nav>
+        <div class="how">
+          每组三脚球，<strong>左中右各用一次</strong>。避开黑衣球员，最远的跨线长传要消耗体力。前三脚点亮全部分区，球场工坊会补一次长传。
+          <p>门将封住的角度不能射。一次进攻可以假跑一次，把本列防守推到下一条线，右线后回到左线。</p>
+        </div>
+        <p id="best"></p>
+      </aside>
+      <div class="deck">
+        <div class="hud"><span id="area"></span><span id="left"></span><span id="right"></span></div>
+        <div class="stage" data-state="loading">
+          <img id="stands" alt="雨夜的港区球场和看台" />
+          <div id="pitch" role="img" aria-label="横向进攻，左路在上、右路在下"></div>
+          <div id="info" aria-live="polite"></div>
+          <div id="result" hidden>
+            <strong></strong>
+            <p></p>
+            <button id="next" class="chip hot"></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="chip pass" disabled>左路</button><button class="chip pass" disabled>中路</button
+          ><button class="chip pass" disabled>右路</button
+          ><button class="chip" id="fake" disabled>假跑</button
+          ><button id="pause" class="chip" hidden disabled>暂停</button
+          ><button id="reset" class="chip" disabled>重试</button>
+        </div>
+        <p class="note">1 2 3 传到左中右路　·　F 假跑　·　R 重试</p>
+      </div>
+    </div>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</html>
