@@ -1210,5 +1210,11 @@
     "game_slug": "tps-phase-extract-foundry",
     "reason": "在铸炉的肩后视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要削减巡逻队并在 109 秒窗口内进入撤离门。核心取舍是：Phasing bypasses cover but briefly disables your weapon. The direct route is exposed; the longer flank costs time and ammunition.",
     "title": "肩后视角·铸炉·相位切换·撤离"
+  },
+  {
+    "matrix_slug": "tps-phase-extract-ice",
+    "game_slug": "tps-phase-extract-ice",
+    "reason": "在冰原的肩后视角遭遇战中，短时进入相位状态避开来袭攻击，再切回实体状态承担交火风险；玩家需要削减巡逻队并在 110 秒窗口内进入撤离门。核心取舍是：Phasing bypasses cover but briefly disables your weapon. The direct route is exposed; the longer flank costs time and ammunition.",
+    "title": "肩后视角·冰原·相位切换·撤离"
   }
 ]

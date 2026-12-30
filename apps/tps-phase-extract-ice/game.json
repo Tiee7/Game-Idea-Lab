@@ -1,0 +1,27 @@
+{
+  "slug": "tps-phase-extract-ice",
+  "title": "肩后视角·冰原·相位切换·撤离",
+  "perspective": "tps",
+  "mechanic": "phase",
+  "objective": "extract",
+  "world": "ice",
+  "palette": {
+    "sky": "#10263a",
+    "ground": "#427b91",
+    "accent": "#b9f2ff",
+    "hazard": "#ff6b6b"
+  },
+  "seed": 731199,
+  "enemyCount": 11,
+  "waves": 6,
+  "duration": 110,
+  "goalCount": 1,
+  "tradeoff": "Phasing bypasses cover but briefly disables your weapon. The direct route is exposed; the longer flank costs time and ammunition.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.escape"
+  ]
+}
