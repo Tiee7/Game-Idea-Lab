@@ -5,6 +5,7 @@ export const chapters = [
 ];
 export const maxCore = 7;
 export const maxStamina = 3;
+export const roleNames = { runner: "飞步手", tuner: "调相师", warden: "守环者" };
 
 const opposite = (team) => 1 - team;
 const mod = (n, size) => (n % size + size) % size;
@@ -25,12 +26,12 @@ export function create(mode = "practice", seed = 106) {
     cores: [maxCore, maxCore],
     pressure: [0, 0],
     units: [
-      { id: "A1", team: 0, pos: 0, stamina: 3, guard: 0 },
-      { id: "A2", team: 0, pos: 1, stamina: 3, guard: 0 },
-      { id: "A3", team: 0, pos: 2, stamina: 3, guard: 0 },
-      { id: "B1", team: 1, pos: 4, stamina: 3, guard: 0 },
-      { id: "B2", team: 1, pos: 5, stamina: 3, guard: 0 },
-      { id: "B3", team: 1, pos: 6, stamina: 3, guard: 0 },
+      { id: "A1", team: 0, role: "runner", pos: 0, stamina: 3, dashReady: true, guard: 0 },
+      { id: "A2", team: 0, role: "tuner", pos: 1, stamina: 3, dashReady: false, guard: 0 },
+      { id: "A3", team: 0, role: "warden", pos: 2, stamina: 3, dashReady: false, guard: 0 },
+      { id: "B1", team: 1, role: "runner", pos: 4, stamina: 3, dashReady: true, guard: 0 },
+      { id: "B2", team: 1, role: "tuner", pos: 5, stamina: 3, dashReady: false, guard: 0 },
+      { id: "B3", team: 1, role: "warden", pos: 6, stamina: 3, dashReady: false, guard: 0 },
     ],
     beacons: chapter.beacons.map((pos, index) => ({
       id: `K${index + 1}`,
@@ -77,6 +78,11 @@ function action(kind, unit, fields = {}) {
   return { kind, unit: unit.id, ...fields };
 }
 
+function protectedFromStrike(s, target) {
+  return target.guard > 0 || s.units.some((ally) => ally.team === target.team && ally.role === "warden" &&
+    ally.guard > 0 && ringDistance(ally.pos, target.pos, s.nodes) <= 1);
+}
+
 export function legalActions(s, team = s.turn, unitId = null) {
   if (s.phase !== "live" || team !== s.turn || ![0, 1].includes(team)) return [];
   const units = s.units.filter((unit) => unit.team === team && (!unitId || unit.id === unitId));
@@ -87,7 +93,8 @@ export function legalActions(s, team = s.turn, unitId = null) {
       if (!occupied(s, to, unit.id)) actions.push(action("move", unit, { to }));
       const dashVia = to;
       const dashTo = mod(unit.pos + 2 * direction, s.nodes);
-      if (unit.stamina > 0 && !occupied(s, dashVia, unit.id) && !occupied(s, dashTo, unit.id))
+      if ((unit.stamina > 0 || (unit.role === "runner" && unit.dashReady)) &&
+        !occupied(s, dashVia, unit.id) && !occupied(s, dashTo, unit.id))
         actions.push(action("dash", unit, { to: dashTo, direction }));
     }
     for (const foe of s.units.filter((candidate) => candidate.team !== team)) {
@@ -95,13 +102,16 @@ export function legalActions(s, team = s.turn, unitId = null) {
       const direction = d === 1 ? 1 : d === s.nodes - 1 ? -1 : 0;
       if (!direction || unit.stamina < 1) continue;
       const landing = mod(foe.pos + direction, s.nodes);
-      if (!occupied(s, landing, foe.id)) actions.push(action("strike", unit, { target: foe.id, direction }));
+      if (protectedFromStrike(s, foe) || !occupied(s, landing, foe.id))
+        actions.push(action("strike", unit, { target: foe.id, direction }));
     }
     for (const beacon of s.beacons) {
-      if (ringDistance(unit.pos, beacon.pos, s.nodes) <= 1 && unit.stamina > 0)
+      if (ringDistance(unit.pos, beacon.pos, s.nodes) <= (unit.role === "tuner" ? 2 : 1) && unit.stamina > 0)
         actions.push(action("tune", unit, { beacon: beacon.id }));
     }
-    if (unit.guard === 0) actions.push(action("guard", unit));
+    for (const ally of s.units.filter((candidate) => candidate.team === team && !candidate.guard &&
+      (candidate.id === unit.id || (unit.role === "warden" && ringDistance(candidate.pos, unit.pos, s.nodes) <= 1))))
+      actions.push(action("guard", unit, { target: ally.id }));
     if (unit.stamina < maxStamina) actions.push(action("rest", unit));
   }
   return actions;
@@ -133,6 +143,7 @@ function resolvePulse(s) {
   s.round++;
   for (const unit of s.units) {
     unit.stamina = Math.min(maxStamina, unit.stamina + 1);
+    if (unit.role === "runner") unit.dashReady = true;
   }
   if (scored === null) s.message = `第 ${s.round} 轮：无人占据两座同相信标。核心压力不变。`;
   else s.message = `第 ${s.round} 轮：${scored === 0 ? "极昼" : "极夜"}掌握多数信标，对手核心 −1。`;
@@ -172,17 +183,20 @@ export function apply(s, command) {
   if (legal.kind === "move") unit.pos = legal.to;
   else if (legal.kind === "dash") {
     unit.pos = legal.to;
-    unit.stamina--;
+    if (unit.role === "runner" && unit.dashReady) unit.dashReady = false;
+    else unit.stamina--;
   } else if (legal.kind === "strike") {
     const target = unitById(s, legal.target);
     unit.stamina--;
-    if (target.guard) target.guard = 0;
+    const protector = target.guard ? target : s.units.find((ally) => ally.team === target.team &&
+      ally.role === "warden" && ally.guard && ringDistance(ally.pos, target.pos, s.nodes) <= 1);
+    if (protector) protector.guard = 0;
     else target.pos = mod(target.pos + legal.direction, s.nodes);
   } else if (legal.kind === "tune") {
     const beacon = s.beacons.find((item) => item.id === legal.beacon);
     beacon.phase = opposite(beacon.phase);
     unit.stamina--;
-  } else if (legal.kind === "guard") unit.guard = 1;
+  } else if (legal.kind === "guard") unitById(s, legal.target || unit.id).guard = 1;
   else if (legal.kind === "rest") unit.stamina = Math.min(maxStamina, unit.stamina + 2);
   s.lastAction = { team: actor, ...legal };
   s.turn = opposite(s.turn);
@@ -242,11 +256,12 @@ export function validState(s) {
   const ids = new Set();
   const positions = new Set();
   for (const unit of s.units) {
+    const expectedRole = unit?.id ? ({ "1": "runner", "2": "tuner", "3": "warden" })[unit.id[1]] : null;
     if (!unit || !["A1", "A2", "A3", "B1", "B2", "B3"].includes(unit.id) || ids.has(unit.id) ||
-      ![0, 1].includes(unit.team) || unit.team !== (unit.id[0] === "A" ? 0 : 1) ||
+      ![0, 1].includes(unit.team) || unit.team !== (unit.id[0] === "A" ? 0 : 1) || unit.role !== expectedRole ||
       !Number.isInteger(unit.pos) || unit.pos < 0 || unit.pos >= s.nodes || positions.has(unit.pos) ||
       !Number.isInteger(unit.stamina) || unit.stamina < 0 || unit.stamina > maxStamina ||
-      ![0, 1].includes(unit.guard)) return false;
+      typeof unit.dashReady !== "boolean" || (unit.role !== "runner" && unit.dashReady) || ![0, 1].includes(unit.guard)) return false;
     ids.add(unit.id);
     positions.add(unit.pos);
   }

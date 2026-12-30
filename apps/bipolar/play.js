@@ -9,6 +9,7 @@ import {
   create,
   legalActions,
   maxStamina,
+  roleNames,
   start,
   togglePause,
   validState,
@@ -50,6 +51,11 @@ function targetCommand(kind, target) {
   if (kind === "move" || kind === "dash") return options.find((option) => option.kind === kind && option.to === target);
   if (kind === "strike") return options.find((option) => option.kind === kind && option.target === target);
   if (kind === "tune") return options.find((option) => option.kind === kind && option.beacon === target);
+  if (kind === "guard" && target) return options.find((option) => option.kind === kind && option.target === target);
+  if (kind === "guard") {
+    const guards = options.filter((option) => option.kind === kind);
+    return guards.find((option) => option.target === selected) || guards[0];
+  }
   return options.find((option) => option.kind === kind);
 }
 
@@ -95,6 +101,10 @@ function scheduleCpu() {
 net = createPeer({
   id: "bipolar",
   tip: "房主执极昼，加入者执极夜。手动交换邀请与回执后，以回合命令同步战局。",
+  iceServers: [
+    { urls: "stun:stun.l.google.com:19302" },
+    { urls: "stun:stun.cloudflare.com:3478" },
+  ],
   open(host) {
     seat = host ? 0 : 1;
     waiting = !host;
@@ -140,7 +150,7 @@ const centre = { x: 500, y: 350 };
 function angleFor(pos, nodes) {
   return -Math.PI / 2 + pos * Math.PI * 2 / nodes;
 }
-function pointFor(pos, nodes, radius = 224) {
+function pointFor(pos, nodes, radius = 300) {
   const angle = angleFor(pos, nodes);
   return { x: centre.x + Math.cos(angle) * radius, y: centre.y + Math.sin(angle) * radius };
 }
@@ -183,6 +193,8 @@ class CircuitScene extends Phaser.Scene {
   onBoardPointer(pointer) {
     if (!canControl()) return;
     const click = { x: pointer.x, y: pointer.y };
+    const displayScale = this.game.canvas.getBoundingClientRect().width / W;
+    const hitRadius = Math.max(36, 22 / Math.max(displayScale, 0.2));
     const unitHit = this.state.units.map((unit) => ({ unit, p: pointFor(unit.pos, this.state.nodes) }))
       .map((item) => ({ ...item, d: distance(click, item.p) }))
       .sort((a, b) => a.d - b.d)[0];
@@ -193,26 +205,30 @@ class CircuitScene extends Phaser.Scene {
       .map((item) => ({ ...item, d: distance(click, item.p) }))
       .sort((a, b) => a.d - b.d)[0];
 
-    if (this.command === "strike" && unitHit?.d < 36 && unitHit.unit.team !== this.state.turn) {
+    if (this.command === "strike" && unitHit?.d < hitRadius && unitHit.unit.team !== this.state.turn) {
       runTarget("strike", unitHit.unit.id);
       return;
     }
-    if (this.command === "tune" && beaconHit?.d < 34) {
+    if (this.command === "tune" && beaconHit?.d < hitRadius) {
       runTarget("tune", beaconHit.beacon.id);
       return;
     }
-    if ((this.command === "move" || this.command === "dash") && nearestNode?.d < 33) {
+    if (this.command === "guard" && unitHit?.d < hitRadius && unitHit.unit.team === this.state.turn) {
+      runTarget("guard", unitHit.unit.id);
+      return;
+    }
+    if ((this.command === "move" || this.command === "dash") && nearestNode?.d < hitRadius) {
       runTarget(this.command, nearestNode.pos);
       return;
     }
-    if (unitHit?.d < 36 && unitHit.unit.team === this.state.turn) {
+    if (unitHit?.d < hitRadius && unitHit.unit.team === this.state.turn) {
       selected = unitHit.unit.id;
       intent = "";
       refresh();
       sound("select");
       return;
     }
-    if (beaconHit?.d < 34) {
+    if (beaconHit?.d < hitRadius) {
       const owner = beaconOwners(this.state)[this.state.beacons.indexOf(beaconHit.beacon)];
       $("status").textContent = `${beaconHit.beacon.id} · ${beaconHit.beacon.phase === 0 ? "极昼相" : "极夜相"} · ${owner === null ? "当前无人控制" : `由${owner === 0 ? "极昼" : "极夜"}控制`}`;
     }
@@ -222,7 +238,7 @@ class CircuitScene extends Phaser.Scene {
     const g = this.g;
     if (!g) return;
     const nodes = state.nodes;
-    const radius = 224;
+    const radius = 300;
     const selectedUnit = state.units.find((unit) => unit.id === this.picked);
     const options = selectedUnit && state.phase === "live" ? legalActions(state, state.turn, selectedUnit.id) : [];
     const held = beaconOwners(state);
@@ -230,8 +246,8 @@ class CircuitScene extends Phaser.Scene {
     g.fillStyle(0x0a1118, 0.42);
     g.fillCircle(centre.x, centre.y, 297);
     g.lineStyle(1, 0x233541, 0.48);
-    g.strokeCircle(centre.x, centre.y, 294);
-    g.strokeCircle(centre.x, centre.y, 276);
+    g.strokeCircle(centre.x, centre.y, 380);
+    g.strokeCircle(centre.x, centre.y, 356);
     g.lineStyle(1, 0x22333d, 0.6);
     g.strokeCircle(centre.x, centre.y, 182);
     g.strokeCircle(centre.x, centre.y, 146);
@@ -260,7 +276,7 @@ class CircuitScene extends Phaser.Scene {
       g.strokeCircle(p.x, p.y, target ? 22 + pulse * 2 : 17);
       g.fillStyle(0x8fa1a7, 0.84);
       g.fillCircle(p.x, p.y, 2.5);
-      const labelPoint = pointFor(pos, nodes, 263);
+      const labelPoint = pointFor(pos, nodes, 340);
       const label = this.nodeLabels[pos];
       label.setPosition(labelPoint.x, labelPoint.y);
       label.setColor(target ? "#c5f6e8" : "#70818a");
@@ -421,7 +437,7 @@ function fillOperators() {
     button.type = "button";
     button.className = `operator ${unit.team === 1 ? "enemy" : ""} ${unit.id === selected ? "active" : ""}`;
     button.disabled = !canControl();
-    const name = `${unit.team === 0 ? "昼" : "夜"} · ${unit.id.slice(1)}`;
+    const name = `${unit.team === 0 ? "昼" : "夜"} ${unit.id.slice(1)} · ${roleNames[unit.role]}`;
     const guarded = unit.guard ? " · 护盾" : "";
     button.innerHTML = `<b>${name}</b><small>体力 ${unit.stamina} / ${maxStamina}${guarded}</small><span class="pips">${Array.from({ length: maxStamina }, (_, i) => `<i class="${i < unit.stamina ? "on" : ""}"></i>`).join("")}</span>`;
     button.setAttribute("aria-pressed", String(unit.id === selected));
@@ -442,6 +458,9 @@ function refresh() {
   const owners = beaconOwners(s);
   $("arena").dataset.phase = s.phase;
   $("arena").dataset.turn = String(s.turn);
+  $("arena").dataset.round = String(s.round);
+  $("arena").dataset.chapter = String(s.chapter);
+  $("arena").dataset.nodes = String(s.nodes);
   $("chapter-name").textContent = chapters[s.chapter].name;
   $("chapter-count").textContent = `${String(s.chapter + 1).padStart(2, "0")} / 03 · ${String(s.nodes).padStart(2, "0")} 节`;
   $("round-label").textContent = s.phase === "ready" ? "演习准备" : `${s.sudden ? "决胜脉冲" : `轮 ${String(s.round + 1).padStart(2, "0")}`} · ${teamNames[s.turn]}行动`;
@@ -454,7 +473,7 @@ function refresh() {
   $("turn-title").textContent = `${teamNames[s.turn]}行动`;
   $("turn-order").textContent = `${s.turn === 0 ? "先手" : "后手"} · 轮 ${String(s.round + 1).padStart(2, "0")}`;
   $("status").textContent = waiting ? "等待对方确认命令…" : cpuThinking ? "战术核心正在计算…" : s.message;
-  $("unit-note").textContent = selectedUnit() ? `当前选择 ${selectedUnit().id}：${selectedUnit().stamina} / ${maxStamina} 点体力${selectedUnit().guard ? " · 已架盾" : ""}。每次结算后全队恢复一点。` : "选择当前行动方的一名操作员。";
+  $("unit-note").textContent = selectedUnit() ? `当前选择 ${selectedUnit().id} · ${roleNames[selectedUnit().role]}：${selectedUnit().stamina} / ${maxStamina} 点体力${selectedUnit().guard ? " · 已架盾" : ""}。每次结算后全队恢复一点。` : "选择当前行动方的一名操作员。";
   $("resolution").textContent = s.sudden
     ? "三章结束且耐压相同。下一次任何一方控制两座同相信标，即直接赢下对局。"
     : "每边行动一次后结算信标多数。控制两座或三座的一方，对敌方核心施加一点压力。";
@@ -491,8 +510,9 @@ function refresh() {
   $("action-detail").textContent = intent === "move" ? "已选步进：点击高亮的相邻空节点。" :
     intent === "dash" ? "已选闪避：点击高亮的第二节落点，中间节点必须为空。" :
     intent === "strike" ? "已选推击：点击高亮的相邻敌方队员；有盾时只消耗护盾。" :
-    intent === "tune" ? "已选调相：点击高亮信标，翻转其极昼 / 极夜相位。" :
-    "操作员不能越过环道上的占位者。点击信标可查看当前相位与控制归属。";
+    intent === "tune" ? "已选调相：点击高亮信标，翻转其极昼 / 极夜相位。调相师可隔一节改写信标。" :
+    intent === "guard" ? "已选架盾：点选守环者自身或相邻队员；守环者护盾也会保护相邻队员。" :
+    "飞步手每轮第一次闪避不耗体力；调相师可隔一节翻相；守环者护盾能掩护邻队。";
 
   fillOperators();
   if (scene?.setView) scene.setView(s, selected, intent);
@@ -502,6 +522,11 @@ document.querySelectorAll("[data-command]").forEach((button) => {
   button.addEventListener("click", () => {
     if (!canControl()) return;
     const kind = button.dataset.command;
+    if (kind === "guard" && selectedUnit()?.role === "warden") {
+      intent = intent === kind ? "" : kind;
+      refresh();
+      return;
+    }
     if (kind === "guard" || kind === "rest") {
       const command = targetCommand(kind);
       if (command) submit(command);
@@ -566,7 +591,20 @@ document.addEventListener("keydown", (event) => {
       selected = id;
       refresh();
     }
-  } else if (event.code === "KeyP" && !net.connected && s.phase === "live") {
+  } else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.code) && canControl()) {
+    event.preventDefault();
+    const unit = selectedUnit();
+    const dash = ["ArrowUp", "ArrowDown"].includes(event.code);
+    const direction = ["ArrowLeft", "ArrowUp"].includes(event.code) ? -1 : 1;
+    const distance = dash ? 2 : 1;
+    const to = (unit.pos + direction * distance + s.nodes) % s.nodes;
+    const command = legalActions(s, s.turn, unit.id).find((option) => option.kind === (dash ? "dash" : "move") && option.to === to);
+    if (command) submit(command);
+  } else if (["KeyJ", "KeyF", "KeyG", "KeyR"].includes(event.code) && canControl()) {
+    const map = { KeyJ: "strike", KeyF: "tune", KeyG: "guard", KeyR: "rest" };
+    const command = targetCommand(map[event.code]);
+    if (command) submit(command);
+  } else if (event.code === "KeyP" && s.phase === "live" && (!net.connected || net.host)) {
     togglePause(s);
     refresh();
   }

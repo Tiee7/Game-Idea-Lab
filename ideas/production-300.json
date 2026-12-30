@@ -381,7 +381,13 @@
     {
       "slot": 105,
       "game_id": "gdd.mistcrown"
+    },
+    {
+      "slot": 106,
+      "game_id": "gdd.bipolar"
     }
   ],
-  "in_progress_ids": []
+  "in_progress_ids": [
+    "gdd.bipolar"
+  ]
 }

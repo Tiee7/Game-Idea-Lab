@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from partner_smoke import disconnect, local_room, pair
 
 
-def board_tap(page, pos, nodes=8, radius=224):
+def board_tap(page, pos, nodes=8, radius=300):
     page.locator("#board canvas").scroll_into_view_if_needed()
     rect = page.locator("#board canvas").bounding_box()
     angle = -math.pi / 2 + pos * math.tau / nodes
@@ -18,6 +18,16 @@ def board_tap(page, pos, nodes=8, radius=224):
     y = 350 + math.sin(angle) * radius
     page.touchscreen.tap(rect["x"] + x * rect["width"] / 1000,
                          rect["y"] + y * rect["height"] / 700)
+
+
+def board_click(page, pos, nodes, radius):
+    page.locator("#board canvas").scroll_into_view_if_needed()
+    rect = page.locator("#board canvas").bounding_box()
+    angle = -math.pi / 2 + pos * math.tau / nodes
+    x = 500 + math.cos(angle) * radius
+    y = 350 + math.sin(angle) * radius
+    page.mouse.click(rect["x"] + x * rect["width"] / 1000,
+                     rect["y"] + y * rect["height"] / 700)
 
 
 def solo_flow(browser, base):
@@ -85,6 +95,21 @@ def paired_flow(browser, base):
     host.locator("#start").click()
     for page in (host, guest):
         page.wait_for_function("document.querySelector('#arena').dataset.phase === 'live'")
+
+    for target_round in range(2, 7):
+        nodes = 8 if target_round <= 3 else 10
+        beacon_k3 = 5 if nodes == 8 else 8
+        host.locator(".operator:nth-child(2)").click()
+        host.locator('[data-command="tune"]').click()
+        board_click(host, 1, nodes, 160)
+        guest.wait_for_function("document.querySelector('#turn-title').textContent === '极夜行动'")
+        guest.locator(".operator:nth-child(2)").click()
+        guest.locator('[data-command="tune"]').click()
+        board_click(guest, beacon_k3, nodes, 160)
+        for page in (host, guest):
+            page.wait_for_function(f"document.querySelector('#arena').dataset.round === '{target_round}'")
+    assert host.locator("#arena").get_attribute("data-nodes") == "12"
+    assert guest.locator("#arena").get_attribute("data-chapter") == "2"
     disconnect(host, guest)
     for page in (host, guest):
         page.wait_for_function("document.querySelector('#arena').dataset.phase === 'paused'")

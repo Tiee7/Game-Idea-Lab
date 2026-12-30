@@ -1,6 +1,6 @@
 import { room } from "./rooms.js";
 // Manual signaling. Host candidates only, no network service or media capture.
-export function createPeer({ id, tip, receive, open = () => {}, close = () => {} }) {
+export function createPeer({ id, tip, receive, open = () => {}, close = () => {}, iceServers = [] }) {
   if (document.querySelector('meta[name="lab-relay"]')) return room({ id, tip, receive, open, close });
   const box = document.createElement("details");
   box.className = "partner";
@@ -127,7 +127,7 @@ export function createPeer({ id, tip, receive, open = () => {}, close = () => {}
       }
       const remote = mode === "answer" ? read("offer") : null;
       host = !remote;
-      pc = p = new RTCPeerConnection({ iceServers: [] });
+      pc = p = new RTCPeerConnection({ iceServers });
       controls();
       status("正在生成…");
       p.onconnectionstatechange = () => {

@@ -4186,5 +4186,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.bipolar",
+    "kind": "idea",
+    "title": "双极环域",
+    "description": "极昼和极夜两队在单一闭环争夺三座黑白相位信标。三名操作员各有一项岗位特长；双方轮流下令，每三轮扩大环场，靠多数控制给敌方核心累计压力。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.moba",
+      "gene.toggle",
+      "gene.dodge",
+      "gene.squad",
+      "gene.planar",
+      "gene.loop",
+      "gene.campaign",
+      "gene.exhausted",
+      "gene.abstract",
+      "gene.operator",
+      "gene.track",
+      "gene.protect",
+      "gene.insight",
+      "gene.binary",
+      "gene.turns",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

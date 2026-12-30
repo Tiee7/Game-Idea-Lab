@@ -85,6 +85,55 @@ test("bipolar: tuning flips only an adjacent beacon and changes control without 
   assert.equal(s.units.find((u) => u.id === "A3").stamina, 2);
 });
 
+test("bipolar: the runner gets one free dash per round while the tuner reaches two nodes", () => {
+  const runner = create();
+  start(runner);
+  runner.units.find((u) => u.id === "A2").pos = 4;
+  runner.units.find((u) => u.id === "A3").pos = 3;
+  runner.units.find((u) => u.id === "B1").pos = 5;
+  runner.units.find((u) => u.id === "B2").pos = 6;
+  runner.units.find((u) => u.id === "B3").pos = 7;
+  runner.units.find((u) => u.id === "A1").stamina = 0;
+  const freeDash = legalActions(runner, 0, "A1").find((a) => a.kind === "dash" && a.to === 2);
+  assert.ok(freeDash);
+  assert.equal(apply(runner, freeDash), true);
+  assert.equal(runner.units.find((u) => u.id === "A1").stamina, 0);
+  assert.equal(runner.units.find((u) => u.id === "A1").dashReady, false);
+  apply(runner, legalActions(runner, 1).find((a) => a.kind === "guard"));
+  assert.equal(runner.units.find((u) => u.id === "A1").dashReady, true);
+
+  const tuner = create();
+  start(tuner);
+  tuner.units.find((u) => u.id === "A1").pos = 6;
+  tuner.units.find((u) => u.id === "A2").pos = 7;
+  tuner.units.find((u) => u.id === "B1").pos = 3;
+  tuner.units.find((u) => u.id === "B2").pos = 4;
+  tuner.units.find((u) => u.id === "B3").pos = 5;
+  assert.ok(legalActions(tuner, 0, "A2").some((a) => a.kind === "tune" && a.beacon === "K1"));
+  assert.equal(legalActions(tuner, 0, "A1").some((a) => a.kind === "tune" && a.beacon === "K1"), false);
+});
+
+test("bipolar: the warden can protect an adjacent ally from a strike", () => {
+  const s = create();
+  start(s);
+  s.units.find((u) => u.id === "A2").pos = 2;
+  s.units.find((u) => u.id === "A3").pos = 1;
+  s.units.find((u) => u.id === "B1").pos = 3;
+  s.units.find((u) => u.id === "B2").pos = 5;
+  s.units.find((u) => u.id === "B3").pos = 6;
+  const cover = legalActions(s, 0, "A3").find((a) => a.kind === "guard" && a.target === "A2");
+  assert.ok(cover);
+  assert.equal(apply(s, cover), true);
+  assert.equal(s.units.find((u) => u.id === "A2").guard, 1);
+  assert.equal(apply(s, legalActions(s, 1, "B2").find((a) => a.kind === "guard")), true);
+  assert.equal(apply(s, legalActions(s, 0, "A1").find((a) => a.kind === "guard")), true);
+  const strike = legalActions(s, 1, "B1").find((a) => a.kind === "strike" && a.target === "A2");
+  assert.ok(strike);
+  assert.equal(apply(s, strike), true);
+  assert.equal(s.units.find((u) => u.id === "A2").pos, 2);
+  assert.equal(s.units.find((u) => u.id === "A2").guard, 0);
+});
+
 test("bipolar: rest restores stamina and one full pair resolves a majority pressure pulse", () => {
   const s = create();
   start(s);

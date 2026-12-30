@@ -52,13 +52,21 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [109 款原型](../docs/ARCADE.md)，其中 105 款已计入 300 款验收；#103《炉盟远征》、#104《环铸灵境》和 #105《雾冠炮庭》均已公开验收。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 105 款，覆盖 72/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [110 款原型](../docs/ARCADE.md)，其中 105 款已计入 300 款验收，#106《双极环域》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 105 款，覆盖 72/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
 3. 每张截图指定 shots/ 下唯一的 PNG 文件、说明 caption、从上一张继续的操作 steps。选择器表示点击，wait: 前缀表示等该选择器可见。只使用游戏内控件。运行 `python apps/capture.py` 由 Chromium 操作并截取每个游戏区域，检查实际构图后提交。实时游戏的截图会随帧时序变化。
 4. 运行上述检查与 `python apps/arcade_smoke.py`。校验器检查所有游戏子目录均已登记、截图齐全、创意引用和版本有效。新玩法补单元测试和从目录进入试玩的浏览器步骤。发布后可用 `python apps/arcade_smoke.py --public` 复验。
 5. 潮汐邮路 v2 的反馈仅在第一关开放，v1 记录单独导出或删除。其他关卡和游戏没有采集入口。
+
+## 双极环域 · #106 制作中
+
+从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/bipolar/)进入，或本地服务打开 `apps/bipolar/`。Phaser 绘制 8→10→12 节环域；双方各有飞步手、调相师和守环者，站在同相信标上取得控制。每边各行动一次后结算，多数方给对手核心施压。练习模式由确定性对手接管极夜，联机按极昼先手、极夜后手轮替。
+
+电脑按 1/2/3 选队员、←/→步进、↑/↓闪避、J 推击、F 调相、G 架盾、R 整备、P 暂停。手机点队员、指令与高亮目标。飞步手每轮首闪免费，调相师可隔一节翻相，守环者可护住自身或相邻队员。
+
+`node --test apps/bipolar.test.mjs` 检查体力、岗位特长、推击与护盾、信标多数、三章扩环和决胜脉冲；`python apps/bipolar/smoke.py` 检查 375px 触屏、本机双浏览器六轮同步、暂停 / 继续和断线转练习。`python apps/series_smoke.py bipolar` 检查游戏厅、组合台、截图和档案返回；`python apps/portrait_smoke.py bipolar` 检查 320、375、430px 竖屏。
 
 ## 动作射击专场
 
@@ -225,7 +233,7 @@ python apps/series_smoke.py slug
 
 ### 双人联机
 
-有「双人联机」面板的作品在未连接时可单人运行。两台设备打开同款作品后，由一方点生成邀请，另一方粘贴并接受邀请，最后发起方粘贴回执并确认。只把代码交给信任的玩家，内容可能包含网络地址。静态方案使用 WebRTC 主机候选，依赖双方设备直接可达和浏览器支持。未提供公共匹配、穿透或中继。
+有「双人联机」面板的作品在未连接时可单人运行。两台设备打开同款作品后，由一方点生成邀请，另一方粘贴并接受邀请，最后发起方粘贴回执并确认。只把代码交给信任的玩家，内容可能包含网络地址。静态方案使用 WebRTC 手动信令；双极环域还会向 Google / Cloudflare 公共 STUN 查询公网候选。没有 TURN 中继或公共匹配。STUN 可看到连接方公网地址，NAT 和防火墙仍可能阻断双方直连，不能保证每种公网环境都能连接。
 
 浏览器无法直连时，可从源码根目录运行 `node tools/lan.mjs 3000`，通过 http://127.0.0.1:3000/ 在两个页面试用房间。若要在可信局域网内使用，可把本机的局域网 IP 作为第三个参数，例如 `node tools/lan.mjs 3000 192.168.1.10`，双方访问该主机的同一地址与端口。使用本地服务时会显示「双人房间」，一人创建并交给同伴十位房号，另一人输入房号后点加入。离开房间会删除内存中的待收消息。无需登录。此服务采用明文 HTTP，仅用于可信本地网络，请勿向公网开放。退出服务可用 Ctrl+C。离线 HTML 没有内置房间服务。
 
