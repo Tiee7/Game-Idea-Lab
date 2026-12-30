@@ -446,5 +446,35 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.glasswake",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "玻璃潮汐",
+    "description": "在交火中改写碎光路线，逐个打开装甲守卫的弱点；旋转棱镜和击碎棱镜会改变可攻击目标，也会让玩家承担不同暴露时机。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.toggle",
+      "gene.aim",
+      "gene.solo",
+      "gene.hidden",
+      "gene.clear",
+      "gene.exhausted",
+      "gene.arena",
+      "gene.protect",
+      "gene.tension",
+      "gene.volume",
+      "gene.wave",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]

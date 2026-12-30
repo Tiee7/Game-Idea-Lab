@@ -10,10 +10,24 @@
     "license": "reserved",
     "sources": [],
     "relations": [],
-    "gene_refs": [],
+    "gene_refs": [
+      "gene.tps",
+      "gene.toggle",
+      "gene.aim",
+      "gene.solo",
+      "gene.hidden",
+      "gene.clear",
+      "gene.exhausted",
+      "gene.arena",
+      "gene.protect",
+      "gene.tension",
+      "gene.volume",
+      "gene.wave",
+      "gene.short"
+    ],
     "parent_ids": [],
     "evaluation": null,
-    "custom": {"replay-choice": "每轮守卫位置和耐久递增，初始路线随轮次变化；玩家可重启並选择旋转或击碎路线。"}
+    "custom": {}
   },
   "design": {
     "id": "gdd.glasswake",
@@ -31,12 +45,27 @@
     "scope": "单人浏览器原型，固定竞技场与递增波次。",
     "risks": "玩家可能把棱镜操作误读为装饰。青色连线和 OPEN 标签即时显示路线结果；攻击红线提示何时需要回避。容易选错的判断是在攻击将至时贪图调整路线还是先横移。",
     "prototype": "glasswake/index.html",
-    "acceptance": ["从首页游戏目录可进入并通过游戏目录链接返回。", "旋转或击碎棱镜会改变弱点目标，只有当前 OPEN 目标受到伤害。", "躲开红色攻击预告可保留装甲；三波清除后可再次部署。"],
+    "acceptance": [
+      "从首页游戏目录可进入并通过游戏目录链接返回。",
+      "旋转或击碎棱镜会改变弱点目标，只有当前 OPEN 目标受到伤害。",
+      "躲开红色攻击预告可保留装甲；三波清除后可再次部署。"
+    ],
     "arcade": {
-      "categories": ["射击", "动作"],
+      "categories": [
+        "射击",
+        "动作"
+      ],
       "mode": "三波竞技场",
       "pitch": "旋转碎光开出弱点，还是先躲过即将到来的攻击？",
-      "screens": [{"file": "shots/glasswake-1.png", "caption": "首波部署 · 青色路线锁定守卫 A", "steps": ["#start"]}]
+      "screens": [
+        {
+          "file": "shots/glasswake-1.png",
+          "caption": "首波部署 · 青色路线锁定守卫 A",
+          "steps": [
+            "#start"
+          ]
+        }
+      ]
     }
   }
 }
