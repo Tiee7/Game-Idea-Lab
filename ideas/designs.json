@@ -6545,5 +6545,46 @@
         }
       ]
     }
+  },
+  {
+    "id": "gdd.fps-salvage-extract-foundry",
+    "schema_version": 1,
+    "version": 1,
+    "idea_id": "idea.fps-salvage-extract-foundry",
+    "idea_version": 1,
+    "title": "第一视角·铸炉·战场回收·撤离",
+    "core": "在铸炉第一视角战场中运用战场回收，完成撤离目标：计时达到任务时限的 72% 且至少削减半数敌人后开启出口；走到出口完成撤离。",
+    "loop": "读取透视场景和任务状态，移动并瞄准威胁或目标，决定何时使用战场回收，观察敌人/资源/目标条变化，再调整路线与开火节奏。",
+    "rules": "第一视角、铸炉场景。从补给点回收弹药与装甲；击破目标也会返还少量弹药。先削减巡逻队人数，待出口开启后及时抵达撤离门。每局有 10 名敌人；使用 12 发弹匣，R 换弹；清场波次之间自动补满弹匣。方向键或 WASD 移动，鼠标拖动调整横向准星，Space 开火，Q 使用特殊能力，P 暂停。",
+    "resources": "单人浏览器短局；10 名敌人，3 波配置，12 发弹匣，100 点玩家装甲；任务时长 105 秒，目标数 1。",
+    "outcome": "计时达到任务时限的 72% 且至少削减半数敌人后开启出口；走到出口完成撤离。失败时可重新开始，并改变目标优先级、移动路线或特殊能力时机。",
+    "input": "WASD/方向键移动；鼠标拖动调整准星；Space 开火；R 换弹；Q 特殊能力；P 暂停；触屏可使用 FIRE、RELOAD、SPECIAL 按钮。",
+    "scope": "单人第一视角伪 3D Canvas 射击原型，铸炉主题由 CSS 和矢量绘制；无第三方素材。读取同目录 game.json 并共享 shooter-factory runtime。",
+    "risks": "容易忽略的选择是如何把特殊能力留给关键窗口：Salvaging improves damage but requires leaving safe cover. The direct route is exposed; the longer flank costs time and ammunition.。准星、敌人数、装甲/资产条、弹药和 战场回收 状态同时显示，让误判的代价可读；重试时可改变射击顺序、掩护时机或路线。",
+    "prototype": "fps-salvage-extract-foundry/index.html",
+    "acceptance": [
+      "启动后呈现第一视角前向透视场景、铸炉色彩环境、准星、武器/角色剪影与可读状态栏。",
+      "触发 战场回收 后可见其状态变化和实际战斗后果；重新选择时能看到代价或收益改变。",
+      "计时达到任务时限的 72% 且至少削减半数敌人后开启出口；走到出口完成撤离。",
+      "WASD 与方向键可移动，鼠标拖动可调整瞄准，Space 开火，R 换弹，Q 特殊动作，P 暂停；暂停期间模拟停止。"
+    ],
+    "arcade": {
+      "categories": [
+        "射击",
+        "动作"
+      ],
+      "mode": "单人 · 第一视角 · 3 波配置",
+      "pitch": "在铸炉的第一视角战场中，从补给点回收弹药与装甲；击破目标也会返还少量弹药，再完成撤离。",
+      "screens": [
+        {
+          "file": "shots/fps-salvage-extract-foundry-1.png",
+          "caption": "第一视角·铸炉·战场回收·撤离 · 特殊动作触发后的实机画面",
+          "steps": [
+            "#start",
+            "#special"
+          ]
+        }
+      ]
+    }
   }
 ]
