@@ -1,5 +1,6 @@
 export const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+export function cameraCoordinates(player,target){const dx=target.x-player.x,dz=target.z-player.z;return{depth:dx*Math.sin(player.angle)+dz*Math.cos(player.angle),side:dx*Math.cos(player.angle)-dz*Math.sin(player.angle)}}
 const spawn=[[-6,4],[6,5],[0,8],[-5,10],[5,11]];
 export function create(){return{status:'ready',time:0,player:{x:0,z:-6,hp:100,angle:0},enemies:spawn.map((p,i)=>({x:p[0],z:p[1],hp:2,alive:true,fire:1.6+i*.45})),cells:[],carrying:false,delivered:0,kills:0,shots:0,heavyShots:0,damage:0,fireCd:0,heavyFlash:0,rng:92821}}
 export function start(s){if(['ready','paused'].includes(s.status))s.status='running'}
