@@ -1,0 +1,27 @@
+{
+  "slug": "fps-phase-survive-temple",
+  "title": "第一视角·古庙·相位切换·生存",
+  "perspective": "fps",
+  "mechanic": "phase",
+  "objective": "survive",
+  "world": "temple",
+  "palette": {
+    "sky": "#281b3a",
+    "ground": "#58406c",
+    "accent": "#e0b1ff",
+    "hazard": "#ffbf69"
+  },
+  "seed": 731035,
+  "enemyCount": 7,
+  "waves": 6,
+  "duration": 48,
+  "goalCount": 48,
+  "tradeoff": "Phasing bypasses cover but briefly disables your weapon. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
