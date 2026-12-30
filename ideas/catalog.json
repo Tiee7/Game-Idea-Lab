@@ -391,5 +391,29 @@
         "gene.dodge"
       ]
     }
+  },
+  {
+    "id": "idea.echo-breach",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "回声破口",
+    "description": "在潜伏哨兵封锁的舱段中，用高风险声呐换取短暂敌情，或保持安静摸索射击角度。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.sight",
+      "gene.reveal",
+      "gene.solo",
+      "gene.tension",
+      "gene.deliberate",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]

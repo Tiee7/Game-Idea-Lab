@@ -10,10 +10,18 @@
     "license": "reserved",
     "sources": [],
     "relations": [],
-    "gene_refs": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.sight",
+      "gene.reveal",
+      "gene.solo",
+      "gene.tension",
+      "gene.deliberate",
+      "gene.short"
+    ],
     "parent_ids": [],
     "evaluation": null,
-    "custom": {"genre": "第一人称射击", "tradeoff": "扫描提高警戒并加快敌人逼近"}
+    "custom": {}
   },
   "design": {
     "id": "gdd.echo-breach",
@@ -37,11 +45,20 @@
       "清除六台哨兵可获胜，装甲归零会失败，暂停不推进模拟。"
     ],
     "arcade": {
-      "categories": ["射击", "动作"],
+      "categories": [
+        "射击",
+        "动作"
+      ],
       "mode": "单人 · 6个目标",
       "pitch": "回声能看见敌人，也会让敌人找到你。",
       "screens": [
-        {"file": "shots/echo-breach-1.png", "caption": "舱段渗透 · 实机画面", "steps": ["#start"]}
+        {
+          "file": "shots/echo-breach-1.png",
+          "caption": "舱段渗透 · 实机画面",
+          "steps": [
+            "#start"
+          ]
+        }
       ]
     }
   }
