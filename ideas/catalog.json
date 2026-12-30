@@ -1852,5 +1852,27 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.fps-wind-survive-dock",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "第一视角·盐港·风偏射击·生存",
+    "description": "在盐港的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要在 53 秒倒计时中保住装甲。核心取舍是：The gust boosts traversal while making distant shots less reliable. Holding a defensible position is safer but reduces access to supplies.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.cover"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]

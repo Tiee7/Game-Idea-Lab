@@ -382,5 +382,11 @@
     "game_slug": "fps-wind-clear-temple",
     "reason": "在古庙的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要在 6 波中逐波清除每名敌人。核心取舍是：The gust boosts traversal while making distant shots less reliable. A fast clear earns the bonus cache but leaves less time to recover.",
     "title": "第一视角·古庙·风偏射击·清场"
+  },
+  {
+    "matrix_slug": "fps-wind-survive-dock",
+    "game_slug": "fps-wind-survive-dock",
+    "reason": "在盐港的第一视角遭遇战中，持续变化的侧风会推偏弹道，主动反转风向来重新校准准星；玩家需要在 53 秒倒计时中保住装甲。核心取舍是：The gust boosts traversal while making distant shots less reliable. Holding a defensible position is safer but reduces access to supplies.",
+    "title": "第一视角·盐港·风偏射击·生存"
   }
 ]
