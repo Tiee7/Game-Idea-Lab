@@ -1444,5 +1444,11 @@
     "game_slug": "tps-pressure-protect-foundry",
     "reason": "在铸炉的肩后视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要防守任务资产直到 91 秒时限结束。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
     "title": "肩后视角·铸炉·压力阀控·守护"
+  },
+  {
+    "matrix_slug": "tps-pressure-protect-ice",
+    "game_slug": "tps-pressure-protect-ice",
+    "reason": "在冰原的肩后视角遭遇战中，连续射击蓄积压力，达到阈值后释放近距冲击并清空压力槽；玩家需要防守任务资产直到 92 秒时限结束。核心取舍是：Keeping pressure high speeds damage but overheats the weapon. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+    "title": "肩后视角·冰原·压力阀控·守护"
   }
 ]
