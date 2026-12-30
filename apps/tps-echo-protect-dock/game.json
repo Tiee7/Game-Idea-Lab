@@ -1,0 +1,27 @@
+{
+  "slug": "tps-echo-protect-dock",
+  "title": "肩后视角·盐港·回声扫描·守护",
+  "perspective": "tps",
+  "mechanic": "echo",
+  "objective": "protect",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731161,
+  "enemyCount": 9,
+  "waves": 4,
+  "duration": 118,
+  "goalCount": 79,
+  "tradeoff": "Firing marks your position; wait for the pulse to locate targets. Repairs preserve the reactor but consume the ammo needed to thin attackers.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
