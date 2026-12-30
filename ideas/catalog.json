@@ -3955,5 +3955,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.fogpledge",
+    "kind": "idea",
+    "title": "雾砦誓约",
+    "description": "在边境最后的雾砦组建两人誓约，亲自用走位和长矛补齐同伴射程，再在战间挑选并安置一项防御设施。三轮敌军会持续改变入口、耐久和蓄力压力。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.rpg",
+      "gene.draft",
+      "gene.build",
+      "gene.solo",
+      "gene.unique",
+      "gene.cover",
+      "gene.campaign",
+      "gene.hazard",
+      "gene.fantasy",
+      "gene.commander",
+      "gene.grid",
+      "gene.protect",
+      "gene.tension",
+      "gene.volume",
+      "gene.fast",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

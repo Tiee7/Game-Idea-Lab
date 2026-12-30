@@ -346,7 +346,13 @@
     {
       "slot": 98,
       "game_id": "gdd.blindshift"
+    },
+    {
+      "slot": 99,
+      "game_id": "gdd.fogpledge"
     }
   ],
-  "in_progress_ids": []
+  "in_progress_ids": [
+    "gdd.fogpledge"
+  ]
 }

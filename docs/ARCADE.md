@@ -136,3 +136,9 @@
 |编号|试玩|分类与策划|模式|玩法|实机图|
 |---:|---|---|---|---|---|
 |98|[盲区工序](https://tiee7.github.io/Game-Idea-Lab/apps/blindshift/)|[潜行](../apps/blindshift/spec.json) · [验收](../apps/blindshift/acceptance.md)|Three.js|单人 · 三班短局|沿不回头的路线收取黑匣；每步都会推进预告扫描，在遮棚、百叶和唯一诱饵之间规划脱身。|[1](../apps/shots/blindshift-1.png) · [2](../apps/shots/blindshift-2.png)|
+
+## #99 · 雾砦誓约（制作中）
+
+|编号|试玩|分类与策划|模式|玩法|实机图|
+|---:|---|---|---|---|---|
+|99|[雾砦誓约](https://tiee7.github.io/Game-Idea-Lab/apps/fogpledge/)|[角色扮演](../apps/fogpledge/spec.json)|Three.js|单人 · 三轮战役 · 制作中|选两位不同专长的誓约者，亲自守住中央雾心；战间挑选一项设施，补上敌军进线的覆盖盲区。|[1](../apps/shots/fogpledge-1.png) · [2](../apps/shots/fogpledge-2.png)|

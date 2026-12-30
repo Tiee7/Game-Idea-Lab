@@ -261,3 +261,9 @@ Three.js 场景使用程序化石材纹理、悬空残柱、日月门环与几�
 测试发现部分路线会把墙和危险格同时堵在靠近对手的通道上，已调整地图并增加五场可达性规则测试。11 项独立规则测试通过；Three.js 软件 WebGL 视图通过五档屏宽、战斗、护阵、路线、工坊、暂停与移动触控，二维兼容视图完整通关五场。两张实际游玩图、游戏厅/组合台往返、数据校验、整仓 353 项 Node 测试和 4 项 Python 测试通过。27,221 KiB 的离线包收录 75 款，所有入口及灵感工作室断网流程逐项通过。见[风楔斗界验收记录](../apps/kite-brawl/acceptance.md)。
 
 #65 计入后为 65/300，分类覆盖 61/76。下一空位 #66 是清版动作，固定组合可由 `node tools/production300.mjs --draw 66` 复现。本作已从[线上游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)进入；`python apps/kite-brawl/smoke.py --public` 验证 Three.js 页面、首场战斗、路线选择、护阵和移动触控通过，`python apps/arcade_smoke.py --public` 验证 75 款目录与《白俄罗斯方块》商店流程通过。GitHub [CI](https://github.com/Tiee7/Game-Idea-Lab/actions/runs/52747758193) 与 [Pages 部署](https://github.com/Tiee7/Game-Idea-Lab/actions/runs/52747756107)均成功。未验证实体手机、实体显卡性能或真人试玩。
+
+## 2026-12-30 · #99 雾砦誓约（制作中）
+
+第 99 组固定 16 维组合做成奇幻守城 RPG：玩家选两名异能同伴，实时走位并向面朝方向突刺；敌人先以红圈蓄力，再攻击中央雾心。守住前两轮后，要从星炬塔、缚雾根、回响井中选一座并落到 9×9 格点。Three.js 立体雾砦与可操作二维降级、五位同伴、三轮战役、手机触控入口和两张真实浏览器画面已经落地。
+
+14 项规则测试通过；467 项全仓 Node 测试和 4 项 Python 测试通过。本地 Chromium 检查 Three.js、禁用 WebGL 后的二维降级、五档屏宽、触屏走位攻击、暂停重开，并自动完成首轮建设和第二轮部署；游戏厅目录与组合台回程、两张真实截图通过。编号与组合分别由 `ideas/production-300.json` 和 [#99 spec](../apps/fogpledge/spec.json) 固定复现。现在按制作中登记，不计入 300 款完成数；下一步再检查离线包和线上游戏厅。

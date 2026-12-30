@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111821">
+  <meta name="description" content="在雾砦边境组建两人誓约，亲自迎击敌军，布置星炬与缚雾设施，守住三道雾门。">
+  <title>雾砦誓约 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="fogpledge">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=fogpledge#mix">组合方案</a>
+        <button id="fullscreen" type="button" aria-label="切换全屏">全屏</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="masthead">
+      <div>
+        <p class="eyebrow">F O G H O L D&nbsp; / &nbsp; O A T H B O U N D</p>
+        <h1>雾砦誓约</h1>
+        <p class="lead">守住最后的灯火。让每一位同伴与每一座设施，都覆盖一条敌人会走的路。</p>
+      </div>
+      <div class="chapter-mark"><span>THE LAST</span><strong>KEEP</strong><i>边境战役 · 三道雾门</i></div>
+    </section>
+
+    <section class="game-shell" aria-label="雾砦战役">
+      <div class="battle-column">
+        <div class="battle-hud">
+          <div class="hud-cell wave-cell"><small>战役进度</small><strong id="wave">01 <i>/ 03</i></strong></div>
+          <div class="hud-cell core-cell"><small>雾心耐久</small><strong><span id="core">10</span><i> / 10</i></strong><div class="meter"><i id="core-meter"></i></div></div>
+          <div class="hud-cell operator-cell"><small>守誓者</small><strong><span id="operator-hp">5</span><i> / 5</i></strong><div class="meter operator-meter"><i id="operator-meter"></i></div></div>
+          <div class="hud-cell score-cell"><small>战功</small><strong id="score">00000</strong></div>
+          <button id="pause" class="hud-button" type="button" disabled aria-pressed="false">暂停</button>
+          <button id="reset" class="hud-button" type="button">重开</button>
+        </div>
+
+        <div id="stage" class="stage" data-engine="loading" aria-label="Three.js 雾砦战场">
+          <canvas id="world" aria-label="可操作的立体雾砦战场"></canvas>
+          <canvas id="fallback" aria-label="可操作的雾砦战场平面图" hidden></canvas>
+          <div class="stage-rail"><span><i class="live-dot"></i><b id="wave-title">雾门初响</b></span><span id="engine-status">THREE.JS / LOW-POLY KEEP</span></div>
+          <div id="stage-message" class="stage-message" aria-live="polite">先选两名誓约同伴，再部署到雾砦。</div>
+          <div id="overlay" class="stage-overlay">
+            <div class="overlay-card">
+              <p class="signal" id="overlay-kicker">OATH FORMATION · 01</p>
+              <h2 id="overlay-title">雾门尚未开启</h2>
+              <p id="overlay-copy">选两位同伴建立不同射程的交叉火力，再亲自补上覆盖空隙。</p>
+              <button id="deploy" class="primary" type="button" disabled>同伴就位后部署　→</button>
+              <button id="next-wave" class="primary" type="button" hidden>整备完毕 · 进入下一轮　→</button>
+              <button id="again" class="primary" type="button" hidden>重新立誓　↻</button>
+            </div>
+          </div>
+          <div id="toast" class="placement-toast" hidden></div>
+        </div>
+
+        <div class="battle-footer">
+          <div class="legend"><span><i class="legend-core"></i>雾心</span><span><i class="legend-ally"></i>誓约同伴</span><span><i class="legend-danger"></i>敌方蓄力</span><span><i class="legend-build"></i>防御设施</span></div>
+          <div class="mobile-controls" aria-label="触屏操作">
+            <div class="dpad">
+              <button type="button" aria-label="向上" data-move="up">⌃</button>
+              <button type="button" aria-label="向左" data-move="left">‹</button>
+              <button type="button" aria-label="向下" data-move="down">⌄</button>
+              <button type="button" aria-label="向右" data-move="right">›</button>
+            </div>
+            <button id="attack" class="attack-button" type="button"><span>✧</span>长矛突刺</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="command-column">
+        <section class="panel draft-panel">
+          <div class="panel-kicker"><span>01 / FORMATION</span><span id="party-count">00 / 02</span></div>
+          <h2>召集誓约</h2>
+          <p class="panel-intro">选择两名同伴。重复选择会被锁定；长射程与近身压制可以互补。</p>
+          <div id="hero-select" class="hero-list" aria-label="选择誓约同伴"></div>
+          <div id="party-readout" class="party-readout">尚未集结 · 选两名同伴</div>
+        </section>
+        <section class="panel build-panel" id="build-panel" hidden>
+          <div class="panel-kicker"><span>02 / FIELDWORK</span><span>挑选一座</span></div>
+          <h2>扩建砦线</h2>
+          <p class="panel-intro">选一项设施，再点战场空格。每座设施的覆盖方式不同。</p>
+          <div id="build-select" class="build-list"></div>
+        </section>
+        <section class="panel order-panel">
+          <div class="panel-kicker">FIELD COMMAND</div>
+          <h2>操作简令</h2>
+          <div class="command-row"><kbd>W A S D</kbd><span>移动守誓者</span></div>
+          <div class="command-row"><kbd>SPACE</kbd><span>向面朝方向刺击前三格</span></div>
+          <div class="command-row"><kbd>P</kbd><span>暂停 / 继续</span></div>
+          <div class="input-hint"><i>触屏</i>使用战场下方方向键和长矛按钮。</div>
+        </section>
+        <section class="panel field-report">
+          <div class="panel-kicker">KEEP STATUS</div>
+          <div class="report-line"><span>当前军势</span><b id="enemy-count">0 / 5</b></div>
+          <div class="report-line"><span>击退敌影</span><b id="kills">00</b></div>
+          <div class="report-line"><span>守备设施</span><b id="build-count">00</b></div>
+          <div class="report-progress"><i id="wave-progress"></i></div>
+        </section>
+      </aside>
+    </section>
+
+    <details class="manual">
+      <summary>完整规则与战役目标</summary>
+      <div class="manual-copy">
+        <p><strong>编队。</strong>从五名誓约者中选两位，各自自动守在雾心附近的阵位。远灯擅长远距射击；缚影会拖慢敌军；灰钟每隔一段时间修复雾心；守门人挡下首轮冲击；断冠对首领伤害更高。</p>
+        <p><strong>战斗。</strong>雾门按固定间隔派出敌军。守誓者用方向键或触屏格点移动，按空格或长矛按钮沿面朝方向攻击前三格。同伴自动攻击射程内的最近目标。靠近核心的敌人会先亮起红色蓄力圈；蓄力结束后才会打击雾心。</p>
+        <p><strong>扩建。</strong>守住前两轮后，从星炬塔、缚雾根、回响井中选一座并点地图落位。设施不能建在雾心旁或重叠位置。星炬塔射击邻近敌影，缚雾根拖慢周围敌军，回响井周期性修复雾心。</p>
+        <p><strong>胜负。</strong>守住三轮，或在雾心耐久归零、守誓者生命归零时结束。每轮有不同敌军组合，最后一轮出现誓约破坏者。战间可以重新布防，但已经建成的设施会保留。</p>
+        <p><strong>键位。</strong>WASD / 方向键移动；空格攻击；P 暂停；X 重开。暂停页签、切到后台或重开不会推进敌军。</p>
+      </div>
+    </details>
+  </main>
+  <script type="module" src="play.js"></script>
+</body>
+</html>
