@@ -1,0 +1,28 @@
+{
+  "slug": "fps-salvage-clear-orbital",
+  "title": "第一视角·轨道站·战场回收·清场",
+  "perspective": "fps",
+  "mechanic": "salvage",
+  "objective": "clear",
+  "world": "orbital",
+  "palette": {
+    "sky": "#10132e",
+    "ground": "#343967",
+    "accent": "#8be9fd",
+    "hazard": "#ff4d8d"
+  },
+  "seed": 731127,
+  "enemyCount": 12,
+  "waves": 6,
+  "duration": 130,
+  "goalCount": 10,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. A fast clear earns the bonus cache but leaves less time to recover.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.clear",
+    "gene.count"
+  ]
+}

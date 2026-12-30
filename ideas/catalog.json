@@ -3349,5 +3349,28 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.fps-salvage-clear-orbital",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "第一视角·轨道站·战场回收·清场",
+    "description": "在轨道站的第一视角遭遇战中，从补给点回收弹药与装甲；击破目标也会返还少量弹药；玩家需要在 6 波中逐波清除每名敌人。核心取舍是：Salvaging improves damage but requires leaving safe cover. A fast clear earns the bonus cache but leaves less time to recover.",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "gene_refs": [
+      "gene.fps",
+      "gene.aim",
+      "gene.sight",
+      "gene.arena",
+      "gene.clear",
+      "gene.count"
+    ],
+    "parent_ids": [],
+    "evaluation": null,
+    "custom": {}
   }
 ]
