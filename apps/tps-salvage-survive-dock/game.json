@@ -1,0 +1,28 @@
+{
+  "slug": "tps-salvage-survive-dock",
+  "title": "肩后视角·盐港·战场回收·生存",
+  "perspective": "tps",
+  "mechanic": "salvage",
+  "objective": "survive",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731281,
+  "enemyCount": 8,
+  "waves": 4,
+  "duration": 54,
+  "goalCount": 54,
+  "tradeoff": "Salvaging improves damage but requires leaving safe cover. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.tps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover",
+    "gene.count"
+  ]
+}
