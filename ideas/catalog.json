@@ -4021,5 +4021,38 @@
     "parent_ids": [],
     "evaluation": null,
     "custom": {}
+  },
+  {
+    "id": "idea.blackrail",
+    "kind": "idea",
+    "title": "黑炉白轨",
+    "description": "三人编队驾驶疏散列车穿越工业前线。破轨者从白黑两条不交叉的铁线上步进并越子清敌，守炉者护住核心，机车师每轮驾驶至一处固定岔口并选择线路。四章间的资源与改装选择会影响后续路线。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.jrpg",
+      "gene.jump",
+      "gene.step",
+      "gene.squad",
+      "gene.planar",
+      "gene.order",
+      "gene.campaign",
+      "gene.exhausted",
+      "gene.factoryworld",
+      "gene.driver",
+      "gene.track",
+      "gene.protect",
+      "gene.insight",
+      "gene.binary",
+      "gene.fast",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

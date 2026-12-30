@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111514">
+  <meta name="description" content="带领三人列车小队穿过黑白双轨工业前线，越子清敌、护住炉心并选择每一处岔路。">
+  <title>黑炉白轨 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="blackrail">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=blackrail#mix">组合方案</a>
+        <button id="fullscreen" type="button" aria-label="切换全屏">全屏</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="masthead">
+      <div>
+        <p class="eyebrow">THE LAST LINE / A FOUR CHAPTER JOURNEY</p>
+        <h1>黑炉<span>白轨</span></h1>
+        <p class="lead">岚越子清敌，澄守住炉心，律亲自把列车开进终站。你要保住哪条线？</p>
+      </div>
+      <div class="masthead-mark"><span>INDUSTRIAL FRONT</span><strong>双轨远征</strong><i>编队战术 · 四章旅程</i></div>
+    </section>
+
+    <section class="campaign-shell" aria-label="黑炉白轨双轨战术战役">
+      <div class="battle-column">
+        <div class="battle-hud">
+          <div class="hud-stat"><small>当前章节</small><strong id="chapter-label">01 <i>/ 04</i></strong></div>
+          <div class="hud-stat"><small>炉心完整度</small><strong id="core-label">06 <i>/ 06</i></strong></div>
+          <div class="hud-stat"><small>蒸汽余量</small><strong id="fuel-label">00</strong></div>
+          <div class="hud-stat"><small>回收合金</small><strong id="scrap-label">00</strong></div>
+          <button id="pause" class="hud-button" type="button" disabled aria-pressed="false">暂停</button>
+          <button id="reset" class="hud-button" type="button">重开</button>
+        </div>
+        <div id="arena" class="stage" data-phase="opening" data-engine-x="0" aria-label="双轨战术战场">
+          <div id="world" class="world" aria-label="Phaser 工业轨道场景"></div>
+          <div class="scene-rail"><span><i class="lamp"></i><b id="chapter-title">白炉初鸣</b></span><span id="scene-status">TWIN RAIL / CHAPTER 01</span></div>
+          <div class="scene-message" id="message" aria-live="polite">编队待命。岚、澄、律每轮各行动一次。</div>
+          <div id="overlay" class="stage-overlay">
+            <div class="overlay-card">
+              <p class="signal" id="overlay-kicker">FOUR CHAPTERS / ONE CONVOY</p>
+              <h2 id="overlay-title">列车尚未启程</h2>
+              <p id="overlay-copy">在黑炉和白轨之间找路。岚清线，澄护炉，律驾驶；每轮按这个顺序行动一次。</p>
+              <button id="launch" class="primary" type="button" disabled>装配完成 · 出发　→</button>
+              <button id="resume" class="primary" type="button" hidden>继续远征　→</button>
+              <button id="again" class="primary" type="button" hidden>重新编队　↻</button>
+              <div id="upgrade-cards" class="upgrade-cards" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div class="battle-footer">
+          <div class="legend">
+            <span><i class="legend-engine"></i>炉车</span>
+            <span><i class="legend-enemy"></i>逼近中的拆轨手</span>
+            <span><i class="legend-switch"></i>固定岔口</span>
+          </div>
+          <div class="rail-key"><span class="white-key">白轨 · 冷却与补给</span><span class="black-key">黑轨 · 煤箱与合金</span></div>
+        </div>
+        <div class="command-deck" aria-label="当前行动命令">
+          <div class="command-head"><div><span class="panel-kicker">ACTIVE OPERATOR</span><h2 id="operator-title">列车待命</h2></div><span id="order-label" class="order-label">岚 → 澄 → 律</span></div>
+          <p id="operator-copy" class="operator-copy">按规则顺序行动。每三条命令后，敌人靠近一格，列车继续承压。</p>
+          <div class="command-buttons">
+            <button type="button" data-action="step" disabled><b>步进</b><small>相邻一格 · 方向键</small></button>
+            <button type="button" data-action="jump" disabled><b>越子</b><small>清除相邻敌影 · J</small></button>
+            <button type="button" data-action="guard" disabled><b>护炉</b><small>挡住下一次冲击 · Q</small></button>
+            <button type="button" data-action="stoke" disabled><b>补压</b><small>固定岔站 · +3 蒸汽</small></button>
+            <button type="button" data-action="drive" disabled><b>驾驶</b><small>推进一站 · Enter</small></button>
+            <button type="button" data-action="hold" disabled><b>待命</b><small>保留线位 · 消耗一行动</small></button>
+          </div>
+          <div id="direction-controls" class="direction-controls" aria-label="步进方向">
+            <button type="button" data-dir="up" aria-label="切换到另一条轨道">↕</button>
+            <button type="button" data-dir="left" aria-label="向后一站">←</button>
+            <button type="button" data-dir="right" aria-label="向前一站">→</button>
+          </div>
+          <div id="lane-choice" class="lane-choice" hidden>
+            <span>岔口选择下一条线</span>
+            <button type="button" data-lane="0">驶入白轨</button>
+            <button type="button" data-lane="1">驶入黑轨</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="command-column">
+        <section class="panel crew-panel">
+          <div class="panel-kicker"><span>01 / CREW ORDER</span><span>三人编队</span></div>
+          <h2>行动次序</h2>
+          <p class="panel-copy">先遣清线，守炉者准备防守，车长最后推进。错误顺序会让机车撞上还没处理的威胁。</p>
+          <div class="crew-list">
+            <div class="crew-card vanguard" id="crew-vanguard"><span class="crew-mark">岚</span><div><strong>岚 · 破轨者</strong><small>步进，或越过相邻敌人将其清除</small></div><b>01</b></div>
+            <div class="crew-card guardian" id="crew-guardian"><span class="crew-mark">澄</span><div><strong>澄 · 守炉者</strong><small>贴近炉车架盾；岔站可以补压</small></div><b>02</b></div>
+            <div class="crew-card driver" id="crew-driver"><span class="crew-mark">律</span><div><strong>律 · 机车师</strong><small>前进一站；仅在固定岔口换线</small></div><b>03</b></div>
+          </div>
+          <div class="crew-line" id="formation-note">三条命令构成一轮，任何一条都会推进敌方节拍。</div>
+        </section>
+        <section class="panel manifest-panel">
+          <div class="panel-kicker">02 / ROUTE READOUT</div>
+          <div class="manifest-line"><span>章节路线</span><b id="route-readout">0 / 8</b></div>
+          <div class="manifest-line"><span>敌方逼近</span><b id="enemy-readout">0</b></div>
+          <div class="manifest-line"><span>炉盾次数</span><b id="shield-readout">0</b></div>
+          <div class="manifest-line"><span>下一处岔口</span><b id="switch-readout">02</b></div>
+          <div class="resource-track"><i id="route-progress"></i></div>
+        </section>
+        <section class="panel field-notes">
+          <div class="panel-kicker">03 / SIGNAL NOTES</div>
+          <h2>读线索</h2>
+          <p id="clue">固定岔口让两条轨道相连，但它们不会相交。观察敌影逼近和下一站补给，再决定是清线还是冒险推进。</p>
+          <div class="event-log" id="event-log"><span>出发前</span><b>炉心尚未承压。</b></div>
+        </section>
+      </aside>
+    </section>
+
+    <details class="manual">
+      <summary>完整规则与操作</summary>
+      <div class="manual-copy">
+        <p><strong>编队行动。</strong>战役共四章。每轮按岚、澄、律行动一次：岚步进或越子清敌，澄架起炉盾或在岔站补压，律驾驶机车前进一站。三人行动完后，敌群向炉车逼近。</p>
+        <p><strong>步进与越子。</strong>岚和澄每次步进一格，只能沿轨道相邻节点移动。两条轨道只在亮起的固定岔站连接，不允许抄近路穿越。岚可跳过同轨道上前后相邻的一名敌人，落到空节点并清除它，获得合金。</p>
+        <p><strong>驾驶与选线。</strong>律每轮将机车向终站推进一格。只有机车位于固定岔站时，才能在同一次驾驶中驶入另一条轨道。白轨更容易取得冷却补片，黑轨会出现更多合金和高速敌影。进度相同，风险和资源不同。</p>
+        <p><strong>守护与蒸汽。</strong>澄需在炉车附近架盾，盾会抵挡一次冲击；双层炉盾升级后可挡两次。驾驶消耗一格蒸汽。备用风箱每章只可用一次，澄必须在出发台或岔站补充三格。炉心归零或蒸汽和补压机会都耗尽时，列车停运。</p>
+        <p><strong>战役与整备。</strong>推进到章节终点后，选一项改装：增加后续蒸汽、修复炉心，或强化炉盾。行动与进度会自动保存在当前浏览器，重开会删除这段本机战役。</p>
+        <p><strong>操作。</strong>方向键或 A/D 步进，↑/W 在固定岔口换轨；J 越子，Q 护炉，E 补压，Enter 驾驶；P 暂停，R 重开。手机使用屏幕方向键与命令按钮。场景里的节点可点选；点击说明区仍可选择和复制文字。</p>
+      </div>
+    </details>
+  </main>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

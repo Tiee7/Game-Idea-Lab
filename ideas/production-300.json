@@ -356,7 +356,13 @@
     {
       "slot": 100,
       "game_id": "gdd.sky-anvil"
+    },
+    {
+      "slot": 101,
+      "game_id": "gdd.blackrail"
     }
   ],
-  "in_progress_ids": []
+  "in_progress_ids": [
+    "gdd.blackrail"
+  ]
 }
