@@ -1,0 +1,27 @@
+{
+  "slug": "fps-phase-survive-foundry",
+  "title": "第一视角·铸炉·相位切换·生存",
+  "perspective": "fps",
+  "mechanic": "phase",
+  "objective": "survive",
+  "world": "foundry",
+  "palette": {
+    "sky": "#342016",
+    "ground": "#6b3928",
+    "accent": "#ffc857",
+    "hazard": "#e94f37"
+  },
+  "seed": 731033,
+  "enemyCount": 10,
+  "waves": 4,
+  "duration": 46,
+  "goalCount": 46,
+  "tradeoff": "Phasing bypasses cover but briefly disables your weapon. Holding a defensible position is safer but reduces access to supplies.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.cover"
+  ]
+}
