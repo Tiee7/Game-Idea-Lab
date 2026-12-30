@@ -1,0 +1,27 @@
+{
+  "slug": "fps-phase-collect-dock",
+  "title": "第一视角·盐港·相位切换·收集",
+  "perspective": "fps",
+  "mechanic": "phase",
+  "objective": "collect",
+  "world": "dock",
+  "palette": {
+    "sky": "#102a43",
+    "ground": "#315b6e",
+    "accent": "#42d6c5",
+    "hazard": "#ff805e"
+  },
+  "seed": 731041,
+  "enemyCount": 7,
+  "waves": 4,
+  "duration": 136,
+  "goalCount": 5,
+  "tradeoff": "Phasing bypasses cover but briefly disables your weapon. Extra crates improve the payout but expose you to another patrol.",
+  "gene_refs": [
+    "gene.fps",
+    "gene.aim",
+    "gene.sight",
+    "gene.arena",
+    "gene.collect"
+  ]
+}
