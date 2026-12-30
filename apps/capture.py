@@ -41,6 +41,20 @@ def capture(browser, base, doc):
         for selector in item['steps']:
             if selector.startswith('key:'):
                 page.keyboard.press(selector[4:])
+            elif selector.startswith('select:'):
+                target, value = selector[7:].split('=', 1)
+                page.locator(target).select_option(value)
+            elif selector.startswith('range:'):
+                target, value = selector[6:].split('=', 1)
+                control = page.locator(target)
+                current = int(control.input_value())
+                destination = int(value)
+                control.focus()
+                key = 'ArrowRight' if destination > current else 'ArrowLeft'
+                for _ in range(abs(destination - current)):
+                    page.keyboard.press(key)
+                if int(control.input_value()) != destination:
+                    raise RuntimeError(f'range input did not reach {destination}: {target}')
             elif selector.startswith('down:'):
                 page.keyboard.down(selector[5:])
             elif selector.startswith('up:'):

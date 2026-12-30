@@ -4153,5 +4153,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.mistcrown",
+    "kind": "idea",
+    "schema_version": 1,
+    "version": 1,
+    "title": "雾冠炮庭",
+    "description": "三段回合制战役里，小队轮流转动炮岛、手动瞄准敌舰和守护天文台。敌舰来向完全预告，新增浮岛改写射线，星链能让炮弹绕过一次遮挡。",
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.tbs",
+      "gene.rotate",
+      "gene.aim",
+      "gene.squad",
+      "gene.count",
+      "gene.link",
+      "gene.expand",
+      "gene.exhausted",
+      "gene.fantasy",
+      "gene.commander",
+      "gene.islands",
+      "gene.protect",
+      "gene.tension",
+      "gene.volume",
+      "gene.fast",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

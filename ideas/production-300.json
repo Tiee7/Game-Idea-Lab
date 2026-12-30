@@ -376,7 +376,13 @@
     {
       "slot": 104,
       "game_id": "gdd.ringweld"
+    },
+    {
+      "slot": 105,
+      "game_id": "gdd.mistcrown"
     }
   ],
-  "in_progress_ids": []
+  "in_progress_ids": [
+    "gdd.mistcrown"
+  ]
 }

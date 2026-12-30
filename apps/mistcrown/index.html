@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111a22">
+  <title>雾冠炮庭 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games" aria-label="返回游戏厅">← 游戏厅</a>
+      <nav class="nav" aria-label="游戏导航"><a href="../?preset=mistcrown#mix">组合方案</a></nav>
+    </div>
+  </header>
+  <main class="cabinet command-room" data-game="mistcrown">
+    <aside class="briefing">
+      <p class="eyebrow">回合制战术 · 雾冠群岛</p>
+      <h1>雾冠炮庭</h1>
+      <p class="lead">三人一轮，瞄准一线。守住雾冠天文台。</p>
+      <div class="how">
+        <p><strong>转岛：</strong>舵星师把炮岛转四十五度，改变炮口朝向和射界。</p>
+        <p><strong>瞄准：</strong>选择敌舰，拖动准星滑杆。青线对准弱点后点「开火」；偏出射界会消耗一发破雾矢。</p>
+        <p><strong>守护：</strong>守钟人用护符抵挡本轮第一发打向天文台的攻击。星链能连起两座炮岛，让一发炮弹绕过一处遮挡。</p>
+        <p><strong>目标：</strong>每段三轮至少击退两艘敌舰并保住核心。段间炮庭扩岛，改装与本机进度自动保存。</p>
+      </div>
+      <div class="brief-note"><span></span><p>红航迹显示来袭方向和剩余轮次；瞄准时暂停战斗推进。</p></div>
+    </aside>
+
+    <section class="battle" aria-label="雾冠炮庭战场与指挥台">
+      <div class="hud">
+        <div class="hud-stat"><span>战役</span><strong id="stage">远征待命</strong></div>
+        <div class="hud-stat"><span>天文台</span><strong><b id="core">5</b><small> / 5</small></strong></div>
+        <div class="hud-stat"><span>破雾矢</span><strong id="ammo">3</strong></div>
+        <div class="hud-stat"><span>命令</span><strong id="orders">0 / 3</strong></div>
+        <div class="hud-actions">
+          <button id="pause" class="chip" type="button" aria-pressed="false" disabled>暂停</button>
+          <button id="reset" class="chip" type="button">重开</button>
+        </div>
+      </div>
+      <div class="stage" id="stage-frame">
+        <canvas id="arena" aria-label="Three.js 雾冠炮庭 3D 战场"></canvas>
+        <div class="stage-shade" aria-hidden="true"></div>
+        <div id="start-layer" class="overlay">
+          <div class="overlay-card">
+            <p class="kicker">三段战役 · 固定种子 105</p>
+            <h2>排出一轮命令<br>守住雾冠天文台</h2>
+            <p>转动一座炮岛、瞄准敌舰、或为核心立盾。敌方炮火按红色航迹推进。</p>
+            <button id="start" class="primary" type="button" disabled>正在载入立体炮庭…</button>
+          </div>
+        </div>
+        <div id="pause-layer" class="overlay" hidden>
+          <div class="overlay-card compact"><p class="kicker">指挥暂停</p><h2>局势已冻结</h2><p>敌舰航迹、炮位和战役进度已保存。</p><button id="resume" class="primary" type="button">继续指挥</button></div>
+        </div>
+        <div id="result-layer" class="overlay" hidden>
+          <div class="overlay-card compact"><p id="result-kicker" class="kicker">战役记录</p><h2 id="result-title">天文台守住了</h2><p id="result-copy"></p><button id="result-retry" class="primary" type="button">换种子再战</button></div>
+        </div>
+        <div id="upgrade-layer" class="overlay" hidden>
+          <div class="overlay-card compact"><p class="kicker">炮庭扩张 · 战间改装</p><h2>选择下一段准备</h2><p>新增炮岛已升起。补给、护符或精度会改变下一段取舍。</p><div class="upgrade-list"><button class="upgrade-card" type="button" data-upgrade="ammo"><strong>破雾矢 ×2</strong><small>增加两发弹药</small></button><button class="upgrade-card" type="button" data-upgrade="ward"><strong>守钟护符</strong><small>多抵挡一次攻击</small></button><button class="upgrade-card" type="button" data-upgrade="precision"><strong>校准镜片</strong><small>瞄准容差增加 3°</small></button></div></div>
+        </div>
+        <div id="message" class="message" role="status" aria-live="polite">正在载入立体炮庭。</div>
+      </div>
+      <div class="legend">
+        <span><i class="legend-core"></i>天文台 · 受保护核心</span>
+        <span><i class="legend-island"></i>炮岛 · 旋转后改变射界</span>
+        <span><i class="legend-threat"></i>红航迹 · 到达轮次</span>
+      </div>
+
+      <section class="command-deck" aria-label="小队命令">
+        <div class="deck-head"><div><p class="kicker">雾冠小队</p><h2>三道命令，顺序由你</h2></div><button id="end-round" class="secondary" type="button" disabled>结束本轮</button></div>
+        <div class="command-grid">
+          <section class="panel target-panel" aria-label="敌舰与瞄准">
+            <p class="section-label">来袭敌舰 · 优先级按到达轮次</p>
+            <div id="target-list" class="target-list" aria-label="敌舰目标"></div>
+            <label class="aim-label" for="aim">炮手手动瞄准 <output id="aim-readout">0°</output></label>
+            <div class="aim-row"><button id="aim-down" class="nudge" type="button" aria-label="向左微调瞄准">−</button><input id="aim" type="range" min="-30" max="30" value="0" step="1" aria-label="拖动瞄准角度"><button id="aim-up" class="nudge" type="button" aria-label="向右微调瞄准">+</button></div>
+            <p id="shot-readout" class="shot-readout">选择敌舰，查看炮口射界。</p>
+            <button id="fire" class="primary full" type="button" disabled>开火 · 消耗一发破雾矢</button>
+          </section>
+          <section class="panel crew-panel" aria-label="舵星师和守钟人">
+            <p class="section-label">队员状态</p>
+            <div id="crew-list" class="crew-list"></div>
+            <label class="section-label" for="island-select">舵星师 · 选择炮岛</label>
+            <div class="rotate-row"><select id="island-select" aria-label="选择要转动的炮岛"></select><button id="turn-left" class="secondary" type="button" disabled>转向 −45°</button><button id="turn-right" class="secondary" type="button" disabled>转向 +45°</button></div>
+            <label class="section-label" for="relay-island">星链 · 连接另一座炮岛</label>
+            <div class="rotate-row"><select id="relay-island" aria-label="选择星链目标炮岛"></select><button id="link" class="secondary" type="button" disabled>搭起星链</button></div>
+            <button id="brace" class="guard-button" type="button" disabled>守钟人 · 架起护幕 <span id="ward-count">2</span></button>
+          </section>
+        </div>
+        <p class="turn-footnote">敌方只在结束本轮时推进。红色倒计时归零时，护幕会挡住第一发命中天文台的攻击。</p>
+      </section>
+
+      <details class="rules"><summary>完整规则与操作</summary><div class="rules-copy">
+        <p>三段战役，每段三轮；每轮舵星师、弦炮手、守钟人各执行一道命令，顺序由玩家安排。炮岛环绕中心天文台，局部转向四十五度后炮口也随之转向。选择敌舰并拖动准星滑杆，瞄准误差在命中容差内才会击中；射界外或打偏仍会消耗弹药。</p>
+        <p>每段至少击退两艘来袭敌舰。红色航迹标出攻击对象和到达轮次；若敌舰推进到天文台且护幕未生效，核心按敌舰威力受损。守钟人可消耗有限护符，抵挡本轮第一发炮火。</p>
+        <p>舵星师可以转动一座炮岛，或花一条命令和本段唯一的星链机会连接两岛。星链能让当前炮位的一次射击绕过连接岛造成的遮挡，但不会移动队员或铺设航线。段间选择扩充弹舱、加护符或扩大瞄准窗口，下一段按弹舱容量补满弹药，炮庭随战役增加炮岛。</p>
+        <p>点击「结束本轮」或使用完三名队员后结算敌方航迹。核心归零或任何一段配额不足则战役失败；完成第三段且核心仍有完整度即获胜。重开会使用下一个固定种子，并改变炮岛转向和敌舰方位；当前战役自动保存在本机。</p>
+        <p>方向键 / A、D 微调准星，空格开火，Q 守护，E 搭星链，P 暂停；触屏可拖动准星并点按炮岛和队员按钮。游戏画布及控制按钮不会选中文字。</p>
+      </div></details>
+    </section>
+  </main>
+  <script type="module" src="play.js"></script>
+</body>
+</html>
