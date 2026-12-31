@@ -27,6 +27,15 @@ function stagePlan(stage) {
   };
 }
 
+export function layoutFor(stage) {
+  const plan = stagePlan(clamp(Number(stage) || 0, 0, STAGES - 1));
+  return {
+    moldAt: plan.moldAt,
+    outer: plan.outer.map((event) => ({ ...event })),
+    inner: plan.inner.map((event) => ({ ...event })),
+  };
+}
+
 export function create(seed = 114, bestTime = 0) {
   return {
     version: 1,
@@ -64,7 +73,7 @@ export function currentMold(state) {
 }
 
 export function rotate(state) {
-  if (state.phase !== "running" || state.gatePassed) return false;
+  if (state.phase !== "bay" && (state.phase !== "running" || state.gatePassed)) return false;
   state.rotation = 1 - state.rotation;
   state.notice = state.rotation ? "转盘已旋至 90° · 内侧捷轨接通" : "转盘回到 0° · 外侧宽轨接通";
   state.noticeTime = 1.2;
@@ -72,7 +81,7 @@ export function rotate(state) {
 }
 
 export function reveal(state) {
-  if (state.phase !== "running" || state.charges < 1) return false;
+  if (state.phase !== "running" || state.charges < 1 || !state.events.some((event) => event.hidden && !event.resolved)) return false;
   state.charges--;
   state.revealTime = 3.8;
   state.notice = "脉冲展开 · 隐藏落台与危险已标出";
@@ -188,15 +197,20 @@ function finishStage(state) {
 function resolveEvent(state, event) {
   if (event.resolved) return;
   event.resolved = true;
-  const onLane = Math.abs(state.x - event.lane) < 0.82;
-  if (!onLane) return;
+  const distanceFromLane = Math.abs(state.x - event.lane);
   if (event.type === "gap") {
-    if (state.jumpTime <= 0.08) fail(state, "断轨未跃过");
+    const landingWidth = state.produced.includes("copper") ? 1.18 : 0.82;
+    if (distanceFromLane > landingWidth) fail(state, "断轨落点偏出轨面");
+    else if (state.jumpTime <= 0.08) fail(state, "断轨未跃过");
     else {
       state.notice = "落台成功";
       state.noticeTime = 0.7;
     }
-  } else if (state.jumpTime <= 0.08) {
+    return;
+  }
+  const onLane = distanceFromLane < 0.82;
+  if (!onLane) return;
+  if (state.jumpTime <= 0.08) {
     fail(state, event.type === "arm" ? "机械臂压入赛道" : "冲床已落下");
   }
 }
@@ -218,7 +232,8 @@ export function step(state, input = {}, dt = 1 / 60) {
   const routeFactor = state.route === "inner" ? 1.16 : 0.93;
   const targetSpeed = clamp(baseSpeed * (1 + throttle * 0.25) * (state.route ? routeFactor : 1), 7, 19.5);
   state.speed += (targetSpeed - state.speed) * Math.min(1, t * 2.2);
-  state.xVelocity = clamp((state.xVelocity + steer * 13 * t) * Math.exp(-2.7 * t), -6.5, 6.5);
+  const targetLateralSpeed = steer * 3.2;
+  state.xVelocity += (targetLateralSpeed - state.xVelocity) * Math.min(1, t * 10);
   state.x = clamp(state.x + state.xVelocity * t, -4.1, 4.1);
   state.stageDistance += state.speed * t;
   state.totalDistance = state.stage * STAGE_DISTANCE + state.stageDistance;
@@ -226,7 +241,7 @@ export function step(state, input = {}, dt = 1 / 60) {
   if (!state.gatePassed && previous < 45 && state.stageDistance >= 45) {
     const route = state.rotation ? "inner" : "outer";
     const target = LANES[route];
-    if (Math.abs(state.x - target) > 1.0) {
+    if (Math.abs(state.x - target) > 0.82) {
       fail(state, "车身没有对准转盘出口");
       return state;
     }
@@ -235,6 +250,16 @@ export function step(state, input = {}, dt = 1 / 60) {
     state.events = stagePlan(state.stage)[route].map((event) => ({ ...event, resolved: false }));
     state.notice = route === "outer" ? "外侧宽轨接通 · 减速空间更大" : "内侧捷轨接通 · 速度提高，冲床更多";
     state.noticeTime = 2.1;
+  }
+
+  if (state.gatePassed) {
+    const trackHalfWidth = state.route === "outer" ? 1.0 : 0.74;
+    const upcomingGap = state.events.some((event) => event.type === "gap" && !event.resolved && Math.abs(event.at - state.stageDistance) < 8);
+    const producedWidth = upcomingGap && state.produced.includes("copper") ? 0.36 : 0;
+    if (Math.abs(state.x - LANES[state.route]) > trackHalfWidth + producedWidth) {
+      fail(state, "车辆偏离铸轨");
+      return state;
+    }
   }
 
   const moldAt = stagePlan(state.stage).moldAt;
@@ -250,7 +275,8 @@ export function step(state, input = {}, dt = 1 / 60) {
   }
 
   const next = state.events.find((event) => !event.resolved && event.at >= state.stageDistance);
-  state.warning = next && (state.revealTime > 0 || next.at - state.stageDistance < 22)
+  const nextVisible = next && (!next.hidden || state.revealTime > 0);
+  state.warning = nextVisible && (state.revealTime > 0 || next.at - state.stageDistance < 22)
     ? { id: next.id, type: next.type, at: next.at, remaining: Math.max(0, next.at - state.stageDistance), lane: next.lane }
     : null;
 

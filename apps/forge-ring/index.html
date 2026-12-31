@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#121c1d">
+  <meta name="description" content="驾驶跃行检修车穿越三座环炉。旋转岔环、揭示盲区，与领航员配合收齐三种模具并扩建轨道。">
+  <title>铸环疾行 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="forge-ring">
+  <header class="site-header">
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <div class="header-mark">FOUNDRY / FLUX LOOP <i></i> SLOT 114</div>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=forge-ring#mix">组合方案 <span aria-hidden="true">↗</span></a>
+        <button id="together" type="button">邀请领航员 <span aria-hidden="true">⇄</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><i></i> THREE-D PLATFORMER · CO-OP PILOTING</p>
+        <h1>铸环疾行</h1>
+        <p class="subtitle">工厂轨道正在旋转。车手驾驶检修车选线、跃过冲床；领航员转动岔环，短暂揭开下一段盲区。收齐三种模具，现场铸出通往终端的桥。</p>
+      </div>
+      <div class="run-stamp"><span>THREE FOUNDRY RINGS</span><strong>03 <i>/</i> 01</strong><span>车手 + 领航员</span></div>
+    </section>
+
+    <section class="bench" aria-label="炉环赛道与驾驶台">
+      <section class="viewport-panel">
+        <div class="viewport-head">
+          <div class="phase-line"><i id="statusLamp" class="status-lamp"></i><strong id="phaseText">铸台待命</strong><span>/</span><b id="stageText">第 01 座炉环</b></div>
+          <div class="head-tools"><span id="roleText" class="role-tag">单人驾驶</span><button id="pause" class="quiet-button" type="button" disabled>暂停</button><button id="reset" class="quiet-button" type="button">重开</button></div>
+        </div>
+        <div class="arena stage" id="arena" data-status="bay" data-engine="loading">
+          <canvas id="world" aria-label="Three.js 3D 环炉工厂、旋转岔环和跃行检修车"></canvas>
+          <canvas id="fallback" aria-label="环炉赛道简化路线图" hidden></canvas>
+          <div class="vignette" aria-hidden="true"></div>
+          <div class="hud">
+            <div class="hud-top">
+              <span class="hud-chip"><i></i><b id="routeText">等待转盘定向</b></span>
+              <span class="hud-chip meter"><b id="distanceText">000</b><small> / 756 M</small></span>
+            </div>
+            <div class="callout" id="callout" aria-live="polite">先把车对准连接轨。转盘每次转 90°，再从外轨或内轨出发。</div>
+            <div class="hud-bottom">
+              <div class="speed-card"><strong id="speedText">00</strong><small>KM/H</small></div>
+              <div class="warn-card" id="warning" data-danger="false"><i>!</i><span id="warningText">轨面稳定 · 下一处危险尚未显现</span></div>
+              <div class="mold-card"><span>模具产线</span><strong id="moldText">0 / 3</strong></div>
+            </div>
+          </div>
+          <div class="cover" id="coverLayer">
+            <div class="cover-card">
+              <p class="cover-code">FORGE RING / 114</p>
+              <h2 id="coverTitle">炉环尚未接通</h2>
+              <p id="coverBody">A / D 转向，W 加速，S 制动，Space 起跳。E 旋转连接环，F 发出揭示脉冲。危险区亮红时，离开该轨或及时跃过。</p>
+              <div class="cover-meta"><span>最佳成绩 <b id="bestText">—</b></span><span>单人可玩 · 可联机协作</span></div>
+              <button id="coverAction" class="primary-button" type="button">启动检修车 <span>→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span id="progressText">铸台 · 第 1 段</span><b id="progressValue">000 / 252 M</b></div>
+          <div class="progress-track"><i id="progressFill"></i><b id="stageMarkers"><i></i><i></i><i></i></b></div>
+        </div>
+        <div class="factory-readouts">
+          <div><span>已清工段</span><strong id="clearedText">0 / 3</strong></div>
+          <div><span>连接盘</span><strong id="angleText">0° · 外轨</strong></div>
+          <div><span>揭示电量</span><strong id="chargeText">◆ 01</strong></div>
+          <div><span>最近产物</span><strong id="outputText">等待回收</strong></div>
+        </div>
+      </section>
+
+      <aside class="control-panel">
+        <section class="panel">
+          <div class="section-heading"><div><p class="kicker">DRIVER / PILOT CONTROLS</p><h2>驾驶跃行车</h2></div><span id="modeBadge" class="badge">车手</span></div>
+          <p class="panel-copy">在转盘出口把车带到对应轨道。接上轨后，保持在本段路线收模具；冲床与断口可用一次起跳跨过。</p>
+          <div class="drive-grid" role="group" aria-label="检修车驾驶输入">
+            <button class="drive-button" data-drive="left" type="button" aria-label="向左转">◀<small>左转</small></button>
+            <button class="drive-button" data-drive="brake" type="button" aria-label="制动">−<small>制动</small></button>
+            <button class="drive-button gas" data-drive="gas" type="button" aria-label="加速">▲<small>加速</small></button>
+            <button class="drive-button" data-drive="right" type="button" aria-label="向右转">▶<small>右转</small></button>
+            <button class="drive-button jump" data-drive="jump" type="button" aria-label="起跳">↗<small>起跳</small></button>
+          </div>
+          <div class="navigator-actions">
+            <button id="rotate" class="action-button" type="button"><span class="action-glyph">⟳</span><span><strong>旋转岔环</strong><small>每次 90° · E</small></span></button>
+            <button id="reveal" class="action-button" type="button"><span class="action-glyph">⌖</span><span><strong>揭示盲区</strong><small>消耗 1 格 · F</small></span></button>
+          </div>
+          <button id="launch" class="launch-button" type="button">启动车手 <span>→</span></button>
+          <p class="input-note">键盘：A / D 转向 · W 加速 · S 制动 · Space 起跳 · E 旋转 · F 揭示 · P 暂停 · R 重试。移动端长按驾驶键，点按旋转与揭示。</p>
+        </section>
+        <section class="panel route-panel">
+          <div class="section-heading"><div><p class="kicker">FABRICATION ORDER</p><h2>三种模具，各铸一件</h2></div><span class="badge light">组内互异</span></div>
+          <ol class="mold-list" id="moldList">
+            <li data-mold="copper"><i>◇</i><span><b>紫铜导芯</b><small>加宽落台</small></span><em>未回收</em></li>
+            <li data-mold="ceramic"><i>○</i><span><b>白瓷轴套</b><small>额外揭示电量</small></span><em>未回收</em></li>
+            <li data-mold="titanium"><i>△</i><span><b>钛钢棘轮</b><small>终端桥</small></span><em>未回收</em></li>
+          </ol>
+          <p id="message" class="panel-message">三件模具互不重复；每件进入工厂后都会实际改变后续轨面。</p>
+        </section>
+        <section class="panel partner-card">
+          <div class="section-heading"><div><p class="kicker">CO-OP / ASYMMETRIC ROLES</p><h2>车手与领航员</h2></div><span id="connectionText" class="connection">单机</span></div>
+          <p>双人时车手只管驾驶；领航员只管旋转岔环与揭示危险。连接中断后，车手可接管全部操作。</p>
+          <button id="togetherPanel" class="secondary-button" type="button">展开联机面板 <span>↓</span></button>
+        </section>
+      </aside>
+    </section>
+    <details class="manual" id="manual">
+      <summary><strong>完整规则</strong><span>路线选择、生产、危险与重试</span></summary>
+      <div class="manual-grid">
+        <article><h3>接轨与驾驶</h3><p>每座炉环长 252 米。0° 连接外侧宽轨，90° 接通内侧捷轨。靠近转盘时，检修车也必须移到同侧轨道；没有对准会从最近铸台重试。外轨较宽、速度较低；内轨更快，但多一道冲床危险。</p></article>
+        <article><h3>跃过危险</h3><p>车手用 A / D 或方向键转向，W 加速，S 制动，Space 起跳。红色冲压台会在进入前显示倒数；跨越断口时必须在到达前起跳。进入冲床或错过断轨会立即中止本段。重试保留此前已经交付的模具。</p></article>
+        <article><h3>揭示与协作</h3><p>揭示脉冲显示一段隐藏落台与危险，持续 3.8 秒；白瓷轴套回收后会增加一格电量，最多三格。双人联机由房主驾驶，另一端只旋转连接盘或使用脉冲；单人模式可同时操作两类按钮。</p></article>
+        <article><h3>模具与终局</h3><p>紫铜导芯、白瓷轴套、钛钢棘轮各一件，不能重复生产。每座炉环要求回收对应模具，依次制造加宽落台、揭示电量和终端桥。三座工段清空后抵达终端即胜，纪录保存在本机。</p></article>
+      </div>
+    </details>
+    <footer class="footer"><span>FORGE RING / FACTORY CIRCUIT 114</span><span>跃过断轨 · 转动岔环 · 清空产线</span></footer>
+  </main>
+  <script src="../fullscreen.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

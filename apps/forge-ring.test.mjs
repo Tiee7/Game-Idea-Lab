@@ -29,10 +29,9 @@ test("fixed seed defines three distinct molds and deterministic route hazards", 
 
 test("turntable rotates once before the gate and gate locks the chosen branch", () => {
   const s = create();
-  assert.equal(rotate(s), false, "rotation is unavailable at the dock");
-  launch(s);
-  assert.equal(rotate(s), true);
+  assert.equal(rotate(s), true, "route can be chosen from the foundry bay");
   assert.equal(s.rotation, 1);
+  launch(s);
   assert.equal(rotate(s), true);
   assert.equal(s.rotation, 0);
   s.stageDistance = 44.95;
@@ -58,14 +57,30 @@ test("a mismatched car and turntable stop at the checkpoint with a readable reas
   assert.equal(s.phase, "running");
 });
 
-test("pulse spends one charge and reveals the hidden shortcut gap", () => {
+test("a short steering correction settles into the chosen rail before the turntable", () => {
   const s = create();
   launch(s);
+  for (let frame = 0; frame < 54; frame++) step(s, { steer: -1 }, 1 / 60);
+  for (let frame = 0; frame < 360 && s.stageDistance < 60 && s.phase === "running"; frame++) step(s, {}, 1 / 60);
+  assert.equal(s.route, "outer");
+  assert.equal(s.phase, "running");
+  assert.ok(Math.abs(s.x - LANES.outer) <= 1.0);
+});
+
+test("pulse spends one charge and reveals the hidden shortcut gap", () => {
+  const s = create();
+  s.stage = 1;
+  rotate(s);
+  launch(s);
+  s.events[0].resolved = true;
+  s.stageDistance = 70;
+  s.speed = 12.2;
   assert.equal(reveal(s), true);
   assert.equal(s.charges, 0);
   assert.ok(s.revealTime > 3.7);
   assert.equal(reveal(s), false);
-  assert.equal(s.warning, null);
+  step(s, {}, 0.16);
+  assert.equal(s.warning?.id, s.events[1].id);
 });
 
 test("landing on each different route stamp expands production only once", () => {
@@ -110,6 +125,31 @@ test("presses and gaps end the active stage unless the car is airborne", () => {
   assert.equal(clean.phase, "running");
   assert.equal(clean.events[0].resolved, true);
   assert.match(clean.notice, /落台成功/);
+});
+
+test("copper production widens later landing tolerance without hiding other hazards", () => {
+  const narrow = create();
+  launch(narrow);
+  narrow.route = "outer";
+  narrow.gatePassed = true;
+  narrow.events = [{ id: "gap", at: 191, lane: LANES.outer, type: "gap", resolved: false }];
+  narrow.stageDistance = 190.9;
+  narrow.x = LANES.outer + 1.0;
+  narrow.speed = 12.2;
+  step(narrow, { jump: true }, 0.16);
+  assert.equal(narrow.phase, "failed");
+
+  const wide = create();
+  launch(wide);
+  wide.route = "outer";
+  wide.gatePassed = true;
+  wide.produced.push("copper");
+  wide.events = [{ id: "gap", at: 191, lane: LANES.outer, type: "gap", resolved: false }];
+  wide.stageDistance = 190.9;
+  wide.x = LANES.outer + 1.0;
+  wide.speed = 12.2;
+  step(wide, { jump: true }, 0.16);
+  assert.equal(wide.phase, "running");
 });
 
 test("stage retry keeps delivered molds, speeds up each ring, and full clearance wins", () => {
