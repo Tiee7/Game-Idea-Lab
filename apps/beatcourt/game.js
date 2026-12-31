@@ -1,7 +1,7 @@
 export const BOARD_SIZES = [5, 7, 9];
 export const MAX_HEARTS = 3;
 export const MAX_FOCUS = 2;
-export const BEAT_MS = 920;
+export const BEAT_MS = 2400;
 
 export const DIRECTIONS = {
   N: { x: 0, y: -1, label: "北" },

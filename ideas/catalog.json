@@ -4549,5 +4549,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.beatcourt",
+    "kind": "idea",
+    "title": "拍界断浪",
+    "description": "在不断扩大的彩釉擂台里读招、踏步与正面架势。被诱出空档后贴身反击；镜盘反射来招，整行整列的安全相位也随之翻转。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.fight",
+      "gene.toggle",
+      "gene.reveal",
+      "gene.duel",
+      "gene.beatclock",
+      "gene.record",
+      "gene.expand",
+      "gene.hazard",
+      "gene.fantasy",
+      "gene.operator",
+      "gene.grid",
+      "gene.protect",
+      "gene.insight",
+      "gene.volume",
+      "gene.fast",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

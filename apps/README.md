@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [120 款原型](../docs/ARCADE.md)，其中 115 款已计入 300 款验收，#106《双极环域》仍在制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最新验收[《霜庭织誓》](https://tiee7.github.io/Game-Idea-Lab/apps/frostweave/)可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 115 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [121 款原型](../docs/ARCADE.md)，其中 116 款已计入 300 款验收，#106《双极环域》仍在制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最新验收[《拍界断浪》](https://tiee7.github.io/Game-Idea-Lab/apps/beatcourt/)可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 116 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -300,3 +300,9 @@ python apps/series_smoke.py slug
 从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/frostweave/)或本地 `apps/frostweave/` 打开。祭剑者在五座霜庭里读守誓人的预警、闪避和反击；用六枚锚石织出最多四条不相交防线，阻断射向玩家或钟炉的攻击，并持续产出辉光。每波结束后在守炉、织光和观星支援间取舍。
 
 桌面按 WASD / 方向键移动、Space 闪避、K 格挡、J 反击、E 织光打断、点击两枚锚石连线、P 暂停；触屏用方向键盘和战斗按钮。Three.js 斜俯视立体场景与平面视图共用规则；WebGL 不可用时可继续完整通关。15 项本作规则测试、667 项全仓 Node 测试、本机与公开版五波路线、320–1280px 操作、游戏厅卡片、组合台回程、120 款离线包和两张实机图通过。CI `52913599677` 和 Pages 部署 `52913597337` 成功；边界与未验证项目见[逐款验收记录](frostweave/acceptance.md)。
+
+## 拍界断浪 · #117 已验收
+
+从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/beatcourt/)或本地 `apps/beatcourt/` 打开。5×5、7×7、9×9 三局逐步扩台；先读红色攻击区，再踏步避开或用正确方向架势格挡。成功防守会打开破绽，玩家贴身后可用反击打断来招。每局只有两点专注，需在洞察后两招和翻转镜盘之间选择。每拍 2.4 秒，第一拍等待玩家输入。
+
+桌面使用 WASD / 方向键踏步、J 反击、K 朝向对手格挡、I 洞察、F 翻转镜盘、空格停步、P / Esc 暂停；触屏用四向踏步、四向架势和战斗按钮。9 项本作规则测试、676 项全仓 Node 测试、375px 触控完整三局、320–1280px 布局、游戏厅入口、组合台回程、121 款离线包与两张真实截图通过。浏览器自动操作不能代替真人试玩；实体手机与不同 GPU 尚未测试。完整范围见[逐款验收记录](beatcourt/acceptance.md)。

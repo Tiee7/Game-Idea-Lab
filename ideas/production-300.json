@@ -169,7 +169,8 @@
     "gdd.molten-isles",
     "gdd.forge-ring",
     "gdd.dualphase",
-    "gdd.frostweave"
+    "gdd.frostweave",
+    "gdd.beatcourt"
   ],
   "reserved_slots": [
     {
@@ -435,6 +436,10 @@
     {
       "slot": 116,
       "game_id": "gdd.frostweave"
+    },
+    {
+      "slot": 117,
+      "game_id": "gdd.beatcourt"
     }
   ],
   "in_progress_ids": [

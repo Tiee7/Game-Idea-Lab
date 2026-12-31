@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081117">
+  <meta name="description" content="在不断扩展的彩釉擂台里读招、架势和反击。">
+  <title>拍界断浪 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="beatcourt">
+  <header class="site-header">
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <div class="header-mark">TIDAL DUEL <i></i> SLOT 117</div>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=beatcourt#mix">组合方案 <span aria-hidden="true">↗</span></a>
+        <button id="fullscreen" type="button" aria-label="切换全屏">全屏</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="masthead">
+      <div>
+        <p class="eyebrow"><i></i> TIDAL DUEL / RHYTHM GRID FIGHTER</p>
+        <h1>拍界断浪</h1>
+        <p class="subtitle">在 5×5、7×7、9×9 三座扩展擂台上迎战同一位对手。每拍一手：读红区、踏出招路或正面架势；让对手露出破绽，再用近身反击结束这一局。</p>
+      </div>
+      <div class="masthead-stamp"><span>THREE EXPANDING BOUTS</span><strong>5 <i>· 7 · 9</i></strong><span>先赢两局 · 最多三局</span></div>
+    </section>
+
+    <section class="duel-layout" aria-label="拍界断浪对战">
+      <section class="arena-panel">
+        <div class="arena-header">
+          <div class="status-line"><span id="phase-lamp"></span><strong id="phase-label">待开场</strong><b id="round-label">第 1 局 · 5×5</b></div>
+          <div class="arena-tools"><span id="beat-label">等待节拍</span><button id="pause" type="button" disabled>暂停</button><button id="reset" type="button">重开</button></div>
+        </div>
+        <div class="beat-meter" aria-label="当前拍点倒计时"><i id="beat-fill"></i></div>
+        <div id="stage" class="stage" data-phase="ready" aria-label="彩釉格斗擂台">
+          <div id="world" aria-label="擂台状态：看红色预告区与双方位置"></div>
+          <div id="overlay" class="overlay">
+            <section class="overlay-card" role="dialog" aria-labelledby="overlay-title" aria-describedby="overlay-copy">
+              <p id="overlay-kicker" class="overlay-kicker">TIDAL DUEL / 117</p>
+              <h2 id="overlay-title">拍界断浪</h2>
+              <p id="overlay-copy">按下开始，进入一场最多三局的节拍格斗。红色区域公开显示对手下一招；踏出攻击区或正面架势后，对手会露出破绽。贴近时按反击，连续赢下两局即可获胜。</p>
+              <div class="overlay-actions">
+                <button id="start" class="primary" type="button">开始第一局　→</button>
+                <button id="continue" class="primary" type="button" hidden>进入扩展擂台　→</button>
+                <button id="restart-run" class="primary" type="button" hidden>重新开场　↻</button>
+              </div>
+            </section>
+          </div>
+          <div class="arena-corner corner-a">SECTOR 0<span id="sector-size">5 × 5</span></div>
+          <div class="arena-corner corner-b">NEXT STRIKE<span id="intent-label">点刺</span></div>
+        </div>
+        <div class="control-console" aria-label="战斗操作">
+          <div class="dpad-wrap">
+            <span class="control-label">踏步</span>
+            <div class="dpad">
+              <button type="button" data-move="N" aria-label="向上踏步">↑</button>
+              <button type="button" data-move="W" aria-label="向左踏步">←</button>
+              <button type="button" data-move="S" aria-label="向下踏步">↓</button>
+              <button type="button" data-move="E" aria-label="向右踏步">→</button>
+            </div>
+          </div>
+          <div class="action-stack">
+            <span class="control-label">出招与洞察</span>
+            <div class="action-row">
+              <button class="combat-action strike-action" data-action="strike" type="button"><b>反击</b><small>贴身且对手露破绽</small></button>
+              <button class="combat-action guard-action" data-guard="E" type="button" aria-label="朝东架势"><b>架势 →</b><small>正面格挡来招</small></button>
+              <button class="combat-action" data-action="insight" type="button"><b>洞察 <i id="focus-insight">2</i></b><small>显影后两拍</small></button>
+              <button class="combat-action mirror-action" id="flip-mirror" type="button"><b>翻转镜盘 <i id="focus-mirror">2</i></b><small>反射红区并改变相位</small></button>
+            </div>
+            <div class="guard-row"><span>其他架势 / 停步</span>
+              <button type="button" data-guard="N" aria-label="朝北架势">↑</button>
+              <button type="button" data-guard="W" aria-label="朝西架势">←</button>
+              <button type="button" data-guard="S" aria-label="朝南架势">↓</button>
+              <button class="wait-action" data-action="wait" type="button">停步</button>
+            </div>
+          </div>
+        </div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="duel-sidebar">
+        <section class="panel bout-status">
+          <div class="panel-kicker"><span>FIGHTER STATUS</span><span id="score-label">000</span></div>
+          <div class="fighter-readouts">
+            <div class="fighter-card player-card"><span class="fighter-dot"></span><small>断浪 · 耐久</small><strong id="player-health">● ● ●</strong></div>
+            <div class="fighter-card rival-card"><span class="fighter-dot"></span><small>镜面武者 · 耐久</small><strong id="rival-health">● ● ●</strong></div>
+          </div>
+          <div class="match-score"><span>本场战绩 <b id="match-record">0 胜 · 0 负</b></span><span>专注点 <b id="focus-label">2 / 2</b></span></div>
+          <div class="match-track"><i id="match-fill"></i></div>
+          <p id="forecast-label">洞察预览：尚未显影</p>
+        </section>
+
+        <section class="panel briefing">
+          <p class="panel-kicker">READ THE TELEGRAPH</p>
+          <h2>先读招，再出手</h2>
+          <ul>
+            <li><b>踏步：</b>红区按拍结算。离开红区会闪过攻击并让对手露破绽。</li>
+            <li><b>架势：</b>朝向对手格挡本拍攻击；方向错了仍会受击。正确格挡也能反击。</li>
+            <li><b>反击：</b>必须贴身且对手已经露破绽。命中会打断来招。</li>
+            <li><b>镜盘：</b>消耗 1 点专注，把当前红区反射到棋盘另一侧，并翻转对应行列的危险相位。</li>
+            <li><b>洞察：</b>消耗 1 点专注，提前显示之后两招；每局专注补满 2 点。</li>
+          </ul>
+          <p class="risk-note">场边红格会持续灼伤站在上面的格斗者。对手耐久归零赢下一局；你的耐久归零则输一局。先赢两局获胜。</p>
+        </section>
+        <section class="panel key-help">
+          <p class="panel-kicker">TOUCH / KEYBOARD</p>
+          <p>手机点按大按钮。键盘使用 <kbd>W A S D</kbd> 移动、<kbd>J</kbd> 反击、<kbd>K</kbd> 架势、<kbd>I</kbd> 洞察、<kbd>Space</kbd> 停步。</p>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script src="../vendor/phaser.min.js"></script>
+  <script src="../fullscreen.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>
