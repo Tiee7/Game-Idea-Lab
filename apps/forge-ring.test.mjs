@@ -1,0 +1,154 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  COURSE_DISTANCE,
+  LANES,
+  MOLDS,
+  STAGE_DISTANCE,
+  create,
+  currentMold,
+  launch,
+  pause,
+  reset,
+  resume,
+  reveal,
+  rotate,
+  snapshot,
+  step,
+  validateSnapshot,
+} from "./forge-ring/game.js";
+
+test("fixed seed defines three distinct molds and deterministic route hazards", () => {
+  const a = create(114);
+  const b = create(114);
+  assert.deepEqual(MOLDS.map((m) => m.id), ["copper", "ceramic", "titanium"]);
+  assert.deepEqual(a.events, b.events);
+  assert.equal(STAGE_DISTANCE * 3, COURSE_DISTANCE);
+  assert.equal(new Set(MOLDS.map((m) => m.id)).size, 3);
+});
+
+test("turntable rotates once before the gate and gate locks the chosen branch", () => {
+  const s = create();
+  assert.equal(rotate(s), false, "rotation is unavailable at the dock");
+  launch(s);
+  assert.equal(rotate(s), true);
+  assert.equal(s.rotation, 1);
+  assert.equal(rotate(s), true);
+  assert.equal(s.rotation, 0);
+  s.stageDistance = 44.95;
+  s.speed = 12.2;
+  s.x = LANES.outer;
+  step(s, {}, 0.16);
+  assert.equal(s.gatePassed, true);
+  assert.equal(s.route, "outer");
+  assert.equal(rotate(s), false, "the bridge cannot rotate after the car enters");
+});
+
+test("a mismatched car and turntable stop at the checkpoint with a readable reason", () => {
+  const s = create();
+  launch(s);
+  s.stageDistance = 44.95;
+  s.speed = 12.2;
+  s.x = LANES.inner;
+  step(s, {}, 0.16);
+  assert.equal(s.phase, "failed");
+  assert.match(s.failReason, /没有对准/);
+  assert.equal(s.cleared.length, 0);
+  assert.equal(launch(s), true, "one action retries from the latest foundry bay");
+  assert.equal(s.phase, "running");
+});
+
+test("pulse spends one charge and reveals the hidden shortcut gap", () => {
+  const s = create();
+  launch(s);
+  assert.equal(reveal(s), true);
+  assert.equal(s.charges, 0);
+  assert.ok(s.revealTime > 3.7);
+  assert.equal(reveal(s), false);
+  assert.equal(s.warning, null);
+});
+
+test("landing on each different route stamp expands production only once", () => {
+  const s = create();
+  launch(s);
+  s.route = "outer";
+  s.gatePassed = true;
+  s.x = LANES.outer;
+  s.stageDistance = 125.9;
+  s.speed = 12.2;
+  step(s, {}, 0.16);
+  assert.deepEqual(s.molds, ["copper"]);
+  assert.deepEqual(s.produced, ["copper"]);
+  assert.equal(currentMold(s).id, "copper");
+  s.stageDistance = 125.9;
+  step(s, {}, 0.16);
+  assert.deepEqual(s.produced, ["copper"]);
+});
+
+test("presses and gaps end the active stage unless the car is airborne", () => {
+  const missed = create();
+  launch(missed);
+  missed.route = "outer";
+  missed.gatePassed = true;
+  missed.events = [{ id: "press", at: 91, lane: LANES.outer, type: "press", resolved: false }];
+  missed.stageDistance = 90.9;
+  missed.x = LANES.outer;
+  missed.speed = 12.2;
+  step(missed, {}, 0.16);
+  assert.equal(missed.phase, "failed");
+  assert.match(missed.failReason, /冲床/);
+
+  const clean = create();
+  launch(clean);
+  clean.route = "outer";
+  clean.gatePassed = true;
+  clean.events = [{ id: "gap", at: 191, lane: LANES.outer, type: "gap", resolved: false }];
+  clean.stageDistance = 190.9;
+  clean.x = LANES.outer;
+  clean.speed = 12.2;
+  step(clean, { jump: true }, 0.16);
+  assert.equal(clean.phase, "running");
+  assert.equal(clean.events[0].resolved, true);
+  assert.match(clean.notice, /落台成功/);
+});
+
+test("stage retry keeps delivered molds, speeds up each ring, and full clearance wins", () => {
+  const s = create();
+  for (let stage = 0; stage < 3; stage++) {
+    assert.equal(s.stage, stage);
+    assert.equal(launch(s), true);
+    s.molds.push(currentMold(s).id);
+    s.produced.push(currentMold(s).id);
+    s.stageDistance = STAGE_DISTANCE - 0.1;
+    s.speed = 12.2;
+    s.events = [];
+    step(s, {}, 0.16);
+    if (stage < 2) assert.equal(s.phase, "bay");
+  }
+  assert.equal(s.phase, "won");
+  assert.equal(s.cleared.length, 3);
+  assert.equal(new Set(s.molds).size, 3);
+  assert.equal(s.bestTime, s.elapsed);
+});
+
+test("pause freezes the run, reset preserves only the supplied local record", () => {
+  const s = create(114, 42.5);
+  launch(s);
+  step(s, { throttle: 1 }, 0.1);
+  const distance = s.stageDistance;
+  assert.equal(pause(s), true);
+  step(s, { throttle: 1 }, 0.1);
+  assert.equal(s.stageDistance, distance);
+  assert.equal(resume(s), true);
+  assert.ok(step(s, { throttle: 1 }, 0.1).stageDistance > distance);
+  assert.equal(reset(114, s.bestTime).bestTime, 42.5);
+});
+
+test("network snapshots validate bounded positions and distinct production records", () => {
+  const s = create();
+  launch(s);
+  const frozen = snapshot(s);
+  assert.equal(validateSnapshot(frozen), true);
+  assert.equal(validateSnapshot({ ...frozen, x: 99 }), false);
+  assert.equal(validateSnapshot({ ...frozen, molds: ["copper", "copper"] }), false);
+});
