@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1118">
+  <meta name="description" content="在双相工业网络中轮流调度维修单位，打开旧区路线并守住炉心。">
+  <title>双相工域 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dualphase">
+  <header class="site-header">
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <div class="header-mark">PHASE WORKS <i></i> SLOT 115</div>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=dualphase#mix">组合方案 <span aria-hidden="true">↗</span></a>
+        <button id="fullscreen" type="button" aria-label="切换全屏">全屏</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="masthead">
+      <div>
+        <p class="eyebrow"><i></i> PHASEWORKS / INDUSTRIAL METROIDVANIA</p>
+        <h1>双相工域</h1>
+        <p class="subtitle">白轨和黑轨不会同时导通。你指挥领航员、运料机和守炉机轮流行动，在每次敌方回应前运回熔芯、拆除巡检机或顶住炉心冲击。新钥匙也许能打开你刚走过的旧区。</p>
+      </div>
+      <div class="masthead-stamp"><span>FOUR EXPANDING SECTORS</span><strong>2 <i>PHASES</i></strong><span>三单位 · 两指令一轮</span></div>
+    </section>
+
+    <section class="command-bay" aria-label="双相工域战场">
+      <section class="map-panel">
+        <div class="map-header">
+          <div class="station-status"><span id="phase-lamp"></span><strong id="status-label">待命</strong><b id="sector-label">区间 01</b></div>
+          <div class="map-tools"><span id="current-unit">领航员 · 当前指令</span><button id="pause" type="button" disabled>暂停</button><button id="reset" type="button">重开</button></div>
+        </div>
+        <div id="stage" class="stage" data-phase="ready" data-polarity="white">
+          <div id="world" aria-label="双相工域线路图"></div>
+          <div class="map-legend"><span><i class="legend-white"></i>白轨</span><span><i class="legend-black"></i>黑轨</span><span><i class="legend-red"></i>预告落点</span></div>
+          <div id="overlay" class="overlay">
+            <section class="overlay-card" role="dialog" aria-labelledby="overlay-title">
+              <p id="overlay-kicker" class="overlay-kicker">PHASEWORKS / 115</p>
+              <h2 id="overlay-title">供能网络失相</h2>
+              <p id="overlay-copy">领航员越过一台巡检机后能清出新路。运料机可把熔芯送进铸造台，守炉机能替核心挡下冲击。每次指令都会让监工的预告推进一拍。</p>
+              <div class="overlay-actions">
+                <button id="start" class="primary" type="button">进入白相工区　→</button>
+                <button id="continue" class="primary" type="button" hidden>继续当前区间　→</button>
+                <button id="next-sector" class="primary" type="button" hidden>进入下一扩建区　→</button>
+                <button id="retry" class="primary" type="button" hidden>从炉心检查点重试　↻</button>
+              </div>
+              <div id="sector-picker" class="sector-picker" hidden aria-label="选择已开放区间"></div>
+            </section>
+          </div>
+        </div>
+        <div class="map-footer">
+          <div class="legend-detail"><span>领</span>领航员：越子拆机 / 切相 / 侦察</div>
+          <div class="legend-detail"><span>运</span>运料机：运回熔芯 / 铸造护幕</div>
+          <div class="legend-detail"><span>守</span>守炉机：邻近护卫 / 节拍反制</div>
+        </div>
+      </section>
+
+      <aside class="command-panel">
+        <section class="panel telemetry">
+          <div class="panel-kicker"><span>CORE TELEMETRY</span><span id="actions-label">0 / 2 指令</span></div>
+          <div class="readout-grid">
+            <div><small>炉心耐久</small><strong><b id="core-label-value">4</b><i> / 4</i></strong></div>
+            <div><small>核心护幕</small><strong><b id="shield-label">00</b><i> / 2</i></strong></div>
+            <div><small>网格供能</small><strong><b id="charge-label">04</b><i> / 6</i></strong></div>
+            <div><small>监工装甲</small><strong><b id="boss-label">02</b><i> / 2</i></strong></div>
+          </div>
+          <p id="telemetry-copy">预告目标：炉心 · 2 拍后</p>
+          <div id="beat-track" class="beat-track"><i></i><i></i></div>
+        </section>
+
+        <section class="panel unit-panel">
+          <div class="section-heading"><div><p class="panel-kicker">COMMANDER / THREE UNITS</p><h2>选择指挥对象</h2></div><span class="unit-count">轮流行动</span></div>
+          <div class="unit-list">
+            <button class="unit-card selected" data-unit="captain" type="button"><span class="unit-mark">领</span><span><b>领航员</b><small>跨过巡检机并拆除 / 进入相位中继</small></span><i>待命</i></button>
+            <button class="unit-card" data-unit="hauler" type="button"><span class="unit-mark">运</span><span><b>运料机</b><small>沿已接通线路搬运熔芯、铸造护幕</small></span><i>待命</i></button>
+            <button class="unit-card" data-unit="warden" type="button"><span class="unit-mark">守</span><span><b>守炉机</b><small>保护炉心；靠近监工时可尝试反制</small></span><i>待命</i></button>
+          </div>
+        </section>
+
+        <section class="panel action-panel">
+          <div class="section-heading"><div><p class="panel-kicker">ORDERS / CURRENT UNIT</p><h2>下达指令</h2></div><span id="polarity-label" class="polarity-pill">白相在线</span></div>
+          <div class="action-grid">
+            <button class="action-card active" data-action="move" type="button"><b>转移</b><small>点选相邻站点</small></button>
+            <button class="action-card" data-action="dodge" type="button"><b>闪避冲击 · D</b><small>最后一拍撤离预告站点</small></button>
+            <button class="action-card" data-action="jump" type="button"><b>越子拆除</b><small>领航员跨过巡检机</small></button>
+            <button class="action-card" data-action="switch" type="button"><b>切换极性</b><small>中继 / 汇流井 · 耗能 1</small></button>
+            <button class="action-card" data-action="scan" type="button"><b>读取纹码</b><small>公开监工目标 / 解读旧区</small></button>
+            <button class="action-card" data-action="haul" type="button"><b>搬运熔芯</b><small>熔芯仓 · 供能 +1</small></button>
+            <button class="action-card" data-action="forge" type="button"><b>铸造护幕</b><small>铸造台 · 耗能 1</small></button>
+            <button class="action-card" data-action="guard" type="button"><b>守住炉心</b><small>护幕 +1 · 满载可稳拍</small></button>
+            <button class="action-card counter" data-action="counter" type="button"><b>节拍反制</b><small>靠近监工 · 预告末拍伤害 ×2</small></button>
+          </div>
+          <p id="action-help" class="action-help">选中转移后，点线路图上的相邻站点。</p>
+          <p id="message" class="message" role="status"></p>
+        </section>
+
+        <section class="panel recorder">
+          <div class="panel-kicker"><span>FLIGHT RECORDER</span><span id="round-label">ROUND 01</span></div>
+          <div class="score-row"><span>已恢复区间 <b id="cleared-label">0 / 4</b></span><span>最好纪录 <b id="best-label">—</b></span></div>
+          <div class="score-track"><i id="progress-fill"></i></div>
+          <p id="clue-label">领航员在中继或汇流井可以读取纹码。</p>
+        </section>
+      </aside>
+    </section>
+
+    <details class="manual">
+      <summary><strong>完整规则</strong><span>线路、极性、指令与相位反制</span></summary>
+      <div class="manual-grid">
+        <article><h3>轮流指挥</h3><p>每回合两条指令，领航员、运料机和守炉机各自一轮只能行动一次。每条有效指令后，监工预告推进一拍；两拍后它会攻击红线标出的站点。被点名单位可在最后一拍闪到相邻空站，让冲击落空。敌我行动次序、当前目标和剩余节拍始终显示。</p></article>
+        <article><h3>黑白线路</h3><p>白轨与黑轨不会同时接通。领航员在相位中继或汇流井耗用一点供能切换极性；选错时可再切回来，但会少一次运料或防守行动。旧区的封存库会被新获得的相位钥匙开启，回访可读取一次额外供能。</p></article>
+        <article><h3>单位岗位</h3><p>领航员能从相邻巡检机上方越过到下一站并将其拆除；运料机在熔芯仓搬回一点供能，也能在铸造台把供能压成护幕；守炉机每次最多为核心增加一层护幕，护幕满载时仍可守备推进拍数。监工倒数最后一拍时，在相邻站点执行反制会造成双倍伤害；提前反制只有一点伤害。单位能用最后一拍闪避攻击，也能赌反制或提前架盾。</p></article>
+        <article><h3>扩区与失败</h3><p>清除监工会稳定当前区间并获得一把相位钥匙，之后可进入更大的新区域，也可回到已清区域探索封存库。炉心归零时战役失败；已恢复区间、钥匙与读取记录保留，可从最近检查点重试。第四区间通电后获胜，按护炉耐久、熔芯和反制效率刷新纪录。</p></article>
+      </div>
+    </details>
+  </main>
+
+  <script src="../vendor/phaser.min.js"></script>
+  <script src="../fullscreen.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

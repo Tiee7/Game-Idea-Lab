@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [118 款原型](../docs/ARCADE.md)，其中 113 款已计入 300 款验收，#106《双极环域》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；新作《铸环疾行》以 Three.js 实现三段立体工厂赛道，已公开通过入口和首段连接盘检查。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 113 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [119 款原型](../docs/ARCADE.md)，其中 113 款已计入 300 款验收，#106《双极环域》和 #115《双相工域》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；新作《铸环疾行》以 Three.js 实现三段立体工厂赛道，已公开通过入口和首段连接盘检查。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 113 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -288,3 +288,9 @@ python apps/series_smoke.py slug
 桌面按 A / D 或方向键转向、W 加速、S 制动、Space 起跳、E 旋转、F 揭示、P 暂停、R 重开。手机长按驾驶键，点按起跳、旋转和揭示。Three.js 立体工厂与本地程序几何资源在 WebGL 2 不可用时降为可操作航图。完整规则、测试边界和公开验证见[逐款验收记录](forge-ring/acceptance.md)。
 
 `node --test apps/forge-ring.test.mjs` 的 13 项规则测试、全仓 638 项 Node 测试、4 项 Python 单测、完整本地驾驶通关和双浏览器房间服务测试通过。320–1280px 七档布局、320 / 375 / 430px 竖屏点击目标、文字不被误选、游戏厅 / 组合台 / 档案往返、WebGL 降级、离线包入口、两张实机图和封面齐备。线上页面实际加载 Three.js 并驶过外轨连接盘；未测试异地网络双端、实体设备或真人试玩。
+
+## 双相工域 · #115 制作中
+
+从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/dualphase/)或本地 `apps/dualphase/` 打开。白黑轨道互锁；每轮两条有效指令，领航员、运料机和守炉机各行动一次。领航员越过巡检机可拆开路线，运料机搬回供能或铸造护幕，守炉机可以替炉心挡下一次预告冲击。赶在监工攻击前规划单位位置，并决定在汇流井切相、回收熔芯或预告末拍反制；打通首区后可继续扩张，也能回访旧区读取封存库。
+
+桌面按 1/2/3 选单位、M 转移、J 越子、D 闪避、E 切相、Q 读取纹码、H 搬运、F 铸造、G 架盾、K 反制、P 暂停、R 重开；手机点单位、指令与线路站点。当前已通过 14 项规则单测、375px 触屏护炉 / 越子 / 末拍闪避 / 存档重载流程，以及桌面完整四区通关和暂停流程。两张实机截图已归档；本机游戏厅、组合台回程和断网试玩均通过。`python apps/dualphase/smoke.py --public` 会复验公开版本的触屏与全区通关；公开验收和逐款记录仍待完成，暂不计入 300 款完成数。

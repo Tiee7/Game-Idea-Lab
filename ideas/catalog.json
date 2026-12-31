@@ -4483,5 +4483,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.dualphase",
+    "kind": "idea",
+    "title": "双相工域",
+    "description": "维修队在只接通一相的旧工业网络中逐区恢复炉心；新钥匙会改变回访路线，玩家需在两条指令、有限供能和敌方预告之间调度三种单位。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.metroid",
+      "gene.jump",
+      "gene.dodge",
+      "gene.duel",
+      "gene.beatclock",
+      "gene.record",
+      "gene.expand",
+      "gene.exhausted",
+      "gene.factoryworld",
+      "gene.commander",
+      "gene.network",
+      "gene.protect",
+      "gene.insight",
+      "gene.binary",
+      "gene.turns",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

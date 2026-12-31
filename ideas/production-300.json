@@ -425,9 +425,14 @@
     {
       "slot": 114,
       "game_id": "gdd.forge-ring"
+    },
+    {
+      "slot": 115,
+      "game_id": "gdd.dualphase"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.dualphase"
   ]
 }
