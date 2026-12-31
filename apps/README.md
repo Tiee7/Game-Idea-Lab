@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [125 款原型](../docs/ARCADE.md)，其中 119 款已计入 300 款验收，#106《双极环域》和 #121《弧域誓线》仍在制作中。[《静默工坊》](https://tiee7.github.io/Game-Idea-Lab/apps/silentworks/)已公开验收并开放试玩；新作[《弧域誓线》](https://tiee7.github.io/Game-Idea-Lab/apps/arc-oath/)已开放游戏厅入口，目前不计入验收数。首页「本期精选」仍可进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)，[《轨刃协议》](https://tiee7.github.io/Game-Idea-Lab/apps/ringblade/)和[《墨潮护阵》](https://tiee7.github.io/Game-Idea-Lab/apps/inkward/)也可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 119 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [125 款原型](../docs/ARCADE.md)，其中 120 款已计入 300 款验收，#106《双极环域》仍在制作中；主要分类覆盖 75/76，唯一缺项为多人在线战术竞技。[《弧域誓线》](https://tiee7.github.io/Game-Idea-Lab/apps/arc-oath/)已通过公开验收，[《静默工坊》](https://tiee7.github.io/Game-Idea-Lab/apps/silentworks/)也可直接试玩。首页「本期精选」仍可进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)，[《轨刃协议》](https://tiee7.github.io/Game-Idea-Lab/apps/ringblade/)和[《墨潮护阵》](https://tiee7.github.io/Game-Idea-Lab/apps/inkward/)也可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -81,6 +81,12 @@ python apps/reel_smoke.py
 `node --test apps/bipolar.test.mjs` 检查体力、岗位特长、推击与护盾、信标多数、三章扩环和决胜脉冲；`python apps/bipolar/smoke.py` 检查 375px 触屏、本机双浏览器六轮同步、暂停 / 继续和断线转练习。发布后 `python apps/bipolar/smoke.py --public` 从线上游戏厅验证公开入口和触屏流程。`python apps/series_smoke.py bipolar` 检查游戏厅、组合台、截图和档案返回；`python apps/portrait_smoke.py bipolar` 检查 320、375、430px 竖屏。逐项结果见[验收记录](bipolar/acceptance.md)。
 
 公开 Pages 双浏览器测试未在当前 Cloud 浏览器环境中取得 ICE candidate；本机房间服务测试不等于跨公网联机通过。该限制和未完成项记在[验收记录](bipolar/acceptance.md)。
+
+## 弧域誓线 · #121 已验收
+
+从[公开游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/arc-oath/)进入。四名星图员全员参战，每轮最多给三人各下一道命令；滑行、瞄准、守炬和读招会争用同一轮的三道命令。按 01→02→03 击中对手护印，同时挡住预告脉冲；第二、第五场的玻璃门需要折射。棋盘从 7×7 扩展到 9×9、11×11，共六场。
+
+桌面用方向键 / WASD 移动或瞄准，F 切换瞄准，G 守炬，I 读招，1–4 选队员，P / Esc 暂停；触屏点队员和大号命令按钮操作。13 项本作规则测试、726 项全仓 Node 测试、4 项 Python 测试、本机与公开 Chromium 六场路线、320–1280px 五档、375px 触屏首击、组合台与返回游戏厅、125 款离线包和两张真实局面截图均通过。CI `52949384469`、Pages 部署 `52949383158` 成功。完整测试范围与未验证项见[逐款验收记录](arc-oath/acceptance.md)。固定组合由 `node tools/production300.mjs --draw 121` 复现。
 
 ## 星渡驿网 · #107 已验收
 

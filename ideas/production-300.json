@@ -173,7 +173,8 @@
     "gdd.beatcourt",
     "gdd.inkward",
     "gdd.ringblade",
-    "gdd.silentworks"
+    "gdd.silentworks",
+    "gdd.arc-oath"
   ],
   "reserved_slots": [
     {
@@ -462,7 +463,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.arc-oath"
+    "gdd.bipolar"
   ]
 }
