@@ -3,48 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#081426">
+  <meta name="theme-color" content="#071514">
+  <meta name="description" content="旋转环港、抢救浮货，在风暴与对手船长之间规划一条安全撤离线。">
   <title>潮环泊务 · Game Idea Lab</title>
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="../game.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="tidal-harbor">
   <header>
     <div class="top">
-      <a class="brand" href="../../#games">← 游戏厅</a>
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
       <nav class="nav" aria-label="游戏导航">
         <a href="../?preset=tidal-harbor#mix">组合方案</a>
+        <button id="fullscreen" type="button" aria-label="切换全屏">全屏</button>
       </nav>
     </div>
   </header>
+
   <main>
-    <section class="cabinet">
-      <aside>
-        <p class="eyebrow">经营模拟</p>
-        <h1>潮环泊务</h1>
-        <p class="how">先用 10 秒看懂风险与回报，每次行动都要权衡收益和代价。玩法说明正文允许选中复制。</p>
-      </aside>
-      <div class="deck">
-        <div class="hud">
-          <span>得分 <strong id="score">0</strong></span>
-          <span>状态 <strong id="status">待开局</strong></span>
-          <button id="pause" class="chip" type="button" aria-pressed="false">暂停</button>
-          <button id="reset" class="chip" type="button">重开</button>
+    <section class="masthead">
+      <div>
+        <p class="eyebrow">TIDAL RING / HARBOR OPERATIONS · 111</p>
+        <h1>潮环<span>泊务</span></h1>
+        <p class="lead">每转一格，货路、风暴和对手都会一起改写。</p>
+      </div>
+      <div class="masthead-mark"><span>DRIFT STATION 07</span><strong>三段撤离战役</strong><i>调度 · 竞货 · 保全</i></div>
+    </section>
+
+    <section class="game-shell" aria-label="潮环泊务经营战役">
+      <div class="board-column">
+        <div class="battle-hud">
+          <div class="hud-stat"><small>环站 / 阶段</small><strong id="wave-label">01 <i>/ 03</i></strong></div>
+          <div class="hud-stat"><small>工票</small><strong id="tickets-label">09 <i>可用</i></strong></div>
+          <div class="hud-stat cargo-stat"><small>回收浮货</small><strong id="haul-label">00 <i>/ 02</i></strong></div>
+          <div class="hud-stat hull-stat"><small>船体</small><strong id="hull-label">03 <i>/ 03</i></strong></div>
+          <button id="pause" class="hud-button" type="button" aria-pressed="false">暂停</button>
+          <button id="reset" class="hud-button" type="button">重开</button>
         </div>
-        <div class="stage" aria-label="潮环泊务 游戏区">
-          <div class="playfield">
-            <p id="prompt">准备就绪，点击开始。</p>
-            <div class="actions">
-              <button id="start" type="button" disabled>加载中…</button>
-              <button id="safe" type="button" hidden>稳妥推进</button>
-              <button id="risk" type="button" hidden>冒险搏分</button>
-            </div>
+
+        <div id="board" class="stage" data-phase="ready" data-engine="phaser" aria-label="环形漂移泊站">
+          <div id="phaser-backdrop" class="phaser-backdrop" aria-hidden="true"></div>
+          <div class="stage-topline"><span><i class="signal-dot"></i><b id="station-label">泊站待命</b></span><span id="ring-code">DRIFT RING / 08 NODES</span></div>
+          <div id="ring" class="ring" role="group" aria-label="环港泊位，请选择目标节点"></div>
+          <div class="station-core" aria-label="中心调度台">
+            <div class="core-emblem"><span id="core-glyph">TR</span></div>
+            <strong id="dock-label">出口泊位 A</strong>
+            <small id="dock-status">拖船停靠 · 可接单</small>
+          </div>
+          <div class="stage-bottomline"><span id="scene-message">先扫描一处浮标，或派拖船前往泊位</span><span id="storm-status" class="storm-status">风暴信号待机</span></div>
+          <div id="overlay" class="stage-overlay">
+            <section class="overlay-card" role="dialog" aria-labelledby="overlay-title">
+              <p id="overlay-kicker" class="signal">TIDAL HARBOR / OPERATIONS</p>
+              <h2 id="overlay-title">潮汐翻转前，带回够用的浮货</h2>
+              <p id="overlay-copy">先读风暴标记，再决定扫描、转环或直接派船。拖船回到中心出口并达到回收配额，才算安全交班。</p>
+              <div id="upgrade-cards" class="upgrade-cards" hidden></div>
+              <div class="overlay-actions">
+                <button id="start" class="primary" type="button">接收调度单　→</button>
+                <button id="resume" class="primary" type="button" hidden>继续当前班次　→</button>
+                <button id="again" class="primary" type="button" hidden>重新排班　↻</button>
+                <button id="next" class="primary" type="button" hidden>整备下一段　→</button>
+              </div>
+            </section>
           </div>
         </div>
+        <div class="board-footer">
+          <div class="legend">
+            <span><i class="legend-tug">拖</i>拖船</span>
+            <span><i class="legend-cargo">◆</i>浮货</span>
+            <span><i class="legend-rival">竞</i>对手</span>
+            <span><i class="legend-storm">!</i>风暴目标</span>
+            <span><i class="legend-exit">A</i>安全出口</span>
+          </div>
+          <div class="ring-key"><span id="rival-label">对手航向待定</span><span id="storm-label">下次风暴：—</span></div>
+        </div>
       </div>
+
+      <aside class="command-column">
+        <section class="panel signal-panel">
+          <div class="panel-head"><span class="panel-kicker">SHIFT BRIEF / 班次摘要</span><span id="actions-left" class="action-count">9 / 9 工票</span></div>
+          <h2 id="status-title">外环航道正在漂移</h2>
+          <p id="status-copy" class="panel-copy">对手沿顺时针追逐浮货；每三次操作前进一泊位。风暴目标会在每个操作后推进。</p>
+          <div class="target-help" id="target-help">点选外环节点后，再从下方发出工单。扫描能看清风险，派船能直接揭示并执行。</div>
+        </section>
+
+        <section class="panel dispatch-panel">
+          <div class="panel-kicker"><span>01 / DISPATCH ORDERS</span><span>节点 <b id="selected-label">—</b></span></div>
+          <div class="order-grid">
+            <button id="scan" class="order-button scan-order" type="button"><span class="order-icon">⌕</span><span><strong>扫描节点</strong><small>1 工票 · 显示货物或风险</small></span></button>
+            <button id="dispatch" class="order-button dispatch-order" type="button"><span class="order-icon">↗</span><span><strong>派遣拖船</strong><small id="dispatch-cost">按航程计票 · 自动回收浮货</small></span></button>
+            <button id="rotate-left" class="order-button" type="button"><span class="order-icon">↶</span><span><strong>逆潮转环</strong><small>1 工票 · 重排整圈泊位</small></span></button>
+            <button id="rotate-right" class="order-button" type="button"><span class="order-icon">↷</span><span><strong>顺潮转环</strong><small>1 工票 · 重排整圈泊位</small></span></button>
+            <button id="guard" class="order-button guard-order" type="button"><span class="order-icon">⬡</span><span><strong>架设护罩</strong><small>1 工票 · 抵消一次碰撞</small></span></button>
+            <button id="challenge" class="order-button challenge-order" type="button"><span class="order-icon">⚑</span><span><strong>争夺泊位</strong><small>2 工票 · 对手位上回收浮货</small></span></button>
+          </div>
+          <div class="evacuation-row">
+            <button id="evacuate" class="evacuate-button" type="button"><span>安全撤离</span><small id="evacuation-copy">返回 A 泊位并装够浮货</small><b aria-hidden="true">→</b></button>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-kicker"><span>02 / PORT LOG</span><span class="live-indicator"><i></i>实时记录</span></div>
+          <ol id="event-log" aria-live="polite"></ol>
+        </section>
+      </aside>
     </section>
+
+    <details class="rules">
+      <summary>班次规则与操作说明</summary>
+      <div class="rules-copy">
+        <p>每段泊站有 8、10、12 个节点，配额依次为 2、3、4 件浮货。先在外环选节点。扫描花 1 工票并揭示内容；派船按环上最短航程逐格消耗工票，自动回收货物。未知风险可在扫描后绕开，或派船承担后果。</p>
+        <p>转环把外环货物与对手位置一起移动，中心出口和拖船位置不动。风暴目标每次操作后推进并提前显示；停在命中节点会消耗护罩，否则损失一点船体。对手按提示追逐浮货，每三次有效工单移动一次。对手占住货物时可花 2 工票争夺：拿走货物，同时消耗一层护罩；没有护罩则损失一点船体。</p>
+        <p>配额达成后，拖船回到 A 出口并执行撤离。每段成功后可选一项整备：修复船体、增加下一段工票或补充护罩。船体归零、工票耗尽或剩余浮货不足配额时，班次失败。撤离工单优先结算，最后一张工票仍可完成撤离。</p>
+      </div>
+    </details>
   </main>
+
+  <script src="../vendor/phaser.min.js"></script>
+  <script src="../fullscreen.js"></script>
   <script type="module" src="play.js"></script>
 </body>
 </html>

@@ -4351,5 +4351,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.tidal-harbor",
+    "kind": "idea",
+    "title": "潮环泊务",
+    "description": "经营一座漂移环港：旋环重排浮货和对手航线，扫描暗标、派拖船、架护罩，在有限工票里回收配额并安全撤离。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.simulation",
+      "gene.rotate",
+      "gene.reveal",
+      "gene.duel",
+      "gene.budget",
+      "gene.escape",
+      "gene.expand",
+      "gene.exhausted",
+      "gene.abstract",
+      "gene.operator",
+      "gene.arena",
+      "gene.protect",
+      "gene.tension",
+      "gene.diagram",
+      "gene.wave",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]
