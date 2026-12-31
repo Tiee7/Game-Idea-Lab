@@ -1,0 +1,41 @@
+{
+  "title": "潮环泊务",
+  "parent_ids": [],
+  "description": "待填写：说明核心权衡、策略变化点与为何值得重玩（参考 docs/LESSONS.md 开工门禁）。",
+  "core": "待填写：一句话描述核心玩法。",
+  "loop": "待填写：观察 → 权衡 → 行动 → 反馈。",
+  "rules": "待填写：确定性规则说明。",
+  "resources": "待填写：资源与上限。",
+  "outcome": "待填写：胜负与重开条件。",
+  "input": "键盘/鼠标与 375px 触屏操作说明。",
+  "scope": "最小可玩垂直切片。",
+  "risks": "待填写：容易枯燥或失衡的边界。",
+  "acceptance": [
+    "前 10 秒能看懂并完成首次有效操作",
+    "存在至少一种值得改变策略的局面",
+    "375px 手机触控无误选、无报错并能返回游戏厅"
+  ],
+  "arcade": {
+    "categories": [
+      "经营模拟"
+    ],
+    "mode": "原型",
+    "pitch": "待填写：一句话吸引玩家。",
+    "screens": [
+      {
+        "file": "shots/tidal-harbor-1.png",
+        "caption": "开局局面",
+        "steps": [
+          "#start"
+        ]
+      },
+      {
+        "file": "shots/tidal-harbor-2.png",
+        "caption": "首次选择后",
+        "steps": [
+          "#risk"
+        ]
+      }
+    ]
+  }
+}
