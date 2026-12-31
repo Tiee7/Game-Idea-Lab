@@ -4516,5 +4516,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.frostweave",
+    "kind": "idea",
+    "title": "霜庭织誓",
+    "description": "在五座逐渐扩大的霜庭里守护钟炉。祭剑者实时读招、闪避和反击；玩家把六枚锚石织成不交叉的守线，阻断敌人直视并产出用于护炉或打断的辉光。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.souls",
+      "gene.sight",
+      "gene.explore",
+      "gene.solo",
+      "gene.planar",
+      "gene.link",
+      "gene.production",
+      "gene.exhausted",
+      "gene.fantasy",
+      "gene.commander",
+      "gene.arena",
+      "gene.protect",
+      "gene.insight",
+      "gene.volume",
+      "gene.wave",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

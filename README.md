@@ -2,7 +2,7 @@
 
 游戏创意实验室：持续积累、组合、评估和演化游戏设计知识，而非单一游戏项目。
 
-[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 119 款原型与实机图](docs/ARCADE.md)　·　[灵感老虎机](https://tiee7.github.io/Game-Idea-Lab/apps/)　·　[进阶组合台](https://tiee7.github.io/Game-Idea-Lab/apps/#mix)
+[进入游戏厅](https://tiee7.github.io/Game-Idea-Lab/)　·　[全部 120 款原型与实机图](docs/ARCADE.md)　·　[灵感老虎机](https://tiee7.github.io/Game-Idea-Lab/apps/)　·　[进阶组合台](https://tiee7.github.io/Game-Idea-Lab/apps/#mix)
 
 **[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)**　[第一人称 15 款](https://tiee7.github.io/Game-Idea-Lab/?set=fps#games)　·　[第三人称 15 款](https://tiee7.github.io/Game-Idea-Lab/?set=tps#games)
 
@@ -14,9 +14,9 @@
 
 把每个大格细分成 6×6 小格，横向填满 60 格就消一行。方块边缘偶尔增减一个小格；商店炸弹可清除底部 18 行，触顶后仍可购买使用。[查看操作与离线玩法](apps/README.md#白俄罗斯方块)
 
-**最新制作 · [双相工域](https://tiee7.github.io/Game-Idea-Lab/apps/dualphase/)**
+**最新制作 · [霜庭织誓](https://tiee7.github.io/Game-Idea-Lab/apps/frostweave/)（制作中）**
 
-每轮只有两条指令，在黑白工网中调度三种单位：越子拆除巡检机、搬回熔芯或加工护幕，并保护炉心免受监工冲击。手机触控和桌面操作都可直接从游戏厅进入。
+在冰庭里读招闪避，趁守誓人收势反击；玩家织出的不交叉守线会挡住直视冲击、持续产出辉光。当前可打五波战役，手机和桌面都可直接试玩。
 
 |首批六款游戏|玩法|内容|
 |---|---|---|
@@ -50,7 +50,7 @@
 
 ## 当前实验
 
-已收录 148 个基因（其中 76 个类型）、106 个案例、107 条来源、127 份创意档案和 8 个 Skill。300 款计划已有 114 款完成逐款验收，覆盖 75 个主要分类；#106《双极环域》仍在制作。#111《潮环泊务》至 #115《双相工域》已公开验收。固定分类与复现编号见[300 款计划](docs/PLAN-300.md)。《潮汐邮路》冻结为历史基线，保留作 AI 评分倒挂反例（详见 [决策 0010](decisions/0010-reef-focus.md)）。进展和验证范围见[开发记录](docs/LOG.md)。
+已收录 148 个基因（其中 76 个类型）、106 个案例、107 条来源、127 份创意档案和 8 个 Skill。300 款计划已有 114 款完成逐款验收，覆盖 75 个主要分类；#106《双极环域》和 #116《霜庭织誓》仍在制作。#111《潮环泊务》至 #115《双相工域》已公开验收。固定分类与复现编号见[300 款计划](docs/PLAN-300.md)。《潮汐邮路》冻结为历史基线，保留作 AI 评分倒挂反例（详见 [决策 0010](decisions/0010-reef-focus.md)）。进展和验证范围见[开发记录](docs/LOG.md)。
 
 [从第一人称射击开始组合](https://tiee7.github.io/Game-Idea-Lab/apps/?genre=fps#mix) · [浏览类型目录](https://tiee7.github.io/Game-Idea-Lab/apps/?genre=#mix)
 
@@ -66,7 +66,7 @@
 
 ## 游戏厅与组合方案
 
-[游戏目录](docs/ARCADE.md)收录 119 款可玩原型，包括首批 6 款、44 款抽签作品、本期精选《白俄罗斯方块》、独立射击原型和 #51–115 新制作批次；当前已验收 114 款，#106《双极环域》仍在制作，覆盖 75 个主要分类。各游戏从[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)进入，可按标题、分类或玩法搜索。
+[游戏目录](docs/ARCADE.md)收录 120 款可玩原型，包括首批 6 款、44 款抽签作品、本期精选《白俄罗斯方块》、独立射击原型和 #51–116 新制作批次；当前已验收 114 款，#106《双极环域》和 #116《霜庭织誓》仍在制作，覆盖 75 个主要分类。各游戏从[在线游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)进入，可按标题、分类或玩法搜索。
 
 已有离线版的玩家可直接在现代浏览器中打开 Game-Idea-Lab.html。构建和测试见[应用说明](apps/README.md)。
 

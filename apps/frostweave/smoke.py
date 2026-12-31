@@ -1,6 +1,7 @@
 """Exercise frostweave at phone width and through the full five-wave campaign."""
 import shutil
 import threading
+import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -160,16 +161,31 @@ def three_scene(browser, base):
     print("PASS Three.js scene initializes and enters play", flush=True)
 
 
+def run(browser, base):
+    three_scene(browser, base)
+    mobile(browser, base)
+    desktop_campaign(browser, base)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--public", action="store_true", help="check the deployed GitHub Pages build")
+    args = parser.parse_args()
+    if args.public:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+            try:
+                run(browser, "https://tiee7.github.io/Game-Idea-Lab/")
+            finally:
+                browser.close()
+        return
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}/"
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
-            three_scene(browser, base)
-            mobile(browser, base)
-            desktop_campaign(browser, base)
+            run(browser, base)
             browser.close()
     finally:
         server.shutdown()

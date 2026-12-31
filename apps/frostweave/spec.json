@@ -49,10 +49,12 @@
         "file": "shots/frostweave-2.png",
         "caption": "北阶连东阶 · 守线截断直视冲击",
         "steps": [
+          "#reset",
           "#modal-action",
           "[data-anchor='0']",
           "[data-anchor='3']",
-          "wait:#stage[data-link-count='1']"
+          "wait:#stage[data-link-count='1']",
+          "delay:140"
         ]
       }
     ]

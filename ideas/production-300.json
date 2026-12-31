@@ -430,9 +430,14 @@
     {
       "slot": 115,
       "game_id": "gdd.dualphase"
+    },
+    {
+      "slot": 116,
+      "game_id": "gdd.frostweave"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.frostweave"
   ]
 }
