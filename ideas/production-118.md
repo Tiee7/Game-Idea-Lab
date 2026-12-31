@@ -5,7 +5,7 @@
 ```json
 {
   "slot": 118,
-  "game_id": null,
+  "game_id": "gdd.inkward",
   "genre_id": "gene.beat",
   "genes": [
     "gene.beat", "gene.glide", "gene.drag", "gene.duel",
@@ -16,7 +16,7 @@
 }
 ```
 
-可由 `node tools/production300.mjs --draw 118` 复现；建立 app 和规范登记后再把 slot 118 加入制作中列表。该组合不会提前计入已验收数。
+可由 `node tools/production300.mjs --draw 118` 复现。已建立 `apps/inkward/` 和策划登记，并预留 #118、列入制作中；两张截图、浏览器验收和逐款记录完成前不会计入已验收数。
 
 ## 玩法方向
 

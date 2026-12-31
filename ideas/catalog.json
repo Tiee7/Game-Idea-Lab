@@ -4582,5 +4582,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.inkward",
+    "kind": "idea",
+    "title": "墨潮护阵",
+    "description": "每波有限步数，在黑白石岛上用惯性推挤拆开敌阵，守住中央信标并跨越六岛战役。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.beat",
+      "gene.glide",
+      "gene.drag",
+      "gene.duel",
+      "gene.budget",
+      "gene.order",
+      "gene.campaign",
+      "gene.stuck",
+      "gene.abstract",
+      "gene.operator",
+      "gene.islands",
+      "gene.protect",
+      "gene.insight",
+      "gene.binary",
+      "gene.turns",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

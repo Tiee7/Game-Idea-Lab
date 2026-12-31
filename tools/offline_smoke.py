@@ -47,6 +47,17 @@ def verify(p,file,slugs):
                 p.keyboard.down(step[5:])
             elif step.startswith('up:'):
                 p.keyboard.up(step[3:])
+            elif step.startswith('preview:'):
+                target,distance=step[8:].rsplit(':',1)
+                box=f.locator(target).first.bounding_box()
+                if not box: raise RuntimeError(f'cannot preview missing target: {target}')
+                x=box['x']+box['width']/2
+                y=box['y']+box['height']/2
+                p.mouse.move(x,y)
+                p.mouse.down()
+                p.mouse.move(x+int(distance),y,steps=5)
+                p.wait_for_timeout(100)
+                p.mouse.up()
             elif step.startswith(('wait:', 'frame:', 'cue:')):
                 f.locator(step.split(':',1)[1]).first.wait_for()
             else:
@@ -55,14 +66,16 @@ def verify(p,file,slugs):
             assert f.locator('.stage').get_attribute('data-engine')=='three'
         if key=='blade':
             assert f.locator('canvas').first.get_attribute('data-renderer')=='three'
-        link=f.locator('a[href*="?preset="]')
+        link=f.locator('a[href*="?preset="]:visible')
         if link.count():
             link.first.click()
             f.locator(f'[data-preset="{key}"][aria-current="true"]').wait_for()
             f.locator('#undo').click()
             assert f.locator('#pick-genre').inner_text()=='推理解谜'
             f.locator('nav a[href="../#games"]').click()
-        else: f.locator('a[href="../../#games"]').first.click()
+        else:
+            home=f.locator('a[href="../../#games"]:visible')
+            (home.first if home.count() else f.locator('a.brand:visible').first).click()
         p.wait_for_selector('#home')
         assert not errors,errors
         print('PASS offline',key,flush=True)

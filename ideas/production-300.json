@@ -440,9 +440,14 @@
     {
       "slot": 117,
       "game_id": "gdd.beatcourt"
+    },
+    {
+      "slot": 118,
+      "game_id": "gdd.inkward"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.inkward"
   ]
 }

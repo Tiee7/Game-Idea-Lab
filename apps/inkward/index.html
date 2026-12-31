@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101820" />
+    <title>墨潮护阵 · 墨门礁第一波</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../fullscreen.js"></script>
+    <script src="../vendor/phaser.min.js"></script>
+    <script type="module" src="play.js"></script>
+  </head>
+  <body>
+    <main class="app stage">
+      <header class="masthead">
+        <a class="brand" href="../../" aria-label="返回游戏厅">GIL <span>FIELD STUDIES</span></a>
+        <div class="title-lockup">
+          <p class="eyebrow">INKWARD / 118 · ISLAND DEFENSE</p>
+          <h1>墨潮护阵</h1>
+          <p class="lede">拖出行锋，推开敌阵；六座岛的信标不能熄。</p>
+        </div>
+        <div class="header-actions">
+          <button id="fullscreen" class="small-button" type="button">全屏</button>
+          <button id="sound" class="small-button" type="button" aria-pressed="false">音效 关</button>
+        </div>
+      </header>
+
+      <section class="status-strip" aria-label="当前战况">
+        <div><span>ISLAND</span><b id="island">墨门礁</b></div>
+        <div><span>WAVE</span><b id="wave">01 / 03</b></div>
+        <div><span>BEACON</span><b id="core">● ● ●</b></div>
+        <div><span>STEPS</span><b id="budget">09</b></div>
+        <div><span>GLIDE</span><b id="glide">03</b></div>
+      </section>
+
+      <section class="play-layout">
+        <div class="board-shell">
+          <div class="board-topline"><span id="phase">待开航</span><span id="chapter-count">01 / 06 岛</span></div>
+          <div id="board" class="board" role="img" aria-label="黑白岛图与信标防线"></div>
+          <div class="board-bottomline"><span id="operator-health">守岛者 ● ● ●</span><span id="focus">洞察 1</span></div>
+        </div>
+
+        <aside class="command-panel">
+          <div class="panel-head"><span>FIELD ORDERS</span><span id="order-count">敌序公开</span></div>
+          <div id="orders" class="orders" aria-live="polite"></div>
+          <div class="rule-note"><span class="phase-swatch white"></span><span>白相砖</span><span class="phase-swatch black"></span><span>黑相砖</span></div>
+          <p class="rule-copy">拖动或按方向键滑行。撞到敌人会将它推开；把护色推过反相砖可破甲，再撞向地形击倒。敌人每回合按序逼近信标或守岛者。</p>
+          <div id="message" class="message" role="status" aria-live="polite"></div>
+          <div class="legend"><span>01</span> 每波步数有限　<span>02</span> 信标与守岛者都可受击</div>
+        </aside>
+      </section>
+
+      <section class="controls" aria-label="操作">
+        <div class="dpad" aria-label="滑行方向">
+          <span class="dpad-spacer"></span><button data-dir="N" aria-label="向北滑行">↑</button><span class="dpad-spacer"></span>
+          <button data-dir="W" aria-label="向西滑行">←</button><button data-dir="S" aria-label="向南滑行">↓</button><button data-dir="E" aria-label="向东滑行">→</button>
+        </div>
+        <div class="action-buttons">
+          <button id="scan" type="button"><strong>洞察敌序</strong><span>消耗一点专注</span></button>
+          <button id="pause" type="button"><strong>暂停</strong><span>保存当前岛战</span></button>
+          <button id="restart" type="button"><strong>重开本航</strong><span>从墨门礁出发</span></button>
+        </div>
+      </section>
+      <footer><span>INKWARD · TURN BASED ACTION</span><a href="../../apps/#mix">组合台 ↗</a></footer>
+    </main>
+
+    <dialog id="overlay" class="overlay">
+      <div class="overlay-card">
+        <p id="overlay-kicker" class="eyebrow">ISLAND 01 / INK GATE</p>
+        <h2 id="overlay-title">信标待守</h2>
+        <p id="overlay-copy">黑白相位会改变撞击结果。拖出方向，规划滑行停点。</p>
+        <div id="upgrade-options" class="upgrade-options" hidden>
+          <button data-upgrade="sail"><strong>延长滑行</strong><span>滑行距离 +1</span></button>
+          <button data-upgrade="mend"><strong>修复信标</strong><span>恢复一点信标耐久</span></button>
+          <button data-upgrade="insight"><strong>补充洞察</strong><span>增加一次敌序预读</span></button>
+        </div>
+        <button id="primary" class="primary" type="button">开始守岛　→</button>
+        <a id="return-home" class="overlay-home" href="../../#games">返回游戏厅 ↗</a>
+        <a id="return-combo" class="overlay-home" href="../?preset=inkward#mix">组合台 ↗</a>
+      </div>
+    </dialog>
+  </body>
+</html>

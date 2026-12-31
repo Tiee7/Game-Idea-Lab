@@ -27,6 +27,7 @@ def capture(browser, base, doc):
         # Hold the next animation frame at a transient cue, without changing
         # state or compositing a screenshot. Only actual game controls are used.
         cue = next((step[6:] for step in item['steps'] if step.startswith('frame:')), None)
+        holding_preview = False
         if cue:
             page.evaluate("""cue => {
               const native = window.requestAnimationFrame.bind(window);
@@ -78,6 +79,18 @@ def capture(browser, base, doc):
                 page.mouse.down()
                 page.mouse.move(x + int(distance), y, steps=8)
                 page.mouse.up()
+            elif selector.startswith('preview:'):
+                target, distance = selector[8:].rsplit(':', 1)
+                box = page.locator(target).first.bounding_box()
+                if not box:
+                    raise RuntimeError(f'cannot preview missing target: {target}')
+                x = box['x'] + box['width'] / 2
+                y = box['y'] + box['height'] / 2
+                page.mouse.move(x, y)
+                page.mouse.down()
+                page.mouse.move(x + int(distance), y, steps=5)
+                page.wait_for_timeout(100)
+                holding_preview = True
             elif selector.startswith('cell:'):
                 col, row = (int(value) for value in selector[5:].split(',', 1))
                 board = page.locator('#field').evaluate("""el => ({
@@ -96,6 +109,8 @@ def capture(browser, base, doc):
             else:
                 page.locator(selector).first.click()
         stage.screenshot(animations='disabled', path=str(ROOT / 'apps' / item['file']))
+        if holding_preview:
+            page.mouse.up()
         if cue:
             page.evaluate('window.resumeCapture()')
         assert not errors, errors
