@@ -4285,5 +4285,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.switchyardparty",
+    "kind": "idea",
+    "title": "翻轨货场",
+    "description": "两支本地叉车小队争夺符炉货箱。每波北 / 南收货符门暗中轮换，输送带可跨波保留，迫使两队重接产线、越障并抢运。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.party",
+      "gene.jump",
+      "gene.drag",
+      "gene.squad",
+      "gene.hidden",
+      "gene.link",
+      "gene.production",
+      "gene.stuck",
+      "gene.fantasy",
+      "gene.driver",
+      "gene.grid",
+      "gene.industry",
+      "gene.insight",
+      "gene.volume",
+      "gene.wave",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

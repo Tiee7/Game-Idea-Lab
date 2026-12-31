@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111916">
+  <meta name="description" content="两支叉车小队在三波魔导货场竞速里铺设产线、抢运符炉货箱、越障清道。">
+  <title>翻轨货场 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="switchyard">
+  <header class="site-header">
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <div class="header-tag">GAME IDEA LAB <i></i> YARD SHIFT 09</div>
+      <nav class="nav" aria-label="游戏导航">
+        <a class="back-link" href="../?preset=switchyardparty#mix">组合方案 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="intro-title">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> 本地派对 · 货场竞速 · THREE-D SHIFT</p>
+        <h1>翻轨货场</h1>
+        <p class="subtitle">两队叉车争夺符炉货箱。铺通自己的输送带，跳过障碍抢先交付；每波收货符门轮换，旧路线会变成新问题。</p>
+      </div>
+      <div class="brief-stamp" aria-label="赛事概要">
+        <span>小队竞速</span><strong>03 <i>—</i> 波</strong>
+        <span>LOCAL CREWS / SY-109</span>
+      </div>
+    </section>
+
+    <section class="workbench" aria-label="翻轨货场游戏工作台">
+      <section class="machine-panel" aria-label="货场与比赛状态">
+        <div class="machine-head">
+          <div class="status-line"><span id="statusLamp" class="status-lamp"></span><strong id="status">待开场</strong><span class="divider">/</span><span id="waveLabel">第 1 波 · 夜班码头</span></div>
+          <div class="head-actions">
+            <button id="reset" class="small-button" type="button">重开</button>
+          </div>
+        </div>
+
+        <div class="scene-wrap stage" id="stage" aria-label="3D 魔导货场棋盘，点击或拖动格子执行当前行动">
+          <canvas id="world" aria-label="Three.js 魔导工业货场、叉车和符炉传送带"></canvas>
+          <div id="fallbackBoard" class="fallback-board" aria-label="货场战术棋盘" hidden></div>
+          <div class="scene-vignette" aria-hidden="true"></div>
+          <div class="scene-readout">
+            <span class="readout-tag"><i></i> LIVE YARD / 05 × 05</span>
+            <span id="sceneHint">点按棋盘目标；铺线时可从动力台拖到相邻格</span>
+          </div>
+          <div id="coverLayer" class="cover-layer">
+            <div class="cover-card">
+              <p class="start-code">SWITCHYARD / SHIFT 09</p>
+              <h2 id="coverTitle">轨道待接通</h2>
+              <p id="coverText">两支本地小队轮流行动。先看自己的密令，别让对手看见收货口。</p>
+              <button id="coverButton" class="primary-button" type="button">开始货运赛 <span>→</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="telemetry">
+          <div class="telemetry-item"><span>当前波次</span><strong id="waveMetric">01 <small>/ 03</small></strong></div>
+          <div class="telemetry-item"><span>铜队积分</span><strong id="copperMetric" class="copper-text">00</strong></div>
+          <div class="telemetry-item"><span>青队积分</span><strong id="tealMetric" class="teal-text">00</strong></div>
+          <div class="telemetry-item"><span>本队行动</span><strong id="actionMetric">06 <small>/ 06</small></strong></div>
+        </div>
+        <p id="message" class="machine-message" aria-live="polite">交接控制权后查看本队收货口。三波结束时积分高的一队获胜。</p>
+      </section>
+
+      <aside class="control-panel" aria-label="队伍操作面板">
+        <section class="panel-section mission-section">
+          <div class="section-heading"><div><p class="section-kicker">PRIVATE ORDER</p><h2>本队密令</h2></div><span id="teamBadge" class="team-badge copper">铜队</span></div>
+          <p class="microcopy">交接后再查看，避免对方提前读到符门位置。密令每波轮换。</p>
+          <button id="revealOrder" class="order-reveal" type="button">查看本队密令</button>
+          <div id="orderCard" class="order-card" hidden>
+            <span>唯一交付口</span><strong id="orderText">北侧收货符门</strong>
+            <small id="orderTip">送货需要有电的输送带接入收货口。</small>
+          </div>
+        </section>
+
+        <section class="panel-section action-section">
+          <div class="section-heading"><div><p class="section-kicker">CREW CONSOLE</p><h2>行动方式</h2></div><span id="boltCount" class="section-count">铆钉 03</span></div>
+          <div class="tool-grid" role="group" aria-label="选择行动方式">
+            <button class="tool-button is-active" data-mode="drive" type="button" aria-pressed="true"><span class="tool-icon">↗</span><span><strong>驾驶</strong><small>直行一格</small></span></button>
+            <button class="tool-button" data-mode="belt" type="button" aria-pressed="false"><span class="tool-icon">▤</span><span><strong>铺线</strong><small>拖动接入</small></span></button>
+            <button class="tool-button" data-mode="jump" type="button" aria-pressed="false"><span class="tool-icon">⌁</span><span><strong>越障</strong><small>清掉货箱</small></span></button>
+            <button class="tool-button" data-mode="remove" type="button" aria-pressed="false"><span class="tool-icon">⤺</span><span><strong>拆线</strong><small>回收铆钉</small></span></button>
+          </div>
+          <div class="console-row">
+            <button id="charge" class="action-button" type="button">动力台补钉 <span>+2</span></button>
+            <button id="pass" class="action-button quiet" type="button">让出行动</button>
+          </div>
+          <p id="controlHint" class="control-hint">驾驶：点击相邻空格，或按方向键。</p>
+        </section>
+
+        <section class="panel-section board-controls">
+          <div class="section-heading"><div><p class="section-kicker">TACTICAL GRID</p><h2>格位选择</h2></div><span class="section-count">触屏操作</span></div>
+          <p class="microcopy">点下面的格子也能执行行动。编号从西北角开始。</p>
+          <div id="cellControls" class="cell-controls" role="grid" aria-label="5 乘 5 货场格位"></div>
+        </section>
+      </aside>
+    </section>
+
+    <details class="rules-panel" id="rules">
+      <summary><span>货场手册</span><span class="rules-subtitle">完整规则与按键</span></summary>
+      <div class="rules-copy">
+        <article><h3>胜负与波次</h3><p>两队轮流各行动一次，每波最多行动六次；三波结束，交付符炉货箱较多的一队获胜。每波两件中立符材，任一队都能抢运。两件全部交付会立即进入下一波。铜队从西侧进场，青队从东侧进场。</p></article>
+        <article><h3>驾驶与交付</h3><p>驾驶只能直行一格，走到符炉货箱上会自动装车。载货叉车到达本队收货符门时，若输送带已从动力台连通到符门，就自动交付并得 1 分。每队每次最多装一件货；被抢先的货不能重复计分。</p></article>
+        <article><h3>铺线、补钉与越障</h3><p>铺线必须贴着本队已通电网络扩展，消耗 1 枚铆钉；连接动力台的线路会在每次行动后产出 1 枚铆钉，最多五枚。3D 货场里可以从动力台或已通电线段拖到相邻空格，也能点选目标。动力台可补 2 枚。越障落点要在同一行或列距离两格，中间必须有货箱，消耗 1 枚铆钉并移除障碍。拆除本队空闲线段可回收 1 枚铆钉。输送带可跨波保留，符门密令会每波轮换；若前路堵死，可让出行动或花铆钉清障。</p></article>
+        <article><h3>输入与本地交接</h3><p>点 3D 格位或下方棋盘按钮执行当前行动。铺线模式支持从动力台或通电线段拖至相邻空格；驾驶模式支持方向键 / WASD；B 铺线，J 越障，X 拆线，空格让出行动。每次交接会遮住棋盘，下一队点开后查看自己的密令。鼠标、键盘、触屏均可操作。</p></article>
+      </div>
+    </details>
+    <footer class="footer-note"><span>FIELD REPORT / SHIFT 09</span><span>接通线路 · 抢运货物 · 赢下短局</span></footer>
+  </main>
+  <script src="../fullscreen.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

@@ -395,9 +395,14 @@
     {
       "slot": 108,
       "game_id": "gdd.furnacewhisper"
+    },
+    {
+      "slot": 109,
+      "game_id": "gdd.switchyardparty"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.switchyardparty"
   ]
 }
