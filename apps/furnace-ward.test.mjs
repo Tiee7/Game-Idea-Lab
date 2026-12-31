@@ -121,7 +121,10 @@ test("furnace-ward: missing the parry loses health, while a clear heavy hit brea
   opening = { ...opening, boss: { ...opening.boss, lane: 1, sector: 0, hp: 3 } };
   opening = strike(opening);
   assert.equal(opening.boss.mode, "recover");
-  opening = tick(opening, 0.8);
+  assert.equal(opening.boss.hp, 2);
+  assert.equal(opening.boss.timer, 1.8);
+  assert.equal(strike(opening), opening, "a second strike during weapon recovery is ignored");
+  opening = tick(tick(opening, 0.25), 0.2);
   opening = strike(opening);
   assert.equal(opening.boss.hp, 0);
   assert.equal(opening.phase, "between");
@@ -149,6 +152,7 @@ test("furnace-ward: defeating three distinct wave bosses requires and applies in
       s = chooseUpgrade(s, wave === 0 ? "repair" : "forge");
       assert.equal(s.phase, "play");
       assert.equal(s.wave, wave + 1);
+      s = tick(tick(s, 0.25), 0.25);
     } else assert.equal(s.phase, "won");
   }
   assert.equal(chooseUpgrade(s, "repair"), s, "terminal input is ignored");
@@ -156,6 +160,9 @@ test("furnace-ward: defeating three distinct wave bosses requires and applies in
 
 test("furnace-ward: pause freezes world time and save validation rejects corrupt graphs", () => {
   let s = inPlay();
+  const legacy = create(122);
+  delete legacy.player.attackReadyAt;
+  assert.equal(load(legacy).player.attackReadyAt, legacy.time, "older local saves migrate to a ready weapon");
   const before = s.time;
   s = togglePause(s);
   assert.equal(tick(s, 2), s);

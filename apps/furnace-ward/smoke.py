@@ -16,6 +16,36 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
+def align_with_boss(page):
+    for _ in range(8):
+        pos = page.evaluate("""() => {
+          const d = document.querySelector('#stage').dataset;
+          return {playerLane:+d.playerLane,playerSector:+d.playerSector,bossLane:+d.bossLane,bossSector:+d.bossSector,
+            hazardMode:d.hazardMode,hazardLane:Number(d.hazardLane),hazardSector:Number(d.hazardSector)};
+        }""")
+        hazard = pos["hazardMode"] in ("warning", "active")
+        on_hazard = hazard and pos["playerLane"] == pos["hazardLane"] and pos["playerSector"] == pos["hazardSector"]
+        lane_gap = pos["playerLane"] - pos["bossLane"]
+        if on_hazard:
+            page.keyboard.press("ArrowLeft")
+            continue
+        if abs(lane_gap) > 1:
+            next_lane = pos["playerLane"] - 1 if lane_gap > 1 else pos["playerLane"] + 1
+            if hazard and next_lane == pos["hazardLane"] and pos["playerSector"] == pos["hazardSector"]:
+                page.keyboard.press("ArrowLeft")
+            else:
+                page.keyboard.press("ArrowUp" if lane_gap > 1 else "ArrowDown")
+            continue
+        distance = (pos["bossSector"] - pos["playerSector"]) % 8
+        if distance in (0, 1, 7):
+            return
+        move = 1 if distance <= 4 else -1
+        next_sector = (pos["playerSector"] + move) % 8
+        if hazard and pos["playerLane"] == pos["hazardLane"] and next_sector == pos["hazardSector"]:
+            move *= -1
+        page.keyboard.press("ArrowRight" if move > 0 else "ArrowLeft")
+
+
 def verify(base, capture=False):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
@@ -84,17 +114,29 @@ def verify(base, capture=False):
         page.locator("#reset").click()
         page.locator("#primary").click()
         page.locator("#primary").click()
-        for wave, (direction, steps, attacks, upgrade) in enumerate((
-            ("ArrowRight", 4, 2, "repair"),
-            ("ArrowLeft", 3, 3, "forge"),
-            ("ArrowLeft", 3, 3, None),
+        for wave, (direction, steps, upgrade) in enumerate((
+            ("ArrowRight", 4, "repair"),
+            ("ArrowLeft", 3, "forge"),
+            ("ArrowLeft", 3, None),
         )):
             for _ in range(steps):
                 page.keyboard.press(direction)
             if wave == 2:
                 page.keyboard.press("ArrowDown")
             page.wait_for_function("document.querySelector('#stage').dataset.bossMode === 'tell'")
-            page.evaluate("count => { const button = document.querySelector('#strike'); for (let i = 0; i < count; i++) button.click(); }", attacks)
+            for _ in range(8):
+                if page.locator("#stage").get_attribute("data-phase") != "play":
+                    break
+                align_with_boss(page)
+                if page.locator("#stage").get_attribute("data-phase") != "play":
+                    break
+                page.wait_for_function("!document.querySelector('#strike').disabled || document.querySelector('#stage').dataset.phase !== 'play'")
+                if page.locator("#stage").get_attribute("data-phase") != "play":
+                    break
+                page.evaluate("document.querySelector('#strike').click()")
+                if page.locator("#stage").get_attribute("data-phase") != "play":
+                    break
+                page.wait_for_timeout(420)
             if upgrade:
                 assert page.locator("#stage").get_attribute("data-phase") == "between"
                 page.locator(f"[data-upgrade={upgrade}]").click()

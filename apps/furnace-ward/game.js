@@ -30,7 +30,7 @@ export function create(seed = 0) {
     wave: 0,
     time: 0,
     waveTime: 0,
-    player: { lane: 1, sector: 0, hp: 4, maxHp: 4, parryUntil: -1, invulnerableUntil: -1, parryBonus: 0 },
+    player: { lane: 1, sector: 0, hp: 4, maxHp: 4, parryUntil: -1, invulnerableUntil: -1, attackReadyAt: 0, parryBonus: 0 },
     boss: makeBoss(0),
     core: 5,
     coreMax: 5,
@@ -160,8 +160,10 @@ function resolveBossDefeat(next) {
 
 export function strike(state) {
   if (state.phase !== "play" || state.boss.mode === "defeated") return state;
+  if (state.time < state.player.attackReadyAt) return state;
   if (!inRange(state.player, state.boss)) return state;
   const next = copy(state);
+  next.player.attackReadyAt = state.time + 0.38;
   const damage = state.boss.mode === "recover" ? 2 : 1;
   next.boss.hp = Math.max(0, next.boss.hp - damage);
   next.score += damage * 12;
@@ -169,7 +171,7 @@ export function strike(state) {
   if (next.boss.hp === 0) resolveBossDefeat(next);
   else if (next.boss.mode !== "recover") {
     next.boss.mode = "recover";
-    next.boss.timer = 1.05;
+    next.boss.timer = 1.8;
   }
   return next;
 }
@@ -323,12 +325,13 @@ export function load(raw) {
   let value;
   try { value = typeof raw === "string" ? JSON.parse(raw) : raw; } catch { return null; }
   if (!value || typeof value !== "object" || !["ready", "play", "paused", "between", "won", "lost"].includes(value.phase)) return null;
+  if (value.player && value.player.attackReadyAt === undefined && Number.isFinite(value.time)) value.player.attackReadyAt = value.time;
   if (!Number.isInteger(value.wave) || value.wave < 0 || value.wave >= WAVES || !Number.isFinite(value.energyMax) || value.energyMax < 1 || !Number.isFinite(value.energy) || value.energy < 0 || value.energy > value.energyMax) return null;
   if (!Number.isFinite(value.core) || !Number.isFinite(value.coreMax) || value.core < 0 || value.core > value.coreMax || !Number.isFinite(value.waveTime) || !Number.isFinite(value.productionTimer)) return null;
   if (!Array.isArray(value.devices) || value.devices.length !== LANES * SECTORS || !Array.isArray(value.links)) return null;
   if (!value.player || !Number.isInteger(value.player.lane) || value.player.lane < 0 || value.player.lane >= LANES || !Number.isInteger(value.player.sector) || value.player.sector < 0 || value.player.sector >= SECTORS) return null;
   if (!value.boss || !Number.isInteger(value.boss.hp) || !Number.isInteger(value.boss.maxHp) || value.boss.maxHp < 1 || value.boss.hp < 0 || value.boss.hp > value.boss.maxHp || !["approach", "tell", "recover", "defeated"].includes(value.boss.mode) || !Number.isFinite(value.boss.timer) || !value.hazard || !["idle", "warning", "active"].includes(value.hazard.mode) || !Number.isFinite(value.time)) return null;
-  if (!Number.isFinite(value.player.hp) || !Number.isFinite(value.player.maxHp) || value.player.hp < 0 || value.player.hp > value.player.maxHp || !Number.isFinite(value.player.parryUntil) || !Number.isFinite(value.player.invulnerableUntil) || !Number.isFinite(value.player.parryBonus)) return null;
+  if (!Number.isFinite(value.player.hp) || !Number.isFinite(value.player.maxHp) || value.player.hp < 0 || value.player.hp > value.player.maxHp || !Number.isFinite(value.player.parryUntil) || !Number.isFinite(value.player.invulnerableUntil) || !Number.isFinite(value.player.attackReadyAt) || !Number.isFinite(value.player.parryBonus)) return null;
   if (value.devices.some((device) => device !== null && device !== "forge" && device !== "ward")) return null;
   for (const edge of value.links) {
     if (!Array.isArray(edge) || edge.length !== 2 || !edge.every((id) => Number.isInteger(id) && id >= 0 && id < value.devices.length) || !areAdjacent(edge[0], edge[1]) || !value.devices[edge[0]] || !value.devices[edge[1]]) return null;

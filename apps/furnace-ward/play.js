@@ -120,6 +120,7 @@ function render() {
   $("live-dot").parentElement.dataset.danger = String(state.phase === "play" && (state.boss.mode === "tell" || state.hazard.mode === "active"));
   $("pause").disabled = !["play", "paused"].includes(state.phase);
   $("pause").setAttribute("aria-pressed", String(state.phase === "paused"));
+  $("strike").disabled = state.phase !== "play" || state.time < state.player.attackReadyAt;
   $("stage").dataset.engine = scene.webgl ? "three" : "flat";
   $("stage").dataset.phase = state.phase;
   $("stage").dataset.wave = String(state.wave);
@@ -128,6 +129,8 @@ function render() {
   $("stage").dataset.coreHp = String(state.core);
   $("stage").dataset.playerLane = String(state.player.lane);
   $("stage").dataset.playerSector = String(state.player.sector);
+  $("stage").dataset.bossLane = String(state.boss.lane);
+  $("stage").dataset.bossSector = String(state.boss.sector);
   $("stage").dataset.hazardMode = state.hazard.mode;
   $("stage").dataset.hazardLane = String(state.hazard.lane);
   $("stage").dataset.hazardSector = String(state.hazard.sector);
