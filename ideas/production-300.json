@@ -175,7 +175,8 @@
     "gdd.ringblade",
     "gdd.silentworks",
     "gdd.arc-oath",
-    "gdd.furnace-ward"
+    "gdd.furnace-ward",
+    "gdd.paper-moon"
   ],
   "reserved_slots": [
     {
@@ -472,7 +473,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.paper-moon"
+    "gdd.bipolar"
   ]
 }

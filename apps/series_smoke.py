@@ -1,6 +1,6 @@
 """Verify the entry, gallery, mixer and return path for each registered design."""
+import argparse
 import shutil
-import sys
 from http.server import ThreadingHTTPServer
 from threading import Thread
 
@@ -94,11 +94,21 @@ def verify(page, base, names):
 
 
 if __name__=='__main__':
-    with ThreadingHTTPServer(('127.0.0.1',0), Project) as server, sync_playwright() as pw:
-        Thread(target=server.serve_forever,daemon=True).start()
-        b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--public', action='store_true', help='check the published GitHub Pages gamehall')
+    parser.add_argument('slugs', nargs='*', help='limit the run to one or more game slugs')
+    args = parser.parse_args()
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path=shutil.which('chromium'))
         try:
-            verify(b.new_page(has_touch=True),f'http://127.0.0.1:{server.server_port}/Game-Idea-Lab/',sys.argv[1:])
+            if args.public:
+                verify(b.new_page(has_touch=True), 'https://tiee7.github.io/Game-Idea-Lab/', args.slugs)
+            else:
+                with ThreadingHTTPServer(('127.0.0.1', 0), Project) as server:
+                    Thread(target=server.serve_forever, daemon=True).start()
+                    try:
+                        verify(b.new_page(has_touch=True), f'http://127.0.0.1:{server.server_port}/Game-Idea-Lab/', args.slugs)
+                    finally:
+                        server.shutdown()
         finally:
             b.close()
-            server.shutdown()
