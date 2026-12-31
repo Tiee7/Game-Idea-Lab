@@ -27,7 +27,7 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on("response", lambda response: errors.append(f"{response.status} {response.url}") if response.status >= 400 else None)
                 page.goto(f"http://127.0.0.1:{port}/apps/tidal-harbor/", wait_until="networkidle")
-                page.wait_for_selector("#start:visible")
+                page.wait_for_selector("#start:enabled")
                 page.locator("#start").click()
                 page.locator('[data-node="1"]').click()
                 page.locator("#scan").click()
@@ -41,6 +41,10 @@ def main():
                 assert page.locator("#board").get_attribute("data-engine") == "phaser"
                 assert page.locator("canvas").count() == 1
                 assert page.locator("#storm-label").inner_text().startswith("下次风暴：")
+                page.reload(wait_until="networkidle")
+                page.wait_for_selector("#resume:visible")
+                page.locator("#resume").click()
+                assert page.locator("#board").get_attribute("data-phase") == "play"
                 if width == 375:
                     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors

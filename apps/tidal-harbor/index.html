@@ -38,8 +38,8 @@
           <div class="hud-stat"><small>工票</small><strong id="tickets-label">09 <i>可用</i></strong></div>
           <div class="hud-stat cargo-stat"><small>回收浮货</small><strong id="haul-label">00 <i>/ 02</i></strong></div>
           <div class="hud-stat hull-stat"><small>船体</small><strong id="hull-label">03 <i>/ 03</i></strong></div>
-          <button id="pause" class="hud-button" type="button" aria-pressed="false">暂停</button>
-          <button id="reset" class="hud-button" type="button">重开</button>
+          <button id="pause" class="hud-button" type="button" aria-pressed="false" disabled>暂停</button>
+          <button id="reset" class="hud-button" type="button" disabled>重开</button>
         </div>
 
         <div id="board" class="stage" data-phase="ready" data-engine="phaser" aria-label="环形漂移泊站">
@@ -59,7 +59,7 @@
               <p id="overlay-copy">先读风暴标记，再决定扫描、转环或直接派船。拖船回到中心出口并达到回收配额，才算安全交班。</p>
               <div id="upgrade-cards" class="upgrade-cards" hidden></div>
               <div class="overlay-actions">
-                <button id="start" class="primary" type="button">接收调度单　→</button>
+              <button id="start" class="primary" type="button" disabled>接收调度单　→</button>
                 <button id="resume" class="primary" type="button" hidden>继续当前班次　→</button>
                 <button id="again" class="primary" type="button" hidden>重新排班　↻</button>
                 <button id="next" class="primary" type="button" hidden>整备下一段　→</button>
@@ -90,15 +90,15 @@
         <section class="panel dispatch-panel">
           <div class="panel-kicker"><span>01 / DISPATCH ORDERS</span><span>节点 <b id="selected-label">—</b></span></div>
           <div class="order-grid">
-            <button id="scan" class="order-button scan-order" type="button"><span class="order-icon">⌕</span><span><strong>扫描节点</strong><small>1 工票 · 显示货物或风险</small></span></button>
-            <button id="dispatch" class="order-button dispatch-order" type="button"><span class="order-icon">↗</span><span><strong>派遣拖船</strong><small id="dispatch-cost">按航程计票 · 自动回收浮货</small></span></button>
-            <button id="rotate-left" class="order-button" type="button"><span class="order-icon">↶</span><span><strong>逆潮转环</strong><small>1 工票 · 重排整圈泊位</small></span></button>
-            <button id="rotate-right" class="order-button" type="button"><span class="order-icon">↷</span><span><strong>顺潮转环</strong><small>1 工票 · 重排整圈泊位</small></span></button>
-            <button id="guard" class="order-button guard-order" type="button"><span class="order-icon">⬡</span><span><strong>架设护罩</strong><small>1 工票 · 抵消一次碰撞</small></span></button>
-            <button id="challenge" class="order-button challenge-order" type="button"><span class="order-icon">⚑</span><span><strong>争夺泊位</strong><small>2 工票 · 对手位上回收浮货</small></span></button>
+            <button id="scan" class="order-button scan-order" type="button" disabled><span class="order-icon">⌕</span><span><strong>扫描节点</strong><small>1 工票 · 显示货物或风险</small></span></button>
+            <button id="dispatch" class="order-button dispatch-order" type="button" disabled><span class="order-icon">↗</span><span><strong>派遣拖船</strong><small id="dispatch-cost">按航程计票 · 自动回收浮货</small></span></button>
+            <button id="rotate-left" class="order-button" type="button" disabled><span class="order-icon">↶</span><span><strong>逆潮转环</strong><small>1 工票 · 重排整圈泊位</small></span></button>
+            <button id="rotate-right" class="order-button" type="button" disabled><span class="order-icon">↷</span><span><strong>顺潮转环</strong><small>1 工票 · 重排整圈泊位</small></span></button>
+            <button id="guard" class="order-button guard-order" type="button" disabled><span class="order-icon">⬡</span><span><strong>架设护罩</strong><small>1 工票 · 抵消一次碰撞</small></span></button>
+            <button id="challenge" class="order-button challenge-order" type="button" disabled><span class="order-icon">⚑</span><span><strong>争夺泊位</strong><small>2 工票 · 对手位上回收浮货</small></span></button>
           </div>
           <div class="evacuation-row">
-            <button id="evacuate" class="evacuate-button" type="button"><span>安全撤离</span><small id="evacuation-copy">返回 A 泊位并装够浮货</small><b aria-hidden="true">→</b></button>
+            <button id="evacuate" class="evacuate-button" type="button" disabled><span>安全撤离</span><small id="evacuation-copy">返回 A 泊位并装够浮货</small><b aria-hidden="true">→</b></button>
           </div>
         </section>
 

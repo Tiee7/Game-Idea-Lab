@@ -334,3 +334,6 @@ function createBackdrop() {
 createBackdrop();
 render();
 save();
+$("start").disabled = false;
+$("reset").disabled = false;
+document.documentElement.dataset.gameReady = "true";
