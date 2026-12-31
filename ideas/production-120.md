@@ -20,7 +20,7 @@
 
 ## 当前状态
 
-已实现四层扩建工坊与可玩入口[《静默工坊》](https://tiee7.github.io/Game-Idea-Lab/apps/silentworks/)，并登记为制作中。固定抽样已保存到 `apps/silentworks/spec.json`。本机规则、完整胜利路线、移动端控件和两张实机截图通过；公开 Pages、组合台和离线包复核完成前，不计入已验收数。
+已完成四层扩建工坊与可玩入口[《静默工坊》](https://tiee7.github.io/Game-Idea-Lab/apps/silentworks/)，并登记为已验收。固定抽样保存在 `apps/silentworks/spec.json`。本机与公开 Pages、游戏厅、组合台、离线包、移动端控件、完整胜利路线和两张实机截图均通过；检查边界见[逐款验收记录](../apps/silentworks/acceptance.md)。
 
 ## 玩法方向
 

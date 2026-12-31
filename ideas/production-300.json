@@ -172,7 +172,8 @@
     "gdd.frostweave",
     "gdd.beatcourt",
     "gdd.inkward",
-    "gdd.ringblade"
+    "gdd.ringblade",
+    "gdd.silentworks"
   ],
   "reserved_slots": [
     {
@@ -457,7 +458,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.silentworks"
+    "gdd.bipolar"
   ]
 }

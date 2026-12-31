@@ -78,7 +78,14 @@ def verify(base):
         page.locator("#resume-now").tap()
         assert stored(page)["phase"] == "live"
         assert not errors, errors
-        print("PASS silentworks: public gamehall cover, five widths, 44px command targets, ordered part pickup, panel slide, sound lure, rules and pause/resume", flush=True)
+        page.locator(".mix-link").tap()
+        page.wait_for_url("**/apps/?preset=silentworks#mix")
+        page.wait_for_selector('[data-preset="silentworks"][aria-current="true"]')
+        assert page.input_value("#presetSelect") == "silentworks"
+        page.go_back(wait_until="domcontentloaded")
+        page.wait_for_url("**/apps/silentworks/")
+        assert not errors, errors
+        print("PASS silentworks: gamehall cover, five widths, 44px command targets, ordered part pickup, panel slide, sound lure, rules, pause/resume and mixer preset", flush=True)
 
         page.locator(".back").tap()
         page.wait_for_url("**/#games")

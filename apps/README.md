@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [124 款原型](../docs/ARCADE.md)，其中 118 款已计入 300 款验收，#106《双极环域》和 #120《静默工坊》仍在制作中。[《静默工坊》](https://tiee7.github.io/Game-Idea-Lab/apps/silentworks/)已开放试玩；首页「本期精选」仍可进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)，[《轨刃协议》](https://tiee7.github.io/Game-Idea-Lab/apps/ringblade/)和[《墨潮护阵》](https://tiee7.github.io/Game-Idea-Lab/apps/inkward/)也可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 118 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [124 款原型](../docs/ARCADE.md)，其中 119 款已计入 300 款验收，#106《双极环域》仍在制作中。[《静默工坊》](https://tiee7.github.io/Game-Idea-Lab/apps/silentworks/)已公开验收并开放试玩；首页「本期精选」仍可进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)，[《轨刃协议》](https://tiee7.github.io/Game-Idea-Lab/apps/ringblade/)和[《墨潮护阵》](https://tiee7.github.io/Game-Idea-Lab/apps/inkward/)也可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 119 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -66,11 +66,11 @@ python apps/reel_smoke.py
 
 `node --test apps/ringblade.test.mjs` 检查相位、攻击形状、目标压力、能量、升级与三波完整路线；`python apps/ringblade/smoke.py` 和 `python apps/ringblade/smoke.py --public` 分别检查本机与公开入口、触控、暂停续接、重开与返回路径。完整范围见[逐款验收记录](ringblade/acceptance.md)。
 
-## 静默工坊 · #120 制作中
+## 静默工坊 · #120 已验收
 
 从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/silentworks/)进入。四层工坊从 9×7 逐层扩展到 12×9。每班三条命令：按 01→02→03 取齐组件，挪动悬空隔音幕改变巡逻视线，或躲进暗格 / 投声标避开扫描；完成装配后带核心样件撤出。前三层选择的陶瓷内衬、静音声标或双齿棘轮会保留到后续工段。
 
-方向键 / WASD 移动，Q 躲藏，F 投声标后点目标，E 装配，Enter 结束班次，P / Esc 暂停；触屏可点相邻地图格和大号方向键。`node --test apps/silentworks.test.mjs` 检查四层胜利路线、组件顺序、巡逻、隔音幕、躲藏、声标、载荷损伤和工装。#120 仍在制作，不计入 300 款验收；完整检查还包括游戏厅、组合台、离线包和公开 Pages。固定组合可由 `node tools/production300.mjs --draw 120` 复现。
+方向键 / WASD 移动，Q 躲藏，F 投声标后点目标，E 装配，Enter 结束班次，P / Esc 暂停；触屏可点相邻地图格和大号方向键。`node --test apps/silentworks.test.mjs` 检查四层胜利路线、组件顺序、巡逻、隔音幕、躲藏、声标、载荷损伤和工装。公开游戏厅、组合台、离线试玩、两张实机截图和 320–1280px 页面检查通过；逐款范围见[验收记录](silentworks/acceptance.md)。固定组合可由 `node tools/production300.mjs --draw 120` 复现。
 
 ## 双极环域 · #106 制作中
 
