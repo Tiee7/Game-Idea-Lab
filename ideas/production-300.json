@@ -165,7 +165,8 @@
     "gdd.switchyardparty",
     "gdd.prismwarden",
     "gdd.tidal-harbor",
-    "gdd.sigil-hunt"
+    "gdd.sigil-hunt",
+    "gdd.molten-isles"
   ],
   "reserved_slots": [
     {
@@ -422,7 +423,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.molten-isles"
+    "gdd.bipolar"
   ]
 }
