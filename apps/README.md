@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [117 款原型](../docs/ARCADE.md)，其中 112 款已计入 300 款验收，#106《双极环域》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最近验收的 Three.js 航行游戏《熔线群岛》已列在游戏厅前排并公开通过三岛流程。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 112 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [118 款原型](../docs/ARCADE.md)，其中 113 款已计入 300 款验收，#106《双极环域》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；新作《铸环疾行》以 Three.js 实现三段立体工厂赛道，已公开通过入口和首段连接盘检查。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 113 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -280,3 +280,11 @@ python apps/series_smoke.py slug
 电脑用 A / D 或方向键侧移、W 加速、S 刹车、Space 过载、G 护网、P 暂停、R 重开。手机长按方向 / 油门 / 刹车按钮，点按过载或护网。固定 seed 113 可复现三段航线；记录里程、模块组合、每岛炉心、回收锻芯和最佳时间。
 
 `node --test apps/molten-isles.test.mjs` 的 8 项规则测试、全仓 625 项测试、本机与公开三岛完整浏览器流程、320–1280px 六档宽度、游戏厅/组合台、竖屏、WebGL fallback 和 117 款断网包检查通过。检查范围见[逐款验收记录](molten-isles/acceptance.md)。
+
+## 铸环疾行 · #114 已验收
+
+从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/forge-ring/)进入，也可在本地服务打开 `apps/forge-ring/`。驾驶跃行检修车穿过三座各 252 米的环炉：0° 接通外侧宽轨，90° 接通更快的内轨。车手转向、起跳和避开压床 / 断轨；领航员旋转连接盘并发出揭示脉冲。每段必须收集一种不同模具；投产后会改变后续落台、电量或终端桥。失败会从本段铸台重试并保留此前产物。
+
+桌面按 A / D 或方向键转向、W 加速、S 制动、Space 起跳、E 旋转、F 揭示、P 暂停、R 重开。手机长按驾驶键，点按起跳、旋转和揭示。Three.js 立体工厂与本地程序几何资源在 WebGL 2 不可用时降为可操作航图。完整规则、测试边界和公开验证见[逐款验收记录](forge-ring/acceptance.md)。
+
+`node --test apps/forge-ring.test.mjs` 的 13 项规则测试、全仓 638 项 Node 测试、4 项 Python 单测、完整本地驾驶通关和双浏览器房间服务测试通过。320–1280px 七档布局、320 / 375 / 430px 竖屏点击目标、文字不被误选、游戏厅 / 组合台 / 档案往返、WebGL 降级、离线包入口、两张实机图和封面齐备。线上页面实际加载 Three.js 并驶过外轨连接盘；未测试异地网络双端、实体设备或真人试玩。

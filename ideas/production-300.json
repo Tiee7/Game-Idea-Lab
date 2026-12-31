@@ -166,7 +166,8 @@
     "gdd.prismwarden",
     "gdd.tidal-harbor",
     "gdd.sigil-hunt",
-    "gdd.molten-isles"
+    "gdd.molten-isles",
+    "gdd.forge-ring"
   ],
   "reserved_slots": [
     {
@@ -427,7 +428,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.forge-ring"
+    "gdd.bipolar"
   ]
 }
