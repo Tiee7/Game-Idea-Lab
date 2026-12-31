@@ -4417,5 +4417,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.molten-isles",
+    "kind": "idea",
+    "title": "熔线群岛",
+    "description": "驾驶低空维修艇穿过三座漂浮锻炉岛，在外环回收锻芯和内航抢时间之间取舍，躲开热风与机械臂，并在每座岛坞重装一个模块守住炉心。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.adventure",
+      "gene.draft",
+      "gene.place",
+      "gene.duel",
+      "gene.planar",
+      "gene.record",
+      "gene.expand",
+      "gene.hazard",
+      "gene.factoryworld",
+      "gene.driver",
+      "gene.islands",
+      "gene.protect",
+      "gene.tension",
+      "gene.volume",
+      "gene.fast",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

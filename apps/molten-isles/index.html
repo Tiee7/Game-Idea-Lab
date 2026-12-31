@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10191d">
+  <meta name="description" content="驾驶维修艇穿过三座漂浮锻炉岛，在外环回收与内航竞速之间取舍，安装模块守住群岛炉心。">
+  <title>熔线群岛 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="molten-isles">
+  <header class="site-header">
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <div class="header-tag">GAME IDEA LAB <i></i> FOUNDRY CIRCUIT / 113</div>
+      <nav class="nav" aria-label="游戏导航">
+        <a class="back-link" href="../?preset=molten-isles#mix">组合方案 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="intro-title">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> 三维冒险 · 浮岛竞速 · 炉心守护</p>
+        <h1>熔线群岛</h1>
+        <p class="subtitle">沿锻炉群岛的悬空熔线追上巡检艇。外环更安全、能回收锻芯；内航更快，却要从机械臂与热风墙之间切线。每座岛坞都能重装一件模块。</p>
+      </div>
+      <div class="brief-stamp" aria-label="战役概要">
+        <span>THREE ISLES / ONE CIRCUIT</span><strong>03 <i>—</i> 01</strong><span>漂浮锻炉 · 巡检对手</span>
+      </div>
+    </section>
+
+    <section class="workbench" aria-label="群岛航线与驾驶台">
+      <section class="arena-panel" aria-label="三维航行场景">
+        <div class="arena-head">
+          <div class="status-line"><span id="statusLamp" class="status-lamp"></span><strong id="status">泊位待命</strong><span class="divider">/</span><span id="stageLabel">第 01 座炉岛</span></div>
+          <div class="head-actions">
+            <button id="pause" class="small-button" type="button" disabled>暂停</button>
+            <button id="reset" class="small-button" type="button">重开</button>
+          </div>
+        </div>
+        <div class="arena-wrap stage" id="stage">
+          <canvas id="world" aria-label="Three.js 三维浮岛和维修艇航行场景"></canvas>
+          <div class="scene-vignette" aria-hidden="true"></div>
+          <div class="flight-hud" aria-live="polite">
+            <div class="hud-topline">
+              <span class="hud-tag"><i></i> FLIGHT / <b id="routeReadout">外环</b></span>
+              <span class="hud-distance"><b id="distanceReadout">000</b><small> / 900 M</small></span>
+            </div>
+            <div class="race-line"><span>维修艇</span><div class="race-track"><i id="playerRace"></i><b id="rivalRace"></b></div><span>巡检艇</span></div>
+            <div class="warning-strip" id="warningStrip"><span class="warning-mark">!</span><span id="warningText">航道稳定 · 前方无预警</span></div>
+            <div class="speed-cluster"><div class="speed-dial"><strong id="speedReadout">00</strong><small>KM/H</small></div><div class="hull-dial"><span>船核</span><strong id="hullReadout">●●●</strong></div><div class="energy-dial"><span>过载</span><strong id="energyReadout">◆ 01</strong></div></div>
+          </div>
+          <div id="coverLayer" class="cover-layer">
+            <div class="cover-card">
+              <p class="start-code">FOUNDRY CIRCUIT / 3 ISLANDS</p>
+              <h2 id="coverTitle">熔炉泊位</h2>
+              <p id="coverText">方向键 / A D 修正航线，W 加速，S 刹车；空格消耗锻芯过载，G 展开已安装的护网。每段红色预告带都能靠侧移躲开。</p>
+              <div class="brief-stats"><span>最高纪录 <b id="bestReadout">—</b></span><span>保存 <b>本机</b></span></div>
+              <button id="coverAction" class="primary-button" type="button">安装模块并起航 <span>→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="telemetry">
+          <div class="metric"><span>群岛炉心</span><strong id="coreReadout">03 <small>/ 03</small></strong></div>
+          <div class="metric"><span>回收锻芯</span><strong id="coreCount">00</strong></div>
+          <div class="metric"><span>当前装载</span><strong id="moduleReadout">未安装</strong></div>
+          <div class="metric"><span>巡检艇领先</span><strong id="rivalLead">00 <small>米</small></strong></div>
+        </div>
+        <p id="message" class="arena-message" aria-live="polite">选航线、挑模块、选硬点，然后起航。红色灯带亮起时向安全侧切线。</p>
+      </section>
+
+      <aside class="control-panel" aria-label="模块装配与操控">
+        <section class="panel-section dock-section" id="dockPanel">
+          <div class="section-heading"><div><p class="section-kicker">ISLAND DOCK / 航线与装配</p><h2>离岛前做选择</h2></div><span id="dockBadge" class="mode-badge">泊位</span></div>
+          <p class="microcopy">安装一件模块到指定硬点；更换会卸下旧件。下一段的路径选择会改变速度、锻芯和危险数量。</p>
+          <div class="route-grid" role="group" aria-label="选择航线">
+            <button class="route-card is-active" type="button" data-route="outer" aria-pressed="true"><span class="route-icon">◉</span><span><strong>外环回收</strong><small>慢一些 · 1 处预警 · 2 枚锻芯</small></span><i>SAFE / SALVAGE</i></button>
+            <button class="route-card" type="button" data-route="inner" aria-pressed="false"><span class="route-icon">⟐</span><span><strong>内航捷径</strong><small>速度更快 · 3 处机械危险</small></span><i>FAST / HOT</i></button>
+          </div>
+          <div class="subhead"><span>锻造模块 / 三选一</span><span>替换当前装载</span></div>
+          <div class="module-grid" role="group" aria-label="选择模块">
+            <button class="module-card is-active" type="button" data-module="coil" aria-pressed="true"><span class="module-glyph coil-glyph">◎</span><span><strong>磁脉线圈</strong><small>过载推进延长</small></span></button>
+            <button class="module-card" type="button" data-module="ward" aria-pressed="false"><span class="module-glyph ward-glyph">⬡</span><span><strong>相位护网</strong><small>每段挡下一次热浪</small></span></button>
+            <button class="module-card" type="button" data-module="tow" aria-pressed="false"><span class="module-glyph tow-glyph">⌁</span><span><strong>引锻牵头</strong><small>远距吸附并多充电</small></span></button>
+          </div>
+          <div class="subhead mount-heading"><span>安装硬点</span><span id="mountEffect">巡航速度 +0.7</span></div>
+          <div class="mount-grid" role="group" aria-label="模块安装硬点">
+            <button class="mount-card is-active" type="button" data-mount="prow" aria-pressed="true"><b>艏</b><span>船首</span></button>
+            <button class="mount-card" type="button" data-mount="port" aria-pressed="false"><b>左</b><span>左舷</span></button>
+            <button class="mount-card" type="button" data-mount="stern" aria-pressed="false"><b>尾</b><span>尾机</span></button>
+          </div>
+          <button id="launch" class="launch-button" type="button">装入磁脉线圈 · 起航 <span>→</span></button>
+        </section>
+
+        <section class="panel-section flight-section" id="flightPanel">
+          <div class="section-heading"><div><p class="section-kicker">PILOT INPUT / 连续操控</p><h2>保持航线</h2></div><span id="modeBadge" class="mode-badge">待命</span></div>
+          <p class="microcopy">红灯带亮起后侧移到标记外。长按方向可持续修正；速度越快，留给躲避的时间越短。</p>
+          <div class="drive-pad" role="group" aria-label="维修艇飞行操控">
+            <button type="button" class="drive-key steer-key" data-drive="left" aria-label="向左侧移">◀<small>侧移</small></button>
+            <button type="button" class="drive-key" data-drive="brake" aria-label="减速刹车">−<small>刹车</small></button>
+            <button type="button" class="drive-key throttle-key" data-drive="throttle" aria-label="加速">▲<small>加速</small></button>
+            <button type="button" class="drive-key steer-key" data-drive="right" aria-label="向右侧移">▶<small>侧移</small></button>
+          </div>
+          <div class="action-row">
+            <button id="boost" class="action-button boost-button" type="button"><span class="action-glyph">ϟ</span><span><strong>过载推进</strong><small>消耗 1 枚锻芯</small></span><kbd>空格</kbd></button>
+            <button id="shield" class="action-button shield-button" type="button"><span class="action-glyph">⬡</span><span><strong>展开护网</strong><small>需安装相位护网</small></span><kbd>G</kbd></button>
+          </div>
+          <p class="control-hint">A / D 或 ← / →：侧移 · W / ↑：加速 · S / ↓：刹车 · Space：过载 · G：护网 · P：暂停 · R：重开</p>
+        </section>
+
+        <section class="panel-section systems-section">
+          <div class="section-heading"><div><p class="section-kicker">FOUNDRY SYSTEM / 航程记录</p><h2>三岛战况</h2></div><span id="recordBadge" class="section-count">0 / 3 炉岛</span></div>
+          <ol id="islandList" class="island-list"><li class="is-current"><span>01</span><b>炉门群</b><i>泊位待命</i></li><li><span>02</span><b>折火湾</b><i>未抵达</i></li><li><span>03</span><b>灰铜脊</b><i>未抵达</i></li></ol>
+          <p class="save-status" id="saveStatus">最高纪录只保存在当前浏览器。</p>
+        </section>
+      </aside>
+    </section>
+
+    <details class="rules-panel" id="rules">
+      <summary><span>航行手册</span><span class="rules-subtitle">胜负、操控、预警与模块完整规则</span></summary>
+      <div class="rules-copy">
+        <article><h3>目标与胜负</h3><p>维修艇沿三段航程守护三座漂浮锻炉岛。抢在巡检艇之前抵达每座岛能保住一格炉心；炉心归零或巡检艇先冲过最终炉门时失败。维修艇船核有三格耐久，碰撞三次也会失去升力。</p></article>
+        <article><h3>驾驶与航线</h3><p>A / D 或左右方向键持续侧移，W / 上方向键加速，S / 下方向键刹车。空格消耗一枚锻芯进行 1.65 秒过载；磁脉线圈把时间延长到 2.5 秒。每座岛坞可选外环回收或内航捷径：外环更慢、只有一处预警并有两枚锻芯；内航更快，但有三处机械危险。</p></article>
+        <article><h3>躲避与守护</h3><p>红灯带会在危险出现前亮起，画面中的红色带状区与 HUD 提示共用同一危险坐标。侧移到亮带边缘以外可无伤通过；碰撞会损失船核并降低速度。装备相位护网后，每段可按 G 展开一次护盾，持续 1.65 秒并吸收一次撞击。</p></article>
+        <article><h3>模块与硬点</h3><p>每次从泊位启航前可选磁脉线圈、相位护网或引锻牵头之一，并安装在船首、左舷或尾机。船首提高巡航速度；左舷增加一格船核并修复一格；尾机每次启航补充一枚锻芯。引锻牵头能从更远处吸附外环锻芯，每枚额外充电。更换装载会卸下上一件模块。</p></article>
+      </div>
+    </details>
+    <footer class="footer-note"><span>FOUNDRY CIRCUIT / SECTOR 113</span><span>切线避险 · 回收锻芯 · 守住炉心</span></footer>
+  </main>
+  <script src="../fullscreen.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

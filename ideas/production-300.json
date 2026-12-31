@@ -415,9 +415,14 @@
     {
       "slot": 112,
       "game_id": "gdd.sigil-hunt"
+    },
+    {
+      "slot": 113,
+      "game_id": "gdd.molten-isles"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.molten-isles"
   ]
 }

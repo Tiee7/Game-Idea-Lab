@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [116 款原型](../docs/ARCADE.md)，其中 111 款已计入 300 款验收，#106《双极环域》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最新制作《星篆猎手》已公开验收。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 111 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [117 款原型](../docs/ARCADE.md)，其中 111 款已计入 300 款验收，#106《双极环域》和 #113《熔线群岛》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最近验收的是《星篆猎手》，新的 Three.js 航行游戏《熔线群岛》已列在游戏厅前排并进入本机验收。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 111 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -272,3 +272,11 @@ python apps/series_smoke.py slug
 鼠标或手指拖动同组星印连接，也可点击符印卡完成。方向键 / WASD 一格驾驶，F 开火，G 升盾，P 暂停，R 重开；手机使用棋盘拖动、方向键和命令按钮。固定阵盘 seed 112 可重开复现，点「换阵」会改变星印位置和攻击线；刷新会从本机存档续接到暂停界面。
 
 `node --test apps/sigil-hunt.test.mjs` 检查 9 项回合、配对、射线、护盾和终局规则；`python apps/sigil-hunt/smoke.py` 检查 375px 触屏和 1280px 桌面交互、胜利路线、暂停续接、存档和重开。逐项结果见[验收记录](sigil-hunt/acceptance.md)，完整固定组合见[开工门禁](../ideas/production-112.md)。
+
+## 熔线群岛 · #113 制作中
+
+从[游戏厅](../#games)或本地 `apps/molten-isles/` 打开。驾驶维修艇在三座浮炉之间竞速，外环回收锻芯，内航压缩时间；每座岛坞可更换线圈、护网或牵引头，并装到船首、左舷或尾机硬点。Three.js 程序化模型、程序生成工业面板纹理和 Three.js 资源都从本地目录加载；没有 WebGL 2 时切换到简化航图。
+
+电脑用 A / D 或方向键侧移、W 加速、S 刹车、Space 过载、G 护网、P 暂停、R 重开。手机长按方向 / 油门 / 刹车按钮，点按过载或护网。固定 seed 113 可复现三段航线；记录里程、模块组合、每岛炉心、回收锻芯和最佳时间。
+
+目前 `node --test apps/molten-isles.test.mjs` 的 8 项规则测试、本机三岛完整浏览器流程、320–1280px 六档宽度、游戏厅/组合台、竖屏和 117 款断网包检查通过。该游戏仍在制作中，不计入 300 款目标；逐款公开验收完成后再更新分类账。
