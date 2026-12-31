@@ -17,6 +17,7 @@
 - `python apps/check.py` 与 `node tools/production300.mjs`：知识引用、创意数据、逐款登记与 300 款分类配额通过。
 - `node tools/engines/pack.mjs /workspace/Game-Idea-Lab-117-offline.html` 和 `python tools/offline_smoke.py /workspace/Game-Idea-Lab-117-offline.html beatcourt`：121 款离线包可启动本作，并能往返组合台与工作室。（离线包会在检查后删除，不纳入仓库。）
 - `python apps/capture.py beatcourt`：从真实 Chromium 游戏过程生成两张局面截图；已检查闪避和命中状态画面。游戏厅卡片封面为本作原创图。
+- 推送后公网 Chromium 检查首页卡片唯一出现、封面加载、进入游戏及第一拍操作通过。GitHub CI `52923358210` 与 Pages 部署 `52923357052` 成功。
 
 ## 限制
 
