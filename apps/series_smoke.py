@@ -17,6 +17,10 @@ def verify(page, base, names):
     page.set_default_timeout(30000)
 
     def launch_open_dialog():
+        if page.locator('#overlay').count() and page.locator('#overlay').is_visible():
+            action = '#launch' if page.locator('#launch').is_visible() else '#resume'
+            page.click(action)
+            page.wait_for_function("document.querySelector('#overlay').hidden")
         if page.locator('dialog[open]').count():
             page.locator('#primary').click()
             page.wait_for_function("!document.querySelector('dialog[open]')")

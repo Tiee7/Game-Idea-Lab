@@ -465,9 +465,14 @@
     {
       "slot": 122,
       "game_id": "gdd.furnace-ward"
+    },
+    {
+      "slot": 123,
+      "game_id": "gdd.paper-moon"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.paper-moon"
   ]
 }

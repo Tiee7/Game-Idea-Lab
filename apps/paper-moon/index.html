@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111619">
+  <meta name="description" content="驾驶月舟穿过不断扩展的星灯网络。翻转相位接出守灯闭环，在墨影抵达前读兆、瞄准并护住归航灯城。">
+  <title>纸月灯航 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../vendor/phaser.min.js"></script>
+</head>
+<body class="paper-moon">
+  <header><div class="top masthead">
+    <a class="brand" href="../../#games" aria-label="返回游戏厅">GIL <span>FIELD STUDIES / 123</span></a>
+    <div class="title-lockup">
+      <p class="eyebrow">PAPER MOON / A FOUR VOLUME VOYAGE</p>
+      <h1>纸月灯航</h1>
+      <p class="lede">翻转星站，合上护灯环线，再把月针送进墨影的航路。</p>
+    </div>
+    <nav class="nav header-actions" aria-label="游戏工具">
+      <a class="small-button" href="../?preset=paper-moon#mix">组合台</a>
+      <button id="fullscreen" class="small-button" type="button" aria-label="切换全屏">全屏</button>
+      <button id="pause" class="small-button" type="button" aria-pressed="false" disabled>暂停</button>
+      <button id="reset" class="small-button" type="button">重开旅程</button>
+    </nav>
+  </div></header>
+
+  <main class="voyage">
+    <section class="status-strip" aria-label="旅程状态">
+      <div><span>卷册</span><b id="chapter-label">待启</b></div>
+      <div><span>交锋</span><b id="wave-label">—</b></div>
+      <div><span>灯城耐久</span><b id="integrity-label">● ● ● ● ●</b></div>
+      <div><span>月火 / 调相符</span><b id="resource-label">— / —</b></div>
+      <div><span>本轮命令</span><b id="orders-label">—</b></div>
+    </section>
+
+    <section class="play-layout">
+      <div class="chart-shell">
+        <div class="board-topline"><span id="scene-title">月图尚未铺开</span><span id="board-size">—</span></div>
+        <div id="arena" class="arena stage" role="application" aria-label="纸月灯航星图"></div>
+        <div class="board-foot">
+          <span><i class="legend-dot pilot"></i>月舟</span>
+          <span><i class="legend-dot shrine"></i>归航灯城</span>
+          <span><i class="legend-dot enemy"></i>显形墨影</span>
+          <span><i class="legend-link open"></i>同相通路</span>
+          <span><i class="legend-link closed"></i>断开的星线</span>
+        </div>
+      </div>
+
+      <aside class="command-column">
+        <section class="chapter-card">
+          <div class="panel-kicker"><span>灯城纪事</span><span id="volume-kicker">PAPER / 00</span></div>
+          <h2 id="chapter-name">月舟待命</h2>
+          <p id="chapter-copy">归航灯城在海雾另一端。先沿同相星线行驶，再翻转邻站来修复绕城闭环。</p>
+          <div class="loop-meter"><div><span>护灯闭环</span><b id="loop-count">0 / 8 节点</b></div><div class="loop-track"><i id="loop-fill"></i></div></div>
+          <p class="signal-note" id="signal-note">每轮两道命令。观星读兆会揭开本波墨影位置。</p>
+        </section>
+
+        <section class="command-card" aria-label="月舟操作">
+          <div class="panel-kicker"><span>导航命令</span><span id="mode-status">行驶</span></div>
+          <div class="mode-row" role="group" aria-label="星图操作模式">
+            <button class="mode-button active" type="button" data-mode="drive" aria-pressed="true"><b>行驶</b><small>沿同相星线</small></button>
+            <button class="mode-button" type="button" data-mode="toggle" aria-pressed="false"><b>翻相</b><small>翻转五站十字</small></button>
+            <button class="mode-button" type="button" data-mode="fire" aria-pressed="false"><b>月针</b><small>沿亮线截击</small></button>
+          </div>
+          <div class="action-row">
+            <button id="insight" class="action-button" type="button"><b>观星读兆</b><small>显形本波来敌</small></button>
+            <button id="ward" class="action-button" type="button"><b>折符护灯</b><small>抵消一次冲击</small></button>
+          </div>
+          <p class="direction-hint">箭头随当前模式执行：行驶、翻转月舟所在站，或朝该方向发射月针。</p>
+          <div class="aim-grid" aria-label="模式方向操作">
+            <button type="button" data-aim="N" aria-label="向北操作">↑</button><button type="button" data-aim="E" aria-label="向东操作">→</button><button type="button" data-aim="S" aria-label="向南操作">↓</button><button type="button" data-aim="W" aria-label="向西操作">←</button>
+          </div>
+          <button id="end-turn" class="end-turn" type="button">结束本轮　↵</button>
+        </section>
+
+        <section class="journal-card">
+          <div class="panel-kicker"><span>航海手记</span><span>一人 · 四卷</span></div>
+          <p id="message" aria-live="polite">月舟待命。沿同相星线行驶，翻转灯站可改变相邻路网。</p>
+          <div class="journal-tags"><span>二元星相</span><span>单一守灯环线</span><span>波次远征</span></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="rules-note" aria-label="操作说明">
+      <p><b>操作</b>　方向键沿亮线行驶；点星站切换模式后行驶或翻相。月针模式下用箭头瞄准显形敌人。<kbd>I</kbd> 读兆、<kbd>G</kbd> 护灯、<kbd>Enter</kbd> 结束本轮、<kbd>P</kbd> 暂停。</p>
+      <p><b>目标</b>　每轮可下两道命令。翻相会同时改变目标星站与上下左右相邻站；关闭围绕灯城的单一闭环能挡住来敌并获得护幕。每卷三波，卷间选改装，星图逐章扩张。</p>
+    </section>
+  </main>
+
+  <div id="overlay" class="stage-overlay" hidden>
+    <section class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <p class="signal" id="overlay-kicker">FOUR VOLUMES / TWELVE ENCOUNTERS</p>
+      <h2 id="overlay-title">月舟待命</h2>
+      <p id="overlay-copy">先沿亮起的同相星线行驶。观星读兆会揭开藏在海雾中的墨影；把星站翻成合适相位，闭合灯城周围的环线。</p>
+      <button id="launch" class="primary" type="button" disabled>装配完成 · 启航　→</button>
+      <button id="resume" class="primary" type="button" hidden>续写航海手记　→</button>
+      <button id="continue" class="primary" type="button" hidden>驶向下一波　→</button>
+      <div id="upgrade-cards" class="upgrade-cards" hidden></div>
+      <button id="again" class="primary" type="button" hidden>重新启航　↻</button>
+    </section>
+  </div>
+
+  <script type="module" src="play.js"></script>
+</body>
+</html>

@@ -4747,5 +4747,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.paper-moon",
+    "kind": "idea",
+    "title": "纸月灯航",
+    "description": "一名月舟驾驶员穿越不断扩张的星站网络，把熄灭的归航灯城重新点亮。每轮只有两道命令：翻转灯站会同时改写邻接星线，闭环能挡住来敌，却可能切断自己的射线；为了救火，玩家还得驶离防线去拾回月火。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.jrpg",
+      "gene.toggle",
+      "gene.aim",
+      "gene.solo",
+      "gene.hidden",
+      "gene.loop",
+      "gene.expand",
+      "gene.stuck",
+      "gene.abstract",
+      "gene.driver",
+      "gene.network",
+      "gene.protect",
+      "gene.insight",
+      "gene.binary",
+      "gene.wave",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]
