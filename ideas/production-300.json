@@ -460,9 +460,14 @@
     {
       "slot": 121,
       "game_id": "gdd.arc-oath"
+    },
+    {
+      "slot": 122,
+      "game_id": "gdd.furnace-ward"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.furnace-ward"
   ]
 }

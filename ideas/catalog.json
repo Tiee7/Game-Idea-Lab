@@ -4714,5 +4714,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.furnace-ward",
+    "kind": "idea",
+    "title": "炉脉巡者",
+    "description": "在三层悬空熔轨上迎战裂隙兽。你要近身出击、弹反和闪步，也要亲手布置、接通产能与护轨节点；每次转身都会让战斗和炉心防线一起变化。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.arpg",
+      "gene.parry",
+      "gene.place",
+      "gene.solo",
+      "gene.beatclock",
+      "gene.link",
+      "gene.production",
+      "gene.hazard",
+      "gene.fantasy",
+      "gene.operator",
+      "gene.track",
+      "gene.protect",
+      "gene.insight",
+      "gene.volume",
+      "gene.fast",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

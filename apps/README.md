@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [125 款原型](../docs/ARCADE.md)，其中 120 款已计入 300 款验收，#106《双极环域》仍在制作中；主要分类覆盖 75/76，唯一缺项为多人在线战术竞技。[《弧域誓线》](https://tiee7.github.io/Game-Idea-Lab/apps/arc-oath/)已通过公开验收，[《静默工坊》](https://tiee7.github.io/Game-Idea-Lab/apps/silentworks/)也可直接试玩。首页「本期精选」仍可进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)，[《轨刃协议》](https://tiee7.github.io/Game-Idea-Lab/apps/ringblade/)和[《墨潮护阵》](https://tiee7.github.io/Game-Idea-Lab/apps/inkward/)也可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [126 款原型](../docs/ARCADE.md)，其中 120 款已计入 300 款验收，#106《双极环域》和 #122《炉脉巡者》仍在制作；主要分类覆盖 75/76，唯一缺项为多人在线战术竞技。[《弧域誓线》](https://tiee7.github.io/Game-Idea-Lab/apps/arc-oath/)已通过公开验收，[《炉脉巡者》](https://tiee7.github.io/Game-Idea-Lab/apps/furnace-ward/)作为当前 Three.js 原型可试玩。[《静默工坊》](https://tiee7.github.io/Game-Idea-Lab/apps/silentworks/)也可直接试玩。首页「本期精选」仍可进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)，[《轨刃协议》](https://tiee7.github.io/Game-Idea-Lab/apps/ringblade/)和[《墨潮护阵》](https://tiee7.github.io/Game-Idea-Lab/apps/inkward/)也可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -87,6 +87,12 @@ python apps/reel_smoke.py
 从[公开游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/arc-oath/)进入。四名星图员全员参战，每轮最多给三人各下一道命令；滑行、瞄准、守炬和读招会争用同一轮的三道命令。按 01→02→03 击中对手护印，同时挡住预告脉冲；第二、第五场的玻璃门需要折射。棋盘从 7×7 扩展到 9×9、11×11，共六场。
 
 桌面用方向键 / WASD 移动或瞄准，F 切换瞄准，G 守炬，I 读招，1–4 选队员，P / Esc 暂停；触屏点队员和大号命令按钮操作。13 项本作规则测试、726 项全仓 Node 测试、4 项 Python 测试、本机与公开 Chromium 六场路线、320–1280px 五档、375px 触屏首击、组合台与返回游戏厅、125 款离线包和两张真实局面截图均通过。CI `52949384469`、Pages 部署 `52949383158` 成功。完整测试范围与未验证项见[逐款验收记录](arc-oath/acceptance.md)。固定组合由 `node tools/production300.mjs --draw 121` 复现。
+
+## 炉脉巡者 · #122 制作中
+
+从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/furnace-ward/)进入。Three.js 绘制三层悬空环轨、中央熔炉、分片盔甲的巡炉人和裂隙兽。键盘使用方向键 / WASD 移动、J / Space 近战、K 弹反、Shift 闪步；手机用大号方向、近战、弹反和闪步按钮。部署熔座和护轨后，切到接线模式连接相邻插槽；只有接回内圈的节点才通电。敌首逐段压近，裂隙炉纹会提前显示危险段。击败每圈首领后可以修炉、增产或延长弹反窗口。
+
+当前 11 项确定性规则测试通过；Chromium 烟测覆盖开局、移动、近战、暂停刷新续接、重开取消、熔座和护轨连通、320 / 375 / 430 / 768 / 1280px 五档及手机 44px 触控目标。两张真实截图分别呈现开局与供能回路接入后的裂隙预警。当前仍在制作中，尚未完成公开三圈通关、离线包回归和逐款验收，不能计入 300 款完成数。固定组合由 `node tools/production300.mjs --draw 122` 复现。
 
 ## 星渡驿网 · #107 已验收
 
