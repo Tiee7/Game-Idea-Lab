@@ -153,7 +153,11 @@ function resolveImpact(state) {
   const shielded = barrier && liveNetwork && barrier.phase === state.light;
   if (shielded) {
     state.spark = Math.min(MAX_SPARK, state.spark + 1);
-    state.message = `${side.toUpperCase()} 棱幕共振，挡下冲击并回收一格电容。`;
+    if (state.guarded) {
+      state.rival.health = Math.max(0, state.rival.health - 1);
+      state.rival.stunned = true;
+      state.message = `${side.toUpperCase()} 棱幕挡下冲击并回收电容；守势同步反击，斗士失去 1 点耐久。`;
+    } else state.message = `${side.toUpperCase()} 棱幕共振，挡下冲击并回收一格电容。`;
   } else if (state.guarded) {
     state.rival.health = Math.max(0, state.rival.health - 1);
     state.rival.stunned = true;
@@ -296,6 +300,7 @@ export function step(state, command, now = state.lastBeatAt) {
   if (command.type === "strike") {
     const open = next.warningSide && now >= next.windowAt && now - next.windowAt <= WINDOW_MS;
     const distance = Math.abs(next.player.x - next.rival.x) + Math.abs(next.player.y - next.rival.y);
+    if (next.rival.stunned) return invalid(state, "镜面斗士已经失衡，本次窗口不能重复反击。");
     if (!open || distance !== 1) return invalid(state, "必须在蓄击节拍窗内贴近镜面斗士才能反击。");
     next.rival.health = Math.max(0, next.rival.health - 1);
     next.rival.stunned = true;

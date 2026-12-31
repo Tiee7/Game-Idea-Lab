@@ -65,6 +65,26 @@ test("prismwarden: the beat warning opens a guard window and a timed guard defle
   assert.equal(state.light, "black");
 });
 
+test("prismwarden: a guard counters through a matching barrier and one window cannot repeat strikes", () => {
+  let state = start(create(110), 0);
+  state = step(state, { type: "build", x: 3, y: 2 }, 0);
+  state = advance(state, BEAT_MS * 3);
+  state = step(state, { type: "guard" }, BEAT_MS * 3 + 500);
+  state = advance(state, BEAT_MS * 4);
+  assert.equal(state.core, 3);
+  assert.equal(state.rival.health, 2);
+  assert.equal(state.wave, 2);
+
+  state = start(create(110), 0);
+  state = advance(state, BEAT_MS * 3);
+  state.player = { ...state.player, x: state.rival.x + 1, y: state.rival.y };
+  state = step(state, { type: "strike" }, BEAT_MS * 3 + 10);
+  assert.equal(state.rival.health, 2);
+  const repeat = step(state, { type: "strike" }, BEAT_MS * 3 + 20);
+  assert.equal(repeat.rival.health, 2);
+  assert.match(repeat.message, /不能重复反击/);
+});
+
 test("prismwarden: an aligned connected barrier blocks a strike and a tuned barrier changes polarity", () => {
   let state = start(create(110), 0);
   state = step(state, { type: "build", x: 3, y: 2 }, 0);
