@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#111620" />
+  <title>霜庭织誓 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../game.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="frostweave">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span>游戏厅</a>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=frostweave#mix">组合方案</a>
+        <a href="#manual">规则</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="masthead">
+      <div class="title-block">
+        <p class="eyebrow">THE OATH COURT · FIVE WAVES</p>
+        <h1>霜庭织誓 <span>看穿目光，织出活路</span></h1>
+        <p class="lead">在会移动的誓庭里与守誓人交锋。你连起的每条守线都会挡下直视冲击，也会缓慢点亮钟炉。</p>
+      </div>
+      <div class="status-pill"><i id="status-dot"></i><span id="status">等待入庭</span><b id="wave-label">第 1 / 5 波</b></div>
+    </section>
+
+    <section class="play-layout">
+      <aside class="briefing" aria-label="战役状态与操作说明">
+        <div class="section-cap">THE WATCH · 当前战况</div>
+        <div class="meters">
+          <div class="meter"><span>守誓人护甲</span><b id="boss-value">2 / 2</b><div class="bar"><i id="boss-bar"></i></div></div>
+          <div class="meter"><span>钟炉完整度</span><b id="core-value">3 / 4</b><div class="bar core"><i id="core-bar"></i></div></div>
+          <div class="meter"><span>织光储量</span><b id="light-value">3 / 4</b><div class="bar light"><i id="light-bar"></i></div></div>
+          <div class="meter"><span>誓火余量</span><b id="lives-value">3</b><div class="pips" id="life-pips" aria-hidden="true"></div></div>
+        </div>
+        <div class="hero-readout">
+          <div><span>祭剑者</span><b id="hero-value">4 / 4</b></div>
+          <div class="stamina"><span>体力</span><b id="stamina-value">100</b><div class="bar"><i id="stamina-bar"></i></div></div>
+        </div>
+        <div class="order-box"><small>守庭灵命令</small><b id="order-value">守炉 · 预备拦截</b><span id="route-value">选一条岔路后进入下一波</span></div>
+        <p id="message" class="message" aria-live="polite">五波守庭战。先织一道线，再读守誓人的起手。</p>
+        <div class="legend">
+          <span><i class="legend-red"></i>将要落下的攻击</span>
+          <span><i class="legend-gold"></i>可织的锚石连线</span>
+          <span><i class="legend-cyan"></i>守线产出的辉光</span>
+        </div>
+        <details id="manual">
+          <summary>操作与完整规则</summary>
+          <div class="manual-copy">
+            <p>五波固定战役。击破守誓人护甲后进入岔路整备，选守炉、织光或观星灵的命令；钟炉归零或祭剑者倒下会失去一枚誓火，誓火用尽则战役失败。</p>
+            <p>WASD / 方向键移动，Space 闪避，K 或盾牌键格挡，J 或出剑键只在敌人收势时反击。闪避消耗 32 体力；反击消耗 15。读守誓人的目光、肩甲亮纹和地面红色预告。</p>
+            <p>点任意两枚锚石即可织线。最多四条，不能彼此穿过；每条线都能挡住与它相交的直视攻击，并持续产出辉光。辉光最多储至上限；E / 织光键消耗 2 点，可打断正在蓄力的守誓人。</p>
+            <p>守炉灵会替钟炉挡下一记重击；织光灵提高容量并加快产出；观星灵延长下一波读招时间。已清波次在刷新后保留，当前战局从暂停状态续接。</p>
+          </div>
+        </details>
+      </aside>
+
+      <section class="world-column" aria-label="霜庭立体竞技场">
+        <div class="hud">
+          <span class="hud-title"><i id="live-dot"></i><strong id="intent-label">敌势未起</strong></span>
+          <span class="score">战绩 <b id="score">0</b></span>
+          <button id="pause" class="chip" type="button" aria-pressed="false">暂停</button>
+          <button id="reset" class="chip" type="button">重开</button>
+        </div>
+        <div id="stage" class="stage" data-engine="loading" aria-label="霜庭织誓三维战场">
+          <canvas id="world" aria-label="霜庭中的祭剑者、守誓人和发光守线"></canvas>
+          <canvas id="fallback" aria-label="霜庭战术平面图" hidden></canvas>
+          <div id="anchors" class="anchors" aria-label="可连接的锚石"></div>
+          <div class="scene-cap" aria-hidden="true"><span>FROST OATH COURT</span><span id="scene-readout">霜庭中轴 · 钟炉待守</span></div>
+          <div id="overlay" class="overlay">
+            <article class="overlay-card">
+              <small id="modal-kicker">OATHKEEPER · WAVE 01</small>
+              <h2 id="modal-title">钟炉尚未熄灭</h2>
+              <p id="modal-copy">击破五波守誓人。先连锚石织出防线，再读红色预告、侧闪并在他收势时反击。</p>
+              <div id="route-options" class="route-options" hidden>
+                <button type="button" data-route="keeper"><b>守炉灵 · 钟廊</b><small>修复钟炉，准备拦下下一记重击</small></button>
+                <button type="button" data-route="weaver"><b>织光灵 · 霜缝</b><small>提高储量并加快守线产出</small></button>
+                <button type="button" data-route="seer"><b>观星灵 · 高庭</b><small>延长下一波的预警时间</small></button>
+              </div>
+              <button id="modal-action" class="primary" type="button">开始守庭</button>
+            </article>
+          </div>
+        </div>
+        <div class="actions" aria-label="战斗指令">
+          <div class="dpad" aria-label="移动">
+            <button data-move="up" aria-label="向前移动">↑</button>
+            <button data-move="left" aria-label="向左移动">←</button>
+            <button data-move="down" aria-label="向后移动">↓</button>
+            <button data-move="right" aria-label="向右移动">→</button>
+          </div>
+          <button id="dodge" class="action-button dodge" type="button"><b>⟲</b><span>闪避</span></button>
+          <button id="guard" class="action-button guard" type="button"><b>◈</b><span>举盾</span></button>
+          <button id="attack" class="action-button attack" type="button"><b>J</b><span>反击</span></button>
+          <button id="pulse" class="action-button pulse" type="button"><b>E</b><span>织光打断</span></button>
+        </div>
+        <p class="assist">点亮两枚锚石即可连线；短按战斗指令。鼠标键盘与触屏共用一套判定。</p>
+      </section>
+    </section>
+
+    <details class="design-note">
+      <summary>战役结构与再开一局</summary>
+      <p>五波庭院逐步换位，守誓人的护甲与攻击节奏都会提高。每波结束时，必须在修复钟炉、加快织光或延长读招之间选一项；这会决定下一波的安全线、资源余量和守庭灵位置。固定世界适合练习路线，改变岔路和连线才会改变应对策略。</p>
+    </details>
+  </main>
+  <script type="module" src="play.js"></script>
+</body>
+</html>
