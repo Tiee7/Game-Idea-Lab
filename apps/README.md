@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [116 款原型](../docs/ARCADE.md)，其中 110 款已计入 300 款验收，#106《双极环域》和 #112《星篆猎手》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最新制作《星篆猎手》也已开放试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 110 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [116 款原型](../docs/ARCADE.md)，其中 111 款已计入 300 款验收，#106《双极环域》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最新制作《星篆猎手》已公开验收。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 111 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -265,10 +265,10 @@ python apps/series_smoke.py slug
 
 `node --test apps/tidal-harbor.test.mjs`（9 项）检查固定环图、扫描、移动成本、转环、风暴、对手争货、护罩、末张工票撤离和段间整备；`python apps/tidal-harbor/smoke.py` 与 `python apps/tidal-harbor/smoke.py --public` 检查 375px 触屏、桌面、暂停续接和完整三段胜利路线。两张真实游戏图在 `apps/shots/tidal-harbor-*.png`。
 
-## 星篆猎手 · #112 制作中
+## 星篆猎手 · #112 已验收
 
 从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/sigil-hunt/)进入，或本地服务打开 `apps/sigil-hunt/`。符艇在七乘七星盘里与镜骑士轮流行动；每轮两次命令，拖接同纹双星印装填对应颜色弹药，避开提前公开的射线，再沿无遮挡射线击穿轮换弱点镜甲。三次命中获胜，耐久归零或第八轮结束则失败。
 
 鼠标或手指拖动同组星印连接，也可点击符印卡完成。方向键 / WASD 一格驾驶，F 开火，G 升盾，P 暂停，R 重开；手机使用棋盘拖动、方向键和命令按钮。固定阵盘 seed 112 可重开复现，点「换阵」会改变星印位置和攻击线；刷新会从本机存档续接到暂停界面。
 
-`node --test apps/sigil-hunt.test.mjs` 检查 9 项回合、配对、射线、护盾和终局规则；`python apps/sigil-hunt/smoke.py` 检查 375px 触屏和 1280px 桌面交互、胜利路线、暂停续接、存档和重开。逐项验收仍在进行，完整固定组合见[开工门禁](../ideas/production-112.md)。
+`node --test apps/sigil-hunt.test.mjs` 检查 9 项回合、配对、射线、护盾和终局规则；`python apps/sigil-hunt/smoke.py` 检查 375px 触屏和 1280px 桌面交互、胜利路线、暂停续接、存档和重开。逐项结果见[验收记录](sigil-hunt/acceptance.md)，完整固定组合见[开工门禁](../ideas/production-112.md)。
