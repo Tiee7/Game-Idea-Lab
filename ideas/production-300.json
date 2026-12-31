@@ -410,9 +410,14 @@
     {
       "slot": 111,
       "game_id": "gdd.tidal-harbor"
+    },
+    {
+      "slot": 112,
+      "game_id": "gdd.sigil-hunt"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.sigil-hunt"
   ]
 }

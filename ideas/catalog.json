@@ -4384,5 +4384,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.sigil-hunt",
+    "kind": "idea",
+    "title": "星篆猎手",
+    "description": "驾驶符艇穿越失衡星盘：拖接三组同纹星印为符炮装填，躲开镜骑士公开的扫射线，再用正确颜色击穿轮换弱点镜甲。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.topdown",
+      "gene.pair",
+      "gene.drag",
+      "gene.duel",
+      "gene.count",
+      "gene.cover",
+      "gene.production",
+      "gene.hazard",
+      "gene.fantasy",
+      "gene.driver",
+      "gene.grid",
+      "gene.protect",
+      "gene.tension",
+      "gene.diagram",
+      "gene.turns",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

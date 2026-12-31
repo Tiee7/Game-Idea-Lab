@@ -1,6 +1,6 @@
 # 游戏目录
 
-共收录 114 款可玩原型；其中 109 款已验收计入 300 款制作目标，#106《双极环域》制作中，分类覆盖 75/76。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
+共收录 116 款可玩原型；其中 110 款已验收计入 300 款制作目标，#106《双极环域》和 #112《星篆猎手》制作中，分类覆盖 75/76。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
 
 本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 3 款独立实现的射击原型，以及 #63–65 三款新作。下方的[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)收录 #66–95，按视角分别列出 15 款单人即时战斗；#96–110 的新作按编号排列，其中 #106 仍在制作。游戏厅采用多种分类标签，便于查找。
 
@@ -224,3 +224,19 @@
 |110|[棱幕守印](https://tiee7.github.io/Game-Idea-Lab/apps/prismwarden/)|[战术策略](../apps/prismwarden/spec.json) · [抽签门禁](../ideas/production-110.md)|Canvas 2D|单人 · 五次冲击 / 节拍防御|沿七乘七方格搭接白黑棱幕，分配电容守住星核；镜面斗士每四拍换边冲击，闪灯窗口内可以守势或贴身反击。|[1](../apps/shots/prismwarden-1.png) · [2](../apps/shots/prismwarden-2.png)|
 
 12 项规则测试、本机与公开 Pages 触屏流程、刷新续接、组合台往返、两张实机截图、114 款离线包及断网入口均通过。逐项证据见[验收记录](../apps/prismwarden/acceptance.md)。
+
+## #111 · 潮环泊务（已验收）
+
+|编号|试玩|分类与策划|模式|玩法|实机图|
+|---:|---|---|---|---|---|
+|111|[潮环泊务](https://tiee7.github.io/Game-Idea-Lab/apps/tidal-harbor/)|[经营模拟](../apps/tidal-harbor/spec.json) · [抽签门禁](../ideas/production-111.md) · [验收](../apps/tidal-harbor/acceptance.md)|Phaser 3|已验收 · 三段环港泊务|旋环重排浮货与对手航线，扫描或派船回收配额，在风暴前留足工票返回出口。|[1](../apps/shots/tidal-harbor-1.png) · [2](../apps/shots/tidal-harbor-2.png)|
+
+9 项规则单测与 608 项全仓 Node 测试通过；本地和公开页面完成三段路线，带回 9 件浮货。验收后为 110/300、75/76 分类；详见[逐款验收记录](../apps/tidal-harbor/acceptance.md)。
+
+## #112 · 星篆猎手（制作中）
+
+|编号|试玩|分类与策划|模式|玩法|实机图|
+|---:|---|---|---|---|---|
+|112|[星篆猎手](https://tiee7.github.io/Game-Idea-Lab/apps/sigil-hunt/)|[俯视射击](../apps/sigil-hunt/spec.json) · [抽签门禁](../ideas/production-112.md)|Canvas 2D|制作中 · 单人八轮符印决斗|驾驶符艇在七乘七星盘拖接同纹星印、装填对应符弹，躲过镜骑士预告线并击穿三层轮换弱点镜甲。|[1](../apps/shots/sigil-hunt-1.png) · [2](../apps/shots/sigil-hunt-2.png)|
+
+9 项规则测试、本地桌面与 320–1280px 触屏布局、配对拖动、瞄准射击、暂停续接和三层镜甲胜利路线已通过；两张截图由 Chromium 实际操作生成。公开 Pages 与游戏厅入口发布后继续回归，逐项验收尚未完成。#112 目前不计入 300 款完成数。

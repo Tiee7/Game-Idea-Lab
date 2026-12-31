@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131a">
+  <meta name="description" content="驾驶符艇穿行星盘，拖接同纹星印装填符炮，在公开射线与轮换弱点之间完成一场短局决斗。">
+  <title>星篆猎手 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="sigil-hunt">
+  <header class="site-header">
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <div class="header-tag">GAME IDEA LAB <i></i> STAR SIGIL / 112</div>
+      <nav class="nav" aria-label="游戏导航">
+        <a class="back-link" href="../?preset=sigil-hunt#mix">组合方案 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="intro-title">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> 俯视射击 · 符印装填 · 一对一短局</p>
+        <h1>星篆猎手</h1>
+        <p class="subtitle">驾驶符艇穿过失衡星盘。拖接同纹星印装填符炮，躲开镜骑士已公开的扫射线，再用正确颜色击穿三层镜甲。</p>
+      </div>
+      <div class="brief-stamp" aria-label="对决概要">
+        <span>STAR CHART / 112</span><strong>03 <i>—</i> 08</strong><span>镜甲层数 / 最多回合</span>
+      </div>
+    </section>
+
+    <section class="workbench" aria-label="星盘战场与命令台">
+      <section class="arena-panel" aria-label="七乘七星盘战场">
+        <div class="arena-head">
+          <div class="status-line"><span id="statusLamp" class="status-lamp"></span><strong id="status">待启航</strong><span class="divider">/</span><span id="roundLabel">回合 01 / 08</span></div>
+          <div class="head-actions"><button id="pause" class="small-button" type="button" disabled>暂停</button><button id="reset" class="small-button" type="button">重开</button><button id="newPattern" class="small-button" type="button">换阵</button></div>
+        </div>
+        <div class="arena-wrap stage" id="stage">
+          <canvas id="field" aria-label="星盘战场。拖动同纹星印可装填符炮；从符艇向镜骑士拖动可瞄准开火。"></canvas>
+          <div class="field-vignette" aria-hidden="true"></div>
+          <div class="field-readout"><span id="phaseStamp"><i></i> STAR CHART / 07 × 07</span><span id="fieldHint">拖接同纹 · 沿线瞄准</span></div>
+          <div id="coverLayer" class="cover-layer">
+            <div class="cover-card">
+              <p class="start-code">STAR SIGIL / DUEL 112</p>
+              <h2 id="coverTitle">镜甲待击</h2>
+              <p id="coverText">每轮有两次命令。先读红色预告线，再拖接两枚同纹星印装填；对准骑士当前露出的弱点颜色开火。</p>
+              <button id="start" class="primary-button" type="button">开始巡弋 <span>→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="telemetry">
+          <div class="metric"><span>符艇耐久</span><strong id="hullMetric">03 <small>/ 03</small></strong></div>
+          <div class="metric"><span>镜骑士镜甲</span><strong id="armorMetric">03 <small>/ 03</small></strong></div>
+          <div class="metric"><span>当前弱点</span><strong id="weakMetric">青金</strong></div>
+          <div class="metric"><span>剩余命令</span><strong id="actionsMetric">02 <small>次</small></strong></div>
+        </div>
+        <p id="message" class="arena-message" aria-live="polite">先读预告线。拖接同色双星印后，符炮才能击穿对应镜甲。</p>
+      </section>
+
+      <aside class="control-panel" aria-label="符艇驾驶命令">
+        <section class="panel-section command-section">
+          <div class="section-heading"><div><p class="section-kicker">PILOT COMMAND / 驾驶命令</p><h2>每轮两次行动</h2></div><span id="modeBadge" class="mode-badge">待命</span></div>
+          <p class="microcopy">红线会在本轮结束时扫射。沿行、列或斜线移动可避开；从符艇朝骑士方向拖动来瞄准。</p>
+          <div class="command-grid">
+            <div class="drive-block">
+              <div class="subhead"><span>驾驶 / 一格</span><span>方向键 · WASD</span></div>
+              <div class="direction-pad" role="group" aria-label="驾驶符艇一格">
+                <button type="button" data-move="0,-1" aria-label="向上驾驶">↑</button>
+                <button type="button" data-move="-1,0" aria-label="向左驾驶">←</button>
+                <span aria-hidden="true">MOVE</span>
+                <button type="button" data-move="1,0" aria-label="向右驾驶">→</button>
+                <button type="button" data-move="0,1" aria-label="向下驾驶">↓</button>
+              </div>
+            </div>
+            <div class="combat-block">
+              <div class="subhead"><span>交火 / 防护</span><span>F · G</span></div>
+              <button id="fire" class="action-button fire-button" type="button" disabled><span class="button-icon">╱</span><span><strong>符炮开火</strong><small id="fireCopy">无弹药 · 先配对装填</small></span><kbd>F</kbd></button>
+              <button id="guard" class="action-button guard-button" type="button" disabled><span class="button-icon">⬡</span><span><strong>升起护盾</strong><small>抵消本轮扫射</small></span><kbd>G</kbd></button>
+            </div>
+          </div>
+          <p id="controlHint" class="control-hint">方向键 / WASD 驾驶 · F 开火 · G 架盾 · P 暂停 · R 重开</p>
+        </section>
+
+        <section class="panel-section sigil-section">
+          <div class="section-heading"><div><p class="section-kicker">SIGIL FORGE / 符印工坊</p><h2>拖接双星印</h2></div><span id="pairCount" class="section-count">0 / 3 组接通</span></div>
+          <p class="microcopy">拖动同纹星印互相连接，每组产出 1 枚符弹。不同颜色可先存入炮膛。</p>
+          <div id="pairList" class="pair-list" role="group" aria-label="星印配对"></div>
+          <p id="pairHelp" class="pair-help">也可点选一组星印完成连接；错误配对不会消耗命令。</p>
+        </section>
+
+        <section class="panel-section duel-section">
+          <div class="section-heading"><div><p class="section-kicker">RIVAL TELEGRAPH / 敌招预告</p><h2>镜骑士</h2></div><span id="warningBadge" class="warning-badge">预告待启</span></div>
+          <div class="rival-readout"><span><i class="rival-emblem">✧</i><span id="rivalState">三层镜甲 · 公开扫射线</span></span><span id="shieldState">护盾未启</span></div>
+          <div id="eventLog" class="event-log" aria-live="polite"></div>
+        </section>
+      </aside>
+    </section>
+
+    <details class="rules-panel" id="rules">
+      <summary><span>星盘战术手册</span><span class="rules-subtitle">完整规则与操作</span></summary>
+      <div class="rules-copy">
+        <article><h3>目标与胜负</h3><p>镜骑士有三层镜甲，当前弱点颜色始终公开。用相同颜色符弹命中一层，弱点随之轮换；第三层镜甲击碎即胜。符艇有三格耐久，受三次未挡扫射或八轮结束仍未击穿镜甲则败。</p></article>
+        <article><h3>两次命令与装填</h3><p>每轮玩家有两次命令，之后骑士结算扫射。移动、拖接一组同纹星印、开火或升盾各耗一次。每组星印只可连接一次并产出一枚同色符弹；可提前装填未来弱点颜色。没有相符弹药时开火按钮不可用。</p></article>
+        <article><h3>驾驶与瞄准</h3><p>方向键 / WASD 或屏幕方向键让符艇沿格移动一格。鼠标或手指拖动同纹星印完成连接；从符艇朝骑士方向拖动可瞄准开火。符艇与骑士必须处于无遮挡的横、竖或四十五度射线上。面板提供点击配对与自动瞄准备用操作。</p></article>
+        <article><h3>预告与护盾</h3><p>红色标记是骑士本轮的行、列或对角扫射线，下一条线会在回合间公开。扫射结算时符艇仍在线上会失去一点耐久；升盾可挡一次。命中当前弱点会令骑士失衡并跳过本次扫射。障碍会挡住驾驶落点和射击视线。</p></article>
+      </div>
+    </details>
+    <footer class="footer-note"><span>STAR CHART / DUEL 112</span><span>拖接星印 · 驾驶闪避 · 击穿镜甲</span></footer>
+  </main>
+  <script src="../fullscreen.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>
