@@ -168,7 +168,8 @@
     "gdd.sigil-hunt",
     "gdd.molten-isles",
     "gdd.forge-ring",
-    "gdd.dualphase"
+    "gdd.dualphase",
+    "gdd.frostweave"
   ],
   "reserved_slots": [
     {
@@ -437,7 +438,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.frostweave"
+    "gdd.bipolar"
   ]
 }

@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [120 款原型](../docs/ARCADE.md)，其中 114 款已计入 300 款验收，#106《双极环域》和 #116《霜庭织誓》仍在制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最新制作[《霜庭织誓》](https://tiee7.github.io/Game-Idea-Lab/apps/frostweave/)可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 114 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [120 款原型](../docs/ARCADE.md)，其中 115 款已计入 300 款验收，#106《双极环域》仍在制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最新验收[《霜庭织誓》](https://tiee7.github.io/Game-Idea-Lab/apps/frostweave/)可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 115 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -295,8 +295,8 @@ python apps/series_smoke.py slug
 
 桌面按 1/2/3 选单位、M 转移、J 越子、D 闪避、E 切相、Q 读取纹码、H 搬运、F 铸造、G 架盾、K 反制、P 暂停、R 重开；手机点单位、指令与线路站点。14 项规则测试、全仓 652 项 Node 测试、公开 375px 触屏与四区通关、游戏厅卡片入口、组合台回程、竖屏、离线包和两张实机截图均通过。规则、测试边界和 CI / Pages 证据见[逐款验收记录](dualphase/acceptance.md)。
 
-## 霜庭织誓 · #116 制作中
+## 霜庭织誓 · #116 已验收
 
 从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/frostweave/)或本地 `apps/frostweave/` 打开。祭剑者在五座霜庭里读守誓人的预警、闪避和反击；用六枚锚石织出最多四条不相交防线，阻断射向玩家或钟炉的攻击，并持续产出辉光。每波结束后在守炉、织光和观星支援间取舍。
 
-桌面按 WASD / 方向键移动、Space 闪避、K 格挡、J 反击、E 织光打断、点击两枚锚石连线、P 暂停；触屏用方向键盘和战斗按钮。Three.js 斜俯视立体场景与平面视图共用规则；WebGL 不可用时可继续完整通关。当前已通过 15 项规则单测、Three.js 启动、平面视图五波通关、刷新续战和 320 / 375 / 768 / 1280px 触屏布局。公开 Pages、游戏厅卡片、组合台回程与离线包检查仍在进行，因此尚未计入 300 款验收。
+桌面按 WASD / 方向键移动、Space 闪避、K 格挡、J 反击、E 织光打断、点击两枚锚石连线、P 暂停；触屏用方向键盘和战斗按钮。Three.js 斜俯视立体场景与平面视图共用规则；WebGL 不可用时可继续完整通关。15 项本作规则测试、667 项全仓 Node 测试、本机与公开版五波路线、320–1280px 操作、游戏厅卡片、组合台回程、120 款离线包和两张实机图通过。CI `52913599677` 和 Pages 部署 `52913597337` 成功；边界与未验证项目见[逐款验收记录](frostweave/acceptance.md)。
