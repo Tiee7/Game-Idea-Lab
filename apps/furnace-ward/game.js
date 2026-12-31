@@ -169,7 +169,7 @@ export function strike(state) {
   if (next.boss.hp === 0) resolveBossDefeat(next);
   else if (next.boss.mode !== "recover") {
     next.boss.mode = "recover";
-    next.boss.timer = 0.55;
+    next.boss.timer = 1.05;
   }
   return next;
 }

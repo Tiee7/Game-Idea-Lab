@@ -116,6 +116,15 @@ test("furnace-ward: missing the parry loses health, while a clear heavy hit brea
   heavy = { ...heavy, boss: { ...heavy.boss, lane: 1, sector: 1, mode: "recover", hp: 3 } };
   heavy = strike(heavy);
   assert.equal(heavy.boss.hp, 1);
+
+  let opening = inPlay();
+  opening = { ...opening, boss: { ...opening.boss, lane: 1, sector: 0, hp: 3 } };
+  opening = strike(opening);
+  assert.equal(opening.boss.mode, "recover");
+  opening = tick(opening, 0.8);
+  opening = strike(opening);
+  assert.equal(opening.boss.hp, 0);
+  assert.equal(opening.phase, "between");
 });
 
 test("furnace-ward: a sidestep avoids the telegraphed strike without crossing a closed lane", () => {

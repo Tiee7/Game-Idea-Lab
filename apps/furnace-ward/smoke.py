@@ -81,9 +81,30 @@ def verify(base, capture=False):
         page.set_viewport_size({"width": 1280, "height": 900})
         assert page.evaluate("getComputedStyle(document.querySelector('.manual-copy')).userSelect") == "text"
         assert page.evaluate("getComputedStyle(document.querySelector('.stage')).touchAction") == "none"
+        page.locator("#reset").click()
+        page.locator("#primary").click()
+        page.locator("#primary").click()
+        for wave, (direction, steps, attacks, upgrade) in enumerate((
+            ("ArrowRight", 4, 2, "repair"),
+            ("ArrowLeft", 3, 3, "forge"),
+            ("ArrowLeft", 3, 3, None),
+        )):
+            for _ in range(steps):
+                page.keyboard.press(direction)
+            if wave == 2:
+                page.keyboard.press("ArrowDown")
+            page.wait_for_function("document.querySelector('#stage').dataset.bossMode === 'tell'")
+            page.evaluate("count => { const button = document.querySelector('#strike'); for (let i = 0; i < count; i++) button.click(); }", attacks)
+            if upgrade:
+                assert page.locator("#stage").get_attribute("data-phase") == "between"
+                page.locator(f"[data-upgrade={upgrade}]").click()
+            else:
+                final = page.evaluate("({phase:document.querySelector('#stage').dataset.phase,bossHp:document.querySelector('#stage').dataset.bossHp,playerLane:document.querySelector('#stage').dataset.playerLane,playerSector:document.querySelector('#stage').dataset.playerSector,hazard:document.querySelector('#stage').dataset.hazardMode,message:document.querySelector('#message').textContent})")
+                assert final["phase"] == "won", final
         assert not errors, errors
         print("PASS furnace-ward: Three.js or planar fallback, move, strike, pause, reload and restart cancel", flush=True)
         print("PASS furnace-ward: 320 / 375 / 430 / 768 / 1280px, mobile targets and selectable rules", flush=True)
+        print("PASS furnace-ward: real-time three-boss campaign and upgrade choices", flush=True)
         if capture:
             print("PASS furnace-ward: captured two distinct gameplay states", flush=True)
         context.close()
