@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [123 款原型](../docs/ARCADE.md)，其中 117 款已计入 300 款验收，#106《双极环域》和 #119《轨刃协议》仍在制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最新验收[《墨潮护阵》](https://tiee7.github.io/Game-Idea-Lab/apps/inkward/)和制作中的[《轨刃协议》](https://tiee7.github.io/Game-Idea-Lab/apps/ringblade/)可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 117 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [123 款原型](../docs/ARCADE.md)，其中 118 款已计入 300 款验收，#106《双极环域》仍在制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最新验收[《轨刃协议》](https://tiee7.github.io/Game-Idea-Lab/apps/ringblade/)和[《墨潮护阵》](https://tiee7.github.io/Game-Idea-Lab/apps/inkward/)可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 118 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -60,11 +60,11 @@ python apps/reel_smoke.py
 4. 运行上述检查与 `python apps/arcade_smoke.py`。校验器检查所有游戏子目录均已登记、截图齐全、创意引用和版本有效。新玩法补单元测试和从目录进入试玩的浏览器步骤。发布后可用 `python apps/arcade_smoke.py --public` 复验。
 5. 潮汐邮路 v2 的反馈仅在第一关开放，v1 记录单独导出或删除。其他关卡和游戏没有采集入口。
 
-## 轨刃协议 · #119 制作中
+## 轨刃协议 · #119 已验收
 
 从本机或[公开游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/ringblade/)进入。WASD / 方向键移动，鼠标瞄准，按住 Space / J 攻击；Q 或数字 1–3 切换弧刃、贯线和脉冲盾，E 切换黑白相位。触屏按住方向键移动，点战场设瞄准方向，再按住攻击键。破炉者走红线冲向炉芯，追猎者会转向队伍；相位匹配能一击清除外甲，异相先破甲。三波间用熔屑选一项改装。
 
-`node --test apps/ringblade.test.mjs` 检查相位、攻击形状、目标压力、能量、升级与三波完整路线；`python apps/ringblade/smoke.py` 和发布后 `python apps/ringblade/smoke.py --public` 检查目录入口、触控、暂停续接、重开与返回路径。该作登记为制作中，通过公开验收后才计入 300 款完成数。
+`node --test apps/ringblade.test.mjs` 检查相位、攻击形状、目标压力、能量、升级与三波完整路线；`python apps/ringblade/smoke.py` 和 `python apps/ringblade/smoke.py --public` 分别检查本机与公开入口、触控、暂停续接、重开与返回路径。完整范围见[逐款验收记录](ringblade/acceptance.md)。
 
 ## 双极环域 · #106 制作中
 

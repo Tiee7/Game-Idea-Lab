@@ -92,6 +92,34 @@ test("ringblade: breaker pressure damages the core and stalker contact costs squ
   assert.equal(hunter.player.health, 2);
 });
 
+test("ringblade: core and squad exhaustion both end the campaign", () => {
+  let core = live();
+  core.core = 1;
+  core.enemies = [{ id: "breach", kind: "breaker", phase: "white", x: 360, y: 408, hp: 2, radius: 18, speed: 0, stun: 0, lane: 0 }];
+  core.spawned = core.total;
+  core = advance(core, 0.01, {});
+  assert.equal(core.core, 0);
+  assert.equal(core.phase, "lost");
+
+  let squad = live();
+  squad.player.health = 1;
+  squad.enemies = [{ id: "contact", kind: "stalker", phase: "black", x: 360, y: 497, hp: 2, radius: 15, speed: 0, stun: 0, lane: 0 }];
+  squad.spawned = squad.total;
+  squad = advance(squad, 0.01, {});
+  assert.equal(squad.player.health, 0);
+  assert.equal(squad.phase, "lost");
+});
+
+test("ringblade: empty charge never blocks movement and passively recovers", () => {
+  let run = live();
+  run.energy = 0;
+  const before = run.player.x;
+  run = advance(run, 0.05, { x: 1 });
+  assert.ok(run.player.x > before);
+  for (let i = 0; i < 20; i++) run = advance(run, 0.05, {});
+  assert.ok(run.energy > 0);
+});
+
 test("ringblade: each clear wave pauses for one paid upgrade before the next", () => {
   let run = live();
   run.wave = 0;

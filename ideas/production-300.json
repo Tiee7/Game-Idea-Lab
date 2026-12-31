@@ -171,7 +171,8 @@
     "gdd.dualphase",
     "gdd.frostweave",
     "gdd.beatcourt",
-    "gdd.inkward"
+    "gdd.inkward",
+    "gdd.ringblade"
   ],
   "reserved_slots": [
     {
@@ -452,7 +453,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.ringblade"
+    "gdd.bipolar"
   ]
 }
