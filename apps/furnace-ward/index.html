@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101b20">
+  <title>炉脉巡者 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="furnace-ward">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span>游戏厅</a>
+      <nav class="nav" aria-label="游戏导航">
+        <a href="../?preset=furnace-ward#mix">组合方案</a>
+        <a href="#manual">规则</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="masthead">
+      <div class="title-block">
+        <p class="eyebrow">THE LAST FURNACE · THREE CIRCUITS</p>
+        <h1>炉脉巡者 <span>守住回路，踏准炉纹</span></h1>
+        <p class="lead">独自在浮空熔轨巡守。趁敌首压近时弹反，在危险切换前布下熔座并接回炉心。</p>
+      </div>
+      <div id="status-pill" class="status-pill"><i></i><span id="status">待开炉</span><b id="wave-label">第 1 / 3 圈</b></div>
+    </section>
+
+    <section class="play-layout">
+      <aside class="briefing" aria-label="炉心状态与规则">
+        <div class="section-cap">THE FURNACE · 回路状态</div>
+        <div class="meters">
+          <div class="meter"><span>炉心完整度</span><b id="core-value">5 / 5</b><div class="bar"><i id="core-bar"></i></div></div>
+          <div class="meter"><span>巡炉人</span><b id="hero-value">4 / 4</b><div class="bar hero"><i id="hero-bar"></i></div></div>
+          <div class="meter"><span>余烬</span><b id="energy-value">5 / 6</b><div class="bar energy"><i id="energy-bar"></i></div></div>
+          <div class="meter"><span>敌首甲片</span><b id="boss-value">3 / 3</b><div class="bar boss"><i id="boss-bar"></i></div></div>
+        </div>
+        <div class="readouts">
+          <div><small>当前轨段</small><b id="position-value">第 2 圈 · 1 号</b></div>
+          <div><small>连通设备</small><b id="network-value">0 熔座 · 0 护轨</b></div>
+        </div>
+        <p id="message" class="message" aria-live="polite">靠近插槽部署熔座或护轨，留意炉纹与红色裂隙预告。</p>
+        <div class="legend">
+          <span><i class="legend-ember"></i>已连通产能熔座</span>
+          <span><i class="legend-cyan"></i>供能护轨节点</span>
+          <span><i class="legend-red"></i>即将点亮的裂隙</span>
+        </div>
+        <details id="manual">
+          <summary>操作与完整规则</summary>
+          <div class="manual-copy">
+            <p>三圈短战役。击败每圈敌首后，选择修炉、增产或延长弹反窗口。炉心归零、巡炉人倒下，或踏入已点亮的裂隙轨段都会结束本局。</p>
+            <p>WASD / 方向键沿环道或换圈移动；J / Space 近战，K 弹反，Shift 闪步。敌首红亮时先闪开，或等肩甲白亮的一瞬弹反。成功会打断它并返还余烬。</p>
+            <p>选择熔座或护轨模式后点击附近插槽部署；熔座每圈产出余烬，护轨能锚定危险段。点“接线”后依次选相邻设备，只有接回炉心的节点生效。放置、接线、修炉与改装都消耗余烬。</p>
+            <p>每圈的三枚炉纹显示裂隙轮换方向。红色轨段提前亮起；危险段点亮后踏入会立即失败。已通电的护轨节点能保护对应轨段。</p>
+          </div>
+        </details>
+      </aside>
+
+      <section class="world-column" aria-label="炉脉三维环轨战场">
+        <div class="hud">
+          <span class="hud-title"><i id="live-dot"></i><strong id="intent-label">炉火待燃</strong></span>
+          <span class="score">炉巡 <b id="score">0</b></span>
+          <button id="pause" class="chip" type="button" aria-pressed="false">暂停</button>
+          <button id="reset" class="chip" type="button">重开</button>
+        </div>
+        <div id="stage" class="stage" data-engine="loading" aria-label="炉脉巡者 3D 战场">
+          <canvas id="world" aria-label="三层悬空环轨、炉心、巡炉人和敌首"></canvas>
+          <canvas id="fallback" aria-label="炉脉环轨平面视图" hidden></canvas>
+          <div class="scene-cap"><span>THE FURNACE CIRCUIT</span><span id="scene-readout">炉心待守 · 第一圈</span></div>
+          <div id="overlay" class="overlay">
+            <article class="overlay-card">
+              <small id="modal-kicker">THE LAST FURNACE · 01 / 03</small>
+              <h2 id="modal-title">熔轨尚未熄灭</h2>
+              <p id="modal-copy">守住三圈回路。攻击、弹反和布线争用你的时间；在预告轨段移位前决定从哪里接回产能。</p>
+              <div id="upgrade-options" class="upgrade-options" hidden>
+                <button type="button" data-upgrade="repair"><b>修复炉心</b><small>恢复两格完整度</small></button>
+                <button type="button" data-upgrade="forge"><b>扩建熔座</b><small>增加余烬储量并补充两份</small></button>
+                <button type="button" data-upgrade="parry"><b>调校弹反棘轮</b><small>后续弹反窗口稍微延长</small></button>
+              </div>
+              <button id="primary" class="primary" type="button">点燃第一圈</button>
+              <button id="cancel-reset" class="secondary" type="button" hidden>继续守炉</button>
+            </article>
+          </div>
+        </div>
+
+        <div class="toolbar" aria-label="建造模式">
+          <span class="tool-label">布线</span>
+          <button data-mode="forge" type="button" aria-pressed="true">熔座 · 2余烬</button>
+          <button data-mode="ward" type="button" aria-pressed="false">护轨 · 2余烬</button>
+          <button data-mode="link" type="button" aria-pressed="false">接线 · 1余烬</button>
+          <select id="socket-picker" aria-label="选择环轨插槽"><option value="">插槽位置</option></select>
+          <span id="socket-hint" class="socket-hint">选熔座后点击附近空插槽</span>
+        </div>
+        <div class="actions" aria-label="战斗操作">
+          <div class="dpad" aria-label="移动">
+            <button data-move="up" aria-label="向内换圈">↑</button>
+            <button data-move="left" aria-label="沿轨向左">←</button>
+            <button data-move="down" aria-label="向外换圈">↓</button>
+            <button data-move="right" aria-label="沿轨向右">→</button>
+          </div>
+          <button id="strike" class="action-button strike" type="button"><b>J</b><span>近战</span></button>
+          <button id="parry" class="action-button parry" type="button"><b>K</b><span>弹反</span></button>
+          <button id="dodge" class="action-button dodge" type="button"><b>⇢</b><span>闪步</span></button>
+        </div>
+        <p class="assist">点三维插槽部署或接线；方向键和战斗键可长按连用。暂停时时间与敌人同时冻结。</p>
+      </section>
+    </section>
+    <details class="design-note">
+      <summary>战役结构与下一圈</summary>
+      <p>每圈都有不同的裂隙轨段与敌首位置。炉心路线越短，越容易守住；外圈熔座产量更高，但需要额外接线和巡回时间。每次通关后可以修炉、扩建或调校弹反，下一圈会据此改变防守策略。</p>
+    </details>
+  </main>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

@@ -18,7 +18,7 @@ function makeBoss(wave) {
     hp: 3 + wave,
     maxHp: 3 + wave,
     mode: "approach",
-    timer: 1.15,
+    timer: 3.4,
   };
 }
 
@@ -30,7 +30,7 @@ export function create(seed = 0) {
     wave: 0,
     time: 0,
     waveTime: 0,
-    player: { lane: 1, sector: 0, hp: 4, maxHp: 4, parryUntil: -1, parryBonus: 0 },
+    player: { lane: 1, sector: 0, hp: 4, maxHp: 4, parryUntil: -1, invulnerableUntil: -1, parryBonus: 0 },
     boss: makeBoss(0),
     core: 5,
     coreMax: 5,
@@ -131,6 +131,16 @@ export function move(state, laneDelta, sectorDelta) {
   return next;
 }
 
+export function dodge(state, laneDelta, sectorDelta) {
+  if (state.phase !== "play") return state;
+  const moved = move(state, laneDelta, sectorDelta);
+  if (moved === state || moved.phase !== "play") return moved;
+  const next = copy(moved);
+  next.player.invulnerableUntil = next.time + 0.34;
+  next.message = "闪步穿过一格轨段；短暂避开敌首出手。";
+  return next;
+}
+
 function hasPoweredWard(state, id) {
   return state.devices[id] === "ward" && poweredSockets(state).has(id);
 }
@@ -196,6 +206,8 @@ export function chooseUpgrade(state, upgrade) {
 
 function resolveBossBeat(next) {
   const close = inRange(next.player, next.boss);
+  const coreTarget = socketId(next.boss.lane, next.boss.sector);
+  const grounded = next.boss.lane === 0 && hasPoweredWard(next, coreTarget);
   if (close && next.player.parryUntil >= next.time) {
     next.boss.hp = Math.max(0, next.boss.hp - 1);
     next.energy = Math.min(next.energyMax, next.energy + 1);
@@ -205,14 +217,26 @@ function resolveBossBeat(next) {
       resolveBossDefeat(next);
       return;
     }
+  } else if (close && next.player.invulnerableUntil >= next.time) {
+    if (next.boss.lane === 0 && !grounded) next.core = Math.max(0, next.core - 1);
+    next.message = "闪步避开了敌首的重击。";
   } else if (close) {
     next.player.hp = Math.max(0, next.player.hp - 1);
-    if (next.boss.lane === 0) next.core = Math.max(0, next.core - 1);
-    next.message = "弹反错过窗口。炉纹仍可帮助预判下一次出手。";
+    if (next.boss.lane === 0 && !grounded) next.core = Math.max(0, next.core - 1);
+    next.message = grounded ? "弹反错过窗口；通电护轨接住炉心冲击。" : "弹反错过窗口。炉纹仍可帮助预判下一次出手。";
     if (next.player.hp === 0 || next.core === 0) {
       next.phase = "lost";
       return;
     }
+  } else if (next.boss.lane === 0 && !grounded) {
+    next.core = Math.max(0, next.core - 1);
+    next.message = "敌首冲到炉心边缘，击中核心。接通护轨或亲自拦截。";
+    if (next.core === 0) {
+      next.phase = "lost";
+      return;
+    }
+  } else if (next.boss.lane === 0) {
+    next.message = "通电护轨接住了敌首冲击。";
   }
   next.boss.mode = "recover";
   next.boss.timer = 0.65;
@@ -224,14 +248,14 @@ function advanceBoss(next, dt) {
   if (next.boss.mode === "approach") {
     if (next.boss.lane > 0) next.boss.lane -= 1;
     next.boss.mode = "tell";
-    next.boss.timer = 0.62;
+    next.boss.timer = 0.75;
     next.message = "敌首压近并点亮攻击扇区。闪离，或在出手亮窗弹反。";
   } else if (next.boss.mode === "tell") {
     resolveBossBeat(next);
-    if (next.phase === "play") next.boss.timer = 1.3;
+    if (next.phase === "play") next.boss.timer = 1.7;
   } else if (next.boss.mode === "recover") {
     next.boss.mode = "approach";
-    next.boss.timer = Math.max(0.9, 1.5 - next.wave * 0.12);
+    next.boss.timer = Math.max(2.1, 2.7 - next.wave * 0.15);
   }
 }
 
@@ -304,7 +328,7 @@ export function load(raw) {
   if (!Array.isArray(value.devices) || value.devices.length !== LANES * SECTORS || !Array.isArray(value.links)) return null;
   if (!value.player || !Number.isInteger(value.player.lane) || value.player.lane < 0 || value.player.lane >= LANES || !Number.isInteger(value.player.sector) || value.player.sector < 0 || value.player.sector >= SECTORS) return null;
   if (!value.boss || !Number.isInteger(value.boss.hp) || !Number.isInteger(value.boss.maxHp) || value.boss.maxHp < 1 || value.boss.hp < 0 || value.boss.hp > value.boss.maxHp || !["approach", "tell", "recover", "defeated"].includes(value.boss.mode) || !Number.isFinite(value.boss.timer) || !value.hazard || !["idle", "warning", "active"].includes(value.hazard.mode) || !Number.isFinite(value.time)) return null;
-  if (!Number.isFinite(value.player.hp) || !Number.isFinite(value.player.maxHp) || value.player.hp < 0 || value.player.hp > value.player.maxHp || !Number.isFinite(value.player.parryUntil) || !Number.isFinite(value.player.parryBonus)) return null;
+  if (!Number.isFinite(value.player.hp) || !Number.isFinite(value.player.maxHp) || value.player.hp < 0 || value.player.hp > value.player.maxHp || !Number.isFinite(value.player.parryUntil) || !Number.isFinite(value.player.invulnerableUntil) || !Number.isFinite(value.player.parryBonus)) return null;
   if (value.devices.some((device) => device !== null && device !== "forge" && device !== "ward")) return null;
   for (const edge of value.links) {
     if (!Array.isArray(edge) || edge.length !== 2 || !edge.every((id) => Number.isInteger(id) && id >= 0 && id < value.devices.length) || !areAdjacent(edge[0], edge[1]) || !value.devices[edge[0]] || !value.devices[edge[1]]) return null;

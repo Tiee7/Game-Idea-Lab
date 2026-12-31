@@ -4,6 +4,7 @@ import {
   connect,
   create,
   chooseUpgrade,
+  dodge,
   load,
   move,
   parry,
@@ -86,6 +87,21 @@ test("furnace-ward: a parry inside the boss tell window interrupts and returns e
   assert.match(s.message, /精准弹反/);
 });
 
+test("furnace-ward: the enemy damages an exposed core from the inner ring, powered wards stop it", () => {
+  let s = inPlay();
+  s = { ...s, boss: { ...s.boss, lane: 0, sector: 4, mode: "tell", timer: 0.2 } };
+  s = tick(s, 0.25);
+  assert.equal(s.core, 4);
+
+  let guarded = inPlay();
+  guarded = { ...guarded, player: { ...guarded.player, sector: 4 } };
+  guarded = place(guarded, 0, 4, "ward");
+  guarded = { ...guarded, boss: { ...guarded.boss, lane: 0, sector: 4, mode: "tell", timer: 0.2 } };
+  guarded = tick(guarded, 0.25);
+  assert.equal(guarded.core, 5);
+  assert.match(guarded.message, /护轨/);
+});
+
 test("furnace-ward: missing the parry loses health, while a clear heavy hit breaks two armor", () => {
   let s = inPlay();
   s = {
@@ -100,6 +116,18 @@ test("furnace-ward: missing the parry loses health, while a clear heavy hit brea
   heavy = { ...heavy, boss: { ...heavy.boss, lane: 1, sector: 1, mode: "recover", hp: 3 } };
   heavy = strike(heavy);
   assert.equal(heavy.boss.hp, 1);
+});
+
+test("furnace-ward: a sidestep avoids the telegraphed strike without crossing a closed lane", () => {
+  let s = inPlay();
+  s = { ...s, boss: { ...s.boss, lane: 1, sector: 0, mode: "tell", timer: 0.2 } };
+  s = dodge(s, 0, -1);
+  assert.equal(s.player.sector, 7);
+  s = tick(s, 0.25);
+  assert.equal(s.player.hp, 4);
+  const base = inPlay();
+  const edge = { ...base, player: { ...base.player, lane: 0 } };
+  assert.equal(dodge(edge, -1, 0), edge);
 });
 
 test("furnace-ward: defeating three distinct wave bosses requires and applies intermission upgrades", () => {
