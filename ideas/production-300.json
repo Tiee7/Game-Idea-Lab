@@ -167,7 +167,8 @@
     "gdd.tidal-harbor",
     "gdd.sigil-hunt",
     "gdd.molten-isles",
-    "gdd.forge-ring"
+    "gdd.forge-ring",
+    "gdd.dualphase"
   ],
   "reserved_slots": [
     {
@@ -432,7 +433,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.dualphase"
+    "gdd.bipolar"
   ]
 }
