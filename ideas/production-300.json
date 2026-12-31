@@ -161,7 +161,8 @@
     "gdd.ringweld",
     "gdd.mistcrown",
     "gdd.glowrail",
-    "gdd.furnacewhisper"
+    "gdd.furnacewhisper",
+    "gdd.switchyardparty"
   ],
   "reserved_slots": [
     {
@@ -402,7 +403,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.switchyardparty"
+    "gdd.bipolar"
   ]
 }
