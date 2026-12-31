@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10171b">
+  <meta name="description" content="切换三名操作员，在黑白导轨之间拦截熔炉残影，护住环形炉芯。">
+  <title>轨刃协议 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="../fullscreen.js"></script>
+  <script src="../vendor/phaser.min.js"></script>
+  <script type="module" src="play.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="masthead">
+      <a class="brand" href="../../#games" aria-label="返回游戏厅">GIL <span>FIELD STUDIES</span></a>
+      <div class="title-lockup">
+        <p class="eyebrow">RINGBLADE / 119 · ORBITAL FOUNDRY DEFENSE</p>
+        <h1>轨刃协议</h1>
+        <p class="lede">三名操作员守住环炉。换人、切相、追截；只给最危险的轨道留能量。</p>
+      </div>
+      <div class="header-actions">
+        <button id="fullscreen" class="small-button" type="button">全屏</button>
+        <button id="pause" class="small-button" type="button" disabled>暂停</button>
+      </div>
+    </header>
+
+    <section class="status-strip" aria-label="环炉战况">
+      <div><span>WAVE</span><b id="wave">01 / 03</b></div>
+      <div><span>CORE</span><b id="core">● ● ●</b></div>
+      <div><span>SQUAD</span><b id="health">● ● ●</b></div>
+      <div><span>CHARGE</span><b id="energy">06 / 06</b></div>
+      <div><span>SALVAGE</span><b id="salvage">00</b></div>
+    </section>
+
+    <section class="play-layout" aria-label="轨刃协议战场">
+      <section class="arena-panel">
+        <div class="arena-topline">
+          <span><i class="status-dot"></i><b id="phase-label">待机</b></span>
+          <span id="wave-detail">外环 · 01 / 03</span>
+          <span id="score">00000</span>
+        </div>
+        <div id="arena" class="stage" aria-label="环形熔炉战场">
+          <div id="world" aria-hidden="true"></div>
+          <div id="overlay" class="overlay" role="dialog" aria-modal="false" aria-labelledby="overlay-title" hidden>
+            <div class="overlay-card">
+              <p id="overlay-kicker" class="eyebrow">RINGBLADE / 119 · FOUNDRY SECTOR</p>
+              <h2 id="overlay-title">炉芯待命</h2>
+              <p id="overlay-copy">三条外环导轨已亮。追猎者扑向小队，破炉者直冲炉芯。移动并瞄准，选对操作员与相位再出手。</p>
+              <div id="upgrade-options" class="upgrade-options" hidden>
+                <button type="button" data-upgrade="edge"><strong>刃距校准</strong><span>攻击距离 +24 · 2 熔屑</span></button>
+                <button type="button" data-upgrade="cell"><strong>熔炉扩容</strong><span>能量上限 +2 · 2 熔屑</span></button>
+                <button type="button" data-upgrade="core"><strong>炉芯补片</strong><span>修复完整度 · 3 熔屑</span></button>
+              </div>
+              <button id="primary" class="primary" type="button">启动第一波　→</button>
+              <a class="overlay-home" href="../../#games">返回游戏厅 ↗</a>
+              <a class="overlay-home" href="../?preset=ringblade#mix">组合台 ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="arena-footline">
+          <span id="message" role="status" aria-live="polite">炉芯待命。沿轨走位，锁定来敌，再切换攻击或相位。</span>
+          <span id="intent">红线 → 炉芯　琥珀线 → 小队</span>
+        </div>
+      </section>
+
+      <aside class="command-panel">
+        <div class="panel-heading"><span>OPERATORS</span><span>按 Q 切换</span></div>
+        <div class="operator-list">
+          <button type="button" class="operator-card selected" data-operator="0"><i class="operator-mark blade-mark">╱</i><span><b>弧刃</b><small>MORA · 扇斩</small></span><kbd>1</kbd></button>
+          <button type="button" class="operator-card" data-operator="1"><i class="operator-mark lance-mark">＋</i><span><b>贯线</b><small>TAL · 贯穿</small></span><kbd>2</kbd></button>
+          <button type="button" class="operator-card" data-operator="2"><i class="operator-mark ward-mark">◇</i><span><b>脉冲盾</b><small>IVA · 震荡</small></span><kbd>3</kbd></button>
+        </div>
+
+        <div class="phase-row">
+          <div><span class="section-label">CURRENT PHASE</span><b id="polarity-label">白相</b></div>
+          <button id="phase-toggle" type="button" aria-label="切换黑白相位">调相 <kbd>E</kbd></button>
+        </div>
+        <div class="meter-track"><i id="energy-meter"></i></div>
+        <p class="rule-copy">攻击消耗 1 点能量；正确相位会击穿装甲。异相命中只破甲，接着追击即可清除。</p>
+
+        <div class="panel-heading briefing-heading"><span>FIELD READOUT</span><span>THREE WAVES</span></div>
+        <div class="readout"><i class="red-swatch"></i><p><b>破炉者</b><span>沿红色轨道冲向炉芯，接触时削弱完整度。</span></p></div>
+        <div class="readout"><i class="gold-swatch"></i><p><b>追猎者</b><span>转向小队位置，近身冲撞会消耗耐久。</span></p></div>
+        <div class="readout"><i class="white-swatch"></i><p><b>留出余量</b><span>击杀回收熔屑；每波结束只能选择一项锻造。</span></p></div>
+        <div class="score-strip"><span>RECOVERED <b id="kills">00</b></span><span>BEST <b id="best">00000</b></span></div>
+      </aside>
+    </section>
+
+    <section class="controls" aria-label="游戏操作">
+      <div class="move-controls" aria-label="移动小队">
+        <span class="control-label">移动</span>
+        <div class="dpad">
+          <span></span><button data-move="up" type="button" aria-label="向上移动">↑</button><span></span>
+          <button data-move="left" type="button" aria-label="向左移动">←</button><button data-move="down" type="button" aria-label="向下移动">↓</button><button data-move="right" type="button" aria-label="向右移动">→</button>
+        </div>
+      </div>
+      <div class="action-controls">
+        <button id="attack" class="attack-button" type="button"><b>持续攻击</b><small>SPACE / 点按场景瞄准</small></button>
+        <button id="switch" type="button"><b>换操作员</b><small>Q / 当前下一位</small></button>
+        <button id="polarity-button" type="button"><b>切换相位</b><small>E / 白相 · 黑相</small></button>
+        <button id="restart" type="button"><b>重开战役</b><small>R / 从第一波开始</small></button>
+      </div>
+    </section>
+    <details class="rules-panel">
+      <summary>完整规则与操作</summary>
+      <div class="rules-copy">
+        <p><b>目标：</b>连续守住三波来袭并清空每波敌人。炉芯或小队耐久归零都会结束战役。</p>
+        <p><b>操作：</b>WASD / 方向键移动；鼠标瞄准；按住 Space 或攻击键连续出手。Q 循环三名操作员，数字 1–3 直接选择，E 切换黑白相位。触屏按住方向键移动，点战场设定瞄准方向，再按持续攻击。</p>
+        <p><b>弧刃：</b>朝瞄准方向扇斩近处目标。<b>贯线：</b>远距离攻击同一直线上的多个敌人。<b>脉冲盾：</b>近身震荡并推开一圈敌人。</p>
+        <p><b>相位：</b>攻击与敌人护甲同相时直接击穿；异相命中只会破甲，第二击清除。每次攻击消耗 1 点能量，能量缓慢恢复，击杀会返还部分能量。</p>
+        <p><b>敌人与改装：</b>破炉者沿红线冲向炉芯；追猎者追逐小队。每波清场后消耗熔屑，在刃距校准、熔炉扩容与炉芯补片中选一项。</p>
+        <p><b>暂停 / 存档：</b>P 或 Esc 暂停，切到后台会自动暂停；进度保存在当前浏览器。R 重开战役。</p>
+      </div>
+    </details>
+    <footer><span>RINGBLADE · REAL-TIME SQUAD ACTION</span><a href="../../apps/#mix">返回组合台 ↗</a></footer>
+  </main>
+</body>
+</html>

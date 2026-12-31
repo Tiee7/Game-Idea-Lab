@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#263237"/>
+      <stop offset=".46" stop-color="#11191d"/>
+      <stop offset="1" stop-color="#0c1216"/>
+    </linearGradient>
+    <radialGradient id="forge">
+      <stop stop-color="#f2c676" stop-opacity=".82"/>
+      <stop offset=".24" stop-color="#dc9560" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#e6b66e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f1eee1"/>
+      <stop offset=".44" stop-color="#a9b9b4"/>
+      <stop offset="1" stop-color="#45585b"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" x2="1">
+      <stop stop-color="#f06b53" stop-opacity="0"/>
+      <stop offset=".52" stop-color="#f06b53"/>
+      <stop offset="1" stop-color="#f06b53" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="mesh" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <path d="M0 0h48M0 0v48" fill="none" stroke="#83d6d1" stroke-opacity=".08" stroke-width="1"/>
+      <circle cx="4" cy="4" r="1.4" fill="#b3c5bc" fill-opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <rect width="1200" height="720" fill="url(#mesh)"/>
+  <ellipse cx="615" cy="360" rx="410" ry="310" fill="url(#forge)" opacity=".72"/>
+  <g fill="none" stroke-linecap="round">
+    <ellipse cx="615" cy="360" rx="470" ry="280" stroke="#39494d" stroke-width="2"/>
+    <ellipse cx="615" cy="360" rx="433" ry="254" stroke="#657274" stroke-opacity=".7" stroke-width="1.5"/>
+    <ellipse cx="615" cy="360" rx="368" ry="216" stroke="#233035" stroke-width="22"/>
+    <ellipse cx="615" cy="360" rx="355" ry="203" stroke="#718080" stroke-opacity=".7" stroke-width="1.5"/>
+    <ellipse cx="615" cy="360" rx="320" ry="184" stroke="#273338" stroke-width="1"/>
+    <path d="M615 360 201 143M615 360 1005 144M615 360 1080 360M615 360 1005 575M615 360 205 575M615 360 147 360" stroke="#f06b53" stroke-opacity=".43" stroke-width="2"/>
+    <path d="M615 360 268 181M615 360 958 180M615 360 1032 360M615 360 958 540M615 360 268 540M615 360 198 360" stroke="#e6b66e" stroke-opacity=".18" stroke-width="1" stroke-dasharray="8 11"/>
+  </g>
+  <g stroke="#e6b66e" stroke-width="3" stroke-linecap="round" opacity=".92">
+    <path d="M393 228l-20-11M423 213l-15-14M452 203l-12-17M786 203l12-17M818 213l15-14M848 228l20-11"/>
+    <path d="M393 492l-20 11M423 507l-15 14M452 517l-12 17M786 517l12 17M818 507l15 14M848 492l20 11"/>
+  </g>
+  <g filter="url(#glow)" fill="none" stroke-linecap="round">
+    <path d="M239 226C354 172 432 193 485 245" stroke="#83d6d1" stroke-width="5" opacity=".88"/>
+    <path d="M772 252C843 191 916 199 987 235" stroke="#e6b66e" stroke-width="5" opacity=".87"/>
+    <path d="M791 486C861 535 918 526 986 492" stroke="#f06b53" stroke-width="5" opacity=".88"/>
+  </g>
+  <circle cx="615" cy="360" r="122" fill="#121a1e" stroke="#58696b" stroke-width="3"/>
+  <circle cx="615" cy="360" r="97" fill="none" stroke="#83d6d1" stroke-opacity=".55" stroke-width="2"/>
+  <circle cx="615" cy="360" r="73" fill="url(#forge)" stroke="#e6b66e" stroke-width="2"/>
+  <path d="M615 286 678 323 678 397 615 434 552 397 552 323Z" fill="#202c30" stroke="#c9d0c5" stroke-width="2"/>
+  <path d="M615 314 655 337 655 383 615 406 575 383 575 337Z" fill="#303e40" stroke="#e6b66e" stroke-width="2"/>
+  <path d="M615 331 641 360 615 389 589 360Z" fill="#e6b66e" stroke="#f7dfad" stroke-width="2" filter="url(#glow)"/>
+  <g stroke="#f3eee1" stroke-width="2" fill="#172126">
+    <path d="M340 310 354 284 368 310 354 337Z"/>
+    <path d="M870 320 887 291 904 320 887 347Z"/>
+    <path d="M708 464 725 433 742 464 725 493Z"/>
+  </g>
+  <g stroke="#83d6d1" stroke-width="2" fill="none">
+    <path d="M337 310h-24M354 281v-22M870 320h-25M887 289v-24M708 464h-24M725 431v-23"/>
+  </g>
+  <path d="M332 359c40-52 86-81 136-85" fill="none" stroke="url(#red)" stroke-width="15" opacity=".76"/>
+  <path d="M756 280c76 18 134 53 179 99" fill="none" stroke="url(#red)" stroke-width="3" opacity=".72"/>
+  <g fill="#d7ddd4" opacity=".84">
+    <circle cx="145" cy="105" r="3"/><circle cx="1056" cy="102" r="2"/><circle cx="1111" cy="624" r="3"/>
+    <circle cx="128" cy="610" r="2"/><circle cx="1040" cy="650" r="1.5"/><circle cx="599" cy="88" r="2"/>
+  </g>
+  <g fill="none" stroke="#e8e4d8" stroke-opacity=".48" stroke-width="1">
+    <path d="M62 660h130M62 655v10M192 655v10"/>
+    <path d="M1008 60h130M1008 55v10M1138 55v10"/>
+    <path d="M1115 635h26v26h-26zM1128 640v16M1120 648h16"/>
+  </g>
+</svg>

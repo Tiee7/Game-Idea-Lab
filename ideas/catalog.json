@@ -4615,5 +4615,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.ringblade",
+    "kind": "idea",
+    "title": "轨刃协议",
+    "description": "切换三名操作员守住环形熔炉。黑白相位决定一击能否击穿外甲，有限能量与回收熔屑让三波短战每次都要改写截击顺序。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.slash",
+      "gene.toggle",
+      "gene.aim",
+      "gene.squad",
+      "gene.budget",
+      "gene.clear",
+      "gene.production",
+      "gene.exhausted",
+      "gene.abstract",
+      "gene.operator",
+      "gene.track",
+      "gene.protect",
+      "gene.tension",
+      "gene.binary",
+      "gene.fast",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

@@ -445,9 +445,14 @@
     {
       "slot": 118,
       "game_id": "gdd.inkward"
+    },
+    {
+      "slot": 119,
+      "game_id": "gdd.ringblade"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.ringblade"
   ]
 }
