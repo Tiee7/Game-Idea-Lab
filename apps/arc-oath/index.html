@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08131c" />
+    <meta name="description" content="率领四名星图员，在扩张的线框星域中与逐场变化的决斗者交锋。" />
+    <title>弧域誓线 · 星图第 121 案</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../game.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../fullscreen.js"></script>
+    <script src="../vendor/phaser.min.js"></script>
+    <script type="module" src="play.js"></script>
+  </head>
+  <body>
+    <main class="app stage">
+      <header><div class="top masthead">
+        <a class="brand" href="../../#games" aria-label="返回游戏厅">GIL <span>FIELD STUDIES / 121</span></a>
+        <div class="title-lockup">
+          <p class="eyebrow">STAR MAP CAMPAIGN · 06 DUELS</p>
+          <h1>弧域誓线</h1>
+          <p class="lede">一轮三道命令。护印、射线与中枢，不能同时放任。</p>
+        </div>
+        <nav class="nav header-actions" aria-label="游戏工具">
+          <a class="small-button combo-link" href="../?preset=arc-oath#mix">组合台</a>
+          <button id="pause" class="small-button" type="button" aria-pressed="false">暂停</button>
+          <button id="restart" class="small-button" type="button">重开战役</button>
+        </nav>
+      </div></header>
+
+      <section class="status-strip" aria-label="战役状态">
+        <div><span>CHAPTER</span><b id="chapter-name">集结</b></div>
+        <div><span>DUEL</span><b id="wave-count">待启</b></div>
+        <div><span>RELAY</span><b id="core-status">● ● ● ● ●</b></div>
+        <div><span>ROUND</span><b id="round-status">—</b></div>
+        <div><span>ORDERS</span><b id="order-status">0 / 3</b></div>
+      </section>
+
+      <section class="play-layout">
+        <div class="board-shell">
+          <div class="board-topline"><span id="phase-label">星图尚未展开</span><span id="board-label">7 × 7 / 安全航道</span></div>
+          <div id="arena" class="arena" role="application" aria-label="弧域誓线战术星图"></div>
+          <div class="board-foot">
+            <span><i class="legend-dot ally"></i>星图员</span>
+            <span><i class="legend-dot seal"></i>当前护印</span>
+            <span><i class="legend-dot threat"></i>预告脉冲</span>
+            <span id="formation-note">四方编队 · 每轮三道命令</span>
+          </div>
+        </div>
+
+        <aside class="command-panel">
+          <section class="opponent-card" aria-label="对手与护印顺序">
+            <div class="panel-head"><span>RIVAL / 交锋记录</span><span id="pattern-name">未接敌</span></div>
+            <div class="opponent-heading">
+              <div class="opponent-sigil" aria-hidden="true"><span id="opponent-mark">◈</span></div>
+              <div><p class="eyebrow">当前对手</p><h2 id="rival-name">未接敌</h2><p id="rival-copy">三枚护印必须按序击穿。</p></div>
+            </div>
+            <div class="seal-track" id="seal-track" aria-label="护印击破顺序">
+              <span class="seal-step current"><b>01</b><i>—</i></span>
+              <span class="seal-step"><b>02</b><i>—</i></span>
+              <span class="seal-step"><b>03</b><i>—</i></span>
+            </div>
+            <div class="intent-row"><span class="intent-mark">!</span><p id="intent-copy">红线会显示对手下一束脉冲的方向。</p></div>
+          </section>
+
+          <section class="crew-section">
+            <div class="section-heading"><h2>星图班底</h2><span id="crew-count">四人 · 三道命令</span></div>
+            <div id="crew" class="crew-grid" aria-label="选择下令队员"></div>
+          </section>
+
+          <section class="order-console" aria-label="队员命令">
+            <div class="section-heading"><h2>下达命令</h2><span id="selected-label">先选一位队员</span></div>
+            <div class="mode-row">
+              <button id="mode-glide" class="mode-button active" type="button" aria-pressed="true"><b>滑行</b><span>沿线推进</span></button>
+              <button id="mode-fire" class="mode-button" type="button" aria-pressed="false"><b>瞄准</b><span>单次开火</span></button>
+            </div>
+            <div class="aim-console">
+              <div class="dpad" aria-label="选择方向">
+                <span class="dpad-space"></span><button data-dir="N" aria-label="北方向" type="button">↑</button><span class="dpad-space"></span>
+                <button data-dir="W" aria-label="西方向" type="button">←</button><button data-dir="S" aria-label="南方向" type="button">↓</button><button data-dir="E" aria-label="东方向" type="button">→</button>
+              </div>
+              <div class="support-actions">
+                <button id="guard" class="support-button" type="button"><b>守炬</b><span>拦截本轮脉冲</span></button>
+                <button id="insight" class="support-button" type="button"><b>读招</b><span>预看后续轨迹</span></button>
+              </div>
+            </div>
+            <div id="brake-tools" class="brake-tools" hidden>
+              <label for="stop-after">刹停格数</label><input id="stop-after" type="range" min="1" max="4" value="2" />
+              <button id="brake-toggle" type="button" aria-pressed="false">选择途中停点</button>
+            </div>
+            <button id="cancel-preview" class="cancel-preview" type="button" hidden>取消预览</button>
+            <div id="message" class="message" role="status" aria-live="polite">按「开始战役」展开星图。四名队员全员参战，每轮三人行动、一人待命。</div>
+          </section>
+
+          <details class="rules-card">
+            <summary>规则与操作</summary>
+            <div class="rules-copy">
+              <p>四名队员全员参战，每轮给三人各下达一道命令，第四人待命。当前护印一轮只开放一次射击机会，按 01→02→03 顺序击破。瞄准射线必须在同一行或列，障石会挡住射击。</p>
+              <p>方向键选择滑行或瞄准。队员沿空线滑到第一个障碍前；刹轨手每场能选一次途中停点。每轮用守炬挡住红色预告脉冲，或冒险把命令留给机动和读招。</p>
+              <p>每场最多五轮。六场分三幕，星图从 7×7 扩到 9×9 再到 11×11。每两场后选择一项永久改装；中枢熄灭或五轮未能击破护印时，可以消耗共鸣复起重试。</p>
+            </div>
+          </details>
+        </aside>
+      </section>
+
+      <footer class="page-footer"><span>ARC OATH / TACTICAL RPG · 自动续战保存在当前浏览器</span><a href="../?preset=arc-oath#mix">查看 16 维组合 ↗</a></footer>
+    </main>
+
+    <dialog id="overlay" class="overlay">
+      <div class="overlay-card">
+        <p id="overlay-kicker" class="eyebrow">FIELD BRIEF / 121</p>
+        <h2 id="overlay-title">弧域等待指令</h2>
+        <p id="overlay-copy">六场决斗将逐幕扩张。每轮只能下达三道命令：让谁射击、谁守住中枢、谁去读招？</p>
+        <div id="overlay-upgrades" class="upgrade-options" hidden>
+          <button data-upgrade="brake" type="button"><strong>磁轨刹扣</strong><span>全队多一次途中刹停</span></button>
+          <button data-upgrade="prism" type="button"><strong>白棱导镜</strong><span>多一次射线穿障</span></button>
+          <button data-upgrade="read" type="button"><strong>远距星尺</strong><span>读招多显示一道轨迹</span></button>
+        </div>
+        <div class="overlay-actions">
+          <button id="primary" class="primary" type="button">开始战役　→</button>
+          <button id="secondary" class="secondary" type="button" hidden>稍后</button>
+        </div>
+        <div class="overlay-links"><a href="../../#games">返回游戏厅 ↗</a><a href="../?preset=arc-oath#mix">组合台 ↗</a></div>
+      </div>
+    </dialog>
+  </body>
+</html>

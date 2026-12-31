@@ -15,6 +15,12 @@ def verify(page, base, names):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('response', lambda r: errors.append((r.url, r.status)) if r.status >= 400 else None)
     page.set_default_timeout(30000)
+
+    def launch_open_dialog():
+        if page.locator('dialog[open]').count():
+            page.locator('#primary').click()
+            page.wait_for_function("!document.querySelector('dialog[open]')")
+
     genes = {g['id']: g for g in read('genes/catalog')}
     dimensions = [d['id'] for d in read('taxonomy/dimensions')]
     draws = {d['n']: d for d in read('ideas/draws')['draws']}
@@ -49,6 +55,7 @@ def verify(page, base, names):
         for width in (1280, 768, 375, 320):
             page.set_viewport_size(dict(width=width, height=840))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (slug,width)
+        launch_open_dialog()
         page.click(f'a[href="../?preset={slug}#mix"]')
         page.wait_for_selector(f'[data-preset="{slug}"][aria-current=true]')
         assert page.input_value('#presetSelect') == slug
@@ -63,6 +70,7 @@ def verify(page, base, names):
         page.click(f'#pickList [data-value="{slug}"]')
         page.click(f'#presets a[href="{slug}/index.html"]')
         page.wait_for_selector('.stage')
+        launch_open_dialog()
         page.click('a[href="../../#games"]')
         page.wait_for_selector('.game')
         page.click('a[href="apps/"]')
@@ -72,6 +80,7 @@ def verify(page, base, names):
         page.click('#saved a.play')
         page.wait_for_selector('.stage')
         assert doc['title'] in page.title()
+        launch_open_dialog()
         page.click('a[href="../../#games"]')
         page.wait_for_selector('.game')
         assert not errors,errors

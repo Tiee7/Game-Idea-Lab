@@ -455,9 +455,14 @@
     {
       "slot": 120,
       "game_id": "gdd.silentworks"
+    },
+    {
+      "slot": 121,
+      "game_id": "gdd.arc-oath"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.arc-oath"
   ]
 }

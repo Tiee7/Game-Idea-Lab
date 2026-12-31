@@ -4681,5 +4681,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.arc-oath",
+    "kind": "idea",
+    "title": "弧域誓线",
+    "description": "率领四名职能互异的星图员，在逐幕扩张的星域中迎战六名决斗者。每轮只能下达三道命令：按序击穿护印、挡下预告脉冲、抢占下一条射线，谁待命由你决定。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.rpg",
+      "gene.glide",
+      "gene.aim",
+      "gene.duel",
+      "gene.unique",
+      "gene.order",
+      "gene.expand",
+      "gene.exhausted",
+      "gene.abstract",
+      "gene.commander",
+      "gene.grid",
+      "gene.protect",
+      "gene.insight",
+      "gene.diagram",
+      "gene.wave",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]
