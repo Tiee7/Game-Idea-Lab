@@ -9,6 +9,7 @@ import {
   coverage,
   create,
   isWindowOpen,
+  restore,
   start,
   stateValid,
   step,
@@ -114,6 +115,21 @@ test("prismwarden: invalid build, early guard and malformed state leave the camp
   assert.equal(earlyGuard.guarded, false);
   assert.equal(stateValid(state), true);
   assert.equal(stateValid({ ...state, spark: 88 }), false);
+});
+
+test("prismwarden: local snapshots resume the same network and refresh an open window safely", () => {
+  let state = start(create(110), 0);
+  state = step(state, { type: "build", x: 3, y: 2 }, 0);
+  state = advance(state, BEAT_MS * 3);
+  const saved = JSON.parse(JSON.stringify(state));
+  assert.equal(stateValid(saved), true);
+  const resumed = restore(saved, 12000);
+  assert.equal(resumed.phase, "active");
+  assert.equal(resumed.lastBeatAt, 12000);
+  assert.equal(resumed.windowAt, 12000);
+  assert.deepEqual(resumed.barriers, state.barriers);
+  assert.equal(isWindowOpen(resumed, 12001), true);
+  assert.equal(restore({ ...saved, spark: 99 }, 12000).phase, "ready");
 });
 
 test("prismwarden: the charged phase surge crosses one barrier once per wave", () => {

@@ -80,11 +80,11 @@ python apps/reel_smoke.py
 
 ## 棱幕守印 · #110 制作中
 
-从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/prismwarden/)进入，或本地服务打开 `apps/prismwarden/`。沿七乘七棋盘滑行，把白黑棱幕接到中央星核；斗士亮出冲击边后，在闪灯窗口守势或贴近反击。连通棱幕能挡同相冲击并回收电容，拆墙可脱困，相位冲刺每波可用一次。
+从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/prismwarden/)进入，或本地服务打开 `apps/prismwarden/`。沿七乘七棋盘滑行，把白黑棱幕接到中央星核；斗士亮出冲击边后，在闪灯窗口守势或贴近反击。连通棱幕能挡同相冲击并回收电容，拆墙可脱困，相位冲刺每波可用一次。浏览器会自动保存当前战局，刷新后可续接。
 
 桌面按方向键 / WASD 滑行，B 搭幕、T 调相、X 拆幕，数字 2 选冲刺，空格守势，F 贴身反击，Esc 重开。手机点工具后点棋盘操作，并用方向键滑行或冲刺。离开标签页时拍钟暂停。完整固定组合见[抽签门禁](../ideas/production-110.md)，本作仍在逐项验收。
 
-`node --test apps/prismwarden.test.mjs` 检查固定种子、滑行阻挡、棱幕连通和产能、相位、守势窗口、冲击结算与冲刺。`python apps/prismwarden/smoke.py` 检查五档宽度、手机触控搭幕、守势推进、重开和滑行；`python apps/capture.py prismwarden` 通过真实操作生成两张实机图。最终发布前还会核对组合台往返、公网入口与离线包。
+`node --test apps/prismwarden.test.mjs` 检查固定种子、滑行阻挡、棱幕连通和产能、相位、守势窗口、冲击结算、冲刺与存档续接。`python apps/prismwarden/smoke.py` 和 `python apps/prismwarden/smoke.py --public` 检查五档宽度、触屏建幕、刷新续接、守势推进、重开和滑行；`python apps/capture.py prismwarden` 通过真实操作生成两张实机图。完整逐项结果见[验收记录](prismwarden/acceptance.md)。
 
 ## 动作射击专场
 

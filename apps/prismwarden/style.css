@@ -104,6 +104,7 @@ button { color:inherit; font:inherit; }
 .seal[data-active="true"] { box-shadow:inset 2px 0 #dfc99b; background:rgba(217,182,135,.08); }
 .seal[data-phase="black"][data-active="true"] { box-shadow:inset 2px 0 #c8a4ef; background:rgba(200,164,239,.08); }
 .beat-readout { display:flex; justify-content:space-between; gap:9px; margin-top:10px; color:#8d999f; font:9px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; }
+.save-status { margin:6px 0 0; color:#73828a; font-size:9px; line-height:1.45; }
 #windowMetric[data-open="true"] { color:#e8c995; }
 .rules-panel { margin-top:14px; border:1px solid var(--pr-line); background:rgba(21,28,36,.75); }
 .rules-panel summary { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:52px; padding:0 17px; color:#d8e0e1; cursor:pointer; list-style:none; }

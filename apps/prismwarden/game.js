@@ -78,6 +78,17 @@ export function start(state, now = 0) {
   return next;
 }
 
+export function restore(saved, now = 0) {
+  if (!stateValid(saved)) return create(Number.isSafeInteger(saved?.seed) ? saved.seed : 110);
+  const next = clone(saved);
+  if (next.phase === "active") {
+    next.lastBeatAt = Number.isFinite(now) ? now : 0;
+    next.windowAt = next.warningSide && next.beat % 4 === 3 ? next.lastBeatAt : -Infinity;
+    next.message = "本机存档已续接。检查棱幕和电容，继续守印。";
+  }
+  return next;
+}
+
 export function connectedBarriers(state) {
   const barriers = new Set(state.barriers.map((item) => keyOf(item)));
   const connected = new Set();
@@ -326,7 +337,12 @@ export function stateValid(state) {
       !Number.isInteger(state.beat) || state.beat < 0 || !["white", "black"].includes(state.light) ||
       !Number.isInteger(state.core) || state.core < 0 || state.core > MAX_CORE ||
       !Number.isInteger(state.spark) || state.spark < 0 || state.spark > MAX_SPARK ||
-      !Array.isArray(state.barriers) || !Array.isArray(state.obstacles) || typeof state.message !== "string") return false;
+      !Array.isArray(state.barriers) || !Array.isArray(state.obstacles) || typeof state.message !== "string" ||
+      (state.warningSide !== null && !Object.hasOwn(SOCKETS, state.warningSide)) ||
+      !Number.isFinite(state.lastBeatAt) ||
+      (state.windowAt !== null && !Number.isFinite(state.windowAt) && state.windowAt !== -Infinity) ||
+      !Number.isInteger(state.rival?.health) || state.rival.health < 0 || state.rival.health > 3 ||
+      typeof state.rival?.stunned !== "boolean" || typeof state.guarded !== "boolean") return false;
   const points = new Set();
   for (const point of [...state.barriers, ...state.obstacles, state.player, state.rival]) {
     if (!point || !Number.isInteger(point.x) || !Number.isInteger(point.y) || !inBounds(point)) return false;

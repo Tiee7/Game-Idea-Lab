@@ -6,7 +6,9 @@ import {
   coverage,
   create,
   isWindowOpen,
+  restore,
   start,
+  stateValid,
   step,
 } from "./game.js";
 
@@ -17,7 +19,18 @@ const sides = ["north", "east", "south", "west"];
 const sideName = { north: "北门", east: "东门", south: "南门", west: "西门" };
 const modeName = { glide: "滑行", build: "搭幕", tune: "调相", dismantle: "拆幕", surge: "冲刺" };
 const phaseName = { white: "白相", black: "黑相" };
+const storeKey = "game-idea-lab.prismwarden.110";
+let saveMessage = "本机进度会自动保存";
 let state = create(110);
+try {
+  const stored = JSON.parse(localStorage.getItem(storeKey));
+  if (stateValid(stored) && stored.phase !== "ready") {
+    state = restore(stored, performance.now());
+    saveMessage = "已从本机存档续接";
+  }
+} catch {
+  saveMessage = "无法读取本机存档";
+}
 let mode = "glide";
 let hover = null;
 let frame = null;
@@ -424,6 +437,17 @@ function selectMode(nextMode) {
   draw();
 }
 
+function persist() {
+  if (state.phase === "ready") return;
+  try {
+    localStorage.setItem(storeKey, JSON.stringify(state));
+    saveMessage = "本机进度已自动保存";
+  } catch {
+    saveMessage = "此浏览器未允许本机存档";
+  }
+  $("saveStatus").textContent = saveMessage;
+}
+
 function updatePanel(now = performance.now()) {
   const labels = { ready: "待启印", active: "守印中", won: "守印完成", lost: "星核失守" };
   const active = state.phase === "active";
@@ -445,6 +469,7 @@ function updatePanel(now = performance.now()) {
   const windowText = state.guarded ? "守势已架" : open ? "守势窗口" : state.warningSide ? "冲击在途" : "等待蓄击";
   $("windowMetric").textContent = windowText;
   $("windowMetric").dataset.open = String(open);
+  $("saveStatus").textContent = saveMessage;
   $("guard").classList.toggle("is-armed", state.guarded);
   $("guard").disabled = !open || !active || state.guarded;
   const distance = Math.abs(state.player.x - state.rival.x) + Math.abs(state.player.y - state.rival.y);
@@ -488,6 +513,7 @@ function updatePanel(now = performance.now()) {
 function act(command) {
   if (state.phase !== "active") return;
   state = step(state, command, performance.now());
+  persist();
   updatePanel();
 }
 
@@ -524,6 +550,12 @@ function boardAction(point) {
 }
 
 function reset() {
+  try {
+    localStorage.removeItem(storeKey);
+    saveMessage = "已重开，本机进度已清除";
+  } catch {
+    saveMessage = "此浏览器未允许清除本机存档";
+  }
   state = create(110);
   selectMode("glide");
   updatePanel();
@@ -531,7 +563,11 @@ function reset() {
 
 function tick() {
   if (document.visibilityState === "visible") {
-    state = advance(state, performance.now());
+    const next = advance(state, performance.now());
+    if (next !== state) {
+      state = next;
+      persist();
+    }
     updatePanel();
   }
   frame = window.setTimeout(tick, 70);
@@ -540,6 +576,7 @@ function tick() {
 $("start").addEventListener("click", () => {
   if (state.phase === "won" || state.phase === "lost") state = create(110);
   state = start(state, performance.now());
+  persist();
   updatePanel();
 });
 $("reset").addEventListener("click", reset);
