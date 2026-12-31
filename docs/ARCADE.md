@@ -1,8 +1,8 @@
 # 游戏目录
 
-共收录 114 款可玩原型；其中 108 款已验收计入 300 款制作目标，#106《双极环域》和 #110《棱幕守印》制作中，分类覆盖 75/76。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
+共收录 114 款可玩原型；其中 109 款已验收计入 300 款制作目标，#106《双极环域》制作中，分类覆盖 75/76。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
 
-本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 3 款独立实现的射击原型，以及 #63–65 三款新作。下方的[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)收录 #66–95，按视角分别列出 15 款单人即时战斗；#96–110 的新作按编号排列，其中 #106 和 #110 仍在逐款验收。游戏厅采用多种分类标签，便于查找。
+本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 3 款独立实现的射击原型，以及 #63–65 三款新作。下方的[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)收录 #66–95，按视角分别列出 15 款单人即时战斗；#96–110 的新作按编号排列，其中 #106 仍在制作。游戏厅采用多种分类标签，便于查找。
 
 |抽签号|作品|分类|技术|模式|玩法|实机图|
 |---|---|---|---|---|---|---|
@@ -217,8 +217,10 @@
 |---:|---|---|---|---|---|
 |109|[翻轨货场](https://tiee7.github.io/Game-Idea-Lab/apps/switchyardparty/)|[派对 / 合作](../apps/switchyardparty/spec.json) · [验收](../apps/switchyardparty/acceptance.md)|Three.js|本地双队 · 3 波货运竞速|两队轮流驾驶叉车抢运符材；隐藏收货门轮换，铺通产线、越障与交货争夺行动配额。|[1](../apps/shots/switchyardparty-1.png) · [2](../apps/shots/switchyardparty-2.png)|
 
-## #110 · 棱幕守印（制作中）
+## #110 · 棱幕守印（已验收）
 
 |编号|试玩|分类与策划|模式|玩法|实机图|
 |---:|---|---|---|---|---|
 |110|[棱幕守印](https://tiee7.github.io/Game-Idea-Lab/apps/prismwarden/)|[战术策略](../apps/prismwarden/spec.json) · [抽签门禁](../ideas/production-110.md)|Canvas 2D|单人 · 五次冲击 / 节拍防御|沿七乘七方格搭接白黑棱幕，分配电容守住星核；镜面斗士每四拍换边冲击，闪灯窗口内可以守势或贴身反击。|[1](../apps/shots/prismwarden-1.png) · [2](../apps/shots/prismwarden-2.png)|
+
+12 项规则测试、本机与公开 Pages 触屏流程、刷新续接、组合台往返、两张实机截图、114 款离线包及断网入口均通过。逐项证据见[验收记录](../apps/prismwarden/acceptance.md)。

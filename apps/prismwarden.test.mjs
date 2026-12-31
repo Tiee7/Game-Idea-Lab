@@ -106,6 +106,20 @@ test("prismwarden: three unblocked impacts break the core and freeze the arena",
   assert.equal(advance(state, BEAT_MS * 20), state);
 });
 
+test("prismwarden: three timed counters win the five-impact defense without losing core", () => {
+  let state = start(create(110), 0);
+  for (let counter = 0; counter < 3; counter += 1) {
+    const windowAt = state.lastBeatAt + BEAT_MS * 3;
+    state = advance(state, windowAt);
+    assert.equal(isWindowOpen(state, windowAt), true);
+    state = step(state, { type: "guard" }, windowAt + 1);
+    state = advance(state, windowAt + BEAT_MS);
+  }
+  assert.equal(state.phase, "won");
+  assert.equal(state.rival.health, 0);
+  assert.equal(state.core, 3);
+});
+
 test("prismwarden: invalid build, early guard and malformed state leave the campaign unchanged", () => {
   let state = start(create(110), 0);
   const invalidBuild = step(state, { type: "build", x: 0, y: 0 }, 0);

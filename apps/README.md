@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [114 款原型](../docs/ARCADE.md)，其中 108 款已计入 300 款验收，#106《双极环域》和 #110《棱幕守印》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 108 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [114 款原型](../docs/ARCADE.md)，其中 109 款已计入 300 款验收，#106《双极环域》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 109 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -78,11 +78,11 @@ python apps/reel_smoke.py
 
 `node --test apps/glowrail.test.mjs` 检查 12 项线路、产出、派遣、裂隙、守护、扩张和持久升级规则。`python apps/glowrail/smoke.py` 和 `python apps/glowrail/smoke.py --public` 分别检查本地与公开大厅入口、触屏操作、完整三层通关、失败重开和五档屏宽。`python apps/series_smoke.py glowrail`、`python apps/portrait_smoke.py glowrail` 与 `python tools/offline_smoke.py /tmp/Game-Idea-Lab.html glowrail` 检查大厅、组合台、竖屏和断网试玩。完整证据见[验收记录](glowrail/acceptance.md)。
 
-## 棱幕守印 · #110 制作中
+## 棱幕守印 · #110 已验收
 
 从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/prismwarden/)进入，或本地服务打开 `apps/prismwarden/`。沿七乘七棋盘滑行，把白黑棱幕接到中央星核；斗士亮出冲击边后，在闪灯窗口守势或贴近反击。连通棱幕能挡同相冲击并回收电容，拆墙可脱困，相位冲刺每波可用一次。浏览器会自动保存当前战局，刷新后可续接。
 
-桌面按方向键 / WASD 滑行，B 搭幕、T 调相、X 拆幕，数字 2 选冲刺，空格守势，F 贴身反击，Esc 重开。手机点工具后点棋盘操作，并用方向键滑行或冲刺。离开标签页时拍钟暂停。完整固定组合见[抽签门禁](../ideas/production-110.md)，本作仍在逐项验收。
+桌面按方向键 / WASD 滑行，B 搭幕、T 调相、X 拆幕，数字 2 选冲刺，空格守势，F 贴身反击，Esc 重开。手机点工具后点棋盘操作，并用方向键滑行或冲刺。离开标签页时拍钟暂停。完整固定组合见[抽签门禁](../ideas/production-110.md)，逐项证据见[验收记录](prismwarden/acceptance.md)。
 
 `node --test apps/prismwarden.test.mjs` 检查固定种子、滑行阻挡、棱幕连通和产能、相位、守势窗口、冲击结算、冲刺与存档续接。`python apps/prismwarden/smoke.py` 和 `python apps/prismwarden/smoke.py --public` 检查五档宽度、触屏建幕、刷新续接、守势推进、重开和滑行；`python apps/capture.py prismwarden` 通过真实操作生成两张实机图。完整逐项结果见[验收记录](prismwarden/acceptance.md)。
 

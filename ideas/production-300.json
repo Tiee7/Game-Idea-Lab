@@ -162,7 +162,8 @@
     "gdd.mistcrown",
     "gdd.glowrail",
     "gdd.furnacewhisper",
-    "gdd.switchyardparty"
+    "gdd.switchyardparty",
+    "gdd.prismwarden"
   ],
   "reserved_slots": [
     {
@@ -407,7 +408,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.prismwarden"
+    "gdd.bipolar"
   ]
 }
