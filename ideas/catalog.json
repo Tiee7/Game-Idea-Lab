@@ -4290,7 +4290,7 @@
     "id": "idea.switchyardparty",
     "kind": "idea",
     "title": "翻轨货场",
-    "description": "两支本地叉车小队争夺符炉货箱。每波北 / 南收货符门暗中轮换，输送带可跨波保留，迫使两队重接产线、越障并抢运。",
+    "description": "两支本地叉车小队争夺符炉货箱。每波收货符门暗中轮换，输送带可跨波保留，迫使两队重接生产线路、越障和抢运。",
     "schema_version": 1,
     "version": 1,
     "status": "active",
