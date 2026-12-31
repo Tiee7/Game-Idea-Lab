@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11151b">
+  <meta name="description" content="在白黑相位交替的棱镜庭里搭建护幕，守住星核并击退镜面斗士。">
+  <title>棱幕守印 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="prismwarden">
+  <header class="site-header">
+    <div class="top">
+      <a class="brand" href="../../#games"><span aria-hidden="true">↗</span> 游戏厅</a>
+      <div class="header-tag">GAME IDEA LAB <i></i> PRISM VAULT 10</div>
+      <nav class="nav" aria-label="游戏导航">
+        <a class="back-link" href="../?preset=prismwarden#mix">组合方案 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="intro-title">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> 战术策略 · 棱幕工造 · 单人节拍防御</p>
+        <h1>棱幕守印</h1>
+      <p class="subtitle">沿七乘七方格滑行，为星核搭起连通的白黑棱幕。镜面斗士每四拍冲击一次；守住五次冲击，或在闪灯窗口里反击三次。</p>
+      </div>
+      <div class="brief-stamp" aria-label="战役概要">
+        <span>镜庭防线</span><strong>05 <i>—</i> 波</strong>
+        <span>OPERATOR / PV-110</span>
+      </div>
+    </section>
+
+    <section class="workbench" aria-label="棱幕守印战场与控制台">
+      <section class="arena-panel" aria-label="棱幕方格战场">
+        <div class="arena-head">
+          <div class="status-line"><span id="statusLamp" class="status-lamp"></span><strong id="status">待启印</strong><span class="divider">/</span><span id="waveLabel">冲击 01 / 05</span></div>
+          <button id="reset" class="small-button" type="button">重开</button>
+        </div>
+        <div class="arena-wrap stage" id="stage">
+          <canvas id="field" aria-label="七乘七棱镜庭方格场景，点击格子进行搭建、调相或滑行"></canvas>
+          <div class="field-vignette" aria-hidden="true"></div>
+          <div class="field-readout"><span id="phaseStamp"><i></i> WHITE PHASE</span><span id="fieldHint">格线 07 × 07 · 中央星核</span></div>
+          <div id="coverLayer" class="cover-layer">
+            <div class="cover-card">
+              <p class="start-code">PRISM VAULT / SECTOR 10</p>
+              <h2 id="coverTitle">棱幕待启</h2>
+              <p id="coverText">镜面斗士每四拍冲击当前侧门。接入棱幕、读准闪灯，在节拍窗口里守势或反击。</p>
+              <button id="start" class="primary-button" type="button">开始守印 <span>→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="telemetry">
+          <div class="metric"><span>星核耐久</span><strong id="coreMetric">03 <small>/ 03</small></strong></div>
+          <div class="metric"><span>镜面斗士</span><strong id="rivalMetric">03 <small>/ 03</small></strong></div>
+          <div class="metric"><span>当前相位</span><strong id="phaseMetric">白相</strong></div>
+          <div class="metric"><span>电容</span><strong id="sparkMetric">03 <small>/ 05</small></strong></div>
+        </div>
+        <p id="message" class="arena-message" aria-live="polite">方向键沿直线滑行；连通两片以上棱幕后，每第二拍产出一格电容。</p>
+      </section>
+
+      <aside class="control-panel" aria-label="守印者控制台">
+        <section class="panel-section">
+          <div class="section-heading"><div><p class="section-kicker">WARDEN'S CONSOLE</p><h2>工具与站位</h2></div><span id="modeBadge" class="mode-badge">滑行</span></div>
+          <p class="microcopy">选工具后点棋盘。滑行会沿直线走到第一个阻挡物。</p>
+          <div class="tool-grid" role="group" aria-label="选择守印工具">
+            <button class="tool-button is-active" data-mode="glide" type="button" aria-pressed="true"><span class="tool-glyph">↗</span><span><strong>滑行</strong><small>撞停转向</small></span></button>
+            <button class="tool-button" data-mode="build" type="button" aria-pressed="false"><span class="tool-glyph">◇</span><span><strong>搭幕</strong><small>连接电网</small></span></button>
+            <button class="tool-button" data-mode="tune" type="button" aria-pressed="false"><span class="tool-glyph">◑</span><span><strong>调相</strong><small>白 / 黑翻转</small></span></button>
+            <button class="tool-button" data-mode="dismantle" type="button" aria-pressed="false"><span class="tool-glyph">⤺</span><span><strong>拆幕</strong><small>回收电容</small></span></button>
+          </div>
+          <div class="direction-pad" role="group" aria-label="滑行或冲刺方向">
+            <button type="button" data-direction="north" aria-label="向上">↑</button>
+            <button type="button" data-direction="west" aria-label="向左">←</button>
+            <span aria-hidden="true">方向</span>
+            <button type="button" data-direction="east" aria-label="向右">→</button>
+            <button type="button" data-direction="south" aria-label="向下">↓</button>
+          </div>
+          <div class="combat-actions">
+            <button id="guard" class="action-button guard-button" type="button"><span><strong>守势</strong><small>窗口内按下，弹开冲击</small></span><kbd>空格</kbd></button>
+            <button id="strike" class="action-button" type="button"><span><strong>节拍反击</strong><small>贴近斗士，窗口内出手</small></span><kbd>F</kbd></button>
+            <button id="surge" class="action-button surge-button" data-mode="surge" type="button" aria-pressed="false"><span><strong>相位冲刺</strong><small>选中后按方向，每波一次</small></span><kbd>2 电容</kbd></button>
+          </div>
+          <p id="controlHint" class="control-hint">方向键 / WASD：沿行列滑行。B 搭幕，T 调相，X 拆幕。</p>
+        </section>
+
+        <section class="panel-section network-section">
+          <div class="section-heading"><div><p class="section-kicker">POWER NETWORK</p><h2>全域封印</h2></div><span id="coverageCount" class="section-count">0 / 4 接通</span></div>
+          <p class="microcopy">四个侧门接入星核才算全域覆盖；白 / 黑相只挡住匹配的当前冲击。</p>
+          <div id="sealList" class="seal-list"></div>
+          <div class="beat-readout"><span id="beatMetric">第 00 拍</span><span id="windowMetric">等待蓄击</span></div>
+        </section>
+      </aside>
+    </section>
+
+    <details class="rules-panel" id="rules">
+      <summary><span>守印手册</span><span class="rules-subtitle">完整规则与按键</span></summary>
+      <div class="rules-copy">
+        <article><h3>目标与胜负</h3><p>中央星核初始有三点耐久，镜面斗士有三枚棱核。斗士每四拍冲击一个侧向封印；正确相位且接入电网的护幕会挡下冲击。星核耗尽三点耐久时失败；击毁斗士三枚棱核，或守住五次冲击时获胜。</p></article>
+        <article><h3>滑行与搭建</h3><p>方向键 / WASD 让术匠沿直线滑行，直到撞到边界、障碍、斗士、星核或棱幕。搭幕点空格，必须贴着星核或既有连通棱幕，花一格电容。连接两片以上护幕后，每第二拍产生一格电容，最多五格。拆除任意棱幕返还一格电容。</p></article>
+        <article><h3>相位与节拍</h3><p>封印有白 / 黑两种相位，每次成功守住冲击后自动切换。侧门棱幕只有接入电网且与当前相位一致时才会挡击；用调相工具点选棱幕，花一格电容换色。灯亮后会给出冲击方向，闪烁时按守势可弹开一击并伤到斗士。贴近斗士后可在同一窗口发动节拍反击。</p></article>
+        <article><h3>脱困与长战役</h3><p>固定石块、障碍和棱幕会阻断滑行。相位冲刺每波可用一次，消耗两格电容，直线越过一格并可击碎棱幕；落点必须安全。打破阻挡、拆幕或改换方向都能恢复路线。每波斗士会改换冲击侧，场地障碍按固定种子变化；切后台会暂停拍钟。</p></article>
+      </div>
+    </details>
+    <footer class="footer-note"><span>FIELD REPORT / PRISM VAULT 10</span><span>搭起棱幕 · 守住核心 · 反击镜像</span></footer>
+  </main>
+  <script src="../fullscreen.js"></script>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

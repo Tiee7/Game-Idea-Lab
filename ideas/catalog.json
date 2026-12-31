@@ -4318,5 +4318,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.prismwarden",
+    "kind": "idea",
+    "title": "棱幕守印",
+    "description": "一名守印术匠沿七乘七方格滑行，搭建连通的白黑棱幕，预测镜面斗士的冲击方向，在电容与生路之间选择建网、调相、守势或反击。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.strategy",
+      "gene.glide",
+      "gene.build",
+      "gene.duel",
+      "gene.beatclock",
+      "gene.cover",
+      "gene.production",
+      "gene.stuck",
+      "gene.fantasy",
+      "gene.operator",
+      "gene.network",
+      "gene.protect",
+      "gene.tension",
+      "gene.binary",
+      "gene.fast",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

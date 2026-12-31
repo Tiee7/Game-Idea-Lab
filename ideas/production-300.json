@@ -400,9 +400,14 @@
     {
       "slot": 109,
       "game_id": "gdd.switchyardparty"
+    },
+    {
+      "slot": 110,
+      "game_id": "gdd.prismwarden"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.prismwarden"
   ]
 }

@@ -72,6 +72,16 @@ def capture(browser, base, doc):
                 page.mouse.down()
                 page.mouse.move(x + int(distance), y, steps=8)
                 page.mouse.up()
+            elif selector.startswith('cell:'):
+                col, row = (int(value) for value in selector[5:].split(',', 1))
+                board = page.locator('#field').evaluate("""el => ({
+                  rect: el.getBoundingClientRect().toJSON(),
+                  x: Number(el.dataset.gridX), y: Number(el.dataset.gridY),
+                  tile: Number(el.dataset.tileSize), gap: Number(el.dataset.tileGap)
+                })""")
+                pitch = board['tile'] + board['gap']
+                page.mouse.click(board['rect']['x'] + board['x'] + col * pitch + board['tile'] / 2,
+                                 board['rect']['y'] + board['y'] + row * pitch + board['tile'] / 2)
             elif selector.startswith('cue:'):
                 # Check each frame for a short reaction window, then continue input.
                 page.wait_for_function("s => !!document.querySelector(s)", arg=selector[4:])

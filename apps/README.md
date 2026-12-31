@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [111 款原型](../docs/ARCADE.md)，其中 106 款已计入 300 款验收，#106《双极环域》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 106 款，覆盖 73/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [114 款原型](../docs/ARCADE.md)，其中 108 款已计入 300 款验收，#106《双极环域》和 #110《棱幕守印》制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 108 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。
@@ -77,6 +77,14 @@ python apps/reel_smoke.py
 触屏点按调度。桌面按方向键移动地图焦点、Enter 执行，P 暂停；所有线路、站点收益、灵使岗位、资源和裂隙预测均在界面上显示。
 
 `node --test apps/glowrail.test.mjs` 检查 12 项线路、产出、派遣、裂隙、守护、扩张和持久升级规则。`python apps/glowrail/smoke.py` 和 `python apps/glowrail/smoke.py --public` 分别检查本地与公开大厅入口、触屏操作、完整三层通关、失败重开和五档屏宽。`python apps/series_smoke.py glowrail`、`python apps/portrait_smoke.py glowrail` 与 `python tools/offline_smoke.py /tmp/Game-Idea-Lab.html glowrail` 检查大厅、组合台、竖屏和断网试玩。完整证据见[验收记录](glowrail/acceptance.md)。
+
+## 棱幕守印 · #110 制作中
+
+从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/apps/prismwarden/)进入，或本地服务打开 `apps/prismwarden/`。沿七乘七棋盘滑行，把白黑棱幕接到中央星核；斗士亮出冲击边后，在闪灯窗口守势或贴近反击。连通棱幕能挡同相冲击并回收电容，拆墙可脱困，相位冲刺每波可用一次。
+
+桌面按方向键 / WASD 滑行，B 搭幕、T 调相、X 拆幕，数字 2 选冲刺，空格守势，F 贴身反击，Esc 重开。手机点工具后点棋盘操作，并用方向键滑行或冲刺。离开标签页时拍钟暂停。完整固定组合见[抽签门禁](../ideas/production-110.md)，本作仍在逐项验收。
+
+`node --test apps/prismwarden.test.mjs` 检查固定种子、滑行阻挡、棱幕连通和产能、相位、守势窗口、冲击结算与冲刺。`python apps/prismwarden/smoke.py` 检查五档宽度、手机触控搭幕、守势推进、重开和滑行；`python apps/capture.py prismwarden` 通过真实操作生成两张实机图。最终发布前还会核对组合台往返、公网入口与离线包。
 
 ## 动作射击专场
 
@@ -237,7 +245,7 @@ python apps/slug/smoke.py
 python apps/series_smoke.py slug
 ```
 
-截图步骤除点击和 `wait:` 外，还支持 `key:Space` 等键盘操作、`delay:` 等待指定毫秒、`drag:<选择器>:<横向像素>` 拖动画面，用 `cue:` 逐帧等候短时机，以及 `frame:` 加选择器来保留一次短暂的实战提示。后者只推迟下一动画帧，不修改游戏数据。登记后的图像须人工核对构图、玩法可读性与说明。
+截图步骤除点击和 `wait:` 外，还支持 `key:Space` 等键盘操作、`delay:` 等待指定毫秒、`drag:<选择器>:<横向像素>` 拖动画面、`cell:列,行` 实际点击 Canvas 格位，用 `cue:` 逐帧等候短时机，以及 `frame:` 加选择器来保留一次短暂的实战提示。后者只推迟下一动画帧，不修改游戏数据。登记后的图像须人工核对构图、玩法可读性与说明。
 
 每次更新截图后，用 `node tools/covers.mjs` 从第一张实机图生成游戏厅和离线版所用的 WebP 封面。该步骤需要 ImageMagick 的 `convert` 命令，保留 apps/shots 中的原始 PNG。直接使用已有封面打包无需安装 ImageMagick。
 

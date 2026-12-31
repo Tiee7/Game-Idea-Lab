@@ -1,8 +1,8 @@
 # 游戏目录
 
-共收录 111 款可玩原型；其中 106 款已验收计入 300 款制作目标，#106《双极环域》制作中，分类覆盖 73/76。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
+共收录 114 款可玩原型；其中 108 款已验收计入 300 款制作目标，#106《双极环域》和 #110《棱幕守印》制作中，分类覆盖 75/76。点击标题可直接试玩，也可以从[游戏厅](https://tiee7.github.io/Game-Idea-Lab/#games)搜索。点分类查看抽签作品的策划和验收条件，或其他作品的源码。末列数字可打开不同局面的实机原图。离线运行方式见[应用说明](../apps/README.md)。
 
-本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 3 款独立实现的射击原型，以及 #63–65 三款新作。下方的[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)收录 #66–95，按视角分别列出 15 款单人即时战斗；#96–97 列在末尾。#106–107 为两款仍在验收的新作。游戏厅采用多种分类标签，便于查找。
+本期精选《白俄罗斯方块》单独列在首行，随后是首批六款和按[抽签序号](../ideas/draws.json)排列的 44 款作品。表末另列 3 款独立实现的射击原型，以及 #63–65 三款新作。下方的[动作射击专场](https://tiee7.github.io/Game-Idea-Lab/?set=salvo#games)收录 #66–95，按视角分别列出 15 款单人即时战斗；#96–110 的新作按编号排列，其中 #106 和 #110 仍在逐款验收。游戏厅采用多种分类标签，便于查找。
 
 |抽签号|作品|分类|技术|模式|玩法|实机图|
 |---|---|---|---|---|---|---|
@@ -204,3 +204,21 @@
 |107|[星渡驿网](../apps/glowrail/)|[放置增量 / 策略](../apps/glowrail/spec.json) · [抽签门禁](../ideas/production-107.md) · [验收](../apps/glowrail/acceptance.md)|Phaser|已验收 · 单人 · 三层星门短航程|接通星井持续产出辉光，派遣两位灵使往返星门。高产北线穿过裂隙，稳妥南线需要更多线材。|[1](../apps/shots/glowrail-1.png) · [2](../apps/shots/glowrail-2.png)|
 
 12 项规则测试、触屏与桌面真实浏览器流程、完整三层胜利、失败重开、公开大厅入口、组合台、竖屏和断网离线包均通过。该作计入后为 106/300，覆盖 73/76；CI `52857774889`、Pages `52857772578` 成功。范围见[逐款验收记录](../apps/glowrail/acceptance.md)。
+
+## #108 · 炉心暗线（已验收）
+
+|编号|试玩|分类与策划|模式|玩法|实机图|
+|---:|---|---|---|---|---|
+|108|[炉心暗线](https://tiee7.github.io/Game-Idea-Lab/apps/furnacewhisper/)|[策略 / 叙事](../apps/furnacewhisper/spec.json) · [验收](../apps/furnacewhisper/acceptance.md)|原生网页|单人 · 三炉区战役|同步焊接冷却环会降低炉温，也会抬高熔压并揭示证词；排施工班、修逆流，再核实唯一说谎者。|[1](../apps/shots/furnacewhisper-1.png) · [2](../apps/shots/furnacewhisper-2.png)|
+
+## #109 · 翻轨货场（已验收）
+
+|编号|试玩|分类与策划|模式|玩法|实机图|
+|---:|---|---|---|---|---|
+|109|[翻轨货场](https://tiee7.github.io/Game-Idea-Lab/apps/switchyardparty/)|[派对 / 合作](../apps/switchyardparty/spec.json) · [验收](../apps/switchyardparty/acceptance.md)|Three.js|本地双队 · 3 波货运竞速|两队轮流驾驶叉车抢运符材；隐藏收货门轮换，铺通产线、越障与交货争夺行动配额。|[1](../apps/shots/switchyardparty-1.png) · [2](../apps/shots/switchyardparty-2.png)|
+
+## #110 · 棱幕守印（制作中）
+
+|编号|试玩|分类与策划|模式|玩法|实机图|
+|---:|---|---|---|---|---|
+|110|[棱幕守印](https://tiee7.github.io/Game-Idea-Lab/apps/prismwarden/)|[战术策略](../apps/prismwarden/spec.json) · [抽签门禁](../ideas/production-110.md)|Canvas 2D|单人 · 五次冲击 / 节拍防御|沿七乘七方格搭接白黑棱幕，分配电容守住星核；镜面斗士每四拍换边冲击，闪灯窗口内可以守势或贴身反击。|[1](../apps/shots/prismwarden-1.png) · [2](../apps/shots/prismwarden-2.png)|
