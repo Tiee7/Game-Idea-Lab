@@ -42,11 +42,12 @@ body {
 }
 h1,h2,p,dl,dd { margin: 0; }
 a,button { color: inherit; text-decoration: none; touch-action: manipulation; }
-header *, .stage *, dialog h2, dialog button, dialog button *,
+header, header *, .stage, .stage *, dialog h2, dialog button, dialog button *,
 dialog #track, dialog #tip, dialog #feedback, dialog #arrows * {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+  -webkit-user-drag: none;
 }
 dialog p, dialog dt, dialog dd, dialog .sizes {
   -webkit-user-select: text;
@@ -218,6 +219,7 @@ h2 { font-size: clamp(18px, 2.45vh, 24px); color: var(--ice); font-weight: norma
 .queue canvas { width: 46%; }
 .keys {
   grid-area: 2 / 3;
+  touch-action: none;
   display: grid;
   grid-template-columns: 1fr auto auto;
   align-items: center;
@@ -226,6 +228,7 @@ h2 { font-size: clamp(18px, 2.45vh, 24px); color: var(--ice); font-weight: norma
 }
 .keys h2 { grid-column: 1 / -1; }
 .keys > span { text-align: left; }
+.keys button > * { pointer-events: none; }
 .keys button {
   display: flex;
   justify-content: center;

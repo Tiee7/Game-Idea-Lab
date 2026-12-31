@@ -67,6 +67,69 @@ def prism(page, root):
     print('PASS touch on board, controls and guide, browser exit, preserved puzzle', flush=True)
 
 
+def reef_controls(page):
+    board = page.locator('#board')
+
+    def position():
+        return int(board.get_attribute('data-x'))
+
+    # Chromium's mobile emulation does not implement Safari's automatic zoom.
+    # Check the native gesture is actually cancelled as well as the game result.
+    page.evaluate("""() => {
+        window.reefEvents = [];
+        for (const type of ['touchstart', 'touchmove', 'touchend']) {
+            document.addEventListener(type, e => {
+                if (e.cancelable && e.target.closest('#board, .keys'))
+                    window.reefEvents.push([type, e.defaultPrevented]);
+            });
+        }
+    }""")
+    x = position()
+    for selector, expected in [('#left', x - 8), ('#right', x)]:
+        box = page.locator(selector).bounding_box()
+        for _ in range(8):
+            page.touchscreen.tap(box['x'] + box['width']/2, box['y'] + box['height']/2)
+        assert position() == expected, (selector, position(), expected)
+
+    # Start in the board, cross its edge and finish over the status text.
+    box = board.bounding_box()
+    label = page.locator('#signal').bounding_box()
+    cx, cy = box['x'] + box['width']/2, box['y'] + box['height']/2
+    touch = page.context.new_cdp_session(page)
+    try:
+        touch.send('Input.dispatchTouchEvent', dict(type='touchStart', touchPoints=[dict(x=cx, y=cy)]))
+        for dx, y in [(22, cy), (50, cy), (50, label['y'] + 6)]:
+            touch.send('Input.dispatchTouchEvent', dict(type='touchMove', touchPoints=[dict(x=cx+dx, y=y)]))
+        touch.send('Input.dispatchTouchEvent', dict(type='touchEnd', touchPoints=[]))
+        assert position() > x and board.get_attribute('data-turn') == '0'
+
+        # A system interruption during auto-repeat must release the key.
+        left = page.locator('#left').bounding_box()
+        point = dict(x=left['x'] + left['width']/2, y=left['y'] + left['height']/2)
+        before = position()
+        touch.send('Input.dispatchTouchEvent', dict(type='touchStart', touchPoints=[point]))
+        page.wait_for_function("x => Number(document.querySelector('#board').dataset.x) < x - 1", arg=before)
+        touch.send('Input.dispatchTouchEvent', dict(type='touchCancel', touchPoints=[]))
+        stopped = position()
+        page.wait_for_timeout(200)
+        assert position() == stopped and not page.locator('.keys .pressed').count()
+    finally:
+        touch.detach()
+    assert page.evaluate('!scrollY && visualViewport.scale === 1 && getSelection().isCollapsed')
+    events = page.evaluate('window.reefEvents')
+    assert {name for name, _ in events} == {'touchstart', 'touchmove', 'touchend'}, events
+    assert all(cancelled for _, cancelled in events), events
+    assert page.evaluate("""() => {
+        const allowed = (selector, type) => document.querySelector(selector)
+            .dispatchEvent(new Event(type, { bubbles: true, cancelable: true }));
+        return !allowed('#signal', 'selectstart') && !allowed('#score', 'dragstart') &&
+            !allowed('#right', 'dblclick') && allowed('#instructions p', 'selectstart');
+    }""")
+    page.tap('#board')
+    assert board.get_attribute('data-turn') == '1'
+    assert not page.locator('.keys .pressed').count()
+
+
 def reef(page, root, native):
     page.goto(root + 'apps/reef/')
     page.wait_for_selector('#start:enabled')
@@ -76,6 +139,7 @@ def reef(page, root, native):
     check_mode(page, True, native)
     page.tap('#start')
     page.wait_for_selector('#prompt', state='hidden')
+    reef_controls(page)
     drag_up(page, '#board')
     drag_up(page, '#left')
     assert page.evaluate('scrollY === 0')

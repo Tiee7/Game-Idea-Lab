@@ -234,6 +234,30 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && mode === "running") changeMode("paused");
 });
 
+function preventNativeGesture(event) {
+  if (event.cancelable) event.preventDefault();
+}
+
+// Keep the game surface out of text selection and native drag sessions.
+// Instructions and the shop live outside these two regions.
+for (const area of document.querySelectorAll("header, .stage")) {
+  area.addEventListener("selectstart", preventNativeGesture);
+  area.addEventListener("dragstart", preventNativeGesture);
+}
+
+// Safari can still handle a double tap after pointerdown was cancelled.
+// Only suppress the native gesture where pointer events already drive play.
+// Leave ordinary buttons and the legacy click fallback functional.
+for (const area of [board, document.querySelector(".keys")]) {
+  area.addEventListener("contextmenu", preventNativeGesture);
+  area.addEventListener("dblclick", preventNativeGesture);
+  if (window.PointerEvent) {
+    for (const type of ["touchstart", "touchmove", "touchend", "gesturestart"]) {
+      area.addEventListener(type, preventNativeGesture, {passive: false});
+    }
+  }
+}
+
 for (const id of ["left", "right", "down", "rotate", "drop"]) {
   const button = $(id);
   button.onpointerdown = e => {
@@ -250,7 +274,6 @@ for (const id of ["left", "right", "down", "rotate", "drop"]) {
       release(id);
     }
   };
-  button.oncontextmenu = e => e.preventDefault();
 }
 // Keep a tap distinct from a drag. A drag never drops or rotates the next piece.
 board.onpointerdown = e => {
@@ -292,7 +315,6 @@ board.onpointerup = e => {
 board.onpointercancel = board.onlostpointercapture = e => {
   if (gesture && gesture.id === e.pointerId) gesture = null;
 };
-board.oncontextmenu = e => e.preventDefault();
 
 $("start").onclick = start;
 $("restart").onclick = () => reset("running");
