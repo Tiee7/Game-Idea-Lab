@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#11191d"/><stop offset="1" stop-color="#1b2829"/></linearGradient>
+    <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#50615d"/><stop offset="1" stop-color="#202b2e"/></linearGradient>
+    <linearGradient id="cyan" x2="1"><stop stop-color="#a8ece0"/><stop offset="1" stop-color="#57aaa4"/></linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#a3b9a9" stroke-opacity=".08" stroke-width="1"/></pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <path d="M0 460H1200M0 494H1200" stroke="#82988c" stroke-opacity=".13"/>
+  <g opacity=".75" stroke="#70847c" stroke-width="2" fill="url(#steel)">
+    <path d="M640 462V257h98v-42h88v247z"/><path d="M852 462V162h125v-46h73v346z"/>
+    <path d="M1064 462V249h105v-66h31v279z"/><path d="M684 257v-42h52v42m-52 43h38v29h-38m186-116h40v33h-40m100 34h42v45h-42" fill="#11191d" stroke="#91a399" stroke-opacity=".5"/>
+  </g>
+  <g fill="none" stroke="#ef9b57" stroke-width="2" stroke-dasharray="7 8" opacity=".8">
+    <path d="M690 334h232v-84h132"/><path d="M930 228v185h196"/>
+  </g>
+  <g fill="#ef9b57" opacity=".45"><circle cx="690" cy="334" r="7"/><circle cx="922" cy="250" r="7"/><circle cx="1054" cy="250" r="7"/><circle cx="930" cy="413" r="7"/></g>
+  <g fill="#233537" stroke="#d9a769" stroke-width="3"><rect x="810" y="317" width="64" height="28" rx="3"/><path d="M829 317v-11h26v11M829 345v11h26v-11" fill="none"/></g>
+  <g filter="url(#glow)"><path d="M742 380l21-12 21 12v24l-21 12-21-12z" fill="url(#cyan)" stroke="#d1fff2" stroke-width="2"/><circle cx="763" cy="392" r="5" fill="#18312f"/></g>
+  <path d="M730 392h-73M784 406l50 30" stroke="#80d8cf" stroke-width="1.5" stroke-opacity=".7" stroke-dasharray="4 5"/>
+  <rect x="70" y="72" width="5" height="478" fill="#ef9b57"/>
+  <text x="104" y="123" fill="#87aaa0" font-family="monospace" font-size="15" letter-spacing="5">GIL / OPERATIONS  —  SEALED SHIFT 04</text>
+  <text x="100" y="245" fill="#e7e5d8" font-family="sans-serif" font-size="82" font-weight="700" letter-spacing="9">静默工坊</text>
+  <text x="105" y="296" fill="#b7c7bc" font-family="sans-serif" font-size="24" letter-spacing="4">读巡逻 · 推隔音幕 · 护送核心样件</text>
+  <path d="M105 350h432" stroke="#506660" stroke-width="1"/>
+  <text x="105" y="398" fill="#efb455" font-family="monospace" font-size="17" letter-spacing="3">01 → 02 → 03 / ASSEMBLE / EXTRACT</text>
+  <text x="105" y="509" fill="#718982" font-family="monospace" font-size="12" letter-spacing="3">FOUR EXPANDING FACTORY SECTORS · TURN-BASED STEALTH</text>
+  <g fill="none" stroke="#789087" stroke-opacity=".4"><path d="M1110 83h44v44m-44 420h44v-44M621 83h-44v44m44 420h-44v-44"/></g>
+</svg>

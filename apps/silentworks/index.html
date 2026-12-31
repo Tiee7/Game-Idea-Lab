@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10171b">
+  <title>静默工坊 · Game Idea Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="back" href="../../#games" aria-label="返回游戏厅"><span aria-hidden="true">←</span><b>游戏厅</b></a>
+    <div class="sigil" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>GIL / OPERATIONS</span><strong>静默工坊</strong></div>
+    <div class="mast-tools">
+      <button id="pause" class="icon-button" aria-label="暂停" title="暂停 · P" aria-pressed="false">Ⅱ</button>
+      <button id="restart" class="icon-button" aria-label="重新开始" title="重新开始">↻</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="brief">
+      <div>
+        <p class="eyebrow">封存任务 <span>SW—04</span> / 安静窗口</p>
+        <h1>每一件零件，都要带着你离开。</h1>
+        <p class="intro">读巡逻的下一步，挪动隔音幕，按图样顺序拼好核心样件。</p>
+        <a class="mix-link" href="../?preset=silentworks#mix">查看这组 16 维组合 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="campaign" aria-label="四层进度">
+        <span class="campaign-label">工段</span>
+        <div id="campaign-steps" class="campaign-steps"></div>
+        <strong id="campaign-count">01 / 04</strong>
+      </div>
+    </section>
+
+    <section class="play-layout" aria-label="静默工坊游戏区域">
+      <section class="field-panel">
+        <div class="field-heading">
+          <div><span class="live-dot"></span><span id="sector-label">工段 01</span><h2 id="sector-name">冷轧前室</h2></div>
+          <div class="shift-readout"><span>当前班</span><strong id="shift-number">01</strong><small id="action-number">命令 0 / 3</small></div>
+        </div>
+        <div class="field-frame">
+          <div class="ruler ruler-top" aria-hidden="true"><span>GRID / CM</span><span id="grid-readout">09 × 07</span></div>
+          <div id="field" class="field" role="grid" aria-label="工坊平面图"></div>
+          <div class="ruler ruler-bottom" aria-hidden="true"><span>热区扫描 · 每三条命令换班</span><span id="field-coordinate">X01 · Y04</span></div>
+        </div>
+        <div class="legend" aria-label="地图图例">
+          <span><i class="key-player">C</i>指挥员</span>
+          <span><i class="key-guard">›</i>巡逻扇区</span>
+          <span><i class="key-panel">↔</i>隔音幕</span>
+          <span><i class="key-shadow">·</i>遮光凹位</span>
+        </div>
+        <div class="message-line" role="status" aria-live="polite"><span class="status-mark">/</span><p id="message">读巡逻箭头和扇形视线，按顺序取零件；隔音幕只挡视线，不挡通行。</p></div>
+        <div id="overlay" class="overlay" hidden aria-live="polite"><div id="overlay-content" class="overlay-card"></div></div>
+      </section>
+
+      <aside class="console">
+        <section class="status-card card">
+          <div class="card-top"><div><p class="eyebrow">局势读数</p><h2>载荷与警戒</h2></div><span id="phase-chip" class="phase-chip">待命</span></div>
+          <div class="readout-block">
+            <div class="readout-label"><span>核心样件完整度</span><b id="cargo-readout">3 / 3</b></div>
+            <div id="cargo-meter" class="pips cargo" aria-label="核心样件完整度"></div>
+          </div>
+          <div class="readout-block heat-block">
+            <div class="readout-label"><span>全厂警戒热度</span><b id="alert-readout">0 / 5</b></div>
+            <div id="alert-meter" class="pips heat" aria-label="全厂警戒热度"></div>
+          </div>
+          <div class="status-foot"><span>声标库存</span><b id="beacon-count">02</b><span class="foot-rule"></span><span>撤离得分</span><b id="score">0000</b></div>
+        </section>
+
+        <section class="recipe-card card">
+          <div class="card-top"><div><p class="eyebrow">装配顺序</p><h2>核心样件图样</h2></div><span class="recipe-code">K—17</span></div>
+          <ol id="recipe-list" class="recipe-list"></ol>
+          <div id="assembly-state" class="assembly-state">集齐三件后，到装配工位合装。</div>
+        </section>
+
+        <section class="patrol-card card">
+          <div class="card-top"><div><p class="eyebrow">可见路径</p><h2>巡逻简报</h2></div><span class="chart-mark" aria-hidden="true">⌁</span></div>
+          <div id="patrol-list" class="patrol-list"></div>
+        </section>
+
+        <section class="control-card card" aria-label="操作">
+          <div class="card-top"><div><p class="eyebrow">当前命令</p><h2>控制台</h2></div><span id="command-left" class="command-left">3 可用</span></div>
+          <div class="command-grid">
+            <div class="dpad" aria-label="移动一个格子">
+              <button id="move-up" class="move-key up" aria-label="上移">↑</button>
+              <button id="move-left" class="move-key left" aria-label="左移">←</button>
+              <button id="move-down" class="move-key down" aria-label="下移">↓</button>
+              <button id="move-right" class="move-key right" aria-label="右移">→</button>
+              <span class="dpad-center">STEP</span>
+            </div>
+            <div class="action-stack">
+              <button id="assemble" class="action-button assemble"><span>装配</span><small>E</small></button>
+              <button id="hide" class="action-button hide"><span>躲入暗格</span><small>Q</small></button>
+              <button id="lure" class="action-button lure"><span>投放声标</span><small>F</small></button>
+              <button id="end-shift" class="action-button handoff"><span>结束本班</span><small>Enter</small></button>
+            </div>
+          </div>
+          <p id="aim-hint" class="aim-hint" hidden>点地图上的目标格；最近巡逻会停步转向并跳过扫描。</p>
+          <div class="rail-controls"><div class="rail-heading"><span>隔音幕轨道</span><small>点幕体选中，再推移</small></div><div id="panel-list" class="panel-list"></div></div>
+        </section>
+
+        <section class="log-card card">
+          <div class="card-top"><div><p class="eyebrow">现场记录</p><h2>班次回放</h2></div><span class="log-count">LIVE</span></div>
+          <ol id="log-list" class="log-list"></ol>
+        </section>
+      </aside>
+    </section>
+
+    <details class="rules-card">
+      <summary>完整规则与操作 <span>读清局势后再行动</span></summary>
+      <div class="rules-copy">
+        <p>指挥员在四层不断扩大的工坊里回收三件图样组件，依序为 01、02、03。集齐后前往装配工位，组装核心样件，再走到出口。每一层都从更大的平面和新的巡逻路线开始。</p>
+        <ul>
+          <li>每班最多下达 3 条命令；移动一格、滑动隔音幕、躲藏或投声标各消耗一条。三条用完后巡逻按当前箭头推进。</li>
+          <li>橙色扇区是巡逻下一拍会看的区域。墙和隔音幕会挡住视线；隔音幕悬在地面上，不阻挡通行。点选幕体，再用旁边的箭头推一格。</li>
+          <li>警戒热度累计到 5 会触发封锁；进入暗格并躲藏可让热度冷却 1 格。巡逻若撞上核心样件，会损失 1 点完整度。</li>
+          <li>投声标可指定 4 格内的落点；最近巡逻停步转向，错过这一拍扫描。三层交班时选择一件工装，并让全厂热度冷却 2 格。</li>
+          <li>方向键 / WASD 移动，Q 躲藏，F 投声标后点地图选目标，E 装配，Enter 结束本班，P 暂停；触屏可点相邻地图格和所有大按钮。</li>
+        </ul>
+      </div>
+    </details>
+  </main>
+  <script type="module" src="play.js"></script>
+</body>
+</html>

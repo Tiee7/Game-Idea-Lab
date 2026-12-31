@@ -4648,5 +4648,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.silentworks",
+    "kind": "idea",
+    "title": "静默工坊",
+    "description": "独自潜入不断扩建的工业工坊。沿预告巡逻线逐格移动、推移悬空隔音幕并躲进暗格；按图样序列取齐三件工件，装配并护送核心样件撤离。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.stealth",
+      "gene.partition",
+      "gene.slide",
+      "gene.solo",
+      "gene.planar",
+      "gene.order",
+      "gene.production",
+      "gene.exhausted",
+      "gene.factoryworld",
+      "gene.commander",
+      "gene.grid",
+      "gene.protect",
+      "gene.tension",
+      "gene.diagram",
+      "gene.turns",
+      "gene.long"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

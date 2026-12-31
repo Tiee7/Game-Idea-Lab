@@ -450,9 +450,14 @@
     {
       "slot": 119,
       "game_id": "gdd.ringblade"
+    },
+    {
+      "slot": 120,
+      "game_id": "gdd.silentworks"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.silentworks"
   ]
 }
