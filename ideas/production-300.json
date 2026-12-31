@@ -163,7 +163,8 @@
     "gdd.glowrail",
     "gdd.furnacewhisper",
     "gdd.switchyardparty",
-    "gdd.prismwarden"
+    "gdd.prismwarden",
+    "gdd.tidal-harbor"
   ],
   "reserved_slots": [
     {
@@ -412,7 +413,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.tidal-harbor"
+    "gdd.bipolar"
   ]
 }

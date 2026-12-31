@@ -257,10 +257,10 @@ python apps/series_smoke.py slug
 
 测试时执行 `python apps/cinder/smoke.py` 等各自的验证脚本，在回环地址上启动临时服务，用两个独立 Chromium 页面模拟玩家。不据此推断不同设备的网络可达性。
 
-## 潮环泊务 · #111 制作中
+## 潮环泊务 · #111 已验收
 
-《潮环泊务》是单人环港经营战役。三段泊站从 8 个节点扩到 10、12 个；玩家扫描或派船寻找配额浮货，旋转外环重排航程，在预告风暴和逐步逼近的竞争船长之间保留工票、护罩与船体，最后从 A 出口撤离。固定组合可由 `node tools/production300.mjs --draw 111` 复现。当前游戏厅入口标记为制作中，作品还没有计入 300 款完成数。
+《潮环泊务》是单人环港经营战役。三段泊站从 8 个节点扩到 10、12 个；玩家扫描或派船寻找配额浮货，旋转外环重排航程，在预告风暴和逐步逼近的竞争船长之间保留工票、护罩与船体，最后从 A 出口撤离。固定组合可由 `node tools/production300.mjs --draw 111` 复现。公开入口已验收并计入分类账：[试玩潮环泊务](https://tiee7.github.io/Game-Idea-Lab/apps/tidal-harbor/)。
 
 鼠标或手机点选泊位，再点扫描、派船、转环、架罩、争夺或安全撤离。工票只在有效操作后消耗；刷新后会保存班次并从暂停状态续接。每段结束可修复船体、加派工票或补护罩。
 
-`node --test apps/tidal-harbor.test.mjs`（9 项）检查固定环图、扫描、移动成本、转环、风暴、对手争货、护罩、末张工票撤离和段间整备；`python apps/tidal-harbor/smoke.py` 检查 Phaser 画布、触屏、桌面、暂停和操作错误。两张真实游戏图在 `apps/shots/tidal-harbor-*.png`。
+`node --test apps/tidal-harbor.test.mjs`（9 项）检查固定环图、扫描、移动成本、转环、风暴、对手争货、护罩、末张工票撤离和段间整备；`python apps/tidal-harbor/smoke.py` 与 `python apps/tidal-harbor/smoke.py --public` 检查 375px 触屏、桌面、暂停续接和完整三段胜利路线。两张真实游戏图在 `apps/shots/tidal-harbor-*.png`。
