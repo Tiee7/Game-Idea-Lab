@@ -93,10 +93,14 @@ def verify(base, capture=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", action="store_true", help="save two real gameplay states")
+    parser.add_argument("--public", action="store_true", help="exercise the deployed GitHub Pages entry")
     args = parser.parse_args()
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT))) as server:
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        verify(f"http://127.0.0.1:{server.server_port}/", capture=args.capture)
+    if args.public:
+        verify("https://tiee7.github.io/Game-Idea-Lab/", capture=args.capture)
+    else:
+        with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT))) as server:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            verify(f"http://127.0.0.1:{server.server_port}/", capture=args.capture)
 
 
 if __name__ == "__main__":
