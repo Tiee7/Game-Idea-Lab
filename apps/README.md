@@ -52,7 +52,7 @@ python apps/reel_smoke.py
 
 ## 游戏厅与上架
 
-[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [122 款原型](../docs/ARCADE.md)，其中 116 款已计入 300 款验收，#106《双极环域》和 #118《墨潮护阵》仍在制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最新验收[《拍界断浪》](https://tiee7.github.io/Game-Idea-Lab/apps/beatcourt/)和制作中的[《墨潮护阵》](https://tiee7.github.io/Game-Idea-Lab/apps/inkward/)可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 116 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
+[线上首页](https://tiee7.github.io/Game-Idea-Lab/) 与本机根路径使用相同相对链接。游戏厅从 ideas/designs.json 读取可玩记录，现有 [122 款原型](../docs/ARCADE.md)，其中 117 款已计入 300 款验收，#106《双极环域》仍在制作中。首页「本期精选」可直接进入[白俄罗斯方块](https://tiee7.github.io/Game-Idea-Lab/apps/reef/)；最新验收[《墨潮护阵》](https://tiee7.github.io/Game-Idea-Lab/apps/inkward/)和[《拍界断浪》](https://tiee7.github.io/Game-Idea-Lab/apps/beatcourt/)可从游戏厅试玩。每款游戏的相册展示真实游戏区域，收藏只在当前浏览器保存。300 款目标当前已验收 117 款，覆盖 75/76 分类；配额和复现步骤见[制作计划](../docs/PLAN-300.md)。
 
 1. 以 apps/<slug>/index.html 为入口，游戏区域设置 class="stage"，用 ../../#games 返回目录。保持状态逻辑可单测。
 2. 在 ideas/catalog.json 登记创意，在 ideas/designs.json 写入对应策划与 prototype（相对 apps/）。按 taxonomy/design.schema.json 填写 arcade 的 categories、mode、pitch、screens。在 apps/arcade-order.js 中调整展示顺序，排在最前且设有 banner 的游戏会出现在首页推荐位。推荐图可用 PNG 或 WebP。

@@ -91,7 +91,7 @@ def verify(base):
         page.locator("#pause").tap()
         assert page.locator("#phase").inner_text() == "已暂停"
         page.reload(wait_until="networkidle")
-        assert page.locator("#phase").inner_text() == "已暂停"
+        page.wait_for_function("document.querySelector('#phase')?.textContent === '已暂停'")
         page.locator("#primary").tap()
         assert page.locator("#phase").inner_text() == "回合进行中"
 
