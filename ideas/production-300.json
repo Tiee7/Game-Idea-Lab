@@ -160,7 +160,8 @@
     "gdd.forgeguild",
     "gdd.ringweld",
     "gdd.mistcrown",
-    "gdd.glowrail"
+    "gdd.glowrail",
+    "gdd.furnacewhisper"
   ],
   "reserved_slots": [
     {
@@ -397,7 +398,6 @@
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar",
-    "gdd.furnacewhisper"
+    "gdd.bipolar"
   ]
 }

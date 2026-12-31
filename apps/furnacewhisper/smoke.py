@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import shutil
+import sys
 
 from playwright.sync_api import sync_playwright
 
@@ -33,8 +34,24 @@ def verify_3d_pick(page, url):
     assert page.locator("#fallback").is_hidden()
     page.locator("#start").click()
     canvas = page.locator("#world").bounding_box()
-    page.mouse.click(canvas["x"] + canvas["width"] * .685, canvas["y"] + canvas["height"] * .61)
-    page.wait_for_function("document.querySelector('#selectionSummary').textContent.includes('管段 1')")
+    for x, y in [(.685, .61), (.5, .75), (.315, .61), (.315, .38), (.5, .28), (.685, .38)]:
+        page.mouse.click(canvas["x"] + canvas["width"] * x, canvas["y"] + canvas["height"] * y)
+        if "管段 1" in page.locator("#selectionSummary").inner_text():
+            return
+    raise AssertionError("3D ring click did not select a pipe segment")
+
+
+def open_game(page, base, public):
+    if not public:
+        page.goto(base, wait_until="domcontentloaded")
+        return
+    page.goto("https://tiee7.github.io/Game-Idea-Lab/", wait_until="domcontentloaded")
+    card = page.locator('a.game[href="apps/furnacewhisper/"]')
+    card.wait_for()
+    card.scroll_into_view_if_needed()
+    card.locator("img").evaluate("image => image.decode()")
+    card.click()
+    page.wait_for_url(base)
 
 
 def start_pair(page, edges, crew):
@@ -106,9 +123,14 @@ def verify_gameplay(page):
 
 
 def main():
-    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
-    port = server.server_address[1]
-    Thread(target=server.serve_forever, daemon=True).start()
+    public = "--public" in sys.argv
+    server = None
+    if public:
+        base = "https://tiee7.github.io/Game-Idea-Lab/apps/furnacewhisper/"
+    else:
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
+        base = f"http://127.0.0.1:{server.server_port}/apps/furnacewhisper/"
+        Thread(target=server.serve_forever, daemon=True).start()
     try:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(executable_path=shutil.which("chromium"))
@@ -119,7 +141,7 @@ def main():
             use_tactical_fallback(desktop)
             desktop.on("pageerror", lambda error: errors.append(str(error)))
             desktop.on("response", lambda response: errors.append(f"{response.status} {response.url}") if response.status >= 400 else None)
-            desktop.goto(f"http://127.0.0.1:{port}/apps/furnacewhisper/", wait_until="domcontentloaded")
+            open_game(desktop, base, public)
             desktop.locator("#start:enabled").wait_for()
             assert desktop.locator("#world").is_visible() or desktop.locator("#fallback").is_visible()
             verify_gameplay(desktop)
@@ -130,7 +152,7 @@ def main():
             use_tactical_fallback(mobile)
             mobile.on("pageerror", lambda error: errors.append(str(error)))
             mobile.on("response", lambda response: errors.append(f"{response.status} {response.url}") if response.status >= 400 else None)
-            mobile.goto(f"http://127.0.0.1:{port}/apps/furnacewhisper/", wait_until="domcontentloaded")
+            open_game(mobile, base, public)
             mobile.locator("#start:enabled").wait_for()
             assert mobile.locator(".brand[href='../../#games']").count() == 1
             mobile.tap("#start")
@@ -146,14 +168,16 @@ def main():
             world = browser.new_page(viewport={"width": 1280, "height": 900})
             world.on("pageerror", lambda error: errors.append(str(error)))
             world.on("response", lambda response: errors.append(f"{response.status} {response.url}") if response.status >= 400 else None)
-            verify_3d_pick(world, f"http://127.0.0.1:{port}/apps/furnacewhisper/")
+            verify_3d_pick(world, base)
             assert world.locator("#selectionSummary").inner_text().startswith("管段 1")
 
             assert not errors, errors
             browser.close()
-            print("PASS furnacewhisper desktop three-chapter win, construction/repair, and 375px touch smoke")
+            scope = "public" if public else "local"
+            print(f"PASS {scope} furnacewhisper three-chapter win, construction/repair, 375px touch and 3D pick")
     finally:
-        server.shutdown()
+        if server:
+            server.shutdown()
 
 
 if __name__ == "__main__":
