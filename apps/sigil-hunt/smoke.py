@@ -35,9 +35,13 @@ def touch_run(page):
     assert page.locator("#coverTitle").inner_text() == "战局暂停"
     page.locator("#start").tap()
     assert state(page)["phase"] == "active"
+    page.keyboard.press("ArrowLeft")
+    assert state(page)["player"]["x"] == 2
     page.locator("#newPattern").tap()
     page.locator("#start").tap()
     assert state(page)["seed"] == 113
+    page.keyboard.press("g")
+    assert state(page)["shield"] is True
     page.locator("#reset").tap()
     assert "阵号 113" in page.locator("#fieldHint").inner_text()
     page.locator("#start").tap()
