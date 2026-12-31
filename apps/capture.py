@@ -18,6 +18,12 @@ def capture(browser, base, doc):
     page.evaluate('document.fonts.ready')
     stage = page.locator('.stage')
     for i, item in enumerate(doc['arcade']['screens']):
+        # Each capture starts from a fresh live game page so an animation cue
+        # held for the preceding screenshot cannot affect the next run.
+        if i:
+            page.goto(base + 'apps/' + doc['prototype'], wait_until='networkidle')
+            page.evaluate('document.fonts.ready')
+            page.wait_for_function("document.querySelector('#arena')?.dataset.engine !== 'loading'")
         # Hold the next animation frame at a transient cue, without changing
         # state or compositing a screenshot. Only actual game controls are used.
         cue = next((step[6:] for step in item['steps'] if step.startswith('frame:')), None)

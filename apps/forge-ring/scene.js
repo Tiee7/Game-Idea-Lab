@@ -12,6 +12,7 @@ const PALETTE = {
   ember: 0xf16d45,
   cream: 0xdcd8c9,
 };
+const BOX_CACHE = new Map();
 
 function plateTexture() {
   const canvas = document.createElement("canvas");
@@ -75,7 +76,39 @@ function addBox(parent, geometry, material, position, rotation = null, castShado
 }
 
 function boxGeometry(w, h, d) {
-  return new THREE.BoxGeometry(w, h, d);
+  const key = `${w}/${h}/${d}`;
+  if (!BOX_CACHE.has(key)) BOX_CACHE.set(key, new THREE.BoxGeometry(w, h, d));
+  return BOX_CACHE.get(key);
+}
+
+function instanceRepeatedMeshes(parent) {
+  for (const child of [...parent.children]) {
+    if (child.isGroup) instanceRepeatedMeshes(child);
+  }
+  const pools = new Map();
+  for (const child of parent.children) {
+    if (!child.isMesh || child.isInstancedMesh || Array.isArray(child.material)) continue;
+    const key = `${child.geometry.uuid}/${child.material.uuid}/${child.castShadow}/${child.receiveShadow}`;
+    if (!pools.has(key)) pools.set(key, []);
+    pools.get(key).push(child);
+  }
+  for (const meshes of pools.values()) {
+    if (meshes.length < 3) continue;
+    const first = meshes[0];
+    const instances = new THREE.InstancedMesh(first.geometry, first.material, meshes.length);
+    instances.castShadow = first.castShadow;
+    instances.receiveShadow = first.receiveShadow;
+    const matrix = new THREE.Matrix4();
+    meshes.forEach((mesh, index) => {
+      mesh.updateMatrix();
+      matrix.copy(mesh.matrix);
+      instances.setMatrixAt(index, matrix);
+      parent.remove(mesh);
+    });
+    instances.instanceMatrix.needsUpdate = true;
+    instances.computeBoundingSphere();
+    parent.add(instances);
+  }
 }
 
 function tube(parent, radius, length, material, position, orientation = "z") {
@@ -184,6 +217,7 @@ function buildFactory(scene, shared) {
       }
     }
   }
+  instanceRepeatedMeshes(factory);
   return factory;
 }
 
@@ -328,6 +362,7 @@ function buildCourse(scene, shared) {
     addBox(productGroup, boxGeometry(2.2, 0.28, 2.6), i % 2 ? brass : railActive, [x, 0.43, z]);
     for (const dx of [-0.72, 0.72]) addBox(productGroup, boxGeometry(0.14, 0.24, 2.45), dark, [x + dx, 0.65, z]);
   }
+  instanceRepeatedMeshes(root);
   return { root, turntable, rotor, eventGroups, moldGroups, productGroup };
 }
 
@@ -391,28 +426,34 @@ function buildVehicle(scene, shared) {
 
 export function createView(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const gl = renderer.getContext();
+  const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+  const rendererName = debugInfo ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) : "";
+  const compact = /swiftshader|llvmpipe|software/i.test(rendererName)
+    || (navigator.hardwareConcurrency || 8) <= 4
+    || matchMedia("(max-width: 760px)").matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 0.9 : 1));
+  renderer.shadowMap.enabled = !compact;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
   const scene = new THREE.Scene();
   scene.background = makeSky();
   scene.fog = new THREE.FogExp2(0x293636, 0.0088);
-  const camera = new THREE.PerspectiveCamera(43, 1, 0.1, 430);
+  const camera = new THREE.PerspectiveCamera(43, 1, 0.1, 260);
   camera.position.set(0, 8.8, -17.5);
   camera.lookAt(0, 1.3, 15);
   const hemi = new THREE.HemisphereLight(0xd5e3d8, 0x202a2c, 1.75);
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffd3a0, 3.4);
   sun.position.set(-18, 26, 20);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(1536, 1536);
-  sun.shadow.camera.left = -27;
-  sun.shadow.camera.right = 27;
-  sun.shadow.camera.top = 31;
-  sun.shadow.camera.bottom = -11;
+  sun.castShadow = renderer.shadowMap.enabled;
+  sun.shadow.mapSize.set(768, 768);
+  sun.shadow.camera.left = -22;
+  sun.shadow.camera.right = 22;
+  sun.shadow.camera.top = 27;
+  sun.shadow.camera.bottom = -9;
   sun.shadow.camera.near = 1;
   sun.shadow.camera.far = 84;
   sun.shadow.bias = -0.00035;
@@ -448,7 +489,7 @@ export function createView(canvas) {
   const vehicle = buildVehicle(scene, shared);
   const sparks = new THREE.Group();
   scene.add(sparks);
-  for (let i = 0; i < 44; i++) {
+  for (let i = 0; i < 28; i++) {
     const particle = new THREE.Mesh(new THREE.OctahedronGeometry(0.045 + (i % 4) * 0.013, 0), i % 4 ? shared.brass : shared.glow);
     particle.position.set(Math.sin(i * 3.2) * (8 + (i % 5)), 0.4 + (i % 11) * 0.46, 2 + i * 2.8);
     sparks.add(particle);
@@ -457,7 +498,10 @@ export function createView(canvas) {
   function resize() {
     const width = Math.max(1, canvas.clientWidth);
     const height = Math.max(1, canvas.clientHeight);
-    const pixel = Math.min(window.devicePixelRatio || 1, 1.25);
+    const lowPower = compact || width <= 760;
+    const pixel = Math.min(window.devicePixelRatio || 1, lowPower ? 0.9 : 1);
+    renderer.shadowMap.enabled = !lowPower;
+    sun.castShadow = !lowPower;
     renderer.setPixelRatio(pixel);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
@@ -475,12 +519,19 @@ export function createView(canvas) {
     course.root.visible = state.phase !== "won" || state.stage === 2;
     const activeRoute = state.route || (state.rotation ? "inner" : "outer");
     for (const item of course.eventGroups) {
-      item.group.visible = item.stage === state.stage && item.route === activeRoute;
+      if (item.stage !== state.stage || item.route !== activeRoute) {
+        item.group.visible = false;
+        continue;
+      }
+      item.group.visible = true;
       item.group.position.y = 0.54 + (item.event.hidden && state.revealTime > 0 ? Math.sin(time * 3 + item.event.at) * 0.08 : 0);
       const showHidden = !item.event.hidden || state.revealTime > 0;
-      item.group.traverse((node) => {
-        if (node.isMesh && item.event.hidden) node.material = showHidden ? shared.hazard : shared.hidden;
-      });
+      if (item.event.hidden) {
+        const material = showHidden ? shared.hazard : shared.hidden;
+        item.group.traverse((node) => {
+          if (node.isMesh && node.material !== material) node.material = material;
+        });
+      }
       const warning = state.warning?.id === item.event.id;
       item.group.userData.light.intensity = warning ? 5 : item.event.resolved ? 0 : 0.12;
       if (item.group.userData.press) item.group.userData.press.position.y = warning ? 0.85 + Math.sin(time * 16) * 0.12 : 0;

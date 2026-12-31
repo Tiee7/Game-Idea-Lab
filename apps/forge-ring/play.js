@@ -232,6 +232,7 @@ function refresh() {
   arena.dataset.route = state.route || "";
   arena.dataset.rotation = String(state.rotation);
   arena.dataset.x = state.x.toFixed(2);
+  arena.dataset.xVelocity = state.xVelocity.toFixed(2);
   arena.dataset.speed = state.speed.toFixed(2);
   arena.dataset.molds = String(state.molds.length);
   arena.dataset.gate = String(state.gatePassed);
@@ -397,7 +398,9 @@ function maybeSounds(oldPhase, oldMolds, oldNotice) {
 }
 
 function animate(now) {
-  const delta = Math.min(0.12, Math.max(0, (now - lastFrame) / 1000));
+  // Keep the simulation near wall-clock speed even when a software renderer
+  // delivers fewer frames. Small substeps preserve collision and jump timing.
+  const delta = Math.min(0.4, Math.max(0, (now - lastFrame) / 1000));
   lastFrame = now;
   animationTime += delta;
   if (state.phase === "running" && localPilot()) {
@@ -407,7 +410,14 @@ function animate(now) {
     const input = controls();
     input.jump = jumpQueued;
     jumpQueued = false;
-    step(state, input, delta);
+    let remaining = delta;
+    let firstStep = true;
+    while (remaining > 0 && state.phase === "running") {
+      const tick = Math.min(1 / 30, remaining);
+      step(state, firstStep ? input : { ...input, jump: false }, tick);
+      firstStep = false;
+      remaining -= tick;
+    }
     maybeSounds(oldPhase, oldMolds, oldNotice);
     saveRecord();
     if (state.phase !== oldPhase || state.molds.length !== oldMolds) broadcast(true);

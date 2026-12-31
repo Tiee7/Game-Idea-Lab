@@ -57,6 +57,41 @@ test("a mismatched car and turntable stop at the checkpoint with a readable reas
   assert.equal(s.phase, "running");
 });
 
+test("the turntable captures a small alignment miss but rejects a car on the wrong side", () => {
+  const s = create();
+  rotate(s);
+  launch(s);
+  s.stageDistance = 44.95;
+  s.speed = 12.2;
+  s.x = LANES.inner - 1.1;
+  step(s, {}, 1 / 30);
+  assert.equal(s.phase, "running");
+  assert.equal(s.route, "inner");
+  assert.ok(s.alignTime > 0);
+  for (let i = 0; i < 12; i++) step(s, {}, 1 / 30);
+  assert.equal(s.alignTime, 0);
+  assert.equal(s.x, LANES.inner);
+
+  const tooFar = create();
+  rotate(tooFar);
+  launch(tooFar);
+  tooFar.stageDistance = 44.95;
+  tooFar.speed = 12.2;
+  tooFar.x = 0;
+  step(tooFar, {}, 1 / 30);
+  assert.equal(tooFar.phase, "failed");
+
+  const drifting = create();
+  launch(drifting);
+  drifting.stageDistance = 44.95;
+  drifting.speed = 12.2;
+  drifting.x = LANES.outer + 0.8;
+  drifting.xVelocity = 2.8;
+  step(drifting, {}, 1 / 30);
+  assert.equal(drifting.phase, "running");
+  assert.ok(drifting.alignTime > 0, "the bridge anticipates outward drift at the gate");
+});
+
 test("a short steering correction settles into the chosen rail before the turntable", () => {
   const s = create();
   launch(s);
@@ -81,6 +116,23 @@ test("pulse spends one charge and reveals the hidden shortcut gap", () => {
   assert.equal(reveal(s), false);
   step(s, {}, 0.16);
   assert.equal(s.warning?.id, s.events[1].id);
+});
+
+test("an unrevealed hidden arm still has a real collision window", () => {
+  const s = create();
+  s.stage = 1;
+  rotate(s);
+  launch(s);
+  s.route = "inner";
+  s.gatePassed = true;
+  s.stageDistance = 74.9;
+  s.speed = 12.2;
+  s.x = LANES.inner;
+  assert.equal(s.events[0].hidden, true);
+  assert.equal(s.warning, null, "the arm is not telegraphed without a pulse");
+  step(s, {}, 0.16);
+  assert.equal(s.phase, "failed");
+  assert.match(s.failReason, /机械臂/);
 });
 
 test("landing on each different route stamp expands production only once", () => {

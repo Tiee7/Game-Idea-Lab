@@ -420,9 +420,14 @@
     {
       "slot": 113,
       "game_id": "gdd.molten-isles"
+    },
+    {
+      "slot": 114,
+      "game_id": "gdd.forge-ring"
     }
   ],
   "in_progress_ids": [
-    "gdd.bipolar"
+    "gdd.bipolar",
+    "gdd.forge-ring"
   ]
 }

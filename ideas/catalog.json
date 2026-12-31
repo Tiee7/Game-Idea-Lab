@@ -4450,5 +4450,38 @@
     ],
     "parent_ids": [],
     "evaluation": null
+  },
+  {
+    "id": "idea.forge-ring",
+    "kind": "idea",
+    "title": "铸环疾行",
+    "description": "在环炉工厂驾驶跃行检修车跨过断轨。车手选外侧宽轨或内侧捷轨，领航员旋转连接盘并揭示隐藏危险；收齐三种独特模具，逐段铸造支撑板和终端桥。",
+    "schema_version": 1,
+    "version": 1,
+    "status": "active",
+    "license": "reserved",
+    "sources": [],
+    "relations": [],
+    "custom": {},
+    "gene_refs": [
+      "gene.platform",
+      "gene.rotate",
+      "gene.reveal",
+      "gene.online",
+      "gene.unique",
+      "gene.clear",
+      "gene.production",
+      "gene.hazard",
+      "gene.factoryworld",
+      "gene.driver",
+      "gene.track",
+      "gene.industry",
+      "gene.tension",
+      "gene.volume",
+      "gene.fast",
+      "gene.short"
+    ],
+    "parent_ids": [],
+    "evaluation": null
   }
 ]

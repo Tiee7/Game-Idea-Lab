@@ -49,6 +49,7 @@ export function create(seed = 114, bestTime = 0) {
     speed: 0,
     x: 0,
     xVelocity: 0,
+    alignTime: 0,
     jumpTime: 0,
     rotation: 0,
     route: "",
@@ -98,6 +99,7 @@ export function launch(state) {
   state.stageDistance = 0;
   state.x = 0;
   state.xVelocity = 0;
+  state.alignTime = 0;
   state.jumpTime = 0;
   state.route = "";
   state.gatePassed = false;
@@ -113,6 +115,7 @@ export function retryStage(state) {
   state.stageDistance = 0;
   state.x = 0;
   state.xVelocity = 0;
+  state.alignTime = 0;
   state.jumpTime = 0;
   state.rotation = 0;
   state.route = "";
@@ -182,6 +185,7 @@ function finishStage(state) {
   state.speed = 0;
   state.x = 0;
   state.xVelocity = 0;
+  state.alignTime = 0;
   state.jumpTime = 0;
   state.rotation = 0;
   state.route = "";
@@ -241,22 +245,39 @@ export function step(state, input = {}, dt = 1 / 60) {
   if (!state.gatePassed && previous < 45 && state.stageDistance >= 45) {
     const route = state.rotation ? "inner" : "outer";
     const target = LANES[route];
-    if (Math.abs(state.x - target) > 0.82) {
+    const offset = Math.abs(state.x - target);
+    if (offset > 1.35) {
       fail(state, "车身没有对准转盘出口");
       return state;
     }
     state.route = route;
     state.gatePassed = true;
+    const trackHalfWidth = route === "outer" ? 1.0 : 0.74;
+    const projectedOffset = Math.abs(state.x + state.xVelocity * 0.4 - target);
+    if (Math.max(offset, projectedOffset) > trackHalfWidth) {
+      state.alignTime = 0.24;
+      state.notice = "磁导轨正在校正车身 · 连接已锁定";
+      state.noticeTime = 1.3;
+    }
     state.events = stagePlan(state.stage)[route].map((event) => ({ ...event, resolved: false }));
-    state.notice = route === "outer" ? "外侧宽轨接通 · 减速空间更大" : "内侧捷轨接通 · 速度提高，冲床更多";
-    state.noticeTime = 2.1;
+    if (state.alignTime <= 0) {
+      state.notice = route === "outer" ? "外侧宽轨接通 · 减速空间更大" : "内侧捷轨接通 · 速度提高，冲床更多";
+      state.noticeTime = 2.1;
+    }
   }
 
   if (state.gatePassed) {
+    if (state.alignTime > 0) {
+      const target = LANES[state.route];
+      state.x += (target - state.x) * Math.min(1, t * 14);
+      state.xVelocity = 0;
+      state.alignTime = Math.max(0, state.alignTime - t);
+      if (state.alignTime === 0) state.x = target;
+    }
     const trackHalfWidth = state.route === "outer" ? 1.0 : 0.74;
     const upcomingGap = state.events.some((event) => event.type === "gap" && !event.resolved && Math.abs(event.at - state.stageDistance) < 8);
     const producedWidth = upcomingGap && state.produced.includes("copper") ? 0.36 : 0;
-    if (Math.abs(state.x - LANES[state.route]) > trackHalfWidth + producedWidth) {
+    if (state.alignTime <= 0 && Math.abs(state.x - LANES[state.route]) > trackHalfWidth + producedWidth) {
       fail(state, "车辆偏离铸轨");
       return state;
     }
@@ -287,8 +308,8 @@ export function step(state, input = {}, dt = 1 / 60) {
 export function validateSnapshot(value) {
   if (!stable(value) || value.version !== 1 || !["bay", "running", "paused", "failed", "won"].includes(value.phase)) return false;
   if (!Number.isInteger(value.seed) || value.seed < 0 || !Number.isInteger(value.stage) || value.stage < 0 || value.stage >= STAGES) return false;
-  if (![value.stageDistance, value.totalDistance, value.elapsed, value.speed, value.x, value.xVelocity, value.jumpTime, value.rotation, value.charges].every(Number.isFinite)) return false;
-  if (value.stageDistance < 0 || value.stageDistance > STAGE_DISTANCE + 20 || value.totalDistance < 0 || value.elapsed < 0 || value.speed < 0 || Math.abs(value.x) > 4.1 || value.rotation < 0 || value.rotation > 1 || value.charges < 0 || value.charges > 3) return false;
+  if (![value.stageDistance, value.totalDistance, value.elapsed, value.speed, value.x, value.xVelocity, value.alignTime, value.jumpTime, value.rotation, value.charges].every(Number.isFinite)) return false;
+  if (value.stageDistance < 0 || value.stageDistance > STAGE_DISTANCE + 20 || value.totalDistance < 0 || value.elapsed < 0 || value.speed < 0 || Math.abs(value.x) > 4.1 || value.alignTime < 0 || value.alignTime > 0.24 || value.rotation < 0 || value.rotation > 1 || value.charges < 0 || value.charges > 3) return false;
   if (!Array.isArray(value.molds) || value.molds.some((id) => !MOLDS.some((m) => m.id === id)) || new Set(value.molds).size !== value.molds.length) return false;
   if (!Array.isArray(value.produced) || value.produced.some((id) => !MOLDS.some((m) => m.id === id)) || new Set(value.produced).size !== value.produced.length) return false;
   if (!Array.isArray(value.cleared) || value.cleared.some((n) => !Number.isInteger(n) || n < 0 || n >= STAGES) || new Set(value.cleared).size !== value.cleared.length) return false;
@@ -308,6 +329,7 @@ export function snapshot(state) {
     speed: state.speed,
     x: state.x,
     xVelocity: state.xVelocity,
+    alignTime: state.alignTime,
     jumpTime: state.jumpTime,
     rotation: state.rotation,
     route: state.route,
